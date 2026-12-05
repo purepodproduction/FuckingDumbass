@@ -1,0 +1,43 @@
+{
+ "_note": "Posting queue. 'posted' maps platform -> post id (or 'private' for TikTok drafts). Scheduled runs post the first video missing a platform.",
+ "videos": [
+  {
+   "file": "videos/1-couch-keys.mp4",
+   "caption": "The keys were in his hand the whole time. 🔑 #funny #comedy #animation #3danimation #fyp #dumbass",
+   "yt_title": "The keys were in his hand the whole time. 🔑 #Shorts",
+   "posted": {}
+  },
+  {
+   "file": "videos/2-wifi-router.mp4",
+   "caption": "Gary's still eating soup. 🍜 #funny #comedy #animation #3danimation #fyp #dumbass",
+   "yt_title": "Gary's still eating soup. 🍜 #Shorts",
+   "posted": {}
+  },
+  {
+   "file": "videos/3-fridge-popsicle.mp4",
+   "caption": "He's done nothing. 🧊 #funny #comedy #animation #3danimation #fyp #dumbass",
+   "yt_title": "He's done nothing. 🧊 #Shorts",
+   "posted": {}
+  },
+  {
+   "file": "videos/4-rotisserie-chicken.mp4",
+   "caption": "He just wanted the container. 🐔 #funny #comedy #animation #3danimation #fyp #dumbass",
+   "yt_title": "He just wanted the container. 🐔 #Shorts",
+   "posted": {
+    "instagram": "18440766049196489"
+   }
+  },
+  {
+   "file": "videos/5-mailed-to-hawaii.mp4",
+   "caption": "Ronald left him for a moth. 🕷️ #funny #comedy #animation #3danimation #fyp #dumbass",
+   "yt_title": "Ronald left him for a moth. 🕷️ #Shorts",
+   "posted": {}
+  },
+  {
+   "file": "videos/6-sued-the-floor.mp4",
+   "caption": "The floor has a wife now. 🌙 #funny #comedy #animation #3danimation #fyp #dumbass",
+   "yt_title": "The floor has a wife now. 🌙 #Shorts",
+   "posted": {}
+  }
+ ]
+}

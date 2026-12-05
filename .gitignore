@@ -1,0 +1,7 @@
+maker/node_modules
+maker/tts/
+maker/*_silent.mp4
+maker/*.wav
+maker/prev/
+maker/_p*.wav
+maker/*_voice*.wav
