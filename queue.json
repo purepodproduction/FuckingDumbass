@@ -1,67 +1,68 @@
 {
- "_note": "Posting queue. 'posted' maps platform -> post id (or 'private' for TikTok drafts). Scheduled runs post the first video missing a platform.",
- "videos": [
-  {
-   "file": "videos/1-couch-keys.mp4",
-   "caption": "The keys were in his hand the whole time. 🔑 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "The keys were in his hand the whole time. 🔑 #Shorts",
-   "posted": {
-    "instagram": "18138897091736969",
-    "youtube": "scheduled via YouTube Studio 2026-12-05 17:45 ET",
-    "tiktok": "scheduled via TikTok Studio 2026-12-05 17:45 ET"
-   }
-  },
-  {
-   "file": "videos/2-wifi-router.mp4",
-   "caption": "Gary's still eating soup. 🍜 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "Gary's still eating soup. 🍜 #Shorts",
-   "posted": {
-    "youtube": "scheduled via YouTube Studio 2026-12-05 21:45 ET",
-    "tiktok": "scheduled via TikTok Studio 2026-12-05 21:45 ET"
-   }
-  },
-  {
-   "file": "videos/3-fridge-popsicle.mp4",
-   "caption": "He's done nothing. 🧊 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He's done nothing. 🧊 #Shorts",
-   "posted": {
-    "youtube": "scheduled via YouTube Studio 2026-12-06 12:45 ET",
-    "tiktok": "scheduled via TikTok Studio 2026-12-06 12:45 ET"
-   }
-  },
-  {
-   "file": "videos/4-rotisserie-chicken.mp4",
-   "caption": "He just wanted the container. 🐔 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He just wanted the container. 🐔 #Shorts",
-   "posted": {
-    "instagram": "18440766049196489",
-    "youtube": "BDoZ46OcFVc",
-    "tiktok": "posted via TikTok Studio 2026-12-05"
-   }
-  },
-  {
-   "file": "videos/5-mailed-to-hawaii.mp4",
-   "caption": "Ronald left him for a moth. 🕷️ #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "Ronald left him for a moth. 🕷️ #Shorts",
-   "posted": {
-    "youtube": "scheduled via YouTube Studio 2026-12-06 17:45 ET",
-    "tiktok": "scheduled via TikTok Studio 2026-12-06 17:45 ET"
-   }
-  },
-  {
-   "file": "videos/6-sued-the-floor.mp4",
-   "caption": "The floor has a wife now. 🌙 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "The floor has a wife now. 🌙 #Shorts",
-   "posted": {
-    "youtube": "scheduled via YouTube Studio 2026-12-06 21:45 ET",
-    "tiktok": "scheduled via TikTok Studio 2026-12-06 21:45 ET"
-   }
-  },
-  {
-   "file": "videos/7-borrowed-ladder.mp4",
-   "caption": "Phil lives on the roof now. 🪜 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "Phil lives on the roof now. 🪜 #Shorts",
-   "posted": {}
-  }
- ]
+  "_note": "Posting queue. 'posted' maps platform -> post id (or 'private' for TikTok drafts). Scheduled runs post the first video missing a platform.",
+  "videos": [
+    {
+      "file": "videos/1-couch-keys.mp4",
+      "caption": "The keys were in his hand the whole time. 🔑 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "The keys were in his hand the whole time. 🔑 #Shorts",
+      "posted": {
+        "instagram": "18138897091736969",
+        "youtube": "scheduled via YouTube Studio 2026-12-05 17:45 ET",
+        "tiktok": "scheduled via TikTok Studio 2026-12-05 17:45 ET"
+      }
+    },
+    {
+      "file": "videos/2-wifi-router.mp4",
+      "caption": "Gary's still eating soup. 🍜 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "Gary's still eating soup. 🍜 #Shorts",
+      "posted": {
+        "youtube": "scheduled via YouTube Studio 2026-12-05 21:45 ET",
+        "tiktok": "scheduled via TikTok Studio 2026-12-05 21:45 ET",
+        "instagram": "17877122487649492"
+      }
+    },
+    {
+      "file": "videos/3-fridge-popsicle.mp4",
+      "caption": "He's done nothing. 🧊 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He's done nothing. 🧊 #Shorts",
+      "posted": {
+        "youtube": "scheduled via YouTube Studio 2026-12-06 12:45 ET",
+        "tiktok": "scheduled via TikTok Studio 2026-12-06 12:45 ET"
+      }
+    },
+    {
+      "file": "videos/4-rotisserie-chicken.mp4",
+      "caption": "He just wanted the container. 🐔 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He just wanted the container. 🐔 #Shorts",
+      "posted": {
+        "instagram": "18440766049196489",
+        "youtube": "BDoZ46OcFVc",
+        "tiktok": "posted via TikTok Studio 2026-12-05"
+      }
+    },
+    {
+      "file": "videos/5-mailed-to-hawaii.mp4",
+      "caption": "Ronald left him for a moth. 🕷️ #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "Ronald left him for a moth. 🕷️ #Shorts",
+      "posted": {
+        "youtube": "scheduled via YouTube Studio 2026-12-06 17:45 ET",
+        "tiktok": "scheduled via TikTok Studio 2026-12-06 17:45 ET"
+      }
+    },
+    {
+      "file": "videos/6-sued-the-floor.mp4",
+      "caption": "The floor has a wife now. 🌙 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "The floor has a wife now. 🌙 #Shorts",
+      "posted": {
+        "youtube": "scheduled via YouTube Studio 2026-12-06 21:45 ET",
+        "tiktok": "scheduled via TikTok Studio 2026-12-06 21:45 ET"
+      }
+    },
+    {
+      "file": "videos/7-borrowed-ladder.mp4",
+      "caption": "Phil lives on the roof now. 🪜 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "Phil lives on the roof now. 🪜 #Shorts",
+      "posted": {}
+    }
+  ]
 }
