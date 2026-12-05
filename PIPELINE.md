@@ -14,6 +14,12 @@ Repo: purepodproduction/FuckingDumbass. Videos are served publicly from
   Posts arrive PRIVATE until TikTok approves Windsor's app (Nick makes them public in the app).
   If TikTok refuses (scope / domain), skip TikTok this run.
 
+## Who posts where (since 2026-12-05)
+- Instagram: the 3x-daily posting task, through Windsor.
+- YouTube + TikTok: a daily Chrome task on Nick's Mac schedules each new video in YouTube Studio and
+  TikTok Studio (Windsor's TikTok link can't publish, and Windsor's YouTube capacity is shared and often full).
+  `posted.youtube` / `posted.tiktok` hold the video id or "scheduled via … Studio <time> ET".
+
 ## Posting run (3x a day)
 1. Clone the repo. Read `queue.json`.
 2. Pick the first video with no `instagram` entry in `posted`. Post it to Instagram, YouTube, TikTok.
