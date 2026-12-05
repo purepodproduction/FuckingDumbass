@@ -1,6 +1,6 @@
 import {
   THREE, mat, box, blob, cyl, ease, clamp, lerp, person, couch, keys, textTexture, plane, bubble,
-  cloud, tree, bird, lightning, newWorld, room, outside, look
+  cloud, tree, bird, lightning, newWorld, room, outside, look, fence
 } from './engine.js';
 
 const SHIRT = 0x2f7de1, PANTS = 0x26355e, SKIN = 0xf1c27d;
@@ -2096,3 +2096,352 @@ function pfpShot(kind) {
 videos.pfpA = [{ at: 0, build: pfpShot('smirk') }];
 videos.pfpB = [{ at: 0, build: pfpShot('derp') }];
 videos.pfpC = [{ at: 0, build: pfpShot('dunce') }];
+
+/* =========================== LADDER (video 7) =========================== */
+function youL(robe = false) {
+  const P = person({ shirt: 0x2ec4b6, pants: 0xc8a06a, hair: 0x2b1a10, skin: 0xe0ac69, shoe: 0x333333, brow: 0x2b1a10 });
+  P.head.add(box(0.5, 0.12, 0.08, 0x2b1a10, 0, 0.07, 0.27)); P.head.add(box(0.07, 0.26, 0.3, 0x2b1a10, -0.27, 0.15, 0.12)); P.head.add(box(0.07, 0.26, 0.3, 0x2b1a10, 0.27, 0.15, 0.12));
+  if (robe) {
+    const R = 0xff8fb1;
+    P.torso.add(box(0.8, 0.92, 0.5, R, 0, 0.44, 0)); P.torso.add(box(0.82, 0.1, 0.52, 0xffffff, 0, 0.3, 0));
+    const sk = cyl(0.42, 0.5, 0.75, R, 6, 0, -0.32, 0); P.torso.add(sk);
+    for (const a of [P.lArm, P.rArm]) a.add(box(0.27, 0.6, 0.29, R, 0, -0.3, 0));
+    const m = plane(0.26, 0.13, chunkyText('PHIL', 300, 150, '#ff8fb1', '#ffffff', 120), 0.2, 0.68, 0.255, false); P.torso.add(m);
+    P.torso.add(box(0.06, 0.6, 0.02, 0xffffff, 0.02, 0.55, 0.255));
+  }
+  return P;
+}
+function philL(o = {}) {
+  const P = person({ shirt: 0x3f9e3f, pants: 0x555a60, hair: 0x9a9a9a, skin: 0xf1c27d, shoe: 0x3a2a1a, brow: 0x7a7a7a });
+  P.head.add(box(0.34, 0.08, 0.05, 0x7a7a7a, 0, 0.22, 0.305));
+  P.torso.add(box(0.2, 0.15, 0.02, 0xffffff, 0, 0.78, 0.215));
+  if (o.scarf) { P.torso.add(box(0.5, 0.14, 0.5, 0xd9342b, 0, 0.86, 0)); P.torso.add(box(0.14, 0.4, 0.04, 0xd9342b, 0.12, 0.6, 0.24)); P.head.add(box(0.64, 0.2, 0.64, 0xd9342b, 0, 0.66, 0)); P.head.add(blob(0.1, 0xffffff, 0, 0.82, 0)); }
+  return P;
+}
+function ladderObj(h = 3.6) {
+  const g = new THREE.Group(); const C = 0xb8bec6;
+  g.add(box(0.07, h, 0.07, C, -0.28, h / 2, 0)); g.add(box(0.07, h, 0.07, C, 0.28, h / 2, 0));
+  for (let y = 0.3; y < h; y += 0.35) g.add(box(0.56, 0.05, 0.06, 0x9aa0a6, 0, y, 0));
+  return g;
+}
+function pancake() {
+  const D = dog(0xe0b070);
+  const tag = plane(0.32, 0.12, chunkyText('PANCAKE', 420, 160, '#ffd21f', '#111', 120), 0, 0.6, 0.53, false); D.add(tag);
+  D.userData.tag = tag; return D;
+}
+function yourHouse() {
+  const g = new THREE.Group(); const C = 0x9fc7e8;
+  g.add(box(4.4, 3.0, 3.2, C, 0, 1.5, 0));
+  g.add(box(4.6, 0.2, 3.4, 0xeeeeee, 0, 3.1, 0));
+  g.add(box(0.9, 1.6, 0.06, 0xd9342b, 0, 0.8, 1.62));
+  for (const x of [-1.4, 1.4]) { const w = box(0.9, 0.8, 0.06, 0xfff3a0, x, 1.9, 1.62); w.material = new THREE.MeshBasicMaterial({ color: 0xfff3a0 }); g.add(w); }
+  return g;
+}
+function streetSet(W, o = {}) {
+  outside(W.scene, o.snow ? 0xf4f7fb : 0x5cc85c, !o.snow);
+  if (o.snow) W.scene.add(fence());
+  const Y = yourHouse(); Y.position.set(-2.8, 0, -4); W.scene.add(Y);
+  const Ph = house(0xe9d8b4); Ph.position.set(3.4, 0, -4.4); W.scene.add(Ph);
+  W.scene.add(tree(0.4, -6.5, 1.1));
+  return { Y, Ph };
+}
+function roofCamp(W, Y, o = {}) {
+  // Phil's life on your roof. world coords relative to your house
+  const top = 3.2, x0 = Y.position.x, z0 = Y.position.z; const g = new THREE.Group(); g.position.set(x0, top, z0); W.scene.add(g);
+  const tent = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 1.0, 1.2, 4), mat(0xf28c28)); tent.rotation.y = PI / 4; tent.position.set(-1.3, 0.6, -0.6); tent.castShadow = true; g.add(tent);
+  const chair = new THREE.Group(); chair.add(box(0.6, 0.08, 0.5, 0x3b6fd6, 0, 0.4, 0)); chair.add(box(0.6, 0.6, 0.08, 0x3b6fd6, 0, 0.7, -0.25));
+  for (const [x, z] of [[-0.25, -0.2], [0.25, -0.2], [-0.25, 0.2], [0.25, 0.2]]) chair.add(box(0.04, 0.4, 0.04, 0xdddddd, x, 0.2, z));
+  chair.position.set(0.6, 0, 0.3); g.add(chair);
+  let mb = null;
+  if (o.mailbox) {
+    mb = new THREE.Group(); mb.add(box(0.1, 0.9, 0.1, 0x7a4f2a, 0, 0.45, 0)); mb.add(box(0.36, 0.32, 0.6, 0x3b6fd6, 0, 1.05, 0));
+    const lab = plane(0.5, 0.2, chunkyText('PHIL', 300, 120, '#ffffff', '#111', 100), 0.19, 1.05, 0, false); lab.rotation.y = PI / 2; mb.add(lab);
+    const fl = box(0.04, 0.3, 0.1, 0xd9342b, 0.2, 1.25, -0.15); mb.add(fl); mb.userData.flag = fl;
+    mb.position.set(1.7, 0, 1.2); g.add(mb);
+  }
+  if (o.lights) for (let i = 0; i < 9; i++) { const b = blob(0.06, [0xff6f91, 0xffd21f, 0x6ad36a][i % 3], -2 + i * 0.5, 1.0 + sin(i) * 0.08, 1.55); b.material = new THREE.MeshBasicMaterial({ color: [0xff6f91, 0xffd21f, 0x6ad36a][i % 3] }); g.add(b); }
+  if (o.dish) { const d = cyl(0.35, 0.05, 0.15, 0xdddddd, 10, -1.8, 0.7, 1.0); d.rotation.x = -0.9; g.add(d); g.add(box(0.05, 0.6, 0.05, 0x888888, -1.8, 0.3, 1.0)); }
+  return { g, chair, mb };
+}
+function walkCycle(P, t, sp = 9, amt = 0.6) { P.lLeg.rotation.x = sin(t * sp) * amt; P.rLeg.rotation.x = -sin(t * sp) * amt; P.lArm.rotation.x = -sin(t * sp) * amt * 0.8; P.rArm.rotation.x = sin(t * sp) * amt * 0.8; P.g.position.y = Math.abs(sin(t * sp)) * 0.05; }
+function sitPose(P) { P.sit(); P.g.position.y = -0.5; P.lArm.rotation.x = P.rArm.rotation.x = -0.6; }
+function philPhotoTex() {
+  return textTexture((c, w, h) => {
+    c.fillStyle = '#6e4a2a'; c.fillRect(0, 0, w, h); c.fillStyle = '#bfe3ff'; c.fillRect(24, 24, w - 48, h - 48);
+    c.fillStyle = '#3f9e3f'; c.fillRect(w * 0.25, h * 0.68, w * 0.5, h * 0.3);
+    c.fillStyle = '#f1c27d'; c.fillRect(w * 0.32, h * 0.25, w * 0.36, h * 0.42);
+    c.fillStyle = '#9a9a9a'; c.fillRect(w * 0.3, h * 0.2, w * 0.4, h * 0.09);
+    c.fillStyle = '#111'; c.fillRect(w * 0.4, h * 0.38, 14, 20); c.fillRect(w * 0.58, h * 0.38, 14, 20);
+    c.fillStyle = '#7a7a7a'; c.fillRect(w * 0.4, h * 0.52, w * 0.2, 14);
+    c.fillStyle = '#fff'; c.font = '44px Anton'; c.textAlign = 'center'; c.fillText('#1 PHIL', w / 2, h - 40);
+  }, 400, 500);
+}
+function philRoom(W, wall = 0xd9c7e8) {
+  room(W.scene, wall, 0x9c6b4a, 14, false);
+  const ph = plane(0.9, 1.12, philPhotoTex(), 0.8, 3.0, -2.88, false); W.scene.add(ph);
+  W.scene.add(box(2.4, 0.5, 0.9, 0x6b8e5a, -2.2, 0.25, -2.2)); W.scene.add(box(2.4, 0.7, 0.25, 0x6b8e5a, -2.2, 0.7, -2.6));
+  W.scene.add(box(3.6, 0.03, 2.4, 0xc77b86, 0.2, 0.02, 0.6));
+  W.scene.add(cyl(0.3, 0.22, 0.5, 0xc0603a, 8, 2.8, 0.25, -2.3)); W.scene.add(blob(0.35, 0x3f9e3f, 2.8, 0.85, -2.3));
+}
+const S = (W, upd, extra = {}) => ({ scene: W.scene, camera: W.camera, update: upd, ...extra });
+
+function phlWalkLadder() {
+  const W = newWorld(); const { Ph } = streetSet(W);
+  const P = philL(); P.g.rotation.y = PI / 2; W.scene.add(P.g);
+  const L = ladderObj(3.2); L.rotation.z = PI / 2; L.position.set(-1.6, 1.5, 0.15); P.g.add(L); L.rotation.y = 0;
+  const tag = wordSprite('PHIL', { bg: '#3f9e3f', fg: '#fff', size: 0.32, w: 420, h: 260 }); W.scene.add(tag);
+  return S(W, (t, d) => {
+    P.g.position.set(lerp(-1.6, 1.4, t / d), 0, 0.6); walkCycle(P, t); P.rArm.rotation.x = -2.6; P.head.rotation.y = -0.9 + sin(t * 2) * 0.1; P.mouth.scale.set(1.3, 1, 1); P.brow(0.2);
+    tag.position.set(P.g.position.x, 3.0 + sin(t * 6) * 0.05, 0.6);
+    look(W.camera, [0, 2.4, 8.4], [0, 1.6, 0]);
+  });
+}
+function ladderLeanShot() {
+  const W = newWorld(); const { Ph } = streetSet(W);
+  const L = ladderObj(3.4); L.position.set(4.6, 0, -2.75); L.rotation.x = -0.18; W.scene.add(L);
+  const tg = plane(0.5, 0.3, chunkyText('NOT PHIL\'S', 500, 300, '#ffffff', '#d9342b', 110), 0, 1.6, 0.06, false); L.add(tg); tg.rotation.z = 0.08;
+  return S(W, (t, d) => { look(W.camera, [lerp(2.9, 3.2, t / d), 1.5, lerp(1.8, 1.3, t / d)], [4.6, 1.9, -2.7]); tg.rotation.z = 0.08 + sin(t * 3) * 0.05; });
+}
+function calendarShot() {
+  const W = newWorld({ sky: 0xf3e3b8, fog: false }); room(W.scene, 0xf3e3b8, 0x9fb7c9, 14, false);
+  const n = { v: 1 };
+  const tex = textTexture((c, w, h) => {
+    c.fillStyle = '#fff'; c.fillRect(0, 0, w, h); c.fillStyle = '#d9342b'; c.fillRect(0, 0, w, 130);
+    c.fillStyle = '#fff'; c.font = '90px Anton'; c.textAlign = 'center'; c.fillText('NO LADDER', w / 2, 100);
+    c.fillStyle = '#111'; c.font = '200px Anton'; c.fillText('DAY', w / 2, 330); c.font = '230px Anton'; c.fillText(n.v.toLocaleString('en-US'), w / 2, 570);
+  }, 600, 640);
+  const p = plane(1.6, 1.7, tex, 0, 2.4, -2.85, false); W.scene.add(p);
+  const pg = plane(1.6, 1.7, tex, 0, 2.4, -2.8, false); W.scene.add(pg);
+  return S(W, (t, d) => {
+    const v = Math.min(1095, Math.round(1095 * ease(clamp(t / (d * 0.75))))); if (v !== n.v) { n.v = v; tex.redraw(); }
+    pg.rotation.x = -((t * 14) % PI) * 0.5; pg.position.y = 2.4 + 0.85 - 0.85 * Math.cos(pg.rotation.x); pg.visible = t < d * 0.75;
+    look(W.camera, [0, 2.0, 2.4], [0, 1.75, -2.85]);
+  }, { noShake: false });
+}
+function youPushShot() {
+  return dramaticPush(W => { outside(W.scene); const h = house(0xe9d8b4); h.position.set(2.5, 0, -6); W.scene.add(h); const P = youL(); P.g.position.set(0, 0, 0.8); P.g.rotation.y = 0.35; W.scene.add(P.g); return P; })();
+}
+function strideShot() {
+  const W = newWorld(); const { Ph } = streetSet(W);
+  const P = youL(); P.g.rotation.y = 0.6; W.scene.add(P.g);
+  return S(W, (t, d) => {
+    P.g.position.set(lerp(-1.2, 2.0, t / d), 0, lerp(1.0, -1.4, t / d)); walkCycle(P, t, 11, 0.8); P.brow(-0.35); P.mouth.scale.set(1.2, 0.6, 1);
+    look(W.camera, [lerp(-2.2, -1.0, t / d), 1.0, 3.4], [P.g.position.x, 1.9, P.g.position.z]);
+  });
+}
+function borrowedStampShot() {
+  const W = newWorld(); const { Ph } = streetSet(W);
+  const P = youL(); P.g.position.set(3.4, 0, -2.4); P.g.rotation.y = PI; W.scene.add(P.g);
+  const st = wordSprite('BORROWED', { bg: '#d9342b', fg: '#fff', size: 0.9, w: 900, h: 260 }); st.position.set(3.4, 2.6, -2.6); W.scene.add(st);
+  return S(W, (t, d) => {
+    const k = clamp((t - 0.15) / 0.12); const s = lerp(3, 1, k); st.scale.set(0.9 * 900 / 260 * s, 0.9 * s, 1); st.material.opacity = k > 0 ? 1 : 0; st.material.rotation = -0.12;
+    P.lArm.rotation.x = P.rArm.rotation.x = PI * 0.95; P.lArm.rotation.z = -0.4; P.rArm.rotation.z = 0.4;
+    look(W.camera, [lerp(1.6, 1.9, t / d), 1.0, 5.2], [3.4, 2.4, -3.5]);
+    return { flash: t > 0.27 && t < 0.4 ? 0.5 * (1 - (t - 0.27) / 0.13) : 0 };
+  });
+}
+function doorKnobShot() {
+  const W = newWorld({ sky: 0xbfe3ff }); outside(W.scene, 0x5cc85c, false);
+  W.scene.add(box(4, 3, 0.3, 0xe9d8b4, 0, 1.5, -0.15));
+  const door = new THREE.Group(); door.position.set(-0.45, 0, 0.02); W.scene.add(door);
+  door.add(box(0.9, 1.9, 0.08, 0x7a4f2a, 0.45, 0.95, 0)); const kb = blob(0.06, 0xd9b84a, 0.78, 0.95, 0.08, 1); door.add(kb);
+  const mat0 = plane(0.9, 0.5, chunkyText('GO AWAY', 500, 280, '#c49a62', '#5a3a22', 130), 0, 0.012, 0.5, false); mat0.rotation.x = -PI / 2; W.scene.add(mat0);
+  const inside = box(0.86, 1.86, 0.02, 0x2a1a10, 0, 0.95, -0.02); W.scene.add(inside);
+  const hand = new THREE.Group(); hand.add(box(0.22, 0.2, 0.5, 0x2ec4b6, 0, 0, 0.35)); hand.add(box(0.16, 0.14, 0.18, 0xe0ac69, 0, 0, 0.05)); W.scene.add(hand);
+  return S(W, (t, d) => {
+    const k = ease(clamp((t - 0.35) / 0.5)); door.rotation.y = -k * 1.4;
+    const kw = new THREE.Vector3(); kb.getWorldPosition(kw); hand.position.set(kw.x + 0.02, kw.y, kw.z + 0.08); hand.rotation.z = -clamp(t / 0.3) * 0.6;
+    look(W.camera, [1.5, 1.5, 2.7], [0.3, 1.05, 0]);
+  });
+}
+function dogTagShot() {
+  const W = newWorld(); philRoom(W);
+  const D = pancake(); D.position.set(0, 0, 0.5); W.scene.add(D);
+  return S(W, (t, d) => { D.userData.head.rotation.z = sin(t * 3) * 0.25; D.userData.tail.rotation.y = sin(t * 14) * 0.5; look(W.camera, [lerp(0.4, 0.2, t / d), 1.2, lerp(3.0, 2.6, t / d)], [0, 0.7, 0.5]); });
+}
+function dogStepShot() {
+  const W = newWorld(); philRoom(W);
+  const D = pancake(); D.position.set(0.2, 0, 0.8); D.rotation.y = 0.5; W.scene.add(D);
+  const P = youL(); P.g.rotation.y = PI / 2; W.scene.add(P.g);
+  return S(W, (t, d) => {
+    P.g.position.set(lerp(-2.2, 1.6, t / d), 0, 0.4); walkCycle(P, t, 8, 0.5);
+    D.userData.head.rotation.y = lerp(0.9, -0.9, t / d); D.userData.tail.rotation.y = sin(t * 4) * 0.1;
+    look(W.camera, [0.2, 1.6, 5.4], [0, 1.0, 0.4]);
+  });
+}
+function dogHatesShot() {
+  const W = newWorld(); philRoom(W);
+  const D = pancake(); D.position.set(0.8, 0, -1.2); D.rotation.y = PI; W.scene.add(D);
+  const gr = wordSprite('grrrrr', { bg: '#fff', size: 0.28, w: 640, h: 260 }); gr.position.set(0.1, 1.6, -1.6); W.scene.add(gr);
+  return S(W, (t, d) => { D.userData.head.position.y = 0.88 + Math.abs(sin(t * 18)) * 0.03; gr.material.rotation = sin(t * 25) * 0.05; look(W.camera, [lerp(1.5, 1.3, t / d), 1.4, 2.0], [0.8, 1.5, -2.0]); });
+}
+function kitchenL(W) { room(W.scene, 0xf3e3b8, 0x9fb7c9, 14, false); W.scene.add(box(4, 1.5, 1.2, 0xb5784a, 2.6, 0.75, -2.3)); W.scene.add(box(4, 0.1, 1.3, 0xeeeeee, 2.6, 1.55, -2.3)); const F = fridge(); F.g.position.set(-2.2, 0, -2.0); F.door.rotation.y = -1.6; W.scene.add(F.g); }
+function yogurtCup(label = true) {
+  const g = new THREE.Group();
+  g.add(cyl(0.17, 0.13, 0.3, 0xffffff, 12, 0, 0.15, 0)); g.add(cyl(0.18, 0.18, 0.02, 0xd9d9d9, 12, 0, 0.31, 0));
+  if (label) { const l = plane(0.26, 0.16, textTexture((c, w, h) => { c.fillStyle = '#fff'; c.fillRect(0, 0, w, h); c.fillStyle = '#d9342b'; c.font = '120px Anton'; c.textAlign = 'center'; c.fillText("PHIL'S", w / 2, 125); c.fillStyle = '#111'; c.font = '80px Anton'; c.fillText("DON'T.", w / 2, 225); }, 400, 250), 0, 0.15, 0.158, false); g.add(l); }
+  return g;
+}
+function eatYogurtShot() {
+  const W = newWorld(); kitchenL(W);
+  const P = youL(); P.g.position.set(0, 0, 0.4); P.g.rotation.y = 0.2; W.scene.add(P.g);
+  const y = yogurtCup(); y.scale.setScalar(0.9); y.position.set(0.05, -0.15, 0.2); P.lArm.userData.end.add(y);
+  const sp = box(0.04, 0.4, 0.04, 0xcccccc, 0, -0.2, 0.1); P.rArm.userData.end.add(sp);
+  return S(W, (t, d) => {
+    P.lArm.rotation.x = -1.2; P.lArm.rotation.z = -0.3; P.rArm.rotation.x = -2.3 + Math.abs(sin(t * 6)) * 0.6; P.rArm.rotation.z = 0.35;
+    P.mouth.scale.set(1.4, 1 + Math.abs(sin(t * 12)) * 2.5, 1); P.blink(t);
+    look(W.camera, [lerp(0.8, 0.6, t / d), 2.2, lerp(4.4, 3.9, t / d)], [0, 1.85, 0.4]);
+  });
+}
+function yogurtLabelShot() {
+  const W = newWorld(); kitchenL(W);
+  const y = yogurtCup(); y.position.set(0, 1.6, 0); W.scene.add(y);
+  const lid = y.children[1];
+  return S(W, (t, d) => { y.rotation.y = sin(t * 1.4) * 0.15; look(W.camera, [0, lerp(1.82, 1.78, t / d), lerp(0.85, 0.7, t / d)], [0, 1.75, 0]); });
+}
+function robeShot() {
+  const W = newWorld(); philRoom(W);
+  const P = youL(true); P.g.position.set(0, 0, 0.4); W.scene.add(P.g);
+  const sp = []; for (let i = 0; i < 6; i++) { const s = sprite(starTex(), 0.25); W.scene.add(s); sp.push(s); }
+  return S(W, (t, d) => {
+    P.g.rotation.y = sin(t * 2.2) * 0.5; P.lArm.rotation.z = -0.3; P.rArm.rotation.x = -0.4; P.lArm.rotation.x = -0.2; P.rArm.rotation.z = 0.9 + sin(t * 4) * 0.1;
+    P.brows[0].position.y = 0.53; P.brows[0].rotation.z = 0.25; P.mouth.rotation.z = 0.15; P.mouth.scale.set(1.2, 1, 1);
+    sp.forEach((s, i) => { const a = t * 2 + i * PI / 3; s.position.set(Math.cos(a) * 1.1, 1.4 + sin(a * 2) * 0.5, 0.4 + sin(a) * 0.6); s.material.rotation = t * 3; });
+    look(W.camera, [0, 2.0, lerp(5.2, 4.6, t / d)], [0, 1.5, 0.4]);
+  });
+}
+function philHomeShot() {
+  const W = newWorld(); streetSet(W);
+  const P = philL(); P.g.rotation.y = PI; W.scene.add(P.g);
+  const bc = box(0.5, 0.36, 0.12, 0x5a3a22, 0, -0.2, 0); P.rArm.userData.end.add(bc);
+  return S(W, (t, d) => { P.g.position.set(3.4, 0, lerp(1.6, -0.6, t / d)); walkCycle(P, t, 7, 0.45); P.rArm.rotation.x = 0; look(W.camera, [lerp(2.2, 2.4, t / d), 1.6, 4.6], [3.4, 1.6, -1.5]); });
+}
+function philStareShot() {
+  const W = newWorld({ hemi: 1.6 }); philRoom(W);
+  const P = philL(); P.g.position.set(0, 0, 1.0); W.scene.add(P.g);
+  const Y = youL(true); Y.g.position.set(-1.4, 0, -1.2); Y.g.rotation.y = 0.4; W.scene.add(Y.g);
+  const y = yogurtCup(false); y.scale.setScalar(0.9); y.position.set(0.05, -0.15, 0.2); Y.lArm.userData.end.add(y);
+  return S(W, (t, d) => {
+    P.noBlink = true; P.mouth.scale.set(1.2, 0.6, 1); P.brow(0); P.eyes.forEach(e => e.scale.y = 1);
+    Y.lArm.rotation.x = -1.3; Y.mouth.scale.set(1.4, 2.5, 1); Y.brow(0.3);
+    const k = ease(t / d); look(W.camera, [lerp(0.6, 0.25, k), 2.15, lerp(4.0, 2.7, k)], [0, 2.05, 1.0]);
+    return { tint: `rgba(0,0,0,${0.18 * k})` };
+  });
+}
+function grabLadderShot() {
+  const W = newWorld(); streetSet(W);
+  const L = ladderObj(3.4); L.position.set(4.6, 0, -2.75); L.rotation.x = -0.18; W.scene.add(L);
+  const P = philL(); P.g.position.set(4.6, 0, -1.9); P.g.rotation.y = PI; W.scene.add(P.g);
+  return S(W, (t, d) => {
+    const k = ease(clamp((t - 0.3) / 0.5));
+    P.lArm.rotation.x = P.rArm.rotation.x = -2.4 * Math.min(1, t / 0.3); P.lArm.rotation.z = -0.2; P.rArm.rotation.z = 0.2;
+    L.rotation.x = lerp(-0.18, 0.05, k); L.position.z = lerp(-2.75, -2.2, k); L.position.y = 0.3 * k; P.head.rotation.x = -0.3;
+    look(W.camera, [lerp(2.4, 2.2, t / d), 2.0, 2.6], [4.5, 1.6, -2.4]);
+  });
+}
+function climbShot() {
+  const W = newWorld(); const { Y } = streetSet(W);
+  const L = ladderObj(3.6); L.position.set(-2.8, 0, -2.0); L.rotation.x = -0.12; W.scene.add(L);
+  const P = philL(); P.g.rotation.y = PI; W.scene.add(P.g);
+  return S(W, (t, d) => {
+    const k = t / d; P.g.position.set(-2.8, k * 1.7, lerp(-1.6, -1.8, k));
+    P.lArm.rotation.x = -2.6 + sin(t * 8) * 0.3; P.rArm.rotation.x = -2.6 - sin(t * 8) * 0.3; P.lLeg.rotation.x = sin(t * 8) * 0.5; P.rLeg.rotation.x = -sin(t * 8) * 0.5;
+    look(W.camera, [lerp(-0.4, -0.6, k), 1.6 + k * 0.8, 3.0], [-2.8, 2.2 + k * 0.6, -2.0]);
+  });
+}
+function onRoofShot() {
+  const W = newWorld(); const { Y } = streetSet(W);
+  const L = ladderObj(3.6); L.position.set(-2.8, 0, -2.0); L.rotation.x = -0.12; W.scene.add(L);
+  const P = philL(); P.g.position.set(-2.8, 3.2, -3.6); W.scene.add(P.g);
+  return S(W, (t, d) => {
+    P.lArm.rotation.x = P.rArm.rotation.x = PI; P.lArm.rotation.z = -0.4; P.rArm.rotation.z = 0.4; P.mouth.scale.set(1.2, 0.6, 1);
+    look(W.camera, [lerp(-1.4, -1.8, t / d), 0.6, lerp(4.4, 4.0, t / d)], [-2.8, 3.3, -3.6]);
+  });
+}
+function roofLifeShot(o = {}) {
+  return () => {
+    const W = newWorld(o.snow ? { sky: 0xc9d6e3 } : {}); const { Y } = streetSet(W, o);
+    const camp = roofCamp(W, Y, { mailbox: o.mailbox, lights: o.lights, dish: o.dish });
+    if (o.snow) { W.scene.add(box(4.6, 0.12, 3.4, 0xffffff, -2.8, 3.26, -4)); }
+    const P = philL({ scarf: o.snow }); P.g.rotation.y = 0.2; sitPose(P); camp.chair.add(P.g); P.g.position.set(0, -0.45, 0.05);
+    const snowF = o.snow ? snow(W.scene, 220) : null; if (snowF) W.scene.children.forEach(c => { });
+    const mug = cyl(0.08, 0.07, 0.16, 0xffffff, 8, 0, -0.12, 0.08); P.rArm.userData.end.add(mug);
+    let L = null; if (o.ladderOnRoof) { L = ladderObj(3.4); L.rotation.x = -PI / 2; L.rotation.z = 0.3; L.position.set(-1.0, 0.12, 1.4); camp.g.add(L); }
+    const cam = o.cam;
+    return S(W, (t, d) => {
+      if (snowF) { snowF(t); }
+      P.rArm.rotation.x = -1.2 - Math.max(0, sin(t * 2)) * 0.5; P.head.rotation.y = sin(t) * 0.2; P.mouth.scale.set(1.2, 0.8, 1);
+      if (camp.mb) camp.mb.userData.flag.rotation.z = -Math.min(1, t / 0.4) * 1.4;
+      const k = t / d; cam(W, k);
+    });
+  };
+}
+function snowAt(W, x, y, z) { }
+function pancakePicksShot() {
+  const W = newWorld(); philRoom(W);
+  const P = youL(true); W.scene.add(P.g); P.g.position.set(-2.2, 0.15, -2.0); sitPose(P); P.g.position.y = -0.35;
+  const D = pancake(); D.position.set(-1.6, 0.5, -1.9); D.rotation.y = -0.6; W.scene.add(D);
+  const hs = []; for (let i = 0; i < 5; i++) { const h = wordSprite('♥', { bg: null, fg: '#ff3b6b', size: 0.35, w: 260, h: 260, font: 220 }); W.scene.add(h); hs.push(h); }
+  return S(W, (t, d) => {
+    D.userData.tail.rotation.y = sin(t * 18) * 0.6; D.userData.head.rotation.x = sin(t * 10) * 0.1;
+    P.mouth.scale.set(1.5, 1.2, 1); P.lArm.rotation.x = -1.0; P.lArm.rotation.z = -0.5;
+    hs.forEach((h, i) => { const ph = (t * 0.7 + i / 5) % 1; h.position.set(-1.9 + sin(i * 2 + t) * 0.5, 1.6 + ph * 1.4, -1.7); h.material.opacity = 1 - ph; });
+    look(W.camera, [lerp(-0.6, -0.9, t / d), 1.8, lerp(1.8, 1.4, t / d)], [-1.9, 1.3, -2.0]);
+  });
+}
+function wantBackShot() {
+  const W = newWorld({ sky: 0xc9d6e3 }); const { Y } = streetSet(W, { snow: true });
+  W.scene.add(box(4.6, 0.12, 3.4, 0xffffff, -2.8, 3.26, -4));
+  const sn = snow(W.scene, 200);
+  const P = youL(true); P.g.position.set(-0.5, 0, 1.3); P.g.rotation.y = PI - 0.3; W.scene.add(P.g);
+  const camp = roofCamp(W, Y, { mailbox: true }); const Ph = philL({ scarf: true }); Ph.g.rotation.y = 0.2; sitPose(Ph); camp.chair.add(Ph.g); Ph.g.position.set(0, -0.45, 0.05);
+  return S(W, (t, d) => {
+    sn(t); P.rArm.rotation.x = PI * 0.9; P.rArm.rotation.z = 0.2 + sin(t * 10) * 0.08; P.head.rotation.x = -0.4;
+    look(W.camera, [lerp(1.4, 1.2, t / d), 1.2, lerp(5.2, 4.8, t / d)], [-1.2, 2.6, -2.4]);
+  });
+}
+function hugLadderShot() {
+  const W = newWorld({ sky: 0xc9d6e3 }); const { Y } = streetSet(W, { snow: true });
+  W.scene.add(box(4.6, 0.12, 3.4, 0xffffff, -2.8, 3.26, -4));
+  const sn = snow(W.scene, 200);
+  const P = philL({ scarf: true }); P.g.position.set(-2.4, 3.3, -3.0); W.scene.add(P.g);
+  const L = ladderObj(3.0); L.position.set(-2.4, 3.3, -2.65); W.scene.add(L);
+  return S(W, (t, d) => {
+    sn(t); P.lArm.rotation.x = P.rArm.rotation.x = -1.4; P.lArm.rotation.z = 0.5; P.rArm.rotation.z = -0.5;
+    P.brows[0].rotation.z = 0.3; P.brows[1].rotation.z = 0.3; P.mouth.rotation.z = -0.2; P.eyes.forEach(e => e.scale.y = 0.5); P.noBlink = true;
+    P.g.rotation.z = sin(t * 3) * 0.05;
+    look(W.camera, [lerp(-1.7, -1.9, t / d), 5.6, lerp(-0.2, -0.6, t / d)], [-2.4, 5.4, -3.0]);
+  });
+}
+function finalRobeShot() {
+  const W = newWorld({ sky: 0xc9d6e3, hemi: 1.6 }); const { Y } = streetSet(W, { snow: true });
+  W.scene.add(box(4.6, 0.12, 3.4, 0xffffff, -2.8, 3.26, -4));
+  const sn = snow(W.scene, 200);
+  const P = youL(true); P.g.position.set(-0.6, 0, 1.2); P.g.rotation.y = 0.15; W.scene.add(P.g);
+  const D = pancake(); D.position.set(0.5, 0, 1.4); D.rotation.y = -0.4; W.scene.add(D);
+  const y = yogurtCup(); y.scale.setScalar(0.9); y.position.set(0.05, -0.15, 0.2); P.lArm.userData.end.add(y);
+  return S(W, (t, d) => {
+    sn(t); P.lArm.rotation.x = -1.2; P.mouth.scale.set(1.1, 0.7, 1); P.blink(t + 0.5);
+    D.userData.tail.rotation.y = sin(t * 10) * 0.4;
+    const k = ease(t / d); look(W.camera, [lerp(0.4, -0.2, k), 2.2, lerp(5.0, 3.2, k)], [-0.3, 1.9, 1.2]);
+  });
+}
+const roofCams = {
+  live: (W, k) => look(W.camera, [lerp(0.6, 0.2, k), 4.4, lerp(3.6, 3.1, k)], [-2.4, 3.9, -3.8]),
+  mail: (W, k) => look(W.camera, [lerp(0.8, 0.6, k), 4.7, lerp(0.2, -0.2, k)], [-1.5, 3.9, -3.3]),
+  snow: (W, k) => look(W.camera, [lerp(0.4, 0.2, k), 4.2, lerp(3.8, 3.3, k)], [-2.4, 3.9, -3.8]),
+  ladder: (W, k) => look(W.camera, [lerp(0.4, 0.1, k), 5.3, lerp(1.6, 1.2, k)], [-2.5, 3.6, -3.4]),
+  never: (W, k) => look(W.camera, [lerp(1.0, 5.0, k), lerp(4.0, 9.0, k), lerp(4.0, 13.0, k)], [-1.6, 3.4, -4]),
+};
+videos.ladder = [
+  { at: 0, build: phlWalkLadder }, { at: 2, build: ladderLeanShot }, { at: 3, build: calendarShot },
+  { at: 4, build: youPushShot }, { at: 7, build: strideShot }, { at: 8, build: borrowedStampShot },
+  { at: 9, build: doorKnobShot }, { at: 10, build: dogTagShot }, { at: 11, build: dogStepShot }, { at: 12, build: dogHatesShot },
+  { at: 13, build: eatYogurtShot }, { at: 14, build: yogurtLabelShot }, { at: 15, build: robeShot },
+  { at: 16, build: philHomeShot }, { at: 17, build: philStareShot }, { at: 18, build: grabLadderShot }, { at: 19, build: climbShot }, { at: 20, build: onRoofShot },
+  { at: 21, build: roofLifeShot({ cam: roofCams.live }) }, { at: 23, build: roofLifeShot({ mailbox: true, cam: roofCams.mail }) },
+  { at: 25, build: pancakePicksShot }, { at: 26, build: roofLifeShot({ snow: true, mailbox: true, cam: roofCams.snow }) },
+  { at: 27, build: wantBackShot }, { at: 29, build: roofLifeShot({ snow: true, mailbox: true, ladderOnRoof: true, cam: roofCams.ladder }) },
+  { at: 30, build: hugLadderShot }, { at: 31, build: roofLifeShot({ snow: true, mailbox: true, lights: true, dish: true, ladderOnRoof: true, cam: roofCams.never }) },
+  { at: 32, build: finalRobeShot },
+];
