@@ -44,6 +44,10 @@ Makes 3 new videos and appends them to `queue.json`. See "Making a video" below.
   - Voice: Kokoro `bm_george` (British narrator, en-gb), fp32 model (default in tts2.py, since 2026-12-05).
     Speed ~1.1 usually lands 35–50 s. tts2.py says "dumbass" with a silent b, reads "So you, being a
     fucking dumbass," as one phrase, and uses no pitch effects, so the delivery stays smooth.
+  - Delivery (since 2026-12-06): `STYLE=punchy` is the default in tts2.py — setup sentences run together fast,
+    lines with "fucking" get a short beat before them and land slower and ~2 dB louder. This makes videos
+    ~15% shorter than before, so write a line or two more to stay in 35–50 s. `STYLE=classic` restores the
+    old pacing; `INTONATION=1.4` (off by default) widens George's pitch range via the WORLD vocoder (needs `pyworld`).
 - Add the script to a new `maker/scriptsN.json`, add the scenes + shot list to `maker/videos.js`
   (add a key to the exported `videos` object — `videos.<name> = [...]`), then
   `node render.js <name> preview` and look at the stills: fix any shot where a face is cut off,

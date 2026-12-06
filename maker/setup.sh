@@ -3,7 +3,7 @@
 set -e
 cd "$(dirname "$0")"
 npm install --silent
-pip install -q --break-system-packages kokoro-onnx soundfile
+pip install -q --break-system-packages kokoro-onnx soundfile pyworld
 mkdir -p tts
 [ -f tts/kokoro_fp32.onnx ] || curl -sL -o tts/kokoro_fp32.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
 [ -f tts/voices.bin ] || curl -sL -o tts/voices.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
