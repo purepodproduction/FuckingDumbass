@@ -41,7 +41,9 @@ Makes 3 new videos and appends them to `queue.json`. See "Making a video" below.
   - New main character, new setting each time; stack random details that shouldn't matter
     (pet names, weirdly specific prices/years, background objects).
   - No real brands, no real people, nothing about real public figures.
-  - Voice: Kokoro `am_fenrir`, fp32 model (default in tts2.py). Pick speed so length lands 35–50 s.
+  - Voice: Kokoro `bm_george` (British narrator, en-gb), fp32 model (default in tts2.py, since 2026-12-05).
+    Speed ~1.1 usually lands 35–50 s. tts2.py says "dumbass" with a silent b, reads "So you, being a
+    fucking dumbass," as one phrase, and uses no pitch effects, so the delivery stays smooth.
 - Add the script to a new `maker/scriptsN.json`, add the scenes + shot list to `maker/videos.js`
   (add a key to the exported `videos` object — `videos.<name> = [...]`), then
   `node render.js <name> preview` and look at the stills: fix any shot where a face is cut off,
