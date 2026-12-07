@@ -41,7 +41,12 @@ age-restricted Shorts get far fewer views. So YouTube only ever gets a cleaned c
 - YouTube description has no swearing: "Some people are just clueless.\n\n#Shorts #funny #comedy
   #animation #3danimation\n\nAnimated with AI tools; voice is AI-generated." `yt_title` must never
   contain profanity (captions/TikTok/Instagram can).
-- If a video has no `videos_yt/` copy, skip YouTube for it and report it — don't upload the original.
+- YouTube never skips a video: before uploading, run `python3 ytensure.py videos/<file>.mp4` (from maker/,
+  after setup.sh). It makes any missing `videos_yt/` copy: exact timings if it can reproduce them
+  (re-runs tts2.py at the matching speed), otherwise it bleeps each whole caption chunk with the swear.
+  Never upload a `videos/` file to YouTube.
+- queue.json entries carry `"name"` (the maker name / `<name>.json`) since 2026-12-07; older entries are
+  matched by frame count.
 
 ## Backups and flops (since 2026-12-07)
 - Production makes 12 videos per run; whatever isn't posted that day stays in the queue as backups.
