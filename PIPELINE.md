@@ -19,7 +19,7 @@ Repo: purepodproduction/FuckingDumbass. Videos are served publicly from
   6:45 PM, 8:15 PM, 9:45 PM, 11:15 PM. One video per slot.
 - Instagram: posting task fires 2 min before each slot and posts the next video through Windsor.
   If Windsor fails it sets `instagram_error` and the Chrome task posts it through instagram.com.
-- YouTube + TikTok: a Chrome task on Nick's Mac (10:17 AM and 7:17 PM ET; the Mac may be closed overnight)
+- YouTube + TikTok: a Chrome task on Nick's Mac (10:17 AM ET, backup 1:17 PM; reminders 9:17 AM and 12:17 PM)
   schedules every unscheduled video into the next free slots in YouTube Studio and TikTok Studio.
   Production (2:19 AM) makes 12 > the 9 slots left after 10:17, so the leftovers fill the next day's
   early slots (9:45, 11:15 …) ahead of time.
