@@ -4818,7 +4818,7 @@ function stMuseumShot(mode) { // 'move' | 'glass' | 'line' | 'see' | 'final'
       ppl.forEach((Q, i) => { Q.lArm.rotation.x = i === 0 ? -1.6 : 0; Q.mouth.scale.set(1.3, 1.6, 1); Q.head.rotation.x = -0.3; });
       sp.forEach((s, i) => { const a = t * 3 + i * 1.6; s.position.set(h.x + Math.cos(a) * 0.4, h.y + 0.55 + sin(a * 2) * 0.05, h.z + sin(a) * 0.4); s.material.rotation = t * 3; });
       if (mode === 'move' || mode === 'glass') look(W.camera, [lerp(0.6, 0.4, t / d), 2.6, lerp(6.0, 5.2, t / d)], [0, 2.1, -0.8]);
-      else if (mode === 'line') look(W.camera, [3.6, 5.4, 5.2], [-0.2, 1.6, 1.2]);
+      else if (mode === 'line') look(W.camera, [3.6, 5.6, 5.6], [-0.3, 2.0, 0.6]);
       else if (mode === 'see') look(W.camera, [h.x + 0.4, h.y + 0.5, h.z + lerp(2.2, 1.8, t / d)], [h.x, h.y + 0.25, h.z]);
       else { P.brow(0.35); P.mouth.scale.set(1, 0.5, 1); P.mouth.rotation.z = 0.2; camFace(W, P, t, d, { ang: 0.15, r0: 4.0, r1: 2.3, drop: 0.3 }); }
     });
