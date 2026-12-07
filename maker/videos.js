@@ -4612,7 +4612,7 @@ function pgNedShot(mode) { // 'count' | 'thirty' | 'fish'
   return () => {
     const W = newWorld(); const ps = penguinPen(W, { n: 10, seed: 5, rail: false });
     const P = youPG(); P.g.position.set(0.5, 0.4, 0.6); W.scene.add(P.g);
-    const N = ned(); N.g.position.set(-1.6, 0, 2.0); N.g.rotation.y = 0.7; W.scene.add(N.g);
+    const N = ned(); N.g.position.set(-0.7, 0, 2.0); N.g.rotation.y = 0.5; W.scene.add(N.g);
     let lab = null, q = null, fish = [];
     if (mode === 'count') lab = dynLabel(W, 'COUNT: 24', { bg: '#ffffff', fg: '#1e3a8a' });
     if (mode === 'thirty') { camLabel(W, 'SHOULD BE: 30', { bg: '#ffffff', fg: '#d9342b' }); q = wordSprite('?', { bg: null, fg: '#d9342b', size: 0.5, w: 260, h: 260, font: 220 }); W.scene.add(q); }
@@ -4620,9 +4620,9 @@ function pgNedShot(mode) { // 'count' | 'thirty' | 'fish'
     return S(W, (t, d) => {
       wobble(ps, t); P.lArm.rotation.z = -0.3; P.rArm.rotation.z = 0.3; P.g.rotation.z = sin(t * 6) * 0.06;
       N.rArm.rotation.x = -1.2; N.mouth.scale.set(1, 0.6, 1);
-      if (mode === 'count') { lab.userData.set('COUNT: ' + Math.min(31, 24 + Math.floor(8 * t / (d * 0.9)))); N.lArm.rotation.x = -1.4 + sin(t * 6) * 0.2; N.head.rotation.y = sin(t * 2) * 0.4; look(W.camera, [lerp(0.8, 0.6, t / d), 2.8, lerp(6.4, 5.8, t / d)], [-0.5, 1.3, 1.0]); }
-      if (mode === 'thirty') { q.position.set(-1.6, 3.0 + sin(t * 4) * 0.05, 2.0); N.brow(0.4); N.head.rotation.z = 0.2; P.mouth.scale.set(1.2, 0.5, 1); look(W.camera, [lerp(0.6, 0.4, t / d), 2.8, lerp(6.6, 6.0, t / d)], [-0.6, 1.6, 1.2]); }
-      if (mode === 'fish') { const n = Math.min(11, Math.floor(1 + 11 * t / (d * 0.85))); lab.userData.set('FISH: ' + n); const h = headPos(P); fish.forEach((f, i) => { const k = ((t * 1.6) + i / 3) % 1; f.position.set(lerp(-1.4, h.x, k), lerp(1.8, h.y - 0.15, k) + sin(k * PI) * 0.6, lerp(2.0, h.z + 0.2, k)); f.rotation.z = k * 6; }); N.lArm.rotation.x = -1.8 + sin(t * 10) * 0.5; P.mouth.scale.set(1.5, 3, 1); P.head.rotation.x = -0.3; look(W.camera, [lerp(0.6, 0.4, t / d), 2.8, lerp(6.4, 5.8, t / d)], [-0.5, 1.5, 1.1]); }
+      if (mode === 'count') { lab.userData.set('COUNT: ' + Math.min(31, 24 + Math.floor(8 * t / (d * 0.9)))); N.lArm.rotation.x = -1.4 + sin(t * 6) * 0.2; N.head.rotation.y = sin(t * 2) * 0.4; look(W.camera, [lerp(0.8, 0.6, t / d), 2.8, lerp(6.4, 5.8, t / d)], [-0.1, 1.5, 1.2]); }
+      if (mode === 'thirty') { q.position.set(-0.7, 3.0 + sin(t * 4) * 0.05, 2.0); N.brow(0.4); N.head.rotation.z = 0.2; P.mouth.scale.set(1.2, 0.5, 1); look(W.camera, [lerp(0.6, 0.4, t / d), 2.8, lerp(6.6, 6.0, t / d)], [-0.1, 1.5, 1.2]); }
+      if (mode === 'fish') { const n = Math.min(11, Math.floor(1 + 11 * t / (d * 0.85))); lab.userData.set('FISH: ' + n); const h = headPos(P); fish.forEach((f, i) => { const k = ((t * 1.6) + i / 3) % 1; f.position.set(lerp(-0.5, h.x, k), lerp(1.8, h.y - 0.15, k) + sin(k * PI) * 0.6, lerp(2.0, h.z + 0.2, k)); f.rotation.z = k * 6; }); N.lArm.rotation.x = -1.8 + sin(t * 10) * 0.5; P.mouth.scale.set(1.5, 3, 1); P.head.rotation.x = -0.3; look(W.camera, [lerp(0.6, 0.4, t / d), 2.8, lerp(6.4, 5.8, t / d)], [-0.1, 1.5, 1.2]); }
     });
   };
 }
@@ -4632,4 +4632,94 @@ videos.penguin = [
   { at: 11, build: dramaticPush(W => { penguinPen(W); const P = youPG(); P.g.position.set(0, 0, 2.6); P.g.rotation.y = 0.3; W.scene.add(P.g); return P; }) },
   { at: 14, build: pgJumpShot('jump') }, { at: 17, build: pgJumpShot('swim') }, { at: 18, build: pgNedShot('count') }, { at: 21, build: pgNedShot('thirty') }, { at: 23, build: pgNedShot('fish') },
   { at: 25, build: pgZooShot('leave') }, { at: 28, build: pgIceShot('open') }, { at: 30, build: pgIceShot('final') },
+];
+
+/* =========================== BEACH / RODNEY (video 21, time skips) =========================== */
+function youBC(o = {}) {
+  const sk = 0xf6dcc0; const P = person({ shirt: sk, pants: 0xff6f91, hair: 0x111111, skin: sk, shoe: sk, brow: 0x111111 });
+  P.torso.children.filter(m => m.isMesh && m.material.color && m.material.color.getHex() === 0x3a2a1a).forEach(m => m.visible = false);
+  if (o.burn) { P.headMesh.material = mat(0xff5a4a); P.nose.material = mat(0xe04a3a); }
+  return P;
+}
+function crab(o = {}) {
+  const g = new THREE.Group(); const C = 0xe8442b; g.add(box(0.3, 0.12, 0.22, C, 0, 0.1, 0));
+  for (const s of [-1, 1]) { g.add(box(0.03, 0.12, 0.03, C, s * 0.06, 0.2, 0.08)); const e = box(0.05, 0.05, 0.05, 0xffffff, s * 0.06, 0.27, 0.08); e.material = new THREE.MeshBasicMaterial({ color: 0xffffff }); g.add(e); g.add(box(0.025, 0.025, 0.02, 0x111111, s * 0.06, 0.27, 0.105));
+    const cl = box(0.1, 0.07, 0.08, C, s * 0.22, 0.14, 0.12); g.add(cl); for (let i = 0; i < 3; i++) { const l = box(0.12, 0.02, 0.02, C, s * 0.2, 0.06, -0.06 + i * 0.06); l.rotation.z = s * -0.4; g.add(l); } }
+  if (o.mayor) { g.add(cyl(0.06, 0.06, 0.14, 0x111111, 8, 0, 0.24, -0.02)); g.add(cyl(0.1, 0.1, 0.015, 0x111111, 8, 0, 0.17, -0.02)); const sh = box(0.32, 0.04, 0.23, 0xd9342b, 0, 0.12, 0); sh.rotation.z = 0.5; g.add(sh); }
+  const t = nameTag('RODNEY', 0.2, 0.13); t.position.set(0, 0.1, 0.115); g.add(t);
+  return g;
+}
+function beachSet(W) {
+  W.scene.add(box(60, 0.2, 60, 0xf2d8a0, 0, -0.1, 0)); const sea = box(60, 0.1, 30, 0x2fa8d6, 0, 0.01, -21); W.scene.add(sea); W.scene.add(box(60, 0.05, 0.6, 0xffffff, 0, 0.04, -6));
+  const um = new THREE.Group(); um.position.set(-2.6, 0, -2); W.scene.add(um); um.add(box(0.06, 2.4, 0.06, 0xffffff, 0, 1.2, 0)); const top = new THREE.Mesh(new THREE.ConeGeometry(1.3, 0.5, 8), mat(0xff6f91)); top.position.y = 2.4; um.add(top);
+  W.scene.add(box(1.0, 0.03, 1.8, 0x3b6fd6, 2.2, 0.02, -1.5)); W.scene.add(box(1.0, 0.035, 0.3, 0xffffff, 2.2, 0.025, -1.0));
+  const palm = new THREE.Group(); palm.position.set(4, 0, -4); W.scene.add(palm); for (let i = 0; i < 6; i++) palm.add(cyl(0.16, 0.18, 0.6, 0x9a6a3a, 6, i * 0.06, 0.3 + i * 0.58, 0)); for (let i = 0; i < 6; i++) { const l = box(1.4, 0.05, 0.35, 0x3f9e3f, 0.3 + Math.cos(i) * 0.6, 3.6, sin(i) * 0.6); l.rotation.y = i * 1.05; l.rotation.z = -0.3; palm.add(l); }
+  W.scene.add(sunSprite(-3, 9, -25, 7));
+}
+function sandCastle(s = 1) { const g = new THREE.Group(); const C = 0xe8c888; g.add(box(0.7, 0.3, 0.7, C, 0, 0.15, 0)); for (const [x, z] of [[-0.3, -0.3], [0.3, -0.3], [-0.3, 0.3], [0.3, 0.3]]) { g.add(cyl(0.12, 0.13, 0.5, C, 8, x, 0.25, z)); g.add(box(0.03, 0.2, 0.03, 0x888888, x, 0.6, z)); g.add(box(0.12, 0.08, 0.01, [0xd9342b, 0x3b6fd6][(x > 0) + 0], x + 0.06, 0.66, z)); } g.add(box(0.3, 0.4, 0.3, C, 0, 0.5, 0)); g.scale.setScalar(s); return g; }
+function buriedYou(W, x = 0, z = 0.5, o = {}) { const P = youBC(o); P.g.position.set(x, -1.62, z); W.scene.add(P.g); const m = blob(0.9, 0xe8c888, x, 0.0, z, 1); m.scale.set(1, 0.25, 1); W.scene.add(m); return P; }
+function bcLabel(W, t) { return camLabel(W, t, { bg: '#ffffff', fg: '#e8442b' }); }
+function bcWalkShot(mode) { // 'walk' | 'nosun'
+  return () => {
+    const W = newWorld({ sky: 0x8fd8ff }); beachSet(W); const P = youBC(); W.scene.add(P.g);
+    let bt = null; if (mode === 'nosun') { camLabel(W, 'NO SUNSCREEN', { bg: '#ffffff', fg: '#d9342b' }); }
+    return S(W, (t, d) => {
+      if (mode === 'walk') { P.g.rotation.y = PI / 2; P.g.position.set(lerp(-1.5, 1.0, t / d), 0, 0.8); walkCycle(P, t, 8, 0.6); P.mouth.scale.set(1.6, 1.6, 1); look(W.camera, [P.g.position.x - 0.4, 2.2, 5.6], [P.g.position.x + 0.4, 1.5, 0]); }
+      else { P.g.position.set(0, 0, 0.8); P.lArm.rotation.x = -1.0; P.rArm.rotation.x = -1.0; P.lArm.rotation.z = 0.4; P.rArm.rotation.z = -0.4; P.head.rotation.x = 0.3; P.mouth.scale.set(1.4, 2.4, 1); P.brow(-0.35); camFace(W, P, t, d, { ang: 0.2, r0: 3.0, r1: 2.5, drop: 0.5 }); }
+    });
+  };
+}
+function bcBuryShot(mode) { // 'bury' | 'day1' | 'crab' | 'day4' | 'castle' | 'day9' | 'mayor' | 'day20' | 'tour'
+  return () => {
+    const W = newWorld({ sky: 0x8fd8ff }); beachSet(W); const P = buriedYou(W, 0, 0.5);
+    const hasCrab = !['bury', 'day1'].includes(mode) || mode === 'day1'; const C = crab({ mayor: ['day9', 'mayor', 'day20', 'tour'].includes(mode) }); W.scene.add(C);
+    const hasCastle = ['castle', 'day9', 'mayor', 'day20', 'tour'].includes(mode) || mode === 'day4'; const K = sandCastle(0.9); if (hasCastle) W.scene.add(K);
+    const lab = { day1: 'DAY 1', day4: 'DAY 4', day9: 'DAY 9', day20: 'DAY 20' }[mode]; if (lab) bcLabel(W, lab);
+    let sh = null; if (mode === 'bury') { sh = new THREE.Group(); sh.add(box(0.05, 1.0, 0.05, 0x7a4f2a, 0, 0.5, 0)); sh.add(box(0.28, 0.32, 0.04, 0xd9342b, 0, -0.05, 0)); sh.position.set(0.8, 0.3, 0.6); sh.rotation.z = 0.4; W.scene.add(sh); }
+    const kids = []; if (mode === 'day4') for (const [x, c] of [[-0.9, 0xffd21f], [0.9, 0x6ad36a]]) { const k = person({ shirt: c, pants: 0x3b6fd6, hair: 0x5a3a22, skin: 0xe0ac69, scale: 0.6 }); k.g.position.set(x, 0, 0.7); k.g.rotation.y = -Math.sign(x) * 1.2; W.scene.add(k.g); kids.push(k); }
+    const tours = []; if (mode === 'day20' || mode === 'tour') { [[-1.2, 2.0, 0xff6f91], [-0.4, 2.6, 0x2ec4b6], [0.6, 2.4, 0xb05be0], [1.4, 2.0, 0xffd21f]].forEach(([x, z, c], i) => { const T = person({ shirt: c, pants: 0xc8a06a, hair: [0x2b1a10, 0xd9b84a, 0x888888, 0x111111][i], skin: [0xf1c27d, 0x8d5524, 0xf0c8a0, 0xc68642][i] }); T.g.position.set(x, 0, z); T.g.rotation.y = PI + Math.atan2(x, z - 0.5) * -1; W.scene.add(T.g); const cm = box(0.2, 0.14, 0.1, 0x222222); T.rArm.userData.end.add(cm); cm.position.set(0, -0.1, 0.12); tours.push(T); });
+      const s = signPost('SEE THE HEAD $6', { w: 1.6, h: 0.35, pole: 1.3, bg: '#ffffff', fg: '#d9342b' }); s.position.set(1.5, 0, 0.0); s.rotation.y = -0.4; W.scene.add(s); }
+    return S(W, (t, d) => {
+      const h = headPos(P);
+      P.mouth.scale.set(1.2, mode === 'bury' ? 1.8 : 0.6, 1); P.brow(mode === 'bury' ? -0.2 : 0.3);
+      if (hasCastle) { const k = mode === 'day4' ? ease(clamp(t / (d * 0.8))) : 1; K.position.set(h.x, h.y + 0.28, h.z - 0.05); K.scale.setScalar(Math.max(0.01, 0.9 * k)); }
+      if (C.parent) { if (mode === 'day1') { const k = ease(clamp(t / (d * 0.8))); C.position.set(lerp(1.4, h.x + 0.05, k), lerp(0.05, h.y + 0.3, k), lerp(1.0, h.z, k)); C.rotation.y = -0.6; }
+        else if (hasCastle) { C.position.set(h.x, h.y + 0.28 + 0.62 * 0.9, h.z); C.rotation.y = 0.3 + sin(t * 2) * 0.2; }
+        else { C.position.set(h.x + 0.05, h.y + 0.3, h.z); C.rotation.y = sin(t * 2) * 0.3; } }
+      if (mode === 'bury') { C.visible = false; sh.rotation.z = 0.4 + sin(t * 8) * 0.2; }
+      kids.forEach((k, i) => { k.rArm.rotation.x = -1.4 + sin(t * 10 + i) * 0.4; k.mouth.scale.set(1.4, 1.6, 1); });
+      tours.forEach((T, i) => { T.rArm.rotation.x = -1.6; T.mouth.scale.set(1.3, 1.5, 1); });
+      const fl = (mode === 'tour' && (t % 0.6) < 0.06) ? 0.5 : 0;
+      if (mode === 'crab' || mode === 'mayor') { const cy = mode === 'mayor' ? h.y + 0.9 : h.y + 0.35; look(W.camera, [h.x + 0.35, cy + 0.35, h.z + lerp(2.0, 1.7, t / d)], [h.x, cy - 0.05, h.z]); }
+      else if (mode === 'day20' || mode === 'tour') look(W.camera, [lerp(1.0, 0.8, t / d), 2.3, lerp(-2.6, -2.2, t / d)], [0, 1.1, 1.4]);
+      else if (hasCastle) look(W.camera, [lerp(0.6, 0.4, t / d), 1.8, lerp(3.6, 3.2, t / d)], [0, 0.95, 0.5]);
+      else look(W.camera, [lerp(0.5, 0.3, t / d), 1.4, lerp(2.9, 2.5, t / d)], [0, 0.55, 0.5]);
+      return fl ? { flash: fl } : undefined;
+    });
+  };
+}
+function bcOutShot(mode) { // 'dig' | 'burn' | 'face' | 'final'
+  return () => {
+    const W = newWorld({ sky: 0xf3b27a }); beachSet(W); const P = youBC({ burn: true }); W.scene.add(P.g);
+    const m = blob(0.9, 0xe8c888, 0, 0.0, 0.5, 1); m.scale.set(1, 0.25, 1); W.scene.add(m);
+    const K = sandCastle(0.9); W.scene.add(K); const C = crab({ mayor: true }); W.scene.add(C);
+    if (mode === 'dig') bcLabel(W, 'DAY 30');
+    const sand = droplets(W, 40, 0.4, 1.6, 0xe8c888, 2);
+    return S(W, (t, d) => {
+      const k = mode === 'dig' ? ease(clamp(t / (d * 0.8))) : 1; P.g.position.set(0, lerp(-1.62, 0, k), 0.5);
+      K.position.set(-1.2, 0, 1.2); C.position.set(-1.2, 0.62 * 0.9 + 0.27, 1.2); C.rotation.y = 0.6;
+      if (mode === 'dig') { sand(t, 0, 0.5); P.lArm.rotation.z = -2.6; P.rArm.rotation.z = 2.6; P.mouth.scale.set(1.8, 2.4, 1); look(W.camera, [lerp(0.6, 0.4, t / d), 2.2, lerp(5.6, 5.0, t / d)], [0, 1.3, 0.5]); }
+      else { P.mouth.scale.set(1.2, 0.5, 1); P.brow(0.35); P.lArm.rotation.z = -0.2; P.rArm.rotation.z = 0.2;
+        if (mode === 'burn') camFace(W, P, t, d, { ang: 0.1, r0: 2.6, r1: 2.1 });
+        else if (mode === 'face') look(W.camera, [lerp(0.6, 0.4, t / d), 2.0, lerp(6.0, 5.4, t / d)], [0, 1.3, 0.5]);
+        else { P.blink(t + 0.3); camFace(W, P, t, d, { ang: 0.25, r0: 4.5, r1: 2.3, drop: 0.5 }); } }
+    });
+  };
+}
+videos.beach = [
+  { at: 0, build: bcWalkShot('walk') }, { at: 2, build: bcWalkShot('nosun') },
+  { at: 4, build: dramaticPush(W => { beachSet(W); const P = youBC(); P.g.position.set(0, 0, 1.4); P.g.rotation.y = 0.3; W.scene.add(P.g); return P; }) },
+  { at: 7, build: bcBuryShot('bury') }, { at: 10, build: bcBuryShot('day1') }, { at: 12, build: bcBuryShot('crab') }, { at: 13, build: bcBuryShot('day4') }, { at: 16, build: bcBuryShot('castle') },
+  { at: 17, build: bcBuryShot('day9') }, { at: 20, build: bcBuryShot('mayor') }, { at: 21, build: bcBuryShot('day20') }, { at: 23, build: bcBuryShot('tour') },
+  { at: 25, build: bcOutShot('dig') }, { at: 28, build: bcOutShot('burn') }, { at: 30, build: bcOutShot('face') }, { at: 31, build: bcOutShot('final') },
 ];
