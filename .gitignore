@@ -6,3 +6,4 @@ maker/prev/
 maker/_p*.wav
 maker/*_voice*.wav
 upload/
+maker/out_*.mp4
