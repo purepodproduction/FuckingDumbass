@@ -3918,7 +3918,7 @@ function lmTinyShot(mode) { // 'tiny' | 'sock' | 'frank'
       if (R) { R.userData.head.rotation.y = -0.4; R.userData.head.rotation.x = 0.3; }
       if (mode === 'sock') look(W.camera, [sk.position.x + 0.2, 0.7, lerp(-0.1, -0.4, t / d)], [sk.position.x - 0.15, 0.2, -1.6]);
       else if (mode === 'tiny') look(W.camera, [P.g.position.x + 0.2, 0.55, lerp(-0.5, -0.75, t / d)], [P.g.position.x, 0.2, -1.6]);
-      else look(W.camera, [M.position.x - 0.1, 1.2, lerp(1.4, 1.1, t / d)], [M.position.x - 0.5, 0.5, -1.0]);
+      else look(W.camera, [M.position.x + 0.3, 1.5, lerp(2.4, 2.1, t / d)], [M.position.x - 0.5, 0.5, -1.0]);
     });
   };
 }
@@ -4054,8 +4054,8 @@ function lbShelfShot(mode) { // 'live' | 'D' | 'final'
     return S(W, (t, d) => {
       P.mouth.scale.set(1, 0.5, 1); P.brow(0.35); P.head.rotation.x = 0;
       if (mode === 'live') look(W.camera, [lerp(1.4, 1.2, t / d), 2.4, lerp(3.6, 3.0, t / d)], [1.2, 2.0, -1.4]);
-      else if (mode === 'D') look(W.camera, [1.3, 1.9, lerp(0.8, 0.5, t / d)], [1.3, 1.8, -1.6]);
-      else look(W.camera, [1.1, 2.3, lerp(0.0, 1.4, ease(t / d))], [1.2, 2.05, -1.35]);
+      else if (mode === 'D') look(W.camera, [1.05, 2.0, lerp(0.8, 0.5, t / d)], [1.05, 1.85, -1.6]);
+      else look(W.camera, [0.85, 2.25, lerp(0.0, 1.4, ease(t / d))], [0.9, 2.05, -1.35]);
     });
   };
 }
@@ -4064,4 +4064,143 @@ videos.library = [
   { at: 9, build: dramaticPush(W => { room(W.scene, 0xe8d8b8, 0x9a6a4a); const P = youLB(); P.g.position.set(0, 0, 1.4); P.g.rotation.y = 0.3; W.scene.add(P.g); return P; }) },
   { at: 12, build: lbCostumeShot }, { at: 13, build: lbSneakShot }, { at: 15, build: lbGloriaShot('waiting') }, { at: 18, build: lbGloriaShot('duck') }, { at: 20, build: lbGloriaShot('years') },
   { at: 23, build: lbGloriaShot('stamp') }, { at: 24, build: lbGloriaShot('forehead') }, { at: 27, build: lbShelfShot('live') }, { at: 29, build: lbShelfShot('D') }, { at: 31, build: lbShelfShot('final') },
+];
+
+/* =========================== PIZZA (video 16, start at the ending) =========================== */
+function youPZ() {
+  const P = person({ shirt: 0xff6f91, pants: 0x2e5a3a, hair: 0x111111, skin: 0x8d5524, shoe: 0xffffff, brow: 0x111111 });
+  P.head.add(box(0.7, 0.3, 0.7, 0x111111, 0, 0.66, -0.02)); return P;
+}
+function marco() {
+  const P = person({ shirt: 0xffffff, pants: 0x333333, hair: 0x3a2414, skin: 0xf0c8a0, shoe: 0x111111, brow: 0x3a2414 });
+  P.head.add(box(0.4, 0.07, 0.05, 0x3a2414, 0, 0.21, 0.31)); P.head.add(cyl(0.3, 0.26, 0.4, 0xffffff, 10, 0, 0.85, 0)); P.head.add(blob(0.36, 0xffffff, 0, 1.08, 0));
+  P.torso.add(box(0.6, 0.75, 0.02, 0xd9342b, 0, 0.4, 0.215));
+  for (const x of [-0.12, 0.12]) P.head.add(box(0.12, 0.05, 0.02, 0x7a5a8a, x, 0.29, 0.3));
+  return P;
+}
+function steve() {
+  const P = person({ shirt: 0xd9342b, pants: 0x26355e, hair: 0xd9b84a, skin: 0xf1c27d, shoe: 0x111111, cap: 0xd9342b });
+  const t = nameTag('STEVE', 0.3, 0.2); t.position.set(-0.2, 0.62, 0.22); P.torso.add(t); return P;
+}
+function toppings(P, lvl) { // 1 sauce, 2 cheese, 3 olives(n), pineapple with 3
+  const L = []; const add = (par, m) => { par.add(m); L.push(m); return m; };
+  if (lvl >= 1) { add(P.torso, box(0.78, 0.8, 0.05, 0xc0281b, 0, 0.42, 0.23)); for (const lg of [P.lLeg, P.rLeg]) add(lg, box(0.29, 0.8, 0.05, 0xc0281b, 0, -0.45, 0.16)); }
+  if (lvl >= 2) { for (const [x, y] of [[-0.2, 0.6], [0.15, 0.35], [0.1, 0.7], [-0.15, 0.2]]) add(P.torso, box(0.3, 0.22, 0.03, 0xffe08a, x, y, 0.265)); for (const lg of [P.lLeg, P.rLeg]) add(lg, box(0.22, 0.4, 0.03, 0xffe08a, 0, -0.35, 0.195)); }
+  const ol = [];
+  if (lvl >= 3) { const pos = [[-0.25, 0.7], [0.2, 0.62], [0, 0.45], [-0.22, 0.3], [0.24, 0.2], [0.05, 0.12]]; pos.forEach(([x, y]) => { const o = cyl(0.06, 0.06, 0.03, 0x111111, 8, x, y, 0.29); o.rotation.x = PI / 2; P.torso.add(o); ol.push(o); });
+    for (const lg of [P.lLeg, P.rLeg]) { const o = cyl(0.06, 0.06, 0.03, 0x111111, 8, 0, -0.5, 0.22); o.rotation.x = PI / 2; lg.add(o); ol.push(o); }
+    const o9 = cyl(0.06, 0.06, 0.03, 0x111111, 8, 0, 0.45, 0.3); o9.rotation.x = PI / 2; P.head.add(o9); ol.push(o9);
+    for (const [x, y] of [[0.25, 0.5], [-0.1, 0.55], [0.0, 0.25]]) P.torso.add(box(0.08, 0.08, 0.06, 0xffd21f, x, y, 0.28)); }
+  return { L, ol };
+}
+function pizzaBox() { const g = new THREE.Group(); g.add(box(1.7, 0.1, 3.0, 0xd8b98a, 0, 0.05, 0)); for (const [w, d, x, z] of [[1.7, 0.08, 0, 1.5], [1.7, 0.08, 0, -1.5], [0.08, 3.0, 0.85, 0], [0.08, 3.0, -0.85, 0]]) g.add(box(w, 0.25, d, 0xd8b98a, x, 0.15, z));
+  const lid = new THREE.Group(); lid.position.set(0, 0.25, -1.5); g.add(lid); const lp = box(1.7, 0.08, 3.0, 0xd8b98a, 0, 0, -1.5); lid.add(lp); lid.rotation.x = -1.2;
+  const lg = plane(1.2, 0.6, chunkyText("MARCO'S", 700, 350, '#d8b98a', '#d9342b', 180), 0, -0.05, -1.5, false); lg.rotation.x = PI / 2; lid.add(lg); return g; }
+function lyingPizzaYou(W) { const P = youPZ(); toppings(P, 3); P.g.rotation.x = -PI / 2; P.g.position.set(0, 0.34, 1.05); W.scene.add(P.g); return P; }
+function pzBoxShot(mode) { // 'open' | 'rewind' | 'final'
+  return () => {
+    const W = newWorld({ sky: 0xe8dcc6 }); room(W.scene);
+    const B = pizzaBox(); W.scene.add(B); const P = lyingPizzaYou(W);
+    return S(W, (t, d) => {
+      const k = ease(t / d); P.mouth.scale.set(1.2, mode === 'final' ? 0.5 : 1.6, 1); P.brow(mode === 'final' ? 0.35 : -0.1); P.mouth.rotation.z = mode === 'final' ? 0.2 : 0;
+      if (mode === 'final') look(W.camera, [0.0, lerp(3.2, 2.2, k), lerp(0.9, 0.0, k)], [0, 0.4, -1.0]);
+      else look(W.camera, [lerp(0.6, 0.3, k), lerp(3.6, 3.0, k), lerp(2.6, 1.8, k)], [0, 0.3, -0.3]);
+      if (mode === 'rewind') return { rewind: true, tint: 'rgba(40,60,120,0.2)' };
+    });
+  };
+}
+function pzCouchShot(mode) { // 'order' | 'large' | 'toppings' | 'wait'
+  return () => {
+    const W = newWorld({ sky: 0xe8dcc6 }); room(W.scene);
+    const C = couch(0x8e6bbf); C.position.set(0, 0, -1.6); W.scene.add(C);
+    const P = youPZ(); sitPose(P); P.g.position.set(0.2, -0.05, -1.5); W.scene.add(P.g);
+    const ph = box(0.12, 0.22, 0.03, 0x111111); P.rArm.userData.end.add(ph); ph.position.set(0, -0.12, 0.12);
+    const dg = dog(0x6b8e2a); dg.position.set(-1.4, 0, -0.6); dg.rotation.y = 0.6; W.scene.add(dg); const nt = nameTag('PICKLES', 0.3, 0.2); nt.position.set(0, 0.6, 0.54); dg.add(nt);
+    if (mode === 'large') camLabel(W, 'LARGE', { bg: '#ffd21f' });
+    if (mode === 'toppings') camLabel(W, 'PINEAPPLE + 9 OLIVES', { bg: '#ffffff', fg: '#2e5a3a', size: 0.1 });
+    let lab = null; if (mode === 'wait') lab = dynLabel(W, '0 MIN', { bg: '#ffffff', fg: '#d9342b' });
+    return S(W, (t, d) => {
+      P.rArm.rotation.x = -1.3; P.head.rotation.x = 0.25;
+      if (lab) { lab.userData.set(Math.min(52, Math.floor(40 + 12 * t / (d * 0.8))) + ' MIN'); P.brow(0.4); P.mouth.scale.set(1.3, 0.5, 1); P.lLeg.rotation.x = -PI / 2 + Math.abs(sin(t * 12)) * 0.3; P.head.rotation.x = 0; }
+      else { P.mouth.scale.set(1.4, 1.4, 1); P.brow(-0.15); }
+      if (mode === 'order') look(W.camera, [lerp(1.4, 1.1, t / d), 2.2, lerp(3.4, 2.9, t / d)], [-0.2, 1.3, -1.4]);
+      else camFace(W, P, t, d, { ang: 0.3, r0: 3.0, r1: 2.5, drop: 0.6 });
+    });
+  };
+}
+function pizzaShop(W) {
+  room(W.scene, 0xf6e1c0, 0x8a3a2a, 14, false);
+  for (let x = -5; x < 5; x += 0.5) for (let z = -2.8; z < 5; z += 0.5) if ((Math.round(x * 2) + Math.round(z * 2)) % 2 === 0) W.scene.add(box(0.5, 0.01, 0.5, 0xeeeeee, x + 0.25, 0.005, z + 0.25));
+  const ov = new THREE.Group(); ov.position.set(-2.3, 0, -2.2); W.scene.add(ov); ov.add(box(2.2, 1.0, 1.4, 0x9a5a3a, 0, 0.5, 0)); const dm = new THREE.Mesh(new THREE.SphereGeometry(1.1, 10, 6, 0, PI * 2, 0, PI / 2), mat(0xb0603a)); dm.position.y = 1.0; ov.add(dm);
+  const mo = new THREE.Mesh(new THREE.CircleGeometry(0.45, 10, 0, PI), new THREE.MeshBasicMaterial({ color: 0xff7a1f })); mo.position.set(0, 1.0, 1.0); ov.add(mo);
+  W.scene.add(box(4.2, 1.1, 1.0, 0x2e7a4a, 0.6, 0.55, -0.4)); W.scene.add(box(4.3, 0.1, 1.1, 0xeeeeee, 0.6, 1.15, -0.4));
+  W.scene.add(plane(3.0, 0.8, chunkyText("MARCO'S PIZZA", 1100, 300, '#d9342b', '#fff', 180), 1.0, 3.8, -2.88, false));
+  W.scene.add(plane(1.4, 1.0, chunkyText('OPEN 24/7', 600, 420, '#ffffff', '#2e7a4a', 140), 2.9, 2.6, -2.88, false));
+}
+function pzWalkShot() {
+  const W = newWorld({ sky: 0x2a3a6a, hemi: 1.8, sun: 1.0 }); W.scene.add(box(60, 0.2, 60, 0x555a60, 0, -0.1, 0)); W.scene.add(box(60, 0.05, 3, 0x777c82, 0, 0.02, 1.2));
+  const sh = new THREE.Group(); sh.position.set(2.5, 0, -3); W.scene.add(sh); sh.add(box(4, 3, 2, 0xf6e1c0, 0, 1.5, 0)); sh.add(box(4.2, 0.6, 0.3, 0xd9342b, 0, 3.0, 1.1));
+  sh.add(plane(3.4, 0.5, chunkyText("MARCO'S PIZZA", 1100, 160, '#d9342b', '#fff', 130), 0, 3.0, 1.26, false)); const wn = box(2.2, 1.2, 0.05, 0xfff3a0, -0.6, 1.4, 1.01); wn.material = new THREE.MeshBasicMaterial({ color: 0xfff3a0 }); sh.add(wn);
+  const P = youPZ(); W.scene.add(P.g); P.g.rotation.y = PI / 2;
+  return S(W, (t, d) => { P.g.position.set(lerp(-3, 0.8, t / d), 0, 1.0); walkCycle(P, t, 12, 0.8); P.brow(0.35); P.mouth.scale.set(1.3, 0.5, 1); look(W.camera, [P.g.position.x - 0.5, 2.2, 5.6], [P.g.position.x + 0.6, 1.6, 0]); });
+}
+function pzCounterShot(mode) { // 'lie' | 'show' | 'marco' | 'sauce' | 'cheese' | 'olives'
+  return () => {
+    const W = newWorld({ sky: 0xf6e1c0 }); pizzaShop(W);
+    const lvl = { sauce: 1, cheese: 2, olives: 3 }[mode] ?? 0;
+    const P = youPZ(); const wr = new THREE.Group(); wr.rotation.y = PI / 2; wr.position.set(-0.1, 1.42, -0.4); W.scene.add(wr); wr.add(P.g); P.g.rotation.x = -PI / 2; P.g.position.set(0, 0, 1.2); const T = toppings(P, lvl);
+    const M = marco(); M.g.position.set(0.6, 0, -1.4); W.scene.add(M.g);
+    let lab = null, lad = null;
+    if (mode === 'marco') camLabel(W, 'SHIFT #14', { bg: '#ffffff', fg: '#d9342b' });
+    if (mode === 'olives') lab = dynLabel(W, 'OLIVES: 0', { bg: '#111111', fg: '#ffffff' });
+    if (mode === 'sauce') { lad = new THREE.Group(); lad.add(box(0.05, 0.5, 0.05, 0x999999, 0, 0.25, 0)); lad.add(cyl(0.12, 0.08, 0.08, 0x999999, 8, 0, 0, 0)); M.rArm.userData.end.add(lad); lad.position.set(0, -0.15, 0.2); }
+    return S(W, (t, d) => {
+      M.brow(0.2); M.mouth.scale.set(1, 0.5, 1); M.eyes.forEach(e => e.scale.y = 0.55); M.noBlink = true; M.head.rotation.x = 0.3;
+      if (mode === 'lie' || mode === 'show') { P.lArm.rotation.z = -1.4; P.rArm.rotation.z = 1.4; P.mouth.scale.set(1.5, 1.8, 1); }
+      else { P.mouth.scale.set(1.3, 2.2, 1); P.brow(-0.25); }
+      if (mode !== 'lie' && mode !== 'marco') { M.rArm.rotation.x = -1.2 + sin(t * 8) * 0.25; M.lArm.rotation.x = -1.0; }
+      if (lab) { const n = Math.min(9, Math.floor(1 + 9 * t / (d * 0.8))); lab.userData.set('OLIVES: ' + n); T.ol.forEach((o, i) => o.visible = i < n); }
+      if (mode === 'lie') look(W.camera, [lerp(2.4, 2.0, t / d), 2.6, lerp(4.4, 3.8, t / d)], [0.0, 1.4, -0.6]);
+      else if (mode === 'marco') camFace(W, M, t, d, { ang: -0.2, r0: 2.8, r1: 2.3 });
+      else if (mode === 'show') look(W.camera, [-0.6, 3.6, lerp(2.2, 1.9, t / d)], [-0.6, 1.4, -0.45]);
+      else look(W.camera, [lerp(2.0, 1.7, t / d), 3.0, lerp(0.6, 0.4, t / d)], [-0.5, 1.4, -0.5]);
+    });
+  };
+}
+function streetPZ(W) { W.scene.add(box(60, 0.2, 60, 0x5cc85c, 0, -0.1, 0)); W.scene.add(box(60, 0.05, 4, 0x444a50, 0, 0.02, 0)); for (let x = -20; x < 20; x += 2) W.scene.add(box(0.9, 0.06, 0.12, 0xffffff, x, 0.03, 0)); for (const x of [-8, -3, 3, 9]) W.scene.add(tree(x, -4, 1.3)); }
+function pzCarShot(mode) { // 'steve' | 'drive'
+  return () => {
+    const W = newWorld(); streetPZ(W);
+    const c = car(0xffd21f); W.scene.add(c); const bx = new THREE.Group(); bx.add(box(1.7, 0.25, 3.0, 0xd8b98a)); bx.add(plane(1.0, 0.5, chunkyText("MARCO'S", 600, 300, '#d8b98a', '#d9342b', 150), 0, 0.13, 0, false)).children.at(-1).rotation.x = -PI / 2; bx.position.y = 1.6; c.add(bx);
+    const ft = youPZ(); ft.g.scale.setScalar(0.35); ft.g.rotation.x = -PI / 2; ft.g.position.set(0, 1.75, 1.0); c.add(ft.g); toppings(ft, 3);
+    const St = steve(); W.scene.add(St.g);
+    return S(W, (t, d) => {
+      if (mode === 'steve') { c.position.set(0.6, 0, -0.8); c.rotation.y = PI / 2; St.g.position.set(-1.2, 0, 1.0); St.g.rotation.y = 0.4; St.rArm.rotation.z = 2.4 + sin(t * 8) * 0.2; St.mouth.scale.set(1.6, 2, 1); look(W.camera, [lerp(-1.0, -0.8, t / d), 2.3, lerp(5.4, 4.8, t / d)], [-0.5, 1.4, 0]); }
+      else { St.g.visible = false; c.rotation.y = PI / 2; c.position.set(lerp(-4, 4, t / d), 0, 0.6); look(W.camera, [c.position.x - 1.5, 3.2, 6.4], [c.position.x, 1.2, 0.6]); }
+    });
+  };
+}
+function pzDoorShot(mode) { // 'arrive' | 'pickles' | 'tip'
+  return () => {
+    const W = newWorld(); outside(W.scene); const H = house(0xb5d0e8); H.position.set(0, 0, -3.5); W.scene.add(H);
+    const St = steve(); St.g.position.set(0.9, 0, 0.6); St.g.rotation.y = -2.6; W.scene.add(St.g);
+    const bx = new THREE.Group(); bx.add(box(1.0, 0.18, 1.6, 0xd8b98a)); St.g.add(bx); bx.position.set(0, 1.4, 0.55);
+    const D = dog(0x6b8e2a); D.position.set(-0.2, 0, -1.4); D.rotation.y = 0.6; W.scene.add(D); const nt = nameTag('PICKLES', 0.3, 0.2); nt.position.set(0, 0.6, 0.54); D.add(nt);
+    const ms = []; if (mode === 'tip') for (let i = 0; i < 3; i++) { const m = money(0.8); W.scene.add(m); ms.push(m); }
+    if (mode === 'tip') camLabel(W, 'TIP: $11', { bg: '#6ad36a', fg: '#fff' });
+    return S(W, (t, d) => {
+      D.userData.tail.rotation.y = sin(t * 20) * 0.6; St.mouth.scale.set(1.3, mode === 'arrive' ? 1 : 2.5, 1); St.lArm.rotation.x = St.rArm.rotation.x = -1.4;
+      ms.forEach((m, i) => { const k = clamp((t - i * 0.3) / 0.8); m.position.set(lerp(0.0, 0.7, k), lerp(0.95, 1.4, k) + sin(k * PI) * 0.3, lerp(-0.85, 0.3, k)); m.rotation.y = k * 3; });
+      if (mode === 'arrive') look(W.camera, [lerp(2.6, 2.2, t / d), 2.4, lerp(4.0, 3.4, t / d)], [0.2, 1.3, -1.0]);
+      else look(W.camera, [lerp(-1.6, -1.3, t / d), 1.6, lerp(1.8, 1.4, t / d)], [0.0, 0.9, -1.0]);
+    });
+  };
+}
+videos.pizza = [
+  { at: 0, build: pzBoxShot('open') }, { at: 2, build: pzBoxShot('rewind') }, { at: 3, build: pzCouchShot('order') }, { at: 4, build: pzCouchShot('large') }, { at: 5, build: pzCouchShot('toppings') }, { at: 7, build: pzCouchShot('wait') },
+  { at: 9, build: dramaticPush(W => { room(W.scene); const P = youPZ(); P.g.position.set(0, 0, 1.4); P.g.rotation.y = 0.3; W.scene.add(P.g); return P; }) },
+  { at: 12, build: pzWalkShot }, { at: 14, build: pzCounterShot('lie') }, { at: 16, build: pzCounterShot('show') }, { at: 17, build: pzCounterShot('marco') },
+  { at: 19, build: pzCounterShot('sauce') }, { at: 21, build: pzCounterShot('cheese') }, { at: 22, build: pzCounterShot('olives') },
+  { at: 24, build: pzCarShot('steve') }, { at: 25, build: pzCarShot('drive') }, { at: 26, build: pzDoorShot('arrive') }, { at: 27, build: pzDoorShot('pickles') }, { at: 28, build: pzDoorShot('tip') },
+  { at: 30, build: pzBoxShot('open') }, { at: 32, build: pzBoxShot('final') },
 ];
