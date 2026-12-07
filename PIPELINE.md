@@ -14,21 +14,30 @@ Repo: purepodproduction/FuckingDumbass. Videos are served publicly from
   Posts arrive PRIVATE until TikTok approves Windsor's app (Nick makes them public in the app).
   If TikTok refuses (scope / domain), skip TikTok this run.
 
-## Who posts where (since 2026-12-05)
-- Instagram: the 3x-daily posting task, through Windsor.
-- YouTube + TikTok: a daily Chrome task on Nick's Mac schedules each new video in YouTube Studio and
-  TikTok Studio (Windsor's TikTok link can't publish, and Windsor's YouTube capacity is shared and often full).
-  `posted.youtube` / `posted.tiktok` hold the video id or "scheduled via … Studio <time> ET".
+## Who posts where (since 2026-12-07: 10 videos a day)
+- Daily slots (ET), same on every platform: 9:45 AM, 11:15 AM, 12:45 PM, 2:15 PM, 3:45 PM, 5:15 PM,
+  6:45 PM, 8:15 PM, 9:45 PM, 11:15 PM. One video per slot.
+- Instagram: posting task fires 2 min before each slot and posts the next video through Windsor.
+  If Windsor fails it sets `instagram_error` and the Chrome task posts it through instagram.com.
+- YouTube + TikTok: a daily Chrome task on Nick's Mac schedules every unscheduled video into the next
+  free slots in YouTube Studio and TikTok Studio.
+  `posted.youtube` / `posted.tiktok` hold the video id or "scheduled via … Studio <YYYY-MM-DD HH:MM> ET".
+- Chrome tips: files over ~10 MB must be re-encoded (ffmpeg, ~1.65 Mb/s video) before file_upload.
+  YouTube: make sure the active account is the FuckingClueless channel (purepodproduction@gmail.com);
+  switch via the account menu → Switch account if another account is active. TikTok: a newly scheduled
+  post can take a minute or more to show in the Posts list — wait and reload before ever re-uploading.
 
-## Posting run (3x a day)
-1. Clone the repo. Read `queue.json`.
-2. Pick the first video with no `instagram` entry in `posted`. Post it to Instagram, YouTube, TikTok.
-3. Also, if an earlier video is missing `youtube` (or `tiktok`), retry that platform for ONE earlier video.
-4. Record the returned ids in `posted`, commit, push.
-5. If the queue has no unposted video, post nothing and report that the backlog is empty.
+## Backups and flops (since 2026-12-07)
+- Production makes 12 videos per run; whatever isn't posted that day stays in the queue as backups.
+- Flop rule: a post is a flop if, 24–48 h after it went live, its views are below half the average views
+  of that platform's previous 10 posts. Each flop gets ONE extra backup post on that platform: the oldest
+  queue entry not yet on that platform, scheduled at the next free half-way time between two slots
+  (e.g. 10:30 AM, 2:00 PM …). Mark the flopped entry with `"flop": {"<platform>": "<views> vs avg <avg>"}`
+  and the backup's posted value with "… (backup for <file>)". Never flag the same post twice.
 
 ## Production run (daily)
-Makes 3 new videos and appends them to `queue.json`. See "Making a video" below.
+Makes 12 new videos and appends them to `queue.json` (skip if 30+ entries are still unposted anywhere).
+See "Making a video" below.
 
 ## Making a video
 - `maker/setup.sh` once per container. `maker/make.sh <name> <scripts json> <speed> <out mp4>`.
