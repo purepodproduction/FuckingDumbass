@@ -8,7 +8,7 @@ Repo: purepodproduction/FuckingDumbass. Videos are served publicly from
   (always `is_ai_generated: true`, `share_to_feed: true`).
 - YouTube `purepodproduction@gmail.com` — account id 157834, action `upload_video`
   (`privacy_status: public`, `made_for_kids: false`, `category_id: "23"`, title = `yt_title`,
-  description ends with "Animated with AI tools; voice is AI-generated.").
+  description ends with "Animated with AI tools; voice is AI-generated."). Upload the `videos_yt/` copy (see below).
   Windsor has a shared daily YouTube capacity; if it is used up, skip YouTube this run.
 - TikTok `fucking.clueless` — account id _000EL9grutxvwZaODzoa4DyxppWCmaa3vDE, action `create_video_post`.
   Posts arrive PRIVATE until TikTok approves Windsor's app (Nick makes them public in the app).
@@ -28,6 +28,20 @@ Repo: purepodproduction/FuckingDumbass. Videos are served publicly from
   YouTube: make sure the active account is the FuckingClueless channel (purepodproduction@gmail.com);
   switch via the account menu → Switch account if another account is active. TikTok: a newly scheduled
   post can take a minute or more to show in the Posts list — wait and reload before ever re-uploading.
+
+## YouTube-safe copies (since 2026-12-07)
+YouTube age-restricts videos with heavy profanity in the audio, captions, title or description, and
+age-restricted Shorts get far fewer views. So YouTube only ever gets a cleaned copy:
+- `videos_yt/<same file name>.mp4`: every spoken "fucking" replaced by a 1 kHz bleep and every caption
+  showing "F***ING". TikTok and Instagram keep the uncensored `videos/` file.
+- Made by `maker/ytclean.py <name> ../videos/<file>.mp4 ../videos_yt/<file>.mp4` right after `make.sh`.
+  It uses the exact word timings tts2.py now writes into `<name>.json` ("swears"), and only re-renders
+  the frames that show a swear caption (fast). It refuses to run if the timings are missing or don't
+  match the captions — never upload an uncensored file to YouTube instead.
+- YouTube description has no swearing: "Some people are just clueless.\n\n#Shorts #funny #comedy
+  #animation #3danimation\n\nAnimated with AI tools; voice is AI-generated." `yt_title` must never
+  contain profanity (captions/TikTok/Instagram can).
+- If a video has no `videos_yt/` copy, skip YouTube for it and report it — don't upload the original.
 
 ## Backups and flops (since 2026-12-07)
 - Production makes 12 videos per run; whatever isn't posted that day stays in the queue as backups.
@@ -63,5 +77,7 @@ See "Making a video" below.
   (add a key to the exported `videos` object — `videos.<name> = [...]`), then
   `node render.js <name> preview` and look at the stills: fix any shot where a face is cut off,
   the subject is off-screen, or the camera is inside an object, before the full render.
-- Put finished files in `videos/` as `<n>-<slug>.mp4` and append to `queue.json`
+- Put finished files in `videos/` as `<n>-<slug>.mp4`, make the YouTube copy with
+  `python3 ytclean.py <name> ../videos/<n>-<slug>.mp4 ../videos_yt/<n>-<slug>.mp4` (from maker/),
+  look at one still of it to check the caption reads "F***ING", and append to `queue.json`
   with a short punchline caption + the standard hashtags.

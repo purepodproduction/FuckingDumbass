@@ -7,3 +7,5 @@ maker/_p*.wav
 maker/*_voice*.wav
 upload/
 maker/out_*.mp4
+maker/*_chk.json
+maker/__pycache__/

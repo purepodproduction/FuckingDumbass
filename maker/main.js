@@ -14,6 +14,8 @@ const ctx = out.getContext('2d');
 document.body.append(out);
 
 const caps = meta.captions;
+// ?clean=1 (YouTube version): censor swears in the on-screen captions
+if (new URLSearchParams(location.search).get('clean')) caps.forEach(c => c.text = c.text.replace(/FUCK/g, 'F***'));
 const shots = def.map((s, i) => ({ ...s, start: i === 0 ? 0 : caps[s.at].start - 0.05 }));
 shots.forEach((s, i) => s.end = i < shots.length - 1 ? shots[i + 1].start : meta.duration);
 let cur = -1, live = null;

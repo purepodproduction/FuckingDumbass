@@ -25,29 +25,39 @@ import re
 def say(text):  # spoken form: "dumbass" has a silent b
     return re.sub(r"(?i)dumbass", "dummass", text)
 
-def tts(text, speed):
+def tts(text, speed, spans=None):
+    """spans: if a list is given, the sample spans of each spoken "fucking" in the result are appended to it."""
     a, sr = k.create(say(text), voice=VOICE, speed=speed, lang=LANG)
-    a = trim(a)
-    return squeeze(a) if STYLE == "punchy" else a
+    pos = np.arange(len(a))  # pos[i] = index in k.create's output of result sample i
+    a, pos = trim(a, pos=pos)
+    if STYLE == "punchy": a, pos = squeeze(a, pos=pos)
+    if spans is not None:
+        from swears import swear_spans
+        for s0, s1 in swear_spans(k, say(text), VOICE, speed, LANG, os.environ.get("MODEL", "kokoro_fp32.onnx")):
+            hit = np.where((pos >= s0) & (pos < s1))[0]
+            if len(hit): spans.append((int(hit[0]), int(hit[-1]) + 1))
+    return a
 
-def squeeze(a, maxgap=0.11, thr=0.008):
+def squeeze(a, maxgap=0.11, thr=0.008, pos=None):
     """Shorten silences inside a phrase to at most `maxgap` s so lines run together."""
     loud = np.abs(a) > thr; n = len(a); win = 240
     env = np.convolve(loud.astype(float), np.ones(win), "same") > 0
-    out, i, keep = [], 0, int(maxgap * SR)
+    out, op, i, keep = [], [], 0, int(maxgap * SR)
     while i < n:
         j = i
         while j < n and env[j] == env[i]: j += 1
-        seg = a[i:j]
-        if not env[i] and j < n and i > 0 and len(seg) > keep:
-            h = keep // 2; seg = np.concatenate([seg[:h], seg[-h:]])
-        out.append(seg); i = j
-    return np.concatenate(out)
+        ix = np.arange(i, j)
+        if not env[i] and j < n and i > 0 and len(ix) > keep:
+            h = keep // 2; ix = np.concatenate([ix[:h], ix[-h:]])
+        out.append(a[ix]); op.append(ix); i = j
+    ix = np.concatenate(op)
+    return (np.concatenate(out), pos[ix]) if pos is not None else np.concatenate(out)
 
-def trim(a, thr=0.008):
+def trim(a, thr=0.008, pos=None):
     idx = np.where(np.abs(a) > thr)[0]
-    if len(idx) == 0: return a
-    return a[max(0, idx[0] - 240): idx[-1] + 2400]  # keep word tails so endings aren't clipped
+    if len(idx) == 0: return (a, pos) if pos is not None else a
+    sl = slice(max(0, idx[0] - 240), idx[-1] + 2400)  # keep word tails so endings aren't clipped
+    return (a[sl], pos[sl]) if pos is not None else a[sl]
 
 def pitch(a, ratio, tempo=1.0):
     i, o = D + f"_pi{os.getpid()}.wav", D + f"_po{os.getpid()}.wav"
@@ -95,7 +105,7 @@ for name, chunks in scripts.items():
             else:
                 merged.append((list(s_), flag, kd, 1))
         segs = merged
-    out = [np.zeros(int(0.3 * SR), np.float32)]; t = 0.3; timing = []
+    out = [np.zeros(int(0.3 * SR), np.float32)]; t = 0.3; timing = []; swears = []
     for i, seg in enumerate(segs):
         s, flag = seg[0], seg[1]
         kd = seg[2] if STYLE == "punchy" else None
@@ -106,7 +116,9 @@ for name, chunks in scripts.items():
         text = " ".join(s)
         if kd == "setup" and len(s) > 1:  # run merged setup sentences together: "car. You" -> "car, you"
             text = re.sub(r"\.\s+([A-Z])(?!\w*'s\b)", lambda m: ", " + (m.group(1) if m.group(1) == "I" else m.group(1).lower()), text)
-        a = tts(text, sp)
+        sw = []
+        a = tts(text, sp, sw)
+        swears += [[round(t + x / SR, 3), round(t + y / SR, 3)] for x, y in sw]
         if PUP != 1.0: a = pitch(a, PUP, 1.0)  # no pitch effect on the dumbass beat: it sounded robotic
         if kd:
             a = inton(a, INTON * (1.15 if kd == "punch" and INTON > 1 else 1.0), 1.0 if kd == "punch" and INTON > 1 else 0.0)
@@ -132,5 +144,5 @@ for name, chunks in scripts.items():
     out.append(np.zeros(int(1.0 * SR), np.float32))
     full = np.concatenate(out)
     sf.write(D + f"{name}_voice{OUTSUF}.wav", full, SR)
-    json.dump({"duration": round(len(full) / SR, 3), "captions": timing}, open(D + f"{name}{OUTSUF}.json", "w"), indent=1)
+    json.dump({"duration": round(len(full) / SR, 3), "captions": timing, "swears": swears}, open(D + f"{name}{OUTSUF}.json", "w"), indent=1)
     print(name, round(len(full) / SR, 2))
