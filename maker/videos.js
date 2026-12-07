@@ -4723,3 +4723,111 @@ videos.beach = [
   { at: 17, build: bcBuryShot('day9') }, { at: 20, build: bcBuryShot('mayor') }, { at: 21, build: bcBuryShot('day20') }, { at: 23, build: bcBuryShot('tour') },
   { at: 25, build: bcOutShot('dig') }, { at: 28, build: bcOutShot('burn') }, { at: 30, build: bcOutShot('face') }, { at: 31, build: bcOutShot('final') },
 ];
+
+/* =========================== STATUE / WALTER (video 22, classic) =========================== */
+const GOLDM = () => new THREE.MeshLambertMaterial({ color: 0xffc21f, emissive: 0x4a3000, flatShading: true });
+function youST(gold = false) {
+  const P = person({ shirt: 0xf28c28, pants: 0x3b6fd6, hair: 0x2b1a10, skin: 0xe0ac69, shoe: 0x333333, brow: 0x2b1a10 });
+  P.head.add(box(0.3, 0.12, 0.05, 0x2b1a10, 0, 0.13, 0.31));
+  if (gold) { const g = GOLDM(); P.g.traverse(m => { if (m.isMesh && !P.eyes.includes(m) && m !== P.mouth) m.material = g; }); P.eyes.forEach(e => e.material = new THREE.MeshBasicMaterial({ color: 0x111111 })); }
+  return P;
+}
+function walter(tag = true) { const b = bird(0x8a8f99); b.scale.setScalar(1.3); if (tag) { const t = nameTag('WALTER', 0.2, 0.13); t.position.set(0, 0.12, 0.18); b.add(t); } return b; }
+function statuePose(P) { P.rArm.rotation.z = 2.6; P.rArm.rotation.x = -0.2; P.lArm.rotation.z = -0.25; P.head.rotation.y = 0.15; }
+function parkSet(W, o = {}) {
+  outside(W.scene, 0x5cc85c, false); W.scene.add(sunSprite()); for (const [x, z] of [[-4, -5], [4, -6], [-2, -9], [6, -2], [-6, -1]]) W.scene.add(tree(x, z, 1.5));
+  W.scene.add(box(3, 0.05, 30, 0xd8c8a8, 0, 0.01, 0));
+  const ped = new THREE.Group(); W.scene.add(ped); ped.add(box(1.2, 1.0, 1.2, 0xbbbbbb, 0, 0.5, 0)); ped.add(box(1.35, 0.12, 1.35, 0xaaaaaa, 0, 1.02, 0)); ped.add(plane(0.8, 0.3, chunkyText('UNKNOWN GUY', 600, 220, '#bbbbbb', '#555', 110), 0, 0.55, 0.61, false));
+  const hat = new THREE.Group(); hat.position.set(0.9, 0, 1.0); W.scene.add(hat); hat.add(cyl(0.25, 0.25, 0.02, 0x222222, 12, 0, 0.01, 0)); const hc = cyl(0.15, 0.15, 0.18, 0x222222, 10, 0, 0.1, 0); hat.add(hc);
+  const bench = new THREE.Group(); bench.position.set(-2.4, 0, 1.2); bench.rotation.y = 0.5; W.scene.add(bench); bench.add(box(1.6, 0.08, 0.5, 0x8a5a2a, 0, 0.5, 0)); bench.add(box(1.6, 0.4, 0.06, 0x8a5a2a, 0, 0.8, -0.22)); for (const x of [-0.7, 0.7]) bench.add(box(0.08, 0.5, 0.45, 0x333333, x, 0.25, 0));
+  return { ped, hat };
+}
+function stHomeShot(mode) { // 'famous' | 'talent' | 'still' | 'paint'
+  return () => {
+    const W = newWorld({ sky: 0xe8dcc6 }); room(W.scene, 0xd9e8c8, 0x9a6a4a);
+    const P = youST(mode === 'paint'); P.g.position.set(0, 0, 0.6); W.scene.add(P.g);
+    const ss = []; if (mode === 'famous') for (let i = 0; i < 5; i++) { const s = sprite(starTex(), 0.3); W.scene.add(s); ss.push(s); }
+    const balls = []; if (mode === 'talent') { camLabel(W, 'TALENT: 0', { bg: '#ffffff', fg: '#d9342b' }); for (let i = 0; i < 3; i++) { const b = blob(0.1, [0xd9342b, 0x3b6fd6, 0xffd21f][i], 0, 0, 0, 1); W.scene.add(b); balls.push(b); } }
+    if (mode === 'still') camLabel(W, 'SKILL: STANDING STILL', { bg: '#ffffff', fg: '#2e7a4a', size: 0.12 });
+    let can = null; if (mode === 'paint') { can = new THREE.Group(); can.add(cyl(0.15, 0.15, 0.25, 0xffc21f, 10)); can.add(plane(0.2, 0.1, chunkyText('GOLD', 300, 150, '#ffc21f', '#111', 110), 0, 0, 0.152, false)); P.lArm.userData.end.add(can); can.position.set(0, -0.2, 0.1); var drips = droplets(W, 20, 0.3, 2.3, 0xffc21f, 1.2); }
+    return S(W, (t, d) => {
+      if (mode === 'famous') { P.lArm.rotation.z = -2.4; P.rArm.rotation.z = 2.4; P.mouth.scale.set(2, 2.5, 1); P.brow(-0.3); ss.forEach((s, i) => { const a = t * 2 + i * 1.25; s.position.set(Math.cos(a) * 1.0, 2.3 + sin(a * 2) * 0.2, 0.6 + sin(a) * 0.5); s.material.rotation = t * 2; }); look(W.camera, [lerp(0.5, 0.3, t / d), 2.3, lerp(5.0, 4.4, t / d)], [0, 1.6, 0.6]); }
+      if (mode === 'talent') { P.lArm.rotation.x = P.rArm.rotation.x = -1.2 + sin(t * 10) * 0.2; balls.forEach((b, i) => { const ph = (t * 1.2 + i / 3) % 1; b.position.set(-0.3 + i * 0.3, 2.6 - ph * ph * 2.6, 0.9); }); P.mouth.scale.set(1.3, 2.4, 1); P.brow(-0.3); look(W.camera, [lerp(0.5, 0.3, t / d), 2.2, lerp(4.4, 3.9, t / d)], [0, 1.6, 0.6]); }
+      if (mode === 'still') { P.noBlink = true; P.mouth.scale.set(1, 0.5, 1); look(W.camera, [lerp(0.4, 0.3, t / d), 2.3, lerp(4.6, 4.2, t / d)], [0, 1.6, 0.6]); return { }; }
+      if (mode === 'paint') { drips(t, 0, 0.6); P.rArm.rotation.x = -2.6; P.rArm.rotation.z = 0.3; P.lArm.rotation.x = -1.0; P.mouth.scale.set(1.6, 1.8, 1); look(W.camera, [lerp(0.6, 0.4, t / d), 2.3, lerp(4.4, 3.8, t / d)], [0, 1.6, 0.6]); }
+    });
+  };
+}
+function stParkShot(mode) { // 'stand' | 'hours' | 'walter' | 'family' | 'coins' | 'money'
+  return () => {
+    const W = newWorld(); const { ped, hat } = parkSet(W);
+    const P = youST(true); P.g.position.set(0, 1.08, 0); W.scene.add(P.g); statuePose(P);
+    let lab = null;
+    if (mode === 'stand') lab = dynLabel(W, 'HOUR 1', { bg: '#ffffff', fg: '#111' });
+    if (mode === 'hours') camLabel(W, 'HOUR 91', { bg: '#ffffff', fg: '#d9342b' });
+    const Wt = (mode === 'walter' || mode === 'family' || mode === 'coins' || mode === 'money') ? walter() : null; if (Wt) W.scene.add(Wt);
+    const fam = []; if (mode === 'family' || mode === 'coins' || mode === 'money') for (let i = 0; i < 5; i++) { const b = bird([0x9aa0a6, 0x7a7f88, 0xaab0b6][i % 3]); b.scale.setScalar(0.9 + (i % 2) * 0.2); W.scene.add(b); fam.push(b); }
+    const tour = []; const coins = [];
+    if (mode === 'coins' || mode === 'money') { [[-1.2, 2.6, 0xff6f91], [0.2, 3.0, 0x2ec4b6], [1.4, 2.6, 0xb05be0]].forEach(([x, z, c]) => { const T = person({ shirt: c, pants: 0xc8a06a, hair: 0x5a3a22, skin: 0xf0c8a0 }); T.g.position.set(x, 0, z); T.g.rotation.y = PI + Math.atan2(x, z) * -0.6; W.scene.add(T.g); tour.push(T); }); for (let i = 0; i < 5; i++) { const c = cyl(0.05, 0.05, 0.02, 0xd9b84a, 10); W.scene.add(c); coins.push(c); } }
+    if (mode === 'money') lab = dynLabel(W, '$0.00', { bg: '#6ad36a', fg: '#fff' });
+    return S(W, (t, d) => {
+      statuePose(P); P.noBlink = true; const h = headPos(P);
+      if (lab && mode === 'stand') lab.userData.set('HOUR ' + Math.min(91, 1 + Math.floor(90 * clamp(t / (d * 0.85)))));
+      if (lab && mode === 'money') { const c = Math.round(409 * clamp(t / (d * 0.85))); lab.userData.set('$' + (c / 100).toFixed(2)); }
+      if (mode === 'hours') { P.g.position.x = sin(t * 30) * 0.01; P.eyes.forEach(e => e.scale.y = 1.3); P.mouth.scale.set(1, 0.4, 1); }
+      if (Wt) { const k = mode === 'walter' ? ease(clamp(t / (d * 0.7))) : 1; Wt.position.set(lerp(h.x + 2.5, h.x, k), lerp(h.y + 2, h.y + 0.3, k), lerp(h.z + 1, h.z, k)); Wt.rotation.y = mode === 'walter' ? -0.6 : 0.3; Wt.userData.wings.forEach((w, i) => w.rotation.z = k < 1 ? sin(t * 40) * 0.8 * (i ? -1 : 1) : 0); }
+      const spots = [[0.75, 2.4, 0.0], [-0.45, 2.0, 0.05], [0.45, 2.0, 0.05], [-0.2, 2.75, 0.1], [0.25, 2.75, -0.1]];
+      fam.forEach((b, i) => { const [x, y, z] = spots[i]; const k = mode === 'family' ? ease(clamp((t - i * 0.15) / 0.6)) : 1; b.position.set(lerp(x + 2, x, k), lerp(y + 2, y + 1.08, k), z); b.rotation.y = 0.3 * (i % 2 ? 1 : -1); });
+      tour.forEach((T, i) => { T.rArm.rotation.x = -1.2 - Math.abs(sin(t * 4 + i)) * 0.6; T.mouth.scale.set(1.3, 1.4, 1); });
+      coins.forEach((c, i) => { const ph = (t * 0.9 + i / 5) % 1; const T = tour[i % 3]; c.position.set(lerp(T.g.position.x, hat.position.x, ph), lerp(1.8, 0.15, ph) + sin(ph * PI) * 0.8, lerp(T.g.position.z, hat.position.z, ph)); c.rotation.x = t * 10; });
+      if (mode === 'stand') look(W.camera, [lerp(0.8, 0.5, t / d), 2.8, lerp(7.4, 6.6, t / d)], [0, 2.0, 0]);
+      else if (mode === 'hours') camFace(W, P, t, d, { ang: 0.1, r0: 2.6, r1: 2.0 });
+      else if (mode === 'walter') look(W.camera, [h.x + 0.6, h.y + 0.6, h.z + lerp(2.6, 2.2, t / d)], [h.x, h.y + 0.1, h.z]);
+      else if (mode === 'family') look(W.camera, [lerp(0.6, 0.4, t / d), 2.9, lerp(5.0, 4.5, t / d)], [0, 2.7, 0]);
+      else look(W.camera, [lerp(3.6, 3.3, t / d), 3.4, lerp(4.6, 4.2, t / d)], [0, 2.0, 0.6]);
+    });
+  };
+}
+function stTruckShot() {
+  const W = newWorld(); streetPZ(W);
+  const tr = new THREE.Group(); W.scene.add(tr); tr.add(box(1.8, 1.6, 1.6, 0xffffff, 0, 1.1, 1.6)); tr.add(box(1.8, 0.3, 3.2, 0x555a60, 0, 0.5, -0.8)); for (const [x, z] of [[-0.9, 1.6], [0.9, 1.6], [-0.9, -1.6], [0.9, -1.6]]) { const w = cyl(0.35, 0.35, 0.22, 0x222222, 10, x, 0.35, z); w.rotation.z = PI / 2; tr.add(w); }
+  tr.add(plane(1.4, 0.4, chunkyText('CITY', 500, 150, '#ffffff', '#1e3a8a', 120), 0.91, 1.3, 1.6, false)).children.at(-1).rotation.y = PI / 2;
+  const P = youST(true); P.g.position.set(0, 0.65, -0.8); tr.add(P.g); const Wt = walter(); tr.add(Wt);
+  return S(W, (t, d) => { statuePose(P); tr.rotation.y = PI / 2; tr.position.set(lerp(-3, 3, t / d), 0, 0.3); Wt.position.set(0, 0.65 + 2.42, -0.8); look(W.camera, [tr.position.x - 1.0, 3.6, 8.6], [tr.position.x, 2.4, 0.3]); });
+}
+function museumSet(W) {
+  room(W.scene, 0xe8e0d0, 0x8a6a4a, 14, false);
+  for (const [x, c] of [[-3.2, '#3b6fd6'], [3.2, '#d9342b']]) { W.scene.add(box(1.4, 1.1, 0.06, 0xd9b84a, x, 2.8, -2.88)); W.scene.add(plane(1.2, 0.9, chunkyText('ART', 400, 300, c, '#fff', 150), x, 2.8, -2.84, false)); }
+  W.scene.add(plane(2.6, 0.5, chunkyText('CITY MUSEUM', 1000, 200, '#e8e0d0', '#5a3a22', 150), 0, 4.2, -2.88, false));
+  W.scene.add(box(1.4, 1.0, 1.4, 0xffffff, 0, 0.5, -0.8));
+  const gl = new THREE.Mesh(new THREE.BoxGeometry(1.5, 3.2, 1.5), new THREE.MeshLambertMaterial({ color: 0xdff4ff, transparent: true, opacity: 0.18, depthWrite: false })); gl.position.set(0, 2.6, -0.8); gl.renderOrder = 5; W.scene.add(gl);
+  for (const x of [-1.4, 1.4]) { W.scene.add(cyl(0.05, 0.12, 1.0, 0xd9b84a, 8, x, 0.5, 0.6)); } const rope = box(2.8, 0.05, 0.05, 0xd9342b, 0, 0.9, 0.6); W.scene.add(rope);
+  W.scene.add(plane(0.6, 0.25, chunkyText('WALTER', 500, 200, '#d9b84a', '#111', 140), 0, 0.6, -0.09, false));
+  const P = youST(true); P.g.position.set(0, 1.0, -0.8); W.scene.add(P.g); statuePose(P); const Wt = walter(); W.scene.add(Wt);
+  return { P, Wt };
+}
+function stMuseumShot(mode) { // 'move' | 'glass' | 'line' | 'see' | 'final'
+  return () => {
+    const W = newWorld({ sky: 0xe8e0d0 }); const { P, Wt } = museumSet(W);
+    const ppl = []; if (mode === 'line' || mode === 'see') for (let i = 0; i < 8; i++) { const Q = person({ shirt: [0xff6f91, 0x2ec4b6, 0xb05be0, 0xffd21f, 0x6ad36a, 0x3b6fd6, 0xd9342b, 0xf28c28][i], pants: 0x555a60, hair: [0x2b1a10, 0xd9b84a, 0x888888, 0x111111][i % 4], skin: [0xf1c27d, 0x8d5524, 0xf0c8a0, 0xc68642][i % 4] }); Q.g.position.set(-0.9 + (i % 2) * 0.5, 0, 1.4 + i * 0.9); Q.g.rotation.y = PI; W.scene.add(Q.g); ppl.push(Q); }
+    if (mode === 'glass') camLabel(W, 'DO NOT TAP THE GLASS', { bg: '#ffffff', fg: '#d9342b', size: 0.11 });
+    if (mode === 'line') camLabel(W, 'WAIT: 3 HOURS', { bg: '#ffffff', fg: '#111' });
+    const sp = []; if (mode === 'see') for (let i = 0; i < 4; i++) { const s = sprite(starTex(), 0.18); W.scene.add(s); sp.push(s); }
+    return S(W, (t, d) => {
+      statuePose(P); P.noBlink = true; const h = headPos(P); Wt.position.set(h.x, h.y + 0.3, h.z); Wt.rotation.y = 0.2 + sin(t * 2) * 0.3;
+      ppl.forEach((Q, i) => { Q.lArm.rotation.x = i === 0 ? -1.6 : 0; Q.mouth.scale.set(1.3, 1.6, 1); Q.head.rotation.x = -0.3; });
+      sp.forEach((s, i) => { const a = t * 3 + i * 1.6; s.position.set(h.x + Math.cos(a) * 0.4, h.y + 0.55 + sin(a * 2) * 0.05, h.z + sin(a) * 0.4); s.material.rotation = t * 3; });
+      if (mode === 'move' || mode === 'glass') look(W.camera, [lerp(0.6, 0.4, t / d), 2.6, lerp(6.0, 5.2, t / d)], [0, 2.1, -0.8]);
+      else if (mode === 'line') look(W.camera, [3.6, 5.4, 5.2], [-0.2, 1.6, 1.2]);
+      else if (mode === 'see') look(W.camera, [h.x + 0.4, h.y + 0.5, h.z + lerp(2.2, 1.8, t / d)], [h.x, h.y + 0.25, h.z]);
+      else { P.brow(0.35); P.mouth.scale.set(1, 0.5, 1); P.mouth.rotation.z = 0.2; camFace(W, P, t, d, { ang: 0.15, r0: 4.0, r1: 2.3, drop: 0.3 }); }
+    });
+  };
+}
+videos.statue = [
+  { at: 0, build: stHomeShot('famous') }, { at: 2, build: stHomeShot('talent') }, { at: 4, build: stHomeShot('still') },
+  { at: 6, build: dramaticPush(W => { room(W.scene, 0xd9e8c8, 0x9a6a4a); const P = youST(); P.g.position.set(0, 0, 1.4); P.g.rotation.y = 0.3; W.scene.add(P.g); return P; }) },
+  { at: 9, build: stHomeShot('paint') }, { at: 10, build: stParkShot('stand') }, { at: 12, build: stParkShot('hours') }, { at: 13, build: stParkShot('walter') }, { at: 15, build: stParkShot('family') },
+  { at: 17, build: stParkShot('coins') }, { at: 18, build: stParkShot('money') }, { at: 21, build: stTruckShot }, { at: 23, build: stMuseumShot('move') }, { at: 24, build: stMuseumShot('glass') },
+  { at: 25, build: stMuseumShot('line') }, { at: 27, build: stMuseumShot('see') }, { at: 29, build: stMuseumShot('final') },
+];
