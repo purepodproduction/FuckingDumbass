@@ -4334,7 +4334,7 @@ function gregory(o = {}) {
   for (const y of [1.25, 1.45, 1.65]) g.add(box(0.06, 0.06, 0.05, 0x111111, 0, y, 0.44));
   const arms = []; for (const s of [-1, 1]) { const a = new THREE.Group(); a.position.set(s * 0.4, 1.5, 0); g.add(a); const st = box(0.6, 0.05, 0.05, 0x6e4a2a, s * 0.3, 0, 0); a.add(st); a.rotation.z = s * 0.4; a.userData.end = new THREE.Group(); a.userData.end.position.set(s * 0.6, 0, 0); a.add(a.userData.end); arms.push(a); }
   if (o.carrot) { const c = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.3, 6), mat(0xf28c28)); c.rotation.x = PI / 2; c.position.set(0, 0, 0.42); head.add(c); }
-  if (o.phone) { const ph = box(0.12, 0.22, 0.03, 0x111111); const sc = box(0.1, 0.18, 0.01, 0x7fc8ff, 0, 0, 0.02); sc.material = new THREE.MeshBasicMaterial({ color: 0x7fc8ff }); ph.add(sc); arms[1].userData.end.add(ph); ph.position.set(0, 0.1, 0.05); ph.rotation.z = -0.4; }
+  if (o.phone) { const ph = box(0.12, 0.22, 0.03, 0x111111); const sc = box(0.1, 0.18, 0.01, 0x7fc8ff, 0, 0, 0.02); sc.material = new THREE.MeshBasicMaterial({ color: 0x7fc8ff }); ph.add(sc); arms[1].userData.end.add(ph); ph.position.set(0, 0.15, 0.08); ph.rotation.z = -0.4; ph.scale.setScalar(1.8); }
   if (o.coat) { g.add(cyl(0.5, 0.55, 0.75, 0xd9342b, 10, 0, 1.4, 0)); g.add(box(0.7, 0.12, 0.25, 0xd9342b, 0, 1.75, 0)); }
   if (o.slippers) for (const x of [-0.25, 0.25]) g.add(box(0.25, 0.12, 0.45, 0xff9ab8, x, 0.06, 0.45));
   if (o.sign !== false) { const s = signPost('GREGORY', { w: 1.0, h: 0.3, pole: 0.9, bg: '#ffffff', fg: '#3b6fd6' }); s.position.set(0.95, 0, 0.3); s.rotation.y = -0.3; g.add(s); }
@@ -4379,7 +4379,7 @@ function snYouShot(mode) { // 'build' | 'phone' | 'cold' | 'coat' | 'stand' | 't
     return S(W, (t, d) => {
       sn(t);
       if (mode === 'build') { P.mouth.scale.set(1.8, 2.2, 1); P.lArm.rotation.z = -2.2; P.rArm.rotation.z = 2.2; look(W.camera, [lerp(0.6, 0.4, t / d), 2.3, lerp(5.6, 5.0, t / d)], [0, 1.4, -0.2]); }
-      if (mode === 'phone') { P.rArm.rotation.x = -1.3; P.rArm.rotation.z = 0.6; P.mouth.scale.set(1.5, 1.4, 1); look(W.camera, [lerp(0.6, 0.4, t / d), 2.2, lerp(3.0, 2.6, t / d)], [0.05, 1.7, -0.3]); }
+      if (mode === 'phone') { P.rArm.rotation.x = -1.3; P.rArm.rotation.z = 0.6; P.mouth.scale.set(1.5, 1.4, 1); look(W.camera, [lerp(-0.6, -0.8, t / d), 2.3, lerp(3.2, 2.8, t / d)], [0.1, 1.8, -0.3]); }
       if (mode === 'cold') { G.position.x = -0.5 + sin(t * 40) * 0.02; brr.position.x = -0.1 + sin(t * 30) * 0.03; look(W.camera, [lerp(-0.2, -0.3, t / d), 2.4, lerp(2.6, 2.2, t / d)], [-0.45, 2.0, -0.6]); }
       if (mode === 'coat') { P.g.position.x = 0.7 + sin(t * 40) * 0.015; P.lArm.rotation.x = P.rArm.rotation.x = -1.0; P.lArm.rotation.z = 0.6; P.rArm.rotation.z = -0.6; P.mouth.scale.set(1.2, 0.5, 1); P.brow(0.3); P.eyes.forEach(e => e.scale.y = 0.5); P.noBlink = true; look(W.camera, [lerp(0.5, 0.3, t / d), 2.3, lerp(5.2, 4.6, t / d)], [0, 1.3, -0.2]); }
       if (mode === 'stand') { cap.scale.set(1, lerp(0.2, 0.9, t / d), 1); P.mouth.scale.set(1, 0.4, 1); P.brow(0.3); P.noBlink = true; P.eyes.forEach(e => e.scale.y = 0.4); camFace(W, P, t, d, { ang: 0.1, r0: 3.2, r1: 2.6 }); }
@@ -4410,7 +4410,7 @@ function snMomShot(mode) { // 'phone' | 'better'
     const hf = floatHearts(W, 4, 0, 2.7, 0.3, 0.4);
     return S(W, (t, d) => {
       hf(t); M.rArm.rotation.x = -2.6; M.rArm.rotation.z = 0.35; M.head.rotation.z = -0.15; M.mouth.scale.set(1.6, 2, 1); M.blink(t);
-      if (mode === 'phone') camFace(W, M, t, d, { ang: 0.2, r0: 3.0, r1: 2.5 });
+      if (mode === 'phone') camFace(W, M, t, d, { ang: 0.2, r0: 3.8, r1: 3.2, up: 0.3, drop: 0.5 });
       else look(W.camera, [lerp(0.4, 0.0, t / d), 2.6, lerp(4.6, 4.0, t / d)], [-0.4, 2.2, -1]);
     });
   };
@@ -4427,4 +4427,101 @@ videos.snowman = [
   { at: 13, build: snYouShot('coat') }, { at: 15, build: snNormalShot('inside') }, { at: 17, build: snYouShot('stand') }, { at: 19, build: snYouShot('turn') },
   { at: 21, build: snInsideShot('door') }, { at: 23, build: snInsideShot('call') }, { at: 24, build: snNormalShot('mom') }, { at: 26, build: snMomShot('phone') }, { at: 27, build: snMomShot('better') },
   { at: 29, build: snFinalShot },
+];
+
+/* =========================== BARBER / LOU (video 19, classic) =========================== */
+const GLOW = () => new THREE.MeshBasicMaterial({ color: 0xd8ff3a });
+function youBB(state = 'shaggy') { // shaggy | left | both | bald | glow
+  const P = person({ shirt: 0x3b2f8f, pants: 0x8a6a3a, hair: null, skin: 0xc68642, shoe: 0x333333, brow: 0x5a2a0a });
+  const H = 0x8a4a1a; const top = box(0.7, 0.3, 0.7, H, 0, 0.68, -0.02), L = box(0.16, 0.6, 0.66, H, -0.36, 0.38, -0.04), R = box(0.16, 0.6, 0.66, H, 0.36, 0.38, -0.04), back = box(0.7, 0.7, 0.16, H, 0, 0.35, -0.35), fr = box(0.66, 0.14, 0.1, H, 0, 0.6, 0.3);
+  P.head.add(top, L, R, back, fr);
+  if (state !== 'shaggy') { L.scale.y = 0.2; L.position.y = 0.6; }
+  if (state === 'both' || state === 'bald' || state === 'glow') { R.scale.y = 0.2; R.position.y = 0.6; }
+  if (state === 'bald' || state === 'glow') [top, L, R, back, fr].forEach(m => m.visible = false);
+  if (state === 'glow') { const g = GLOW(); for (let i = 0; i < 9; i++) { const s = box(0.06, 0.06, 0.5, 0, -0.26 + i * 0.065, 0.62 + (i % 2) * 0.03, 0, g); s.rotation.z = (i % 3 - 1) * 0.3; P.head.add(s); } for (const x of [-0.31, 0.31]) P.head.add(box(0.04, 0.3, 0.4, 0, x, 0.45, 0, g)); P.brows.forEach(b => b.material = g); P.head.add(box(0.3, 0.05, 0.02, 0, 0, 0.1, 0.3, g)); }
+  return P;
+}
+function vince() { const P = person({ shirt: 0xffffff, pants: 0x333333, hair: 0x111111, skin: 0xe0ac69, shoe: 0x111111, brow: 0x111111 }); P.torso.add(box(0.74, 0.7, 0.44, 0x2e2e3a, 0, 0.4, 0)); P.head.add(box(0.4, 0.08, 0.05, 0x111111, 0, 0.21, 0.31)); P.head.add(box(0.66, 0.2, 0.66, 0x111111, 0, 0.7, 0)); return P; }
+function scissors() { const g = new THREE.Group(); const a = box(0.03, 0.03, 0.3, 0xcccccc, 0, 0, 0.12); const b = box(0.03, 0.03, 0.3, 0xcccccc, 0, 0, 0.12); a.rotation.y = 0.2; b.rotation.y = -0.2; g.add(a, b); for (const x of [-0.05, 0.05]) { const r = new THREE.Mesh(new THREE.TorusGeometry(0.04, 0.012, 4, 8), mat(0xd9342b)); r.position.set(x, 0, -0.04); r.rotation.x = PI / 2; g.add(r); } g.userData = { a, b }; return g; }
+function ferret(fancy = false) {
+  const g = new THREE.Group(); const C = 0xd8b88a; g.add(box(0.28, 0.24, 0.9, C, 0, 0.2, 0)); for (const [x, z] of [[-0.1, 0.32], [0.1, 0.32], [-0.1, -0.32], [0.1, -0.32]]) g.add(box(0.08, 0.14, 0.08, 0x5a3a22, x, 0.07, z));
+  const h = new THREE.Group(); h.position.set(0, 0.3, 0.5); g.add(h); h.add(box(0.26, 0.22, 0.26, C)); h.add(box(0.27, 0.07, 0.1, 0x5a3a22, 0, 0.03, 0.09)); h.add(box(0.08, 0.06, 0.05, 0x111111, 0, -0.04, 0.15)); for (const x of [-0.07, 0.07]) { const e = box(0.04, 0.04, 0.02, 0xffffff, x, 0.04, 0.14); e.material = new THREE.MeshBasicMaterial({ color: 0xffffff }); h.add(e); h.add(box(0.06, 0.07, 0.04, C, x * 1.4, 0.13, -0.03)); }
+  g.add(box(0.1, 0.1, 0.4, C, 0, 0.2, -0.6)); const t = nameTag('LOU', 0.22, 0.15); t.position.set(0, 0.2, 0.46); g.add(t);
+  if (fancy) { h.add(box(0.24, 0.22, 0.3, 0x3a2414, 0, 0.2, 0.02)); h.add(box(0.24, 0.1, 0.14, 0x3a2414, 0, 0.3, 0.12)); const sh = box(0.06, 0.03, 0.02, 0xffffff, -0.06, 0.25, 0.2); sh.material = new THREE.MeshBasicMaterial({ color: 0xffffff }); h.add(sh); }
+  g.userData = { head: h }; return g;
+}
+function barberShop(W) {
+  room(W.scene, 0xe8f0f8, 0x333333, 14, false); for (let x = -5; x < 5; x += 0.7) for (let z = -2.8; z < 5; z += 0.7) if ((Math.round(x / 0.7) + Math.round(z / 0.7)) % 2 === 0) W.scene.add(box(0.7, 0.01, 0.7, 0xffffff, x + 0.35, 0.005, z + 0.35));
+  const ch = new THREE.Group(); ch.position.set(0, 0, -0.8); W.scene.add(ch); ch.add(cyl(0.3, 0.4, 0.5, 0x888888, 10, 0, 0.25, 0)); ch.add(box(0.9, 0.2, 0.8, 0xd9342b, 0, 0.6, 0)); ch.add(box(0.9, 1.0, 0.15, 0xd9342b, 0, 1.15, -0.35));
+  const mr = box(1.4, 1.4, 0.05, 0xcfeaff, 0, 2.4, -2.85); mr.material = new THREE.MeshBasicMaterial({ color: 0xcfeaff }); W.scene.add(mr); W.scene.add(box(1.5, 1.5, 0.03, 0x6e4a2a, 0, 2.4, -2.88));
+  const pole = new THREE.Group(); pole.position.set(-2.4, 2.0, -2.7); W.scene.add(pole); for (let i = 0; i < 8; i++) { const s = cyl(0.15, 0.15, 0.2, i % 3 === 0 ? 0xd9342b : i % 3 === 1 ? 0xffffff : 0x3b6fd6, 10, 0, -0.7 + i * 0.2, 0); pole.add(s); } pole.userData.idle = t => pole.rotation.y = t * 2;
+  W.scene.add(plane(1.4, 0.6, chunkyText('CUTS $14', 700, 300, '#111111', '#ffd21f', 170), 2.2, 3.0, -2.88, false));
+  W.scene.add(plane(2.4, 0.6, chunkyText("VINCE'S", 900, 220, '#e8f0f8', '#d9342b', 180), 0, 3.6, -2.88, false));
+  W.scene.add(box(1.6, 1.0, 0.6, 0x7a4f2a, 2.4, 0.5, -2.4)); W.scene.add(box(1.7, 0.06, 0.7, 0xeeeeee, 2.4, 1.03, -2.4));
+}
+function bathroomBB(W, dark = false) { room(W.scene, dark ? 0x2a2a3a : 0xbfe6e0, dark ? 0x222233 : 0xdddddd, 14, false); const mr = box(1.4, 1.6, 0.05, dark ? 0x334 : 0xdff4ff, 0, 2.5, -2.85); mr.material = new THREE.MeshBasicMaterial({ color: dark ? 0x333344 : 0xdff4ff }); W.scene.add(mr); W.scene.add(box(1.5, 1.7, 0.03, 0xffffff, 0, 2.5, -2.88)); W.scene.add(box(1.4, 0.9, 0.7, 0xffffff, 0, 0.45, -2.5)); W.scene.add(box(1.5, 0.1, 0.8, 0xeeeeee, 0, 0.95, -2.5)); }
+function bbHomeShot(state, mode) { // modes: need | snip | close | marker
+  return () => {
+    const W = newWorld({ sky: 0xbfe6e0 }); bathroomBB(W);
+    const P = youBB(state); P.g.position.set(0, 0, 0.3); W.scene.add(P.g);
+    let sc = null; if (mode === 'snip') { sc = scissors(); P.rArm.userData.end.add(sc); sc.position.set(0, -0.15, 0.1); }
+    let mk = null; if (mode === 'marker') { mk = new THREE.Group(); mk.add(box(0.07, 0.07, 0.35, 0xd8ff3a)); mk.add(box(0.075, 0.075, 0.1, 0x111111, 0, 0, -0.15)); P.rArm.userData.end.add(mk); mk.position.set(0, -0.12, 0.15); }
+    if (mode === 'close' && state === 'left') camLabel(W, 'LEFT SIDE', { bg: '#ffffff' });
+    if (mode === 'close' && state === 'both') camLabel(W, 'RIGHT SIDE', { bg: '#ffffff' });
+    return S(W, (t, d) => {
+      if (mode === 'need') { P.mouth.scale.set(1.2, 0.5, 1); P.brow(0.3); P.lArm.rotation.x = -2.6; P.lArm.rotation.z = -0.3; look(W.camera, [lerp(0.5, 0.3, t / d), 2.3, lerp(4.4, 3.8, t / d)], [0, 1.8, 0]); }
+      if (mode === 'snip') { P.rArm.rotation.x = -2.6; P.rArm.rotation.z = 0.6; sc.userData.a.rotation.y = 0.2 * Math.abs(sin(t * 12)); sc.userData.b.rotation.y = -sc.userData.a.rotation.y; P.mouth.scale.set(1.2, 0.8, 1); P.brow(-0.1); P.mouth.rotation.z = 0.15; camFace(W, P, t, d, { ang: 0.4, r0: 3.2, r1: 2.6, drop: 0.6 }); }
+      if (mode === 'close') { P.mouth.scale.set(1.6, 3, 1); P.brow(-0.35); P.lArm.rotation.x = P.rArm.rotation.x = -2.6; P.lArm.rotation.z = -0.4; P.rArm.rotation.z = 0.4; camFace(W, P, t, d, { ang: 0.0, r0: 2.4, r1: 2.0, drop: 0.3 }); }
+      if (mode === 'marker') { P.rArm.rotation.x = -2.8; P.rArm.rotation.z = 0.5 + sin(t * 10) * 0.15; P.mouth.scale.set(1.2, 1, 1); P.brow(-0.2); camFace(W, P, t, d, { ang: 0.3, r0: 2.8, r1: 2.4, drop: 0.4 }); }
+    });
+  };
+}
+function bbVinceShot(mode) { // 'vince' | 'lou' | 'fancy'
+  return () => {
+    const W = newWorld({ sky: 0xe8f0f8 }); barberShop(W);
+    const V = vince(); V.g.position.set(0.9, 0, -0.5); V.g.rotation.y = -0.5; W.scene.add(V.g); const sc = scissors(); V.rArm.userData.end.add(sc); sc.position.set(0, -0.15, 0.1);
+    const F = ferret(mode === 'fancy'); W.scene.add(F);
+    if (mode === 'vince') { F.position.set(2.4, 1.06, -2.3); F.rotation.y = 0.4; camLabel(W, '$14', { bg: '#ffd21f' }); }
+    else if (mode === 'lou') { F.position.set(2.2, 1.06, -2.2); F.rotation.y = -0.3; }
+    else { F.position.set(0, 0.7, -0.75); F.scale.setScalar(1.6); }
+    const sp = []; if (mode === 'fancy') for (let i = 0; i < 4; i++) { const s = sprite(starTex('#ffffff'), 0.15); W.scene.add(s); sp.push(s); }
+    return S(W, (t, d) => {
+      V.mouth.scale.set(1.2, 1.2, 1); V.rArm.rotation.x = -1.6 + sin(t * 10) * 0.15; sc.userData.a.rotation.y = 0.2 * Math.abs(sin(t * 12)); sc.userData.b.rotation.y = -sc.userData.a.rotation.y;
+      sp.forEach((s, i) => { const a = t * 3 + i * 1.6; s.position.set(Math.cos(a) * 0.5, 1.6 + sin(a * 2) * 0.1, -0.5 + sin(a) * 0.3); s.material.rotation = t * 3; });
+      if (mode === 'vince') camFace(W, V, t, d, { ang: 0.3, r0: 3.4, r1: 2.8, drop: 0.6 });
+      else if (mode === 'lou') look(W.camera, [lerp(1.6, 1.8, t / d), 1.6, lerp(-0.6, -0.9, t / d)], [2.2, 1.3, -2.1]);
+      else { F.userData.head.rotation.y = sin(t * 2) * 0.3; look(W.camera, [lerp(0.3, 0.2, t / d), 1.9, lerp(1.6, 1.2, t / d)], [0, 1.45, -0.6]); }
+    });
+  };
+}
+function bbHighlighterShot() {
+  const W = newWorld({ sky: 0xbfe6e0 }); bathroomBB(W);
+  const mk = new THREE.Group(); mk.add(box(0.3, 0.3, 1.6, 0xd8ff3a)); mk.add(box(0.31, 0.31, 0.4, 0x111111, 0, 0, -0.7)); mk.add(plane(0.9, 0.24, chunkyText('HIGHLIGHTER', 900, 240, '#d8ff3a', '#111', 150), 0.156, 0, 0.1, false)).children.at(-1).rotation.y = PI / 2; mk.position.set(0, 1.8, 0.2); mk.rotation.y = -PI / 2 + 0.3; W.scene.add(mk);
+  return S(W, (t, d) => { mk.rotation.z = sin(t * 3) * 0.1; look(W.camera, [0.3, 2.0, lerp(2.6, 2.2, t / d)], [0, 1.8, 0.2]); });
+}
+function bbGlowShot(mode) { // 'glow' | 'barry' | 'rent' | 'final'
+  return () => {
+    const W = newWorld({ sky: 0x0d0d1a, hemi: 0.35, sun: 0.25, fog: false });
+    if (mode === 'glow') bathroomBB(W, true); else { room(W.scene, 0x2a2a44, 0x2a2233, 14, false); const bed = new THREE.Group(); bed.position.set(-1.2, 0, -1.2); W.scene.add(bed); bed.add(box(1.6, 0.5, 2.4, 0x6e4a2a, 0, 0.25, 0)); bed.add(box(1.5, 0.2, 2.2, 0x9fb7c9, 0, 0.6, 0.05)); bed.add(box(0.8, 0.15, 0.4, 0xffffff, 0, 0.75, -0.9)); }
+    const P = youBB('glow'); P.g.position.set(mode === 'glow' ? 0 : 1.2, 0, mode === 'glow' ? 0.3 : -1.6); P.g.rotation.y = mode === 'glow' ? 0 : -0.5; W.scene.add(P.g);
+    const pl = new THREE.PointLight(0xd8ff3a, 6, 6); W.scene.add(pl);
+    let B = null; if (mode !== 'glow') { B = person({ shirt: 0x6a9ad9, pants: 0x6a9ad9, hair: 0x888888, skin: 0xf0c8a0, shoe: 0x6a9ad9 }); B.g.rotation.x = -PI / 2; B.g.position.set(-1.2, 0.85, 0.4); W.scene.add(B.g); B.g.add(box(0.9, 0.3, 1.6, 0x3b6fd6, 0, 0.8, 0.25)); const nt = nameTag('BARRY', 0.3, 0.2); nt.position.set(-1.2, 1.5, -2.25); W.scene.add(nt); }
+    let ms = []; if (mode === 'rent') { camLabel(W, '$12 / NIGHT', { bg: '#d8ff3a' }); for (let i = 0; i < 3; i++) { const m = money(0.8); W.scene.add(m); ms.push(m); } }
+    return S(W, (t, d) => {
+      const h = headPos(P); pl.position.set(h.x, h.y + 0.4, h.z + 0.5); pl.intensity = 5 + sin(t * 3);
+      P.mouth.scale.set(1, 0.5, 1); P.brow(0.3); P.noBlink = true; P.eyes.forEach(e => { e.material = new THREE.MeshBasicMaterial({ color: 0xffffff }); e.scale.y = 1; });
+      ms.forEach((m, i) => { const k = ((t * 0.6) + i / 3) % 1; m.position.set(lerp(-1.0, h.x, k), lerp(1.2, h.y - 0.6, k) + sin(k * PI) * 0.4, lerp(-0.6, h.z, k)); m.rotation.y = k * 4; });
+      if (B) { B.eyes.forEach(e => e.scale.y = 0.15); B.noBlink = true; }
+      if (mode === 'glow') camFace(W, P, t, d, { ang: 0.1, r0: 3.4, r1: 2.6, drop: 0.5 });
+      else if (mode === 'final') camFace(W, P, t, d, { ang: 0.2, r0: 4.0, r1: 2.2, drop: 0.4 });
+      else look(W.camera, [lerp(0.8, 0.6, t / d), 2.6, lerp(4.2, 3.7, t / d)], [0, 1.2, -1.2]);
+    });
+  };
+}
+videos.barber = [
+  { at: 0, build: bbHomeShot('shaggy', 'need') }, { at: 2, build: bbVinceShot('vince') }, { at: 4, build: bbVinceShot('lou') },
+  { at: 6, build: dramaticPush(W => { bathroomBB(W); const P = youBB('shaggy'); P.g.position.set(0, 0, 1.4); P.g.rotation.y = 0.3; W.scene.add(P.g); return P; }) },
+  { at: 9, build: bbHomeShot('shaggy', 'snip') }, { at: 11, build: bbHomeShot('left', 'close') }, { at: 13, build: bbHomeShot('both', 'close') }, { at: 15, build: bbHomeShot('bald', 'close') },
+  { at: 17, build: bbHomeShot('bald', 'marker') }, { at: 19, build: bbHighlighterShot }, { at: 20, build: bbGlowShot('glow') },
+  { at: 22, build: bbGlowShot('barry') }, { at: 25, build: bbGlowShot('rent') }, { at: 26, build: bbVinceShot('fancy') }, { at: 29, build: bbGlowShot('final') },
 ];
