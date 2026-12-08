@@ -71,13 +71,37 @@ See "Making a video" below.
   - New main character, new setting each time; stack random details that shouldn't matter
     (pet names, weirdly specific prices/years, background objects).
   - No real brands, no real people, nothing about real public figures.
-  - Voice: Kokoro `bm_george` (British narrator, en-gb), fp32 model (default in tts2.py, since 2026-12-05).
+  - Voice: ElevenLabs George once a style is selected in `maker/voice.json` (see "ElevenLabs narration" below);
+    until then, and as the fallback:
+    Kokoro `bm_george` (British narrator, en-gb), fp32 model (default in tts2.py, since 2026-12-05).
     Speed ~1.1 usually lands 35–50 s. tts2.py says "dumbass" with a silent b, reads "So you, being a
     fucking dumbass," as one phrase, and uses no pitch effects, so the delivery stays smooth.
   - Delivery (since 2026-12-06): `STYLE=punchy` is the default in tts2.py — setup sentences run together fast,
     lines with "fucking" get a short beat before them and land slower and ~2 dB louder. This makes videos
     ~15% shorter than before, so write a line or two more to stay in 35–50 s. `STYLE=classic` restores the
     old pacing; `INTONATION=1.4` (off by default) widens George's pitch range via the WORLD vocoder (needs `pyworld`).
+- ElevenLabs narration (added 2026-12-08, `maker/eleven.py`, config `maker/voice.json`):
+  - Voice: ElevenLabs "George - Warm, Captivating Storyteller" (`JBFqnCBsd6RMkjVDRZzb`), model `eleven_v4`.
+    `voice.json` "selected" names the delivery style Nick picked from the five samples (1-warm, 2-deadpan,
+    3-hyped, 4-mischievous, 5-exasperated). While "selected" is null, tts2.py uses Kokoro exactly as before.
+  - Once selected, `tts2.py` / `make.sh` are called the same way; tts2.py hands every script to eleven.py, which
+    makes ONE ElevenLabs request per video (whole script, so the delivery is consistent) and writes the same
+    `<name>_voice.wav` + `<name>.json`. Caption, shot and swear (bleep) times come from ElevenLabs'
+    character timestamps of the real audio. The speed argument is ignored (eleven_v4 has no speed control):
+    keep scripts ~480–560 characters to land 35–50 s. "dumbass" needs no respelling.
+  - API key: `ELEVENLABS_API_KEY` environment variable only — never in the repo, prompts or logs.
+    `python3 eleven.py --quota` prints the characters left. The environment must be allowed to reach
+    `api.elevenlabs.io`.
+  - Credit saving: responses are cached in `maker/tts_cache/` (gitignored) by hash of voice+model+style+text, so
+    re-running tts2.py for the same script (make.sh after the preview, re-renders) is free. 4xx errors (bad key,
+    out of credits) are never retried; network/5xx errors are retried once. ytensure.py never re-voices old
+    videos through ElevenLabs (PROVIDER=kokoro).
+  - If ElevenLabs fails, `voice.json` "fallback": "kokoro" narrates that video with Kokoro instead (its
+    `<name>.json` "provider" then starts with `kokoro`) — report this in the run's summary. "stop" fails instead.
+  - Mix (`make.sh`): ElevenLabs voice gets a light highpass + compressor (no Kokoro EQ), everything is normalized
+    to -14 LUFS / -1.5 dBTP, with a 40 ms fade-in and 0.5 s fade-out. Optional background music:
+    `maker/music/<name>.mp3` or `MUSIC=<file>` — looped, levelled to -34 LUFS (~20 LU under the voice) and ducked
+    further under speech. No music file = voice only, as before.
 - Add the script to a new `maker/scriptsN.json`, add the scenes + shot list to `maker/videos.js`
   (add a key to the exported `videos` object — `videos.<name> = [...]`), then
   `node render.js <name> preview` and look at the stills: fix any shot where a face is cut off,

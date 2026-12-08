@@ -38,7 +38,7 @@ def reproduce(name):
     if not scripts: return False
     tried = {}; b = 0.8
     for _ in range(6):
-        env = dict(os.environ, OUTSUF="_chk", SCRIPTS=scripts[-1])
+        env = dict(os.environ, OUTSUF="_chk", SCRIPTS=scripts[-1], PROVIDER="kokoro")  # old Kokoro videos: never re-voice via ElevenLabs
         subprocess.run(["python3", "tts2.py", str(b), name], cwd=M, env=env, capture_output=True)
         got = json.load(open(M + name + "_chk.json")); tried[b] = got["duration"]
         if abs(got["duration"] - want["duration"]) < 0.0015:

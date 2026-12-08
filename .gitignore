@@ -9,3 +9,5 @@ upload/
 maker/out_*.mp4
 maker/*_chk.json
 maker/__pycache__/
+maker/tts_cache/
+maker/music/*.tmp

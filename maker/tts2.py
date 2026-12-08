@@ -1,9 +1,31 @@
 import json, sys, subprocess, os
 import numpy as np, soundfile as sf
-from kokoro_onnx import Kokoro
 
 import pathlib
 D = str(pathlib.Path(__file__).resolve().parent) + "/"
+
+# ElevenLabs narration (maker/voice.json): when a voice is selected, every script goes through eleven.py.
+# Scripts it can't do (no key / unreachable / out of credits) fall through to Kokoro below if
+# voice.json "fallback" is "kokoro", or stop the run if it is "stop".
+if os.environ.get("PROVIDER", "") != "kokoro":
+    import eleven
+    if eleven.active():
+        _scripts = json.load(open(D + os.environ.get("SCRIPTS", "scripts2.json")))
+        _only = sys.argv[2:] or None
+        _left = []
+        for _n, _ch in _scripts.items():
+            if _only and _n not in _only: continue
+            try:
+                eleven.make(_n, _ch, os.environ.get("OUTSUF", ""))
+            except Exception as e:
+                print(f"ELEVENLABS FAILED for {_n}: {e}", file=sys.stderr, flush=True)
+                if eleven.config().get("fallback") != "kokoro": sys.exit(1)
+                _left.append(_n)
+        if not _left: sys.exit(0)
+        print("Falling back to Kokoro for:", " ".join(_left), file=sys.stderr, flush=True)
+        sys.argv = sys.argv[:2] + _left
+
+from kokoro_onnx import Kokoro
 k = Kokoro(D + "tts/" + os.environ.get("MODEL", "kokoro_fp32.onnx"), D + "tts/voices.bin")
 SR = 24000
 BASE = float(sys.argv[1]) if len(sys.argv) > 1 else 1.0
@@ -144,5 +166,5 @@ for name, chunks in scripts.items():
     out.append(np.zeros(int(1.0 * SR), np.float32))
     full = np.concatenate(out)
     sf.write(D + f"{name}_voice{OUTSUF}.wav", full, SR)
-    json.dump({"duration": round(len(full) / SR, 3), "captions": timing, "swears": swears}, open(D + f"{name}{OUTSUF}.json", "w"), indent=1)
+    json.dump({"duration": round(len(full) / SR, 3), "captions": timing, "swears": swears, "provider": "kokoro:" + VSPEC}, open(D + f"{name}{OUTSUF}.json", "w"), indent=1)
     print(name, round(len(full) / SR, 2))
