@@ -77,13 +77,20 @@ def build_text(chunks, st):
     parts, spans, pos = [], [], 0
     beat_i = next((i for i, (t, f) in enumerate(chunks) if f == 2), None)
     final_i = next((i for i in range(len(chunks) - 1, -1, -1) if chunks[i][0].startswith("So you're")), None)
+    # the reveal = the last sentence before the final line (e.g. "She's in your fucking hair.")
+    reveal_i = None
+    if final_i:
+        k = final_i - 1
+        while k > 0 and chunks[k - 1][1] == 0: k -= 1
+        reveal_i = k if k != beat_i else None
 
     def add(s):
         nonlocal pos
         parts.append(s); pos += len(s)
 
     for i, (t, _f) in enumerate(chunks):
-        tag = st.get("start") if i == 0 else st.get("beat") if i == beat_i else st.get("final") if i == final_i else None
+        tag = (st.get("start") if i == 0 else st.get("beat") if i == beat_i else
+               st.get("reveal") if i == reveal_i else st.get("final") if i == final_i else None)
         if pos: add(" ")
         if tag: add(tag + " ")
         spans.append((t, pos, pos + len(t)))

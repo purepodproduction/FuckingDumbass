@@ -4,13 +4,32 @@
  "voice_id": "JBFqnCBsd6RMkjVDRZzb",
  "voice_name": "George - Warm, Captivating Storyteller",
  "model_id": "eleven_v4",
- "selected": null,
+ "selected": "4-mischievous",
  "fallback": "kokoro",
  "styles": {
-  "1-warm": {"start": "[warmly]"},
-  "2-deadpan": {"start": "[deadpan]", "beat": "[short pause]", "final": "[short pause]"},
-  "3-hyped": {"start": "[excited]", "beat": "[dramatically]", "final": "[laughs]"},
-  "4-mischievous": {"start": "[mischievously]", "beat": "[mischievously]", "final": "[chuckles]"},
-  "5-exasperated": {"start": "[tired]", "beat": "[sighs]", "final": "[sighs]"}
+  "1-warm": {
+   "start": "[warmly]"
+  },
+  "2-deadpan": {
+   "start": "[deadpan]",
+   "beat": "[short pause]",
+   "final": "[short pause]"
+  },
+  "3-hyped": {
+   "start": "[excited]",
+   "beat": "[dramatically]",
+   "final": "[laughs]"
+  },
+  "4-mischievous": {
+   "start": "[mischievously]",
+   "beat": "[mischievously]",
+   "reveal": "[whispers]",
+   "final": "[chuckles]"
+  },
+  "5-exasperated": {
+   "start": "[tired]",
+   "beat": "[sighs]",
+   "final": "[sighs]"
+  }
  }
 }
