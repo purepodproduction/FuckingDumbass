@@ -5215,3 +5215,57 @@ videos.bouncy = [
   { at: 15, build: bnShot.test }, { at: 17, build: bnShot.over }, { at: 19, build: bnShot.pool('splash') }, { at: 20, build: bnShot.pool('name') }, { at: 21, build: bnShot.pool('age') },
   { at: 22, build: bnShot.back('back') }, { at: 24, build: bnShot.back('days') }, { at: 26, build: bnShot.seven }, { at: 27, build: bnShot.bill('cost') }, { at: 29, build: bnShot.bill('pay') }, { at: 30, build: bnShot.live(false) }, { at: 33, build: bnShot.final },
 ];
+
+/* =========================== PARROT KENNETH (batch 7, time skips) =========================== */
+function youPR() { const P = person({ shirt: 0xf2f2f2, pants: 0x2e3a5e, hair: 0x888888, skin: 0xf1c27d, shoe: 0x5a3a22, brow: 0x666666 }); P.torso.add(box(0.74, 0.5, 0.44, 0x8e6bbf, 0, 0.55, 0)); P.head.add(box(0.62, 0.1, 0.62, 0x888888, 0, 0.66, 0)); return P; }
+function parrot(o = {}) {
+  const g = new THREE.Group(); const G = 0x2eb84a; g.add(box(0.22, 0.3, 0.22, G, 0, 0.2, 0)); g.add(box(0.2, 0.2, 0.2, 0xd9342b, 0, 0.42, 0.02)); const bk = box(0.08, 0.1, 0.1, 0xffd21f, 0, 0.39, 0.15); bk.rotation.x = 0.3; g.add(bk);
+  for (const s of [-1, 1]) { const e = box(0.05, 0.05, 0.02, 0xffffff, s * 0.101, 0.45, 0.04); e.material = new THREE.MeshBasicMaterial({ color: 0xffffff }); g.add(e); g.add(box(0.025, 0.03, 0.02, 0x111111, s * 0.107, 0.45, 0.05)); }
+  const tail = box(0.1, 0.32, 0.05, 0x3b6fd6, 0, 0.02, -0.12); tail.rotation.x = -0.4; g.add(tail);
+  const wl = box(0.04, 0.24, 0.16, 0x1e8a3a, -0.13, 0.22, -0.02), wr = wl.clone(); wr.position.x = 0.13; g.add(wl, wr); g.userData.wings = [wl, wr];
+  for (const s of [-1, 1]) g.add(box(0.03, 0.06, 0.03, 0x888888, s * 0.05, 0.03, 0));
+  if (o.tag) { const t = nameTag('KENNETH', 0.17, 0.11); t.position.set(0, 0.2, 0.115); g.add(t); }
+  if (o.glasses) { g.add(box(0.2, 0.04, 0.02, 0x111111, 0, 0.47, 0.125)); }
+  if (o.captain) { const h = new THREE.Group(); h.position.set(0, 0.55, 0.02); g.add(h); h.add(box(0.26, 0.04, 0.26, 0x1e2a4a, 0, 0, 0.02)); h.add(box(0.2, 0.1, 0.2, 0xffffff, 0, 0.06, 0)); h.add(box(0.06, 0.04, 0.01, 0xffd21f, 0, 0.06, 0.105)); }
+  if (o.bag) { const sc = suitcase(); sc.scale.setScalar(0.22); sc.position.set(0.12, -0.05, 0.02); g.add(sc); }
+  g.scale.setScalar(o.s || 1); return g;
+}
+function mailman() { const P = person({ shirt: 0x6a8ac8, pants: 0x2e3a5e, hair: 0x2b1a10, skin: 0xc68642, shoe: 0x111111, cap: 0x2e3a5e }); const bag = box(0.4, 0.4, 0.15, 0x7a4f2a, 0.4, 0.4, 0.1); P.torso.add(bag); return P; }
+function livingPR(W) { room(W.scene, 0xe8f0c8, 0x9a6a4a); const perch = new THREE.Group(); perch.position.set(2.2, 0, -1.8); W.scene.add(perch); perch.add(box(0.08, 1.8, 0.08, 0x7a4f2a, 0, 0.9, 0)); perch.add(box(0.7, 0.06, 0.06, 0x7a4f2a, 0, 1.8, 0)); }
+function sayWord(W, text, col = '#2eb84a') { return worldWord(W, text, { bg: '#ffffff', fg: col, size: 0.28 }); }
+function boatPR(W) { W.scene.add(box(80, 0.1, 80, 0x2fa8d6, 0, 0, 0)); W.scene.add(sunSprite()); const bt = new THREE.Group(); W.scene.add(bt); bt.add(box(2.2, 0.7, 4.4, 0xffffff, 0, 0.3, 0)); bt.add(box(2.3, 0.14, 4.5, 0xd9342b, 0, 0.65, 0)); bt.add(box(1.4, 1.0, 1.2, 0xffffff, 0, 1.2, -1.0)); bt.add(box(0.08, 3, 0.08, 0xcccccc, 0, 2.2, 0.6)); bt.add(plane(1.4, 0.35, chunkyText('PICKLE 44', 700, 175, '#ffffff', '#1e2a4a', 120), 1.11, 0.35, 0.6, false)).children.at(-1).rotation.y = PI / 2; return bt; }
+const prLab = (W, t) => camLabel(W, t, { bg: '#ffffff', fg: '#2eb84a' });
+const prShot = {
+  buy: shotOf({}, W => { livingPR(W); const P = youPR(); P.g.position.set(0, 0, 0.5); W.scene.add(P.g); const K = parrot(); P.lArm.userData.end.add(K); K.position.set(0, 0.05, 0); return { P, K }; }, (t, d, c, W) => {
+    c.P.lArm.rotation.x = -1.4; c.P.lArm.rotation.z = -0.3; c.K.rotation.x = 1.4; c.K.rotation.y = 0.6; c.P.mouth.scale.set(1.8, 1.6, 1); c.P.brow(-0.2); look(W.camera, [lerp(-0.2, -0.3, t / d), 2.3, lerp(4.8, 4.2, t / d)], [-0.3, 1.7, 0.5]); }),
+  kenneth: (mode) => shotOf({}, W => { livingPR(W); const K = parrot({ tag: true, glasses: mode === 'age' }); K.scale.setScalar(2.4); K.position.set(2.2, 1.83, -1.8); W.scene.add(K); if (mode === 'age') prLab(W, 'AGE 62'); const ws = []; if (mode === 'knows') prLab(W, '3 WORDS'); if (mode && mode.startsWith('w:')) ws.push(sayWord(W, mode.slice(2))); return { K, ws }; }, (t, d, c, W) => {
+    c.K.rotation.y = sin(t * 2) * 0.3; c.K.userData.wings.forEach((w, i) => w.rotation.z = (i ? -1 : 1) * (mode && mode.startsWith('w:') ? Math.abs(sin(t * 12)) * 0.6 : 0)); c.ws.forEach(w => { w.position.set(2.3, 3.2, -1.5); pulse(w, t, 0.75, 10); });
+    look(W.camera, [2.2 + lerp(0.3, 0.2, t / d), 2.6, -1.8 + lerp(3.6, 3.2, t / d)], [2.2, 2.15, -1.8]); }),
+  teach: (mode) => shotOf({}, W => { livingPR(W); const P = youPR(); P.g.position.set(1.5, 0, -1.2); P.g.rotation.y = 0.7; W.scene.add(P.g); const K = parrot({ s: 1.6 }); K.position.set(2.2, 1.83, -1.8); K.rotation.y = -1.0; W.scene.add(K); const w = worldWord(W, 'PICKLE44', { bg: '#ffffff', fg: '#d9342b', size: mode === 'pw' ? 0.45 : 0.25 }); return { P, K, w }; }, (t, d, c, W) => {
+    c.P.head.rotation.y = 0.4; talkMouth(c.P, t, 0.6); c.P.rArm.rotation.x = -1.3; c.P.rArm.rotation.z = 0.5; c.w.position.set(1.9, 3.0, -1.4); pulse(c.w, t, 1, 10);
+    look(W.camera, [lerp(0.4, 0.6, t / d), 2.6, lerp(2.6, 2.2, t / d)], [1.8, 2.0, -1.6]); }),
+  says: (mode) => shotOf({}, W => { livingPR(W); const K = parrot({ s: 2.4, tag: true }); K.position.set(2.2, 1.83, -1.8); W.scene.add(K); const lab = { day1: 'DAY 1' }[mode]; if (lab) prLab(W, lab); const w = sayWord(W, 'PICKLE 44!', '#d9342b'); return { K, w }; }, (t, d, c, W) => {
+    c.K.userData.wings.forEach((w, i) => w.rotation.z = (i ? -1 : 1) * Math.abs(sin(t * 12)) * 0.6); c.w.position.set(2.3, 3.2, -1.5); pulse(c.w, t, 0.7, 1.0); look(W.camera, [2.4, 2.6, lerp(1.8, 1.4, t / d)], [2.2, 2.15, -1.8]); }),
+  door: (mode) => shotOf({ sky: 0x8fd0ff }, W => { lawn(W); const P = youPR(); P.g.position.set(-0.6, 0, -4.3); W.scene.add(P.g); const K = parrot({ s: 1.2 }); P.torso.add(K); K.position.set(0.3, 0.83, 0); K.scale.setScalar(1.0); const M = mailman(); M.g.position.set(0.7, 0, -3.6); M.g.rotation.y = -1.6; W.scene.add(M.g); const pad = box(0.25, 0.32, 0.03, 0xffffff); M.lArm.userData.end.add(pad); pad.position.set(0, -0.15, 0.12);
+    if (mode === 'day4') prLab(W, 'DAY 4'); const w = sayWord(W, 'PICKLE 44!', '#d9342b'); return { P, K, M, w }; }, (t, d, c, W) => {
+    c.M.lArm.rotation.x = -1.3; c.M.rArm.rotation.x = -1.2 + sin(t * 14) * 0.15; c.M.mouth.scale.set(1.2, 0.6, 1); c.M.brow(-0.2); c.P.mouth.scale.set(1.6, 2.6, 1); c.P.eyes.forEach(e => e.scale.set(1.3, 1.5, 1)); c.w.position.set(-0.2, 3.1, -4.2); pulse(c.w, t, 0.7, 1.0);
+    look(W.camera, [lerp(0.6, 0.4, t / d), 2.5, lerp(0.8, 0.2, t / d)], [0.1, 1.8, -4.0]); }),
+  boat: (mode) => shotOf({ sky: 0x8fd0ff }, W => { const bt = boatPR(W); const M = mailman(); M.g.position.set(0, 0.72, 0.6); bt.add(M.g); let K = null; if (mode === 'photo') { K = parrot({ captain: true, s: 1.4 }); M.head.add(K); K.position.set(0, 0.74, 0); K.scale.setScalar(1.3); }
+    const lab = { day9: 'DAY 9' }[mode]; if (lab) prLab(W, lab); if (mode === 'photo') { W.scene.add(W.camera); const fr = new THREE.Group(); W.camera.add(fr); fr.position.z = -1.2; for (const [w, h, x, y] of [[0.75, 0.04, 0, 0.5], [0.75, 0.04, 0, -0.5], [0.04, 1.04, 0.37, 0], [0.04, 1.04, -0.37, 0]]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: 0xffffff })); m.position.set(x, y, 0); fr.add(m); } }
+    return { bt, M, K }; }, (t, d, c, W) => {
+    c.bt.rotation.z = sin(t * 1.5) * 0.04; c.bt.position.y = sin(t * 2) * 0.05; c.M.lArm.rotation.z = -2.5; c.M.mouth.scale.set(2, 1.6, 1); c.M.brow(-0.3); c.M.lArm.rotation.x = 0;
+    if (mode === 'photo') { c.M.rArm.rotation.z = 0.3; look(W.camera, [0.6, 3.4, 5.4], [0, 2.75, 0.6]); } else look(W.camera, [lerp(5.0, 4.4, t / d), 3.2, lerp(6.6, 6.0, t / d)], [0, 1.9, 0.3]); }),
+  moves: shotOf({ sky: 0x8fd0ff }, W => { lawn(W); const M = mailman(); M.g.position.set(1.4, 0, -3.0); M.g.rotation.y = -0.4; W.scene.add(M.g); const P = youPR(); P.g.position.set(-1.2, 0, -3.8); P.g.rotation.y = 0.3; W.scene.add(P.g); const K = parrot({ bag: true, s: 1.3 }); W.scene.add(K); prLab(W, 'DAY 12'); return { M, P, K }; }, (t, d, c, W) => {
+    const k = ease(clamp(t / (d * 0.85))); const h = headPos(c.M); c.K.position.set(lerp(-0.9, h.x + 0.35, k), lerp(2.6, h.y - 0.25, k) + sin(k * PI) * 0.8, lerp(-3.8, h.z, k)); c.K.rotation.y = 1.4 - k * 1.4; c.K.userData.wings.forEach((w, i) => w.rotation.z = (i ? -1 : 1) * (k < 1 ? Math.abs(sin(t * 20)) * 1.2 : 0));
+    c.P.lArm.rotation.x = -1.5; c.P.mouth.scale.set(1.6, 2.6, 1); c.P.brow(0.4); c.M.mouth.scale.set(1.8, 1.4, 1); look(W.camera, [lerp(0.4, 0.2, t / d), 2.5, lerp(2.4, 1.8, t / d)], [0.1, 1.9, -3.4]); }),
+  photo: shotOf({}, W => { livingPR(W); const P = youPR(); P.g.position.set(0, 0, 0.5); W.scene.add(P.g); const ph = plane(0.5, 0.36, textTexture((c, w, h) => { c.fillStyle = '#fff'; c.fillRect(0, 0, w, h); c.fillStyle = '#8fd0ff'; c.fillRect(16, 16, w - 32, h * 0.6); c.fillStyle = '#2fa8d6'; c.fillRect(16, h * 0.55, w - 32, h * 0.25); c.fillStyle = '#fff'; c.fillRect(w * 0.3, h * 0.45, w * 0.4, h * 0.15); c.fillStyle = '#d9342b'; c.fillRect(w * 0.55, h * 0.3, 30, 30); c.fillStyle = '#111'; c.font = '50px Anton'; c.textAlign = 'center'; c.fillText('WISH YOU WERE HERE', w / 2, h * 0.94); }, 512, 368), 0, 0, 0, false); P.rArm.userData.end.add(ph); ph.position.set(0, -0.2, 0.15); prLab(W, 'DAY 30'); return { P }; }, (t, d, c, W) => {
+    c.P.rArm.rotation.x = -1.5; c.P.rArm.rotation.z = 0.15; c.P.head.rotation.x = 0.2; c.P.head.rotation.y = 0.4; c.P.brow(0.4); c.P.mouth.scale.set(1.2, 0.6, 1); look(W.camera, [lerp(0.8, 0.7, t / d), 2.3, lerp(4.0, 3.6, t / d)], [0.4, 1.75, 0.5]); }),
+  broke: (fin) => shotOf({}, W => { livingPR(W); const P = youPR(); P.g.position.set(0, 0, 0.5); W.scene.add(P.g); const wl = box(0.3, 0.2, 0.05, 0x5a3a22); P.rArm.userData.end.add(wl); wl.position.set(0, -0.15, 0.12); if (!fin) camLabel(W, 'BANK: $11.00', { bg: '#ffffff', fg: '#d9342b' }); const mt = flyBug(0.4, 2.0, 0.9, 0.3); W.scene.add(mt); return { P }; }, (t, d, c, W) => {
+    c.P.rArm.rotation.x = -1.2; c.P.brow(0.4); c.P.mouth.scale.set(1, 0.5, 1); c.P.mouth.rotation.z = 0.15; if (fin) camFace(W, c.P, t, d, { ang: 0.15, r0: 4.2, r1: 2.3, drop: 0.5 }); else look(W.camera, [lerp(0.5, 0.3, t / d), 2.3, lerp(4.4, 3.8, t / d)], [0, 1.7, 0.5]); }),
+};
+videos.parrot = [
+  { at: 0, build: prShot.buy }, { at: 1, build: prShot.kenneth('') }, { at: 2, build: prShot.kenneth('age') }, { at: 4, build: prShot.kenneth('knows') }, { at: 6, build: prShot.kenneth('w:HELLO') }, { at: 7, build: prShot.kenneth('w:CRACKER') }, { at: 8, build: prShot.kenneth('w:TUESDAY') },
+  { at: 9, build: dramaticPush(W => { livingPR(W); const P = youPR(); P.g.position.set(0, 0, 1.4); P.g.rotation.y = 0.3; W.scene.add(P.g); return P; }) },
+  { at: 12, build: prShot.teach('teach') }, { at: 14, build: prShot.teach('pw') }, { at: 16, build: prShot.says('day1') }, { at: 19, build: prShot.door('day4') }, { at: 22, build: prShot.boat('day9') }, { at: 25, build: prShot.moves },
+  { at: 28, build: prShot.photo }, { at: 31, build: prShot.boat('photo') }, { at: 34, build: prShot.broke(false) }, { at: 37, build: prShot.broke(true) },
+];
