@@ -125,6 +125,9 @@
         "tiktok": "scheduled via TikTok Studio 2026-12-07 20:15 ET",
         "youtube": "scheduled via YouTube Studio 2026-12-07 18:45 ET",
         "instagram": "18103147211479917"
+      },
+      "flop": {
+        "instagram": "281 vs avg 1127"
       }
     },
     {
@@ -155,6 +158,9 @@
         "tiktok": "scheduled via TikTok Studio 2026-12-08 09:45 ET",
         "youtube": "scheduled via YouTube Studio 2026-12-07 23:15 ET",
         "instagram": "18021890108953863"
+      },
+      "flop": {
+        "instagram": "506 vs avg 1023"
       }
     },
     {
@@ -290,14 +296,18 @@
       "name": "bookshelf",
       "caption": "He built a doghouse with a hot tub. 🐶 #funny #comedy #animation #3danimation #fyp #dumbass",
       "yt_title": "He built a doghouse with a hot tub 🐶 #Shorts",
-      "posted": {}
+      "posted": {
+        "instagram": "18107838476034244"
+      }
     },
     {
       "file": "videos/30-cactus-reginald.mp4",
       "name": "cactus",
       "caption": "His cactus got a girlfriend. She's a balloon. 🌵 #funny #comedy #animation #3danimation #fyp #dumbass",
       "yt_title": "His cactus got a girlfriend. She's a balloon 🌵 #Shorts",
-      "posted": {}
+      "posted": {
+        "instagram": "18116778812217199 (backup for videos/12-gumball-machine.mp4)"
+      }
     },
     {
       "file": "videos/31-nine-nuggets.mp4",
