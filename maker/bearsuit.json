@@ -1,0 +1,234 @@
+{
+ "duration": 38.463,
+ "captions": [
+  {
+   "text": "NORMAL PEOPLE",
+   "start": 0.3,
+   "end": 1.035
+  },
+  {
+   "text": "WEAR A SUIT",
+   "start": 1.035,
+   "end": 1.704
+  },
+  {
+   "text": "TO A JOB INTERVIEW",
+   "start": 1.704,
+   "end": 2.719
+  },
+  {
+   "text": "YOU WEAR A SUIT TOO",
+   "start": 2.719,
+   "end": 3.723
+  },
+  {
+   "text": "IT'S A BEAR SUIT",
+   "start": 3.763,
+   "end": 4.707
+  },
+  {
+   "text": "IT WAS ON SALE",
+   "start": 4.707,
+   "end": 5.634
+  },
+  {
+   "text": "NINE DOLLARS",
+   "start": 5.674,
+   "end": 6.672
+  },
+  {
+   "text": "SO YOU",
+   "start": 6.712,
+   "end": 7.322
+  },
+  {
+   "text": "BEING A",
+   "start": 7.322,
+   "end": 7.987
+  },
+  {
+   "text": "FUCKING DUMBASS",
+   "start": 7.987,
+   "end": 8.882
+  },
+  {
+   "text": "STAY IN CHARACTER",
+   "start": 9.132,
+   "end": 10.14
+  },
+  {
+   "text": "NORMAL PEOPLE",
+   "start": 10.14,
+   "end": 10.965
+  },
+  {
+   "text": "SHAKE HANDS",
+   "start": 10.965,
+   "end": 11.726
+  },
+  {
+   "text": "YOU GROWL",
+   "start": 11.766,
+   "end": 12.402
+  },
+  {
+   "text": "TWICE",
+   "start": 12.402,
+   "end": 12.952
+  },
+  {
+   "text": "THE INTERVIEWER",
+   "start": 12.992,
+   "end": 13.694
+  },
+  {
+   "text": "IS LINDA",
+   "start": 13.694,
+   "end": 14.292
+  },
+  {
+   "text": "SHE HAS A PLANT",
+   "start": 14.292,
+   "end": 15.026
+  },
+  {
+   "text": "NAMED FERN",
+   "start": 15.026,
+   "end": 15.719
+  },
+  {
+   "text": "NORMAL PEOPLE",
+   "start": 15.759,
+   "end": 16.68
+  },
+  {
+   "text": "TALK ABOUT THEIR STRENGTHS",
+   "start": 16.68,
+   "end": 17.923
+  },
+  {
+   "text": "YOU EAT",
+   "start": 18.043,
+   "end": 18.718
+  },
+  {
+   "text": "A FUCKING STAPLER",
+   "start": 18.718,
+   "end": 19.838
+  },
+  {
+   "text": "LINDA TAKES NOTES",
+   "start": 20.038,
+   "end": 21.087
+  },
+  {
+   "text": "NORMAL PEOPLE",
+   "start": 21.087,
+   "end": 21.899
+  },
+  {
+   "text": "GET A CALLBACK",
+   "start": 21.899,
+   "end": 22.666
+  },
+  {
+   "text": "YOU GET THE JOB",
+   "start": 22.706,
+   "end": 23.707
+  },
+  {
+   "text": "LINDA NEEDED",
+   "start": 23.827,
+   "end": 24.881
+  },
+  {
+   "text": "A FUCKING BEAR",
+   "start": 24.881,
+   "end": 25.96
+  },
+  {
+   "text": "NORMAL PEOPLE",
+   "start": 26.16,
+   "end": 27.013
+  },
+  {
+   "text": "GET A DESK",
+   "start": 27.013,
+   "end": 27.712
+  },
+  {
+   "text": "YOU GET A CAVE",
+   "start": 27.712,
+   "end": 28.557
+  },
+  {
+   "text": "IN THE BREAK ROOM",
+   "start": 28.597,
+   "end": 29.436
+  },
+  {
+   "text": "NORMAL PEOPLE",
+   "start": 29.436,
+   "end": 30.253
+  },
+  {
+   "text": "GET PAID ON FRIDAYS",
+   "start": 30.253,
+   "end": 31.515
+  },
+  {
+   "text": "YOU GET PAID",
+   "start": 31.555,
+   "end": 32.24
+  },
+  {
+   "text": "IN SALMON",
+   "start": 32.24,
+   "end": 32.865
+  },
+  {
+   "text": "RAW",
+   "start": 32.865,
+   "end": 33.321
+  },
+  {
+   "text": "FERN IS",
+   "start": 33.361,
+   "end": 34.065
+  },
+  {
+   "text": "YOUR MANAGER NOW",
+   "start": 34.065,
+   "end": 35.066
+  },
+  {
+   "text": "SO YOU'RE A",
+   "start": 35.516,
+   "end": 36.425
+  },
+  {
+   "text": "FUCKING DUMBASS",
+   "start": 36.425,
+   "end": 37.463
+  }
+ ],
+ "swears": [
+  [
+   7.821,
+   8.221
+  ],
+  [
+   18.74,
+   19.14
+  ],
+  [
+   25.058,
+   25.433
+  ],
+  [
+   36.271,
+   36.746
+  ]
+ ],
+ "provider": "kokoro:bm_george:1"
+}
