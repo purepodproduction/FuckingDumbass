@@ -1,0 +1,228 @@
+{
+ "duration": 42.385,
+ "captions": [
+  {
+   "text": "YOU'RE STUCK",
+   "start": 0.3,
+   "end": 1.039
+  },
+  {
+   "text": "IN A FUCKING TREE",
+   "start": 1.039,
+   "end": 2.333
+  },
+  {
+   "text": "LET'S GO BACK",
+   "start": 2.533,
+   "end": 3.365
+  },
+  {
+   "text": "YOU BUY A KITE",
+   "start": 3.365,
+   "end": 4.271
+  },
+  {
+   "text": "IT'S SHAPED LIKE A FISH",
+   "start": 4.311,
+   "end": 5.545
+  },
+  {
+   "text": "HIS NAME IS PATRICK",
+   "start": 5.545,
+   "end": 6.809
+  },
+  {
+   "text": "HE COST FOUR DOLLARS",
+   "start": 6.849,
+   "end": 7.99
+  },
+  {
+   "text": "ON SALE",
+   "start": 7.99,
+   "end": 8.681
+  },
+  {
+   "text": "THE WIND IS",
+   "start": 8.721,
+   "end": 9.473
+  },
+  {
+   "text": "THREE MILES AN HOUR",
+   "start": 9.473,
+   "end": 10.615
+  },
+  {
+   "text": "PATRICK FLIES",
+   "start": 10.615,
+   "end": 11.389
+  },
+  {
+   "text": "FOR TWO SECONDS",
+   "start": 11.389,
+   "end": 12.173
+  },
+  {
+   "text": "THEN HE LANDS",
+   "start": 12.213,
+   "end": 13.049
+  },
+  {
+   "text": "IN THE OAK TREE",
+   "start": 13.049,
+   "end": 14.0
+  },
+  {
+   "text": "SO YOU",
+   "start": 14.04,
+   "end": 14.65
+  },
+  {
+   "text": "BEING A",
+   "start": 14.65,
+   "end": 15.315
+  },
+  {
+   "text": "FUCKING DUMBASS",
+   "start": 15.315,
+   "end": 16.209
+  },
+  {
+   "text": "BUY A BIGGER KITE",
+   "start": 16.459,
+   "end": 17.405
+  },
+  {
+   "text": "TO RESCUE PATRICK",
+   "start": 17.405,
+   "end": 18.443
+  },
+  {
+   "text": "YOU TIE IT",
+   "start": 18.483,
+   "end": 19.134
+  },
+  {
+   "text": "TO YOUR BELT",
+   "start": 19.134,
+   "end": 19.846
+  },
+  {
+   "text": "THE WIND PICKS UP",
+   "start": 19.846,
+   "end": 20.714
+  },
+  {
+   "text": "FORTY MILES AN HOUR",
+   "start": 20.754,
+   "end": 22.295
+  },
+  {
+   "text": "YOU FUCKING FLY",
+   "start": 22.415,
+   "end": 23.729
+  },
+  {
+   "text": "OVER THE FENCE",
+   "start": 23.929,
+   "end": 24.738
+  },
+  {
+   "text": "OVER MISTER DOYLE",
+   "start": 24.738,
+   "end": 25.629
+  },
+  {
+   "text": "MOWING HIS LAWN",
+   "start": 25.629,
+   "end": 26.588
+  },
+  {
+   "text": "INTO THE OAK TREE",
+   "start": 26.628,
+   "end": 27.709
+  },
+  {
+   "text": "RIGHT NEXT TO PATRICK",
+   "start": 27.709,
+   "end": 28.895
+  },
+  {
+   "text": "PATRICK LOOKS HAPPY",
+   "start": 28.935,
+   "end": 30.024
+  },
+  {
+   "text": "THE FIRE TRUCK COMES",
+   "start": 30.024,
+   "end": 31.23
+  },
+  {
+   "text": "THE FIREFIGHTER IS RUTH",
+   "start": 31.27,
+   "end": 32.678
+  },
+  {
+   "text": "SHE CLIMBS THE LADDER",
+   "start": 32.678,
+   "end": 33.819
+  },
+  {
+   "text": "SHE SAVES PATRICK",
+   "start": 33.859,
+   "end": 34.908
+  },
+  {
+   "text": "SHE LEAVES",
+   "start": 34.908,
+   "end": 35.625
+  },
+  {
+   "text": "SHE SAYS IT'S LUNCH",
+   "start": 35.665,
+   "end": 36.779
+  },
+  {
+   "text": "YOU'RE STILL",
+   "start": 36.899,
+   "end": 37.701
+  },
+  {
+   "text": "IN THE FUCKING TREE",
+   "start": 37.701,
+   "end": 38.988
+  },
+  {
+   "text": "SO YOU'RE A",
+   "start": 39.438,
+   "end": 40.347
+  },
+  {
+   "text": "FUCKING DUMBASS",
+   "start": 40.347,
+   "end": 41.385
+  }
+ ],
+ "swears": [
+  [
+   1.375,
+   1.75
+  ],
+  [
+   15.149,
+   15.549
+  ],
+  [
+   22.697,
+   23.097
+  ],
+  [
+   38.041,
+   38.416
+  ],
+  [
+   40.193,
+   40.668
+  ]
+ ],
+ "provider": "kokoro:bm_george:1"
+}
