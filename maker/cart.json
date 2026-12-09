@@ -1,0 +1,234 @@
+{
+ "duration": 38.038,
+ "captions": [
+  {
+   "text": "NORMAL PEOPLE",
+   "start": 0.3,
+   "end": 1.064
+  },
+  {
+   "text": "RETURN THEIR CART",
+   "start": 1.064,
+   "end": 2.077
+  },
+  {
+   "text": "YOU KEEP YOURS",
+   "start": 2.077,
+   "end": 2.843
+  },
+  {
+   "text": "HER NAME IS WANDA",
+   "start": 2.883,
+   "end": 3.872
+  },
+  {
+   "text": "SHE HAS",
+   "start": 3.872,
+   "end": 4.443
+  },
+  {
+   "text": "ONE SQUEAKY WHEEL",
+   "start": 4.443,
+   "end": 5.303
+  },
+  {
+   "text": "SO YOU",
+   "start": 5.343,
+   "end": 5.953
+  },
+  {
+   "text": "BEING A",
+   "start": 5.953,
+   "end": 6.618
+  },
+  {
+   "text": "FUCKING DUMBASS",
+   "start": 6.618,
+   "end": 7.512
+  },
+  {
+   "text": "DRIVE WANDA HOME",
+   "start": 7.762,
+   "end": 8.864
+  },
+  {
+   "text": "ON THE HIGHWAY",
+   "start": 8.864,
+   "end": 9.65
+  },
+  {
+   "text": "NORMAL PEOPLE",
+   "start": 9.69,
+   "end": 10.637
+  },
+  {
+   "text": "HAVE A CAR",
+   "start": 10.637,
+   "end": 11.444
+  },
+  {
+   "text": "YOU HAVE",
+   "start": 11.564,
+   "end": 12.162
+  },
+  {
+   "text": "A FUCKING CART",
+   "start": 12.162,
+   "end": 13.079
+  },
+  {
+   "text": "AND A HELMET",
+   "start": 13.279,
+   "end": 14.041
+  },
+  {
+   "text": "IT'S A SALAD BOWL",
+   "start": 14.041,
+   "end": 15.1
+  },
+  {
+   "text": "NORMAL PEOPLE",
+   "start": 15.14,
+   "end": 15.84
+  },
+  {
+   "text": "GET GAS",
+   "start": 15.84,
+   "end": 16.384
+  },
+  {
+   "text": "YOU GET",
+   "start": 16.384,
+   "end": 16.831
+  },
+  {
+   "text": "A HAIR DRYER",
+   "start": 16.831,
+   "end": 17.599
+  },
+  {
+   "text": "AND A LONG CORD",
+   "start": 17.639,
+   "end": 18.452
+  },
+  {
+   "text": "WANDA GOES",
+   "start": 18.452,
+   "end": 19.161
+  },
+  {
+   "text": "FORTY MILES AN HOUR",
+   "start": 19.161,
+   "end": 20.265
+  },
+  {
+   "text": "YOU PASS A BUS",
+   "start": 20.305,
+   "end": 21.237
+  },
+  {
+   "text": "A COP PULLS YOU OVER",
+   "start": 21.237,
+   "end": 22.404
+  },
+  {
+   "text": "OFFICER DALE",
+   "start": 22.444,
+   "end": 23.213
+  },
+  {
+   "text": "HE HAS NOTHING",
+   "start": 23.213,
+   "end": 23.929
+  },
+  {
+   "text": "FOR THIS",
+   "start": 23.929,
+   "end": 24.472
+  },
+  {
+   "text": "HE JUST",
+   "start": 24.512,
+   "end": 25.05
+  },
+  {
+   "text": "WRITES DOWN WANDA",
+   "start": 25.05,
+   "end": 25.96
+  },
+  {
+   "text": "NORMAL PEOPLE",
+   "start": 25.96,
+   "end": 26.707
+  },
+  {
+   "text": "RACE CARS",
+   "start": 26.707,
+   "end": 27.434
+  },
+  {
+   "text": "YOU RACE WANDA",
+   "start": 27.474,
+   "end": 28.349
+  },
+  {
+   "text": "AGAINST A GRANDMA",
+   "start": 28.349,
+   "end": 29.393
+  },
+  {
+   "text": "WITH A WALKER",
+   "start": 29.393,
+   "end": 30.153
+  },
+  {
+   "text": "HER NAME IS BEV",
+   "start": 30.193,
+   "end": 31.263
+  },
+  {
+   "text": "SHE'S NINETY-ONE",
+   "start": 31.263,
+   "end": 32.163
+  },
+  {
+   "text": "BEV WINS",
+   "start": 32.203,
+   "end": 33.118
+  },
+  {
+   "text": "BY A FUCKING MILE",
+   "start": 33.238,
+   "end": 34.641
+  },
+  {
+   "text": "SO YOU'RE A",
+   "start": 35.091,
+   "end": 36.0
+  },
+  {
+   "text": "FUCKING DUMBASS",
+   "start": 36.0,
+   "end": 37.038
+  }
+ ],
+ "swears": [
+  [
+   6.452,
+   6.852
+  ],
+  [
+   12.092,
+   12.517
+  ],
+  [
+   33.609,
+   34.009
+  ],
+  [
+   35.846,
+   36.321
+  ]
+ ],
+ "provider": "kokoro:bm_george:1"
+}
