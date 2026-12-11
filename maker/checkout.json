@@ -1,0 +1,210 @@
+{
+ "duration": 36.907,
+ "captions": [
+  {
+   "text": "NORMAL PEOPLE",
+   "start": 0.3,
+   "end": 1.191
+  },
+  {
+   "text": "USE SELF-CHECKOUT",
+   "start": 1.191,
+   "end": 2.29
+  },
+  {
+   "text": "THEY SCAN A BANANA",
+   "start": 2.29,
+   "end": 3.601
+  },
+  {
+   "text": "YOU SCAN A BANANA",
+   "start": 3.641,
+   "end": 4.906
+  },
+  {
+   "text": "THE MACHINE SAYS",
+   "start": 4.906,
+   "end": 5.787
+  },
+  {
+   "text": "\"UNEXPECTED ITEM.\"",
+   "start": 5.787,
+   "end": 7.002
+  },
+  {
+   "text": "NORMAL PEOPLE",
+   "start": 7.042,
+   "end": 8.011
+  },
+  {
+   "text": "CALL FOR HELP",
+   "start": 8.011,
+   "end": 8.891
+  },
+  {
+   "text": "SO YOU",
+   "start": 8.931,
+   "end": 9.6
+  },
+  {
+   "text": "BEING A",
+   "start": 9.6,
+   "end": 10.324
+  },
+  {
+   "text": "FUCKING DUMBASS",
+   "start": 10.324,
+   "end": 11.294
+  },
+  {
+   "text": "ARGUE WITH THE MACHINE",
+   "start": 11.544,
+   "end": 12.722
+  },
+  {
+   "text": "HER NAME IS",
+   "start": 12.722,
+   "end": 13.558
+  },
+  {
+   "text": "LANE FOUR",
+   "start": 13.558,
+   "end": 14.315
+  },
+  {
+   "text": "YOU YELL",
+   "start": 14.355,
+   "end": 15.069
+  },
+  {
+   "text": "SHE BEEPS",
+   "start": 15.069,
+   "end": 15.769
+  },
+  {
+   "text": "NORMAL PEOPLE",
+   "start": 15.809,
+   "end": 16.578
+  },
+  {
+   "text": "PAY AND LEAVE",
+   "start": 16.578,
+   "end": 17.358
+  },
+  {
+   "text": "YOU CLIMB",
+   "start": 17.358,
+   "end": 17.99
+  },
+  {
+   "text": "ONTO THE SCALE",
+   "start": 17.99,
+   "end": 18.804
+  },
+  {
+   "text": "TO PROVE A POINT",
+   "start": 18.804,
+   "end": 19.663
+  },
+  {
+   "text": "YOU WEIGH",
+   "start": 19.703,
+   "end": 20.271
+  },
+  {
+   "text": "A HUNDRED AND EIGHTY POUNDS",
+   "start": 20.271,
+   "end": 21.632
+  },
+  {
+   "text": "LANE FOUR",
+   "start": 21.632,
+   "end": 22.374
+  },
+  {
+   "text": "THINKS YOU'RE HAM",
+   "start": 22.374,
+   "end": 23.165
+  },
+  {
+   "text": "YOU COST",
+   "start": 23.285,
+   "end": 24.065
+  },
+  {
+   "text": "NINE HUNDRED FUCKING DOLLARS",
+   "start": 24.065,
+   "end": 25.872
+  },
+  {
+   "text": "NORMAL PEOPLE",
+   "start": 26.072,
+   "end": 26.883
+  },
+  {
+   "text": "GO HOME",
+   "start": 26.883,
+   "end": 27.526
+  },
+  {
+   "text": "YOU PAY IT",
+   "start": 27.526,
+   "end": 28.201
+  },
+  {
+   "text": "IN NICKELS",
+   "start": 28.241,
+   "end": 28.949
+  },
+  {
+   "text": "IT TAKES",
+   "start": 28.949,
+   "end": 29.537
+  },
+  {
+   "text": "SIX HOURS",
+   "start": 29.537,
+   "end": 30.325
+  },
+  {
+   "text": "NOW YOU OWN YOURSELF",
+   "start": 30.365,
+   "end": 31.531
+  },
+  {
+   "text": "YOU STILL",
+   "start": 31.531,
+   "end": 32.155
+  },
+  {
+   "text": "DIDN'T BUY THE BANANA",
+   "start": 32.155,
+   "end": 33.345
+  },
+  {
+   "text": "SO YOU'RE A",
+   "start": 33.795,
+   "end": 34.82
+  },
+  {
+   "text": "FUCKING DUMBASS",
+   "start": 34.82,
+   "end": 35.907
+  }
+ ],
+ "swears": [
+  [
+   10.145,
+   10.57
+  ],
+  [
+   24.871,
+   25.246
+  ],
+  [
+   34.626,
+   35.126
+  ]
+ ],
+ "provider": "kokoro:bm_george:1"
+}
