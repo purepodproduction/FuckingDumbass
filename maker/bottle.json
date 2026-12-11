@@ -1,0 +1,210 @@
+{
+ "duration": 36.251,
+ "captions": [
+  {
+   "text": "YOU WRITE A MESSAGE",
+   "start": 0.3,
+   "end": 1.372
+  },
+  {
+   "text": "YOU PUT IT IN A BOTTLE",
+   "start": 1.372,
+   "end": 2.679
+  },
+  {
+   "text": "IT SAYS",
+   "start": 2.719,
+   "end": 3.268
+  },
+  {
+   "text": "\"HELLO.\"",
+   "start": 3.268,
+   "end": 3.835
+  },
+  {
+   "text": "YOU THROW IT",
+   "start": 3.835,
+   "end": 4.509
+  },
+  {
+   "text": "IN THE OCEAN",
+   "start": 4.509,
+   "end": 5.261
+  },
+  {
+   "text": "NOBODY WRITES BACK",
+   "start": 5.301,
+   "end": 6.549
+  },
+  {
+   "text": "FOR FOUR WHOLE MINUTES",
+   "start": 6.549,
+   "end": 7.781
+  },
+  {
+   "text": "SO YOU",
+   "start": 7.821,
+   "end": 8.489
+  },
+  {
+   "text": "BEING A",
+   "start": 8.489,
+   "end": 9.213
+  },
+  {
+   "text": "FUCKING DUMBASS",
+   "start": 9.213,
+   "end": 10.183
+  },
+  {
+   "text": "SWIM AFTER IT",
+   "start": 10.433,
+   "end": 11.384
+  },
+  {
+   "text": "DAY ONE",
+   "start": 11.384,
+   "end": 12.073
+  },
+  {
+   "text": "YOU SEE THE BOTTLE",
+   "start": 12.113,
+   "end": 12.989
+  },
+  {
+   "text": "A SEAGULL",
+   "start": 12.989,
+   "end": 13.63
+  },
+  {
+   "text": "NAMED CLARENCE",
+   "start": 13.63,
+   "end": 14.429
+  },
+  {
+   "text": "STEALS IT",
+   "start": 14.429,
+   "end": 15.053
+  },
+  {
+   "text": "DAY SIX",
+   "start": 15.093,
+   "end": 15.965
+  },
+  {
+   "text": "YOU RIDE",
+   "start": 16.085,
+   "end": 16.809
+  },
+  {
+   "text": "A FUCKING SEA TURTLE",
+   "start": 16.809,
+   "end": 18.079
+  },
+  {
+   "text": "HIS NAME IS MORRIS",
+   "start": 18.279,
+   "end": 19.616
+  },
+  {
+   "text": "MORRIS IS NINETY",
+   "start": 19.616,
+   "end": 20.792
+  },
+  {
+   "text": "HE'S IN NO HURRY",
+   "start": 20.832,
+   "end": 21.956
+  },
+  {
+   "text": "DAY NINETEEN",
+   "start": 21.956,
+   "end": 22.857
+  },
+  {
+   "text": "YOU REACH AN ISLAND",
+   "start": 22.897,
+   "end": 24.048
+  },
+  {
+   "text": "THERE'S A BOTTLE",
+   "start": 24.048,
+   "end": 25.001
+  },
+  {
+   "text": "YOU OPEN IT",
+   "start": 25.041,
+   "end": 25.842
+  },
+  {
+   "text": "IT SAYS",
+   "start": 25.842,
+   "end": 26.453
+  },
+  {
+   "text": "\"HELLO.\"",
+   "start": 26.453,
+   "end": 27.087
+  },
+  {
+   "text": "IT'S YOURS",
+   "start": 27.127,
+   "end": 27.901
+  },
+  {
+   "text": "DAY FORTY",
+   "start": 27.901,
+   "end": 28.75
+  },
+  {
+   "text": "YOU SWIM HOME",
+   "start": 28.79,
+   "end": 29.69
+  },
+  {
+   "text": "YOUR MOM SAYS",
+   "start": 29.69,
+   "end": 30.485
+  },
+  {
+   "text": "\"WHERE WERE YOU?\"",
+   "start": 30.485,
+   "end": 31.354
+  },
+  {
+   "text": "YOU SAY",
+   "start": 31.394,
+   "end": 32.018
+  },
+  {
+   "text": "\"HELLO.\"",
+   "start": 32.018,
+   "end": 32.69
+  },
+  {
+   "text": "SO YOU'RE A",
+   "start": 33.14,
+   "end": 34.165
+  },
+  {
+   "text": "FUCKING DUMBASS",
+   "start": 34.165,
+   "end": 35.251
+  }
+ ],
+ "swears": [
+  [
+   9.034,
+   9.459
+  ],
+  [
+   16.771,
+   17.171
+  ],
+  [
+   33.97,
+   34.47
+  ]
+ ],
+ "provider": "kokoro:bm_george:1"
+}
