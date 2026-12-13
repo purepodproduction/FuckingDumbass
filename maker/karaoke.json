@@ -1,0 +1,200 @@
+{
+ "duration": 38.251,
+ "captions": [
+  {
+   "text": "IT'S KARAOKE NIGHT",
+   "start": 0.3,
+   "end": 1.44
+  },
+  {
+   "text": "AT A BAR CALLED",
+   "start": 1.44,
+   "end": 2.414
+  },
+  {
+   "text": "THE RUSTY SPOON",
+   "start": 2.414,
+   "end": 3.421
+  },
+  {
+   "text": "YOU PICK A SONG",
+   "start": 3.461,
+   "end": 4.49
+  },
+  {
+   "text": "IT'S A POWER BALLAD",
+   "start": 4.49,
+   "end": 5.629
+  },
+  {
+   "text": "ELEVEN MINUTES LONG",
+   "start": 5.669,
+   "end": 6.794
+  },
+  {
+   "text": "YOU CAN'T SING",
+   "start": 6.794,
+   "end": 7.785
+  },
+  {
+   "text": "LIKE",
+   "start": 7.905,
+   "end": 8.438
+  },
+  {
+   "text": "FUCKING AT ALL",
+   "start": 8.438,
+   "end": 9.597
+  },
+  {
+   "text": "SO YOU",
+   "start": 9.797,
+   "end": 10.466
+  },
+  {
+   "text": "BEING A",
+   "start": 10.466,
+   "end": 11.19
+  },
+  {
+   "text": "FUCKING DUMBASS",
+   "start": 11.19,
+   "end": 12.16
+  },
+  {
+   "text": "GO FIRST",
+   "start": 12.41,
+   "end": 13.264
+  },
+  {
+   "text": "YOU HIT THE HIGH NOTE",
+   "start": 13.264,
+   "end": 14.494
+  },
+  {
+   "text": "A GLASS BREAKS",
+   "start": 14.534,
+   "end": 15.495
+  },
+  {
+   "text": "THEN THE WINDOW",
+   "start": 15.495,
+   "end": 16.455
+  },
+  {
+   "text": "A DOG OUTSIDE",
+   "start": 16.495,
+   "end": 17.484
+  },
+  {
+   "text": "NAMED BRISKET",
+   "start": 17.484,
+   "end": 18.339
+  },
+  {
+   "text": "HOWLS BACK",
+   "start": 18.339,
+   "end": 19.113
+  },
+  {
+   "text": "NINE MORE DOGS COME",
+   "start": 19.113,
+   "end": 20.394
+  },
+  {
+   "text": "YOU DO AN ENCORE",
+   "start": 20.434,
+   "end": 21.552
+  },
+  {
+   "text": "NOBODY ASKED",
+   "start": 21.552,
+   "end": 22.622
+  },
+  {
+   "text": "THE BARTENDER, SAL",
+   "start": 22.662,
+   "end": 23.857
+  },
+  {
+   "text": "UNPLUGS THE MACHINE",
+   "start": 23.857,
+   "end": 25.088
+  },
+  {
+   "text": "YOU KEEP GOING",
+   "start": 25.088,
+   "end": 25.961
+  },
+  {
+   "text": "NO MUSIC",
+   "start": 26.001,
+   "end": 26.896
+  },
+  {
+   "text": "INTO THE PARKING LOT",
+   "start": 26.896,
+   "end": 28.042
+  },
+  {
+   "text": "SAL LOCKS THE DOOR",
+   "start": 28.082,
+   "end": 29.115
+  },
+  {
+   "text": "THE DOGS FOLLOW YOU",
+   "start": 29.115,
+   "end": 30.177
+  },
+  {
+   "text": "HOME",
+   "start": 30.177,
+   "end": 30.675
+  },
+  {
+   "text": "ALL TEN",
+   "start": 30.715,
+   "end": 31.472
+  },
+  {
+   "text": "THEY LIVE WITH YOU NOW",
+   "start": 31.472,
+   "end": 32.591
+  },
+  {
+   "text": "THEY ONLY HOWL",
+   "start": 32.631,
+   "end": 33.654
+  },
+  {
+   "text": "AT THE HIGH NOTE",
+   "start": 33.654,
+   "end": 34.689
+  },
+  {
+   "text": "SO YOU'RE A",
+   "start": 35.139,
+   "end": 36.164
+  },
+  {
+   "text": "FUCKING DUMBASS",
+   "start": 36.164,
+   "end": 37.251
+  }
+ ],
+ "swears": [
+  [
+   8.406,
+   8.856
+  ],
+  [
+   11.011,
+   11.436
+  ],
+  [
+   35.97,
+   36.47
+  ]
+ ],
+ "provider": "kokoro:bm_george:1"
+}
