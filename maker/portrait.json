@@ -1,0 +1,200 @@
+{
+ "duration": 37.822,
+ "captions": [
+  {
+   "text": "NORMAL PEOPLE",
+   "start": 0.3,
+   "end": 1.194
+  },
+  {
+   "text": "TAKE A FAMILY PHOTO",
+   "start": 1.194,
+   "end": 2.571
+  },
+  {
+   "text": "IT TAKES ONE SECOND",
+   "start": 2.571,
+   "end": 3.704
+  },
+  {
+   "text": "YOU HIRE A PAINTER",
+   "start": 3.744,
+   "end": 4.868
+  },
+  {
+   "text": "HIS NAME IS RUPERT",
+   "start": 4.868,
+   "end": 6.206
+  },
+  {
+   "text": "HE CHARGES BY THE HOUR",
+   "start": 6.246,
+   "end": 7.675
+  },
+  {
+   "text": "NORMAL PEOPLE SAY",
+   "start": 7.675,
+   "end": 8.716
+  },
+  {
+   "text": "CHEESE",
+   "start": 8.716,
+   "end": 9.331
+  },
+  {
+   "text": "SO YOU",
+   "start": 9.371,
+   "end": 10.04
+  },
+  {
+   "text": "BEING A",
+   "start": 10.04,
+   "end": 10.764
+  },
+  {
+   "text": "FUCKING DUMBASS",
+   "start": 10.764,
+   "end": 11.733
+  },
+  {
+   "text": "HOLD THE SMILE",
+   "start": 11.983,
+   "end": 12.986
+  },
+  {
+   "text": "FOR NINE MONTHS",
+   "start": 12.986,
+   "end": 13.956
+  },
+  {
+   "text": "YOUR DOG, GRAVY",
+   "start": 13.996,
+   "end": 15.057
+  },
+  {
+   "text": "FALLS ASLEEP",
+   "start": 15.057,
+   "end": 15.955
+  },
+  {
+   "text": "YOUR SON GROWS",
+   "start": 15.955,
+   "end": 16.964
+  },
+  {
+   "text": "TWO INCHES",
+   "start": 16.964,
+   "end": 17.719
+  },
+  {
+   "text": "NORMAL PEOPLE",
+   "start": 17.759,
+   "end": 18.591
+  },
+  {
+   "text": "BLINK",
+   "start": 18.591,
+   "end": 19.085
+  },
+  {
+   "text": "YOU DON'T",
+   "start": 19.085,
+   "end": 19.674
+  },
+  {
+   "text": "YOUR EYES ARE",
+   "start": 19.794,
+   "end": 20.953
+  },
+  {
+   "text": "SO FUCKING DRY",
+   "start": 20.953,
+   "end": 22.232
+  },
+  {
+   "text": "RUPERT PAINTS",
+   "start": 22.432,
+   "end": 23.244
+  },
+  {
+   "text": "VERY SLOWLY",
+   "start": 23.244,
+   "end": 24.166
+  },
+  {
+   "text": "HE PAINTS THE DOG FIRST",
+   "start": 24.166,
+   "end": 25.51
+  },
+  {
+   "text": "THEN THE LAMP",
+   "start": 25.55,
+   "end": 26.371
+  },
+  {
+   "text": "NORMAL PEOPLE",
+   "start": 26.371,
+   "end": 27.237
+  },
+  {
+   "text": "GET THE PICTURE",
+   "start": 27.237,
+   "end": 28.033
+  },
+  {
+   "text": "IT'S FREE",
+   "start": 28.073,
+   "end": 28.734
+  },
+  {
+   "text": "RUPERT'S BILL IS",
+   "start": 28.734,
+   "end": 29.777
+  },
+  {
+   "text": "SIXTY-ONE THOUSAND DOLLARS",
+   "start": 29.777,
+   "end": 31.237
+  },
+  {
+   "text": "AND YOU'RE NOT IN IT",
+   "start": 31.277,
+   "end": 32.402
+  },
+  {
+   "text": "JUST GRAVY",
+   "start": 32.402,
+   "end": 33.296
+  },
+  {
+   "text": "AND THE LAMP",
+   "start": 33.336,
+   "end": 34.26
+  },
+  {
+   "text": "SO YOU'RE A",
+   "start": 34.71,
+   "end": 35.735
+  },
+  {
+   "text": "FUCKING DUMBASS",
+   "start": 35.735,
+   "end": 36.822
+  }
+ ],
+ "swears": [
+  [
+   10.584,
+   11.009
+  ],
+  [
+   21.212,
+   21.587
+  ],
+  [
+   35.541,
+   36.041
+  ]
+ ],
+ "provider": "kokoro:bm_george:1"
+}
