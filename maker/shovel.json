@@ -1,0 +1,200 @@
+{
+ "duration": 37.07,
+ "captions": [
+  {
+   "text": "DAY ONE",
+   "start": 0.3,
+   "end": 1.005
+  },
+  {
+   "text": "IT SNOWS",
+   "start": 1.005,
+   "end": 1.754
+  },
+  {
+   "text": "TWO FEET",
+   "start": 1.794,
+   "end": 2.489
+  },
+  {
+   "text": "NORMAL PEOPLE SHOVEL",
+   "start": 2.489,
+   "end": 3.621
+  },
+  {
+   "text": "TO THE SIDE",
+   "start": 3.621,
+   "end": 4.431
+  },
+  {
+   "text": "SO YOU",
+   "start": 4.471,
+   "end": 5.14
+  },
+  {
+   "text": "BEING A",
+   "start": 5.14,
+   "end": 5.863
+  },
+  {
+   "text": "FUCKING DUMBASS",
+   "start": 5.863,
+   "end": 6.833
+  },
+  {
+   "text": "SHOVEL IT ONTO",
+   "start": 7.083,
+   "end": 8.026
+  },
+  {
+   "text": "FRANK'S DRIVEWAY",
+   "start": 8.026,
+   "end": 8.958
+  },
+  {
+   "text": "FRANK'S YOUR NEIGHBOR",
+   "start": 8.958,
+   "end": 9.999
+  },
+  {
+   "text": "HE'S SEVENTY-FOUR",
+   "start": 10.039,
+   "end": 11.189
+  },
+  {
+   "text": "DAY TWO",
+   "start": 11.189,
+   "end": 11.933
+  },
+  {
+   "text": "FRANK SHOVELS IT BACK",
+   "start": 11.973,
+   "end": 13.226
+  },
+  {
+   "text": "PLUS HIS OWN SNOW",
+   "start": 13.226,
+   "end": 14.491
+  },
+  {
+   "text": "DAY FIVE",
+   "start": 14.531,
+   "end": 15.339
+  },
+  {
+   "text": "YOU GET A LEAF BLOWER",
+   "start": 15.339,
+   "end": 16.521
+  },
+  {
+   "text": "FRANK GETS A",
+   "start": 16.641,
+   "end": 17.739
+  },
+  {
+   "text": "FUCKING SNOWPLOW",
+   "start": 17.739,
+   "end": 18.906
+  },
+  {
+   "text": "DAY NINE",
+   "start": 19.106,
+   "end": 19.793
+  },
+  {
+   "text": "THE PILE IS",
+   "start": 19.793,
+   "end": 20.646
+  },
+  {
+   "text": "THIRTY FEET",
+   "start": 20.646,
+   "end": 21.421
+  },
+  {
+   "text": "IT BLOCKS THE SUN",
+   "start": 21.461,
+   "end": 22.495
+  },
+  {
+   "text": "DAY TWELVE",
+   "start": 22.495,
+   "end": 23.379
+  },
+  {
+   "text": "KIDS SKI ON IT",
+   "start": 23.419,
+   "end": 24.347
+  },
+  {
+   "text": "FRANK CHARGES",
+   "start": 24.347,
+   "end": 25.286
+  },
+  {
+   "text": "FOUR DOLLARS",
+   "start": 25.286,
+   "end": 26.043
+  },
+  {
+   "text": "DAY SIXTY",
+   "start": 26.083,
+   "end": 26.967
+  },
+  {
+   "text": "SPRING",
+   "start": 26.967,
+   "end": 27.602
+  },
+  {
+   "text": "IT ALL MELTS",
+   "start": 27.642,
+   "end": 28.532
+  },
+  {
+   "text": "INTO YOUR BASEMENT",
+   "start": 28.532,
+   "end": 29.678
+  },
+  {
+   "text": "YOU NEED A CANOE",
+   "start": 29.718,
+   "end": 30.757
+  },
+  {
+   "text": "FRANK SELLS YOU ONE",
+   "start": 30.757,
+   "end": 31.938
+  },
+  {
+   "text": "NINE HUNDRED DOLLARS",
+   "start": 31.978,
+   "end": 33.508
+  },
+  {
+   "text": "SO YOU'RE A",
+   "start": 33.958,
+   "end": 34.983
+  },
+  {
+   "text": "FUCKING DUMBASS",
+   "start": 34.983,
+   "end": 36.07
+  }
+ ],
+ "swears": [
+  [
+   5.684,
+   6.109
+  ],
+  [
+   17.639,
+   18.039
+  ],
+  [
+   34.789,
+   35.289
+  ]
+ ],
+ "provider": "kokoro:bm_george:1"
+}
