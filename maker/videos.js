@@ -7828,3 +7828,100 @@ videos.skydive = [
   { at: 31, build: sd13.drive({}) }, { at: 32, build: sd13.drive({ close: true, lab: 'ICE CREAM' }) },
   { at: 33, build: sd13.tree({ face: true, r0: 3.4, r1: 3.0 }) },
 ];
+
+/* =========================== MINI GOLF WINDMILL / RENEE + HORACE (batch 13, classic) =========================== */
+function putter13() { const g = new THREE.Group(); g.add(box(0.04, 1.0, 0.04, 0x888888, 0, -0.4, 0)); g.add(box(0.06, 0.06, 0.22, 0x333333, 0, -0.9, 0.06)); return g; }
+function youMG13(o = {}) { const P = person({ shirt: 0xb05be0, pants: 0xe8e0d0, hair: 0x6a3a1a, skin: 0xf1c27d, shoe: 0xffffff, brow: 0x4a2a10 }); P.torso.add(box(0.3, 0.2, 0.02, 0xffffff, 0, 0.72, 0.215)); if (o.putter !== false) P.putter = holdIn(P, putter13(), 'rArm', -0.1, 0.05); return P; }
+function renee13(o = {}) { const P = person({ shirt: 0xff6f91, pants: 0xffffff, dress: true, hair: 0x2b1a10, skin: 0xc68642, shoe: 0xffffff, longHair: true }); P.head.add(box(0.64, 0.1, 0.64, 0xffffff, 0, 0.62, 0)); if (o.putter !== false) holdIn(P, putter13(), 'rArm', -0.1, 0.05); return P; }
+function horace13() { const P = person({ shirt: 0x2e7a4a, pants: 0xc8b27a, hair: 0xaaaaaa, skin: 0xf6dcc0, shoe: 0x333333, cap: 0x2e7a4a }); tag9(P.torso, 'HORACE', 0.12, 0.6, 0.222, 0.32, 0.2); return P; }
+function dad13() { const P = person({ shirt: 0xf28c28, pants: 0x5a4a3a, hair: 0x3a2414, skin: 0xf1c27d, shoe: 0x333333 }); P.head.add(box(0.5, 0.14, 0.08, 0x3a2414, 0, 0.17, 0.32)); for (const x of [-0.26, 0.26]) P.head.add(box(0.1, 0.2, 0.08, 0x3a2414, x, 0.08, 0.32)); return P; }
+function windmill13(W, o = {}) {
+  const g = new THREE.Group(); g.position.set(0, 0, -2.2); W.scene.add(g);
+  for (const x of [-0.95, 0.95]) g.add(box(0.7, 3.4, 2.2, 0xd8c8a8, x, 1.7, 0)); g.add(box(2.6, 0.9, 2.2, 0xd8c8a8, 0, 3.0, 0)); g.add(box(1.2, 2.55, 0.05, 0x3a2a1a, 0, 1.27, -1.0));
+  const roof = new THREE.Mesh(new THREE.ConeGeometry(1.9, 1.6, 4), mat(0xd9342b)); roof.position.y = 4.25; roof.rotation.y = PI / 4; roof.castShadow = true; g.add(roof);
+  const bl = new THREE.Group(); bl.position.set(0, 3.0, 1.2); g.add(bl); bl.add(cyl(0.18, 0.18, 0.2, 0x555555, 8, 0, 0, 0).rotateX(PI / 2));
+  for (let i = 0; i < 4; i++) { const b = new THREE.Group(); b.rotation.z = i * PI / 2; bl.add(b); b.add(box(0.12, 2.9, 0.08, 0x8a5a2a, 0, 1.5, 0)); b.add(box(0.6, 2.2, 0.04, 0xf2f2f2, 0.34, 1.8, 0.02)); }
+  const sg = sign9('HOLE 9  PAR 2', 1.6, 0.36, '#ffd21f', '#111'); sg.position.set(0, 3.0, 1.12); sg.position.y = 2.55 + 0.0; sg.position.y = 2.75; g.add(sg); sg.visible = false;
+  return { g, bl };
+}
+function courseMG13(W, o = {}) {
+  W.scene.add(box(60, 0.2, 60, 0x6ac86a, 0, -0.1, 0)); W.scene.add(sunSprite());
+  W.scene.add(box(3.4, 0.08, 12, 0x2e9e4a, 0, 0.04, -1.5)); for (const x of [-1.75, 1.75]) W.scene.add(box(0.12, 0.25, 12, 0xd9342b, x, 0.12, -1.5));
+  const c = windmill13(W, o);
+  const cup = cyl(0.12, 0.12, 0.02, 0x111111, 12, 0, 0.09, -5.0); W.scene.add(cup); const fl = new THREE.Group(); fl.position.set(0.1, 0, -5.0); W.scene.add(fl); fl.add(box(0.03, 1.2, 0.03, 0xffffff, 0, 0.6, 0)); fl.add(box(0.4, 0.26, 0.02, 0xd9342b, 0.2, 1.05, 0)); 
+  const s = sign9('HOLE 9\nPAR 2', 0.9, 0.7, '#ffd21f', '#111'); s.position.set(-2.4, 1.3, 1.5); W.scene.add(s); W.scene.add(box(0.08, 1.0, 0.08, 0x333333, -2.4, 0.5, 1.5));
+  const ship = new THREE.Group(); ship.position.set(4.5, 0, -3.5); W.scene.add(ship); ship.add(box(1.4, 0.7, 3.0, 0x6a3a1a, 0, 0.35, 0)); ship.add(box(0.08, 2.6, 0.08, 0x4a2a1a, 0, 1.6, 0)); ship.add(box(1.2, 1.2, 0.04, 0xf2f2f2, 0, 2.0, 0.05)); ship.add(box(0.3, 0.3, 0.02, 0x111111, 0, 2.0, 0.08)); const sh = sign9('HOLE 10', 0.8, 0.3, '#ffffff', '#111'); sh.position.set(0, 0.95, 1.52); ship.add(sh);
+  c.ball = blob(0.07, 0xffffff, 0, 0.12, 1.0); W.scene.add(c.ball); c.ship = ship;
+  return c;
+}
+function retchMG13(W, from) { const ps = []; for (let i = 0; i < 12; i++) { const b = blob(0.06, 0x8adf3a); W.scene.add(b); ps.push(b); } return (t, x, y, z, dx, dz) => ps.forEach((b, i) => { const k = (t * 1.5 + i / 12) % 1; b.position.set(x + dx * k * 2, y - k * k * 1.6, z + dz * k * 2); }); }
+const mg13 = {
+  c: (o = {}) => S9({ set: W => { const c = courseMG13(W, o); L13(W, o.lab, '#b05be0'); if (o.word) { c.w = worldWord(W, o.word, { fg: '#b05be0', size: 0.4 }); c.w.position.set(0, 4.8, -1.0); } if (o.stars) c.ds = true; if (o.inside) { } if (o.family) { c.fam = []; const mk = [dad13, () => person9(1), () => kid10(0), () => kid10(1), () => kid10(2), () => kid10(3)]; mk.forEach((m, i) => { const P = m(); P.g.position.set(-1.2 + (i % 3) * 1.0, 0, 2.6 + Math.floor(i / 3) * 1.0); W.scene.add(P.g); c.fam.push(P); }); } if (o.horace) { const H = horace13(); H.g.position.set(-2.4, 0, -1.6); H.g.rotation.y = 0.6; W.scene.add(H.g); c.H = H; } if (o.retch) c.rt = retchMG13(W); return c; }, you: o.you === false ? null : (o.renee ? renee13 : () => youMG13(o)), at: o.at || [0.3, 1.2, PI], pose: o.pose || 'happy', ex: o.reneeEx ? [[renee13, o.reneeEx, o.rpose || 'happy']] : [], props: (W, c) => { if (o.stars && c.P) c.ds = dizzyStars(W, c.P); }, upd: (t, d, c, W) => {
+      c.bl.rotation.z = -t * (o.fast ? 3 : 0.6); if (o.off) c.bl.rotation.z = 0.3;
+      if (o.putt && c.P) { c.P.rArm.rotation.x = -0.4 + sin(t * 4) * 0.5; }
+      if (o.ballTo) { const k = clamp(t / (d * 0.6)); c.ball.position.set(0, 0.12, lerp(1.0, o.ballTo, ease(k))); } else if (o.ballAt) c.ball.position.set(...o.ballAt);
+      if (o.hit) { const k = (t * 1.2) % 1; c.ball.position.set(sin(k * 7) * 0.2, 0.12, lerp(1.0, -1.0, k)); }
+      if (o.cling && c.P) { const a = c.bl.rotation.z; const r = 2.6; c.P.g.position.set(-sin(a) * r, 3.0 + Math.cos(a) * r - 2.35, -0.75); c.P.g.rotation.z = 0; c.P.lArm.rotation.z = -2.9; c.P.rArm.rotation.z = 2.9; }
+      if (c.ds) c.ds(t); if (c.fam) c.fam.forEach((P, i) => pose8(P, i === 0 ? 'angry' : (o.fpose || 'sad'), t + i)); if (c.H) pose8(c.H, o.hpose || 'angry point', t);
+      if (c.rt && c.P) { const h = headPos(c.P); c.rt(t, h.x, h.y - 0.3, h.z, 0.9, -0.6); }
+      if (c.w) pulse(c.w, t, 1, 0.8);
+    }, cam: o.cam || (o.face ? 'face' : 'body'), ang: o.ang ?? 0, r0: o.r0, r1: o.r1, facing: o.facing }),
+};
+const MGW = cam10([0, 3.4, 7.6], [0, 2.0, -1.8], 0.6);
+videos.minigolf = [
+  { at: 0, build: mg13.c({ cam: MGW }) }, { at: 1, build: mg13.c({ cam: cam10([-1.6, 1.6, 3.2], [-2.4, 1.3, 1.5], 0.3), you: false }) }, { at: 2, build: mg13.c({ you: false, cam: cam10([0, 2.4, 5.0], [0, 2.6, -2.2], 0.5), lab: 'THE WINDMILL' }) }, { at: 3, build: mg13.c({ cam: MGW, lab: 'PAR 2' }) },
+  { at: 4, build: mg13.c({ renee: true, at: [0, 1.2, 0.2], ang: 0, lab: 'RENEE' }) }, { at: 5, build: mg13.c({ renee: true, at: [0, 1.2, PI], ballTo: -5.0, you: true, cam: MGW, lab: 'HOLE IN ONE' }) },
+  { at: 6, build: mg13.c({ hit: true, putt: true, cam: MGW, reneeEx: [-2.3, 1.0, 0.3, 0] }) }, { at: 7, build: mg13.c({ hit: true, putt: true, cam: MGW, reneeEx: [-2.3, 1.0, 0.3, 0], rpose: 'sad', lab: '14 TIMES' }) },
+  { at: 8, build: push8(W => courseMG13(W), () => youMG13({}), [0, 1.6, 0.2]) },
+  { at: 11, build: mg13.c({ at: [0, -2.4, 0], cam: cam10([0.6, 2.2, 4.4], [0, 1.6, -2.4], 0.4), pose: 'smug' }) }, { at: 12, build: mg13.c({ at: [0, -2.4, 0], cam: cam10([0.6, 2.2, 4.4], [0, 1.6, -2.4], 0.4), pose: 'smug', lab: 'WAITING' }) },
+  { at: 13, build: mg13.c({ at: [0, -2.4, 0], cam: cam10([0, 2.6, 6.4], [0, 2.4, -2.0], 0.4), lab: 'SLOW' }) }, { at: 14, build: mg13.c({ cling: true, cam: cam10([0, 3.0, 9.5], [0, 2.4, -1.2], 0.4), pose: 'shock', lab: 'SLOWER' }) },
+  { at: 15, build: mg13.c({ cling: true, fast: false, cam: cam10([0, 3.0, 9.5], [0, 2.4, -1.2], 0.4), pose: 'shock' }) },
+  { at: 16, build: mg13.c({ family: true, you: false, cam: cam10([0.4, 2.4, 7.4], [0, 1.2, 2.8], 0.4), lab: 'FAMILY OF 6' }) }, { at: 17, build: mg13.c({ family: true, you: false, cam: cam10([3.0, 2.8, 8.0], [0, 2.0, 0], 0.4), lab: 'WAITING' }) },
+  { at: 18, build: mg13.c({ family: true, you: false, cam: cam10([-1.0, 2.2, 4.8], [-1.2, 2.0, 2.6], 0.3), lab: 'MUSTACHE' }) }, { at: 19, build: mg13.c({ family: true, you: false, cam: cam10([-1.0, 2.2, 4.4], [-1.2, 2.0, 2.6], 0.3), lab: 'JUDGING' }) },
+  { at: 20, build: mg13.c({ stars: true, at: [2.6, -1.2, -0.6], pose: 'sad', face: true, facing: -0.6, lab: 'DIZZY' }) }, { at: 21, build: mg13.c({ retch: true, at: [3.4, -2.0, 0.8], pose: 'gasp', cam: cam10([1.4, 2.0, 1.6], [3.8, 1.2, -2.6], 0.3) }) }, { at: 22, build: mg13.c({ retch: true, at: [3.4, -2.0, 0.8], pose: 'gasp', cam: cam10([1.4, 2.0, 1.6], [3.8, 1.2, -2.6], 0.3), lab: 'HOLE 10' }) },
+  { at: 23, build: mg13.c({ you: false, cam: cam10([2.6, 1.8, 0.6], [4.5, 1.2, -3.5], 0.3), lab: 'PIRATE SHIP' }) },
+  { at: 24, build: mg13.c({ horace: true, you: false, cam: cam10([-1.4, 2.0, 1.4], [-2.4, 1.8, -1.6], 0.3), lab: 'HORACE' }) }, { at: 25, build: mg13.c({ horace: true, off: true, hpose: 'smug', at: [0.3, 1.2, PI], cam: MGW, lab: 'OFF' }) },
+  { at: 26, build: mg13.c({ off: true, putt: true, ballAt: [0, 0.12, -4.85], at: [0.7, -4.6, PI + 0.9], ang: 0.4, pose: 'smug' }) }, { at: 27, build: mg13.c({ off: true, ballAt: [0.2, 0.12, -4.85], at: [0.7, -4.6, PI + 0.9], ang: 0.4, pose: 'shock', lab: 'MISS' }) }, { at: 28, build: mg13.c({ off: true, ballAt: [0.2, 0.12, -4.85], at: [0.7, -4.6, PI + 0.9], cam: cam10([0.8, 0.8, -6.6], [0.1, 0.1, -4.9], 0.1), lab: '2 INCHES' }) },
+  { at: 29, build: mg13.c({ off: true, at: [0.7, -4.6, PI + 0.9], ang: 0.4, face: true, pose: 'sad', lab: 'RENEE?' }) }, { at: 30, build: mg13.c({ off: true, you: false, cam: MGW, lab: '40 MIN AGO' }) }, { at: 31, build: mg13.c({ off: true, at: [0.7, -4.6, PI + 0.9], ang: 0.4, pose: 'sad', lab: 'THE PENCIL' }) },
+  { at: 32, build: mg13.c({ off: true, at: [0.7, -4.6, PI + 0.9], ang: 0.4, face: true, pose: 'sad' }) },
+];
+
+/* =========================== CORN MAZE / PRETZEL + GLADYS (batch 13, time skips) =========================== */
+function youCM13(o = {}) { const P = person({ shirt: 0x3b6fd6, pants: 0x5a4a3a, hair: 0xd9b84a, skin: 0xf6dcc0, shoe: 0x5a3a22, brow: 0xb8902a }); for (let i = 0; i < 4; i++) { P.torso.add(box(0.73, 0.05, 0.43, 0xd9342b, 0, 0.15 + i * 0.2, 0)); } if (o.beard) { P.head.add(box(0.6, 0.3, 0.1, 0xd9b84a, 0, 0.08, 0.27)); P.hairMesh.scale.set(1.1, 2.0, 1.1); for (let i = 0; i < 3; i++) { const sp = box(0.06, 0.2, 0.04, 0xf2d64a, -0.2 + i * 0.2, 0.75, 0.1 * i); sp.rotation.z = 0.4 * (i - 1); P.head.add(sp); } } if (o.corn) holdIn(P, cob13(), 'rArm', -0.1, 0.12); return P; }
+function cob13() { const g = new THREE.Group(); const c = new THREE.Mesh(new THREE.CapsuleGeometry(0.07, 0.24, 2, 6), mat(0xf2d64a)); g.add(c); for (const s of [-1, 1]) { const l = box(0.06, 0.3, 0.02, 0x6ab03a, s * 0.06, -0.05, 0); l.rotation.z = s * 0.3; g.add(l); } return g; }
+function goat13(o = {}) { const g = new THREE.Group(); const Wc = 0xf2f0e8; g.add(box(0.5, 0.45, 0.9, Wc, 0, 0.7, 0)); for (const [x, z] of [[-0.17, 0.32], [0.17, 0.32], [-0.17, -0.32], [0.17, -0.32]]) g.add(box(0.1, 0.5, 0.1, Wc, x, 0.25, z)); const h = new THREE.Group(); h.position.set(0, 1.05, 0.5); g.add(h); h.add(box(0.3, 0.32, 0.4, Wc, 0, 0, 0.05)); for (const x of [-0.08, 0.08]) { h.add(box(0.05, 0.06, 0.02, 0x111111, x, 0.06, 0.26)); const hn = box(0.05, 0.25, 0.05, 0x8a7a6a, x, 0.25, -0.05); hn.rotation.x = -0.5; h.add(hn); } for (const x of [-0.2, 0.2]) h.add(box(0.18, 0.06, 0.08, Wc, x, 0.08, -0.05)); h.add(box(0.08, 0.16, 0.05, 0xcccccc, 0, -0.22, 0.18)); g.userData.head = h; if (o.tag !== false) { const t = nameTag('PRETZEL', 0.32, 0.2); t.position.set(0, 0.7, 0.46); g.add(t); } g.scale.setScalar(1.3); return g; }
+function gladys13() { const P = person({ shirt: 0xe8d8b0, pants: 0x3b5a9a, hair: 0xcccccc, skin: 0xe0ac69, shoe: 0x5a3a22, bun: true }); P.head.add(cyl(0.55, 0.55, 0.05, 0xe8c860, 12, 0, 0.64, 0)); P.head.add(cyl(0.3, 0.32, 0.22, 0xe8c860, 12, 0, 0.76, 0)); P.torso.add(box(0.74, 0.5, 0.44, 0x3b5a9a, 0, 0.3, 0)); return P; }
+function tractor13() { const g = new THREE.Group(); g.add(box(1.4, 0.8, 2.2, 0x2e8b3e, 0, 1.0, 0)); g.add(box(1.0, 1.0, 0.9, 0x2e8b3e, 0, 1.8, -0.5)); g.add(box(0.9, 0.7, 0.85, 0x9fd8ff, 0, 1.85, -0.5)); for (const [z, r] of [[-0.6, 0.7], [0.8, 0.45]]) for (const x of [-0.8, 0.8]) g.add(cyl(r, r, 0.3, 0x222222, 12, x, r, z).rotateZ(PI / 2)); g.add(box(3.0, 0.5, 0.4, 0xd9342b, 0, 0.4, 1.5)); return g; }
+function mazeCM13(W, o = {}) {
+  W.scene.add(box(120, 0.2, 120, 0x9a7a4a, 0, -0.1, 0)); W.scene.add(sunSprite());
+  const H = o.cut ? 0.2 : 2.6, C = o.cut ? 0xc8a860 : 0x5a9a3a; const r = rng(8);
+  const wall = (x, z, w, d) => { W.scene.add(box(w, H, d, C, x, H / 2, z)); if (!o.cut) for (let i = 0; i < Math.max(w, d) * 1.5; i++) { const t = i / (Math.max(w, d) * 1.5); const cx = w > d ? x - w / 2 + t * w : x + (r() - 0.5) * 0.2 + (r() > 0.5 ? d / 2 : -d / 2) * 0 + (r() > 0.5 ? 0.5 : -0.5) * w, cz = w > d ? z + (r() > 0.5 ? 0.5 : -0.5) * d : z - d / 2 + t * d; const cb = cob13(); cb.position.set(cx, 1.2 + r() * 1.0, cz); cb.rotation.z = (r() - 0.5); W.scene.add(cb); } };
+  wall(-1.6, -3, 0.8, 16); wall(1.6, -3, 0.8, 16); wall(0, -10.5, 4, 0.8); wall(-6, -3, 8, 0.8); wall(6, -6, 8, 0.8); wall(-8, -10, 0.8, 14); wall(8, -12, 0.8, 14);
+  if (o.cut) { for (let i = 0; i < 60; i++) W.scene.add(box(0.08, 0.25, 0.08, 0xd8b860, (r() - 0.5) * 20, 0.12, (r() - 0.5) * 20)); }
+  if (o.exit) { const s = signPost('EXIT', { bg: '#6ad36a', fg: '#ffffff', w: 0.8, h: 0.4, pole: 1.6 }); s.position.set(o.exitX ?? 2.6, 0, o.exitZ ?? 0.2); W.scene.add(s); }
+  if (o.entrance) { const s = sign9('CORN MAZE\nFOR KIDS', 1.8, 0.8, '#ffd21f', '#2e7a4a'); s.position.set(0, 3.2, 4.9); W.scene.add(s); for (const x of [-1.0, 1.0]) W.scene.add(box(0.12, 3.6, 0.12, 0x8a5a2a, x, 1.8, 4.9)); const m = sign9('MAPS $1', 1.0, 0.4, '#ffffff', '#d9342b'); m.position.set(2.8, 1.6, 4.6); W.scene.add(m); W.scene.add(box(1.0, 1.0, 0.6, 0xc8945a, 2.8, 0.5, 4.9)); }
+  if (o.hut) { const h = new THREE.Group(); h.position.set(0, 0, -6.5); W.scene.add(h); for (let i = 0; i < 14; i++) { const st = box(0.12, 1.6, 0.12, i % 2 ? 0x6ab03a : 0xd8c050, -0.8 + (i % 7) * 0.27, 0.8, i < 7 ? -0.6 : 0.6); h.add(st); } for (const x of [-0.9, 0.9]) h.add(box(0.12, 1.6, 1.3, 0x6ab03a, x, 0.8, 0)); const rf = new THREE.Mesh(new THREE.ConeGeometry(1.3, 0.9, 4), mat(0xd8c050)); rf.position.y = 2.05; rf.rotation.y = PI / 4; h.add(rf); if (o.eaten) { h.scale.y = 0.35; } c_hut = h; }
+}
+let c_hut = null;
+const cm13 = {
+  m: (o = {}) => S9({ set: W => { mazeCM13(W, o); if (o.day) DAY11(W, o.day); L13(W, o.lab, '#2e7a4a'); const c = {}; if (o.goat) { const G = goat13(); G.position.set(...(o.goatAt || [0.7, 0, -1.2])); G.rotation.y = o.goatRy ?? -0.4; W.scene.add(G); c.G = G; } if (o.crow) { const b = bird(0x222222); b.scale.setScalar(3); W.scene.add(b); c.B = b; } if (o.gladys) { const T = tractor13(); T.position.set(0, 0, -7.5); W.scene.add(T); c.T = T; const Gl = gladys13(); Gl.sit(); Gl.g.scale.setScalar(0.8); Gl.g.position.set(0, 1.0, -0.4); T.add(Gl.g); c.Gl = Gl; } return c; }, you: o.you === false ? null : () => youCM13(o), at: o.at || [0, 1.2, 0], pose: o.pose || 'happy', upd: (t, d, c) => { if (o.walk && c.P) { walkCycle(c.P, t); c.P.g.position.z = (o.at ? o.at[1] : 1.2) - t * 0.6; } if (o.eat && c.P) { c.P.rArm.rotation.x = -1.8 + sin(t * 10) * 0.2; c.P.mouth.scale.set(1.4, 1 + Math.abs(sin(t * 12)) * 1.5, 1); } if (c.G) { c.G.userData.head.rotation.x = o.goatEat ? 0.4 + sin(t * 12) * 0.15 : sin(t * 2) * 0.1; } if (c.B) { c.B.position.set(-1.5 + t * 1.2, 5.0 + sin(t * 2) * 0.3, -2); c.B.rotation.y = PI / 2; c.B.userData.wings.forEach((w, i) => w.rotation.z = (i ? -1 : 1) * sin(t * 14) * 0.7); } if (o.wave && c.P) { c.P.rArm.rotation.z = 2.6 + sin(t * 10) * 0.35; c.P.lArm.rotation.z = -2.6 - sin(t * 10) * 0.35; } if (c.T) { c.T.position.z = (o.cut ? -2.5 : -7.5) + t * 1.2; pose8(c.Gl, 'happy', t); } }, cam: o.cam || (o.face ? 'face' : 'body'), ang: o.ang ?? 0.3, r0: o.r0, r1: o.r1, ty: o.ty }),
+};
+videos.cornmaze = [
+  { at: 0, build: cm13.m({ entrance: true, at: [0, 3.6, PI], day: 'DAY 1', cam: cam10([0.8, 2.6, 9.0], [0, 2.0, 2.0], 0.5) }) }, { at: 1, build: cm13.m({ entrance: true, walk: true, at: [0, 4.0, PI], cam: cam10([0.8, 2.6, 9.0], [0, 2.0, 2.0], 0.5) }) },
+  { at: 2, build: cm13.m({ entrance: true, you: false, cam: cam10([0.4, 2.8, 7.4], [0, 3.0, 4.9], 0.3), lab: 'FOR KIDS' }) }, { at: 3, build: cm13.m({ entrance: true, at: [0, 3.6, 0.2], pose: 'smug' }) }, { at: 4, build: cm13.m({ entrance: true, at: [0, 3.6, 0.2], pose: 'smug', lab: '20 MINUTES' }) },
+  { at: 5, build: cm13.m({ entrance: true, you: false, cam: cam10([2.4, 1.9, 7.0], [2.8, 1.4, 4.6], 0.3), lab: '$1' }) },
+  { at: 6, build: push8(W => mazeCM13(W, { entrance: true }), () => youCM13({}), [0, 3.6, 0.2]) },
+  { at: 9, build: cm13.m({ entrance: true, walk: true, at: [0, 4.0, PI], pose: 'smug', ang: PI + 0.3, lab: 'NO MAP' }) },
+  { at: 10, build: cm13.m({ day: 'DAY 2', pose: 'sad' }) }, { at: 11, build: cm13.m({ pose: 'sad', cam: 'wide', lab: 'STILL IN' }) }, { at: 12, build: cm13.m({ corn: true, eat: true, face: true, lab: 'RAW CORN' }) },
+  { at: 13, build: cm13.m({ day: 'DAY 4', beard: true, pose: 'sad', goat: true, goatAt: [0.6, 0, -2.6], goatRy: PI }) }, { at: 14, build: cm13.m({ beard: true, goat: true, goatAt: [1.1, 0, 1.6], goatRy: -0.3, pose: 'happy', lab: 'A FRIEND' }) }, { at: 15, build: cm13.m({ beard: true, goat: true, goatAt: [0.4, 0, 0.6], goatRy: 0.3, you: false, cam: cam10([1.0, 1.7, 3.6], [0.4, 1.1, 0.6], 0.3), lab: 'PRETZEL' }) }, { at: 16, build: cm13.m({ beard: true, goat: true, goatAt: [1.1, 0, 1.6], goatRy: -0.3, pose: 'sad', lab: 'ALSO LOST' }) },
+  { at: 17, build: cm13.m({ day: 'DAY 9', beard: true, hut: true, at: [0.4, -4.6, 0], cam: cam10([0.6, 3.0, 2.0], [0, 1.2, -6.0], 0.4) }) }, { at: 18, build: cm13.m({ beard: true, hut: true, at: [0.4, -4.6, 0], pose: 'happy armsup', cam: cam10([0.6, 3.0, 2.0], [0, 1.2, -6.0], 0.4), lab: 'A HOUSE' }) },
+  { at: 19, build: cm13.m({ beard: true, hut: true, at: [0.4, -4.6, 0], pose: 'smug', face: true }) }, { at: 20, build: cm13.m({ beard: true, hut: true, at: [0.4, -4.6, 0], pose: 'smug', face: true, lab: 'CORN' }) },
+  { at: 21, build: cm13.m({ beard: true, hut: true, eaten: true, goat: true, goatEat: true, goatAt: [0.9, 0, -5.4], goatRy: PI + 0.5, at: [-0.6, -4.0, 0.3], pose: 'shock', cam: cam10([0.4, 2.4, 0.2], [0, 1.0, -6.0], 0.3) }) },
+  { at: 22, build: cm13.m({ day: 'DAY 15', beard: true, crow: true, pose: 'gasp', cam: cam10([0.4, 1.2, 4.2], [0, 3.0, -1], 0.3) }) }, { at: 23, build: cm13.m({ beard: true, crow: true, pose: 'happy', face: true, lab: 'HELICOPTER!' }) },
+  { at: 24, build: cm13.m({ beard: true, crow: true, wave: true, pose: 'happy', cam: cam10([0.4, 1.2, 4.6], [0, 3.0, -1], 0.3) }) }, { at: 25, build: cm13.m({ beard: true, crow: true, you: false, cam: cam10([0, 3.0, 3.0], [0, 5.5, -2], 0.2), lab: 'A CROW' }) },
+  { at: 26, build: cm13.m({ day: 'DAY 30', beard: true, pose: 'sad', cam: 'wide' }) }, { at: 27, build: cm13.m({ beard: true, gladys: true, you: false, cam: cam10([0.6, 2.2, 0.4], [0, 1.8, -6.5], 0.3), lab: 'GLADYS' }) },
+  { at: 28, build: cm13.m({ cut: true, beard: true, gladys: true, pose: 'shock', cam: 'wide' }) },
+  { at: 29, build: cm13.m({ cut: true, beard: true, exit: true, pose: 'shock', cam: cam10([-2.0, 2.6, 6.5], [1.2, 1.2, 0.6], 0.4) }) }, { at: 30, build: cm13.m({ cut: true, beard: true, exit: true, pose: 'shock', cam: cam10([-2.0, 2.6, 6.5], [1.2, 1.2, 0.6], 0.4), lab: '6 FEET' }) },
+  { at: 31, build: cm13.m({ cut: true, beard: true, exit: true, pose: 'sad', face: true }) }, { at: 32, build: cm13.m({ cut: true, beard: true, exit: true, pose: 'sad', cam: cam10([-2.0, 2.6, 6.5], [1.2, 1.2, 0.6], 0.4), lab: 'THE WHOLE TIME' }) },
+  { at: 33, build: cm13.m({ cut: true, beard: true, exit: true, pose: 'sad', face: true }) },
+];
