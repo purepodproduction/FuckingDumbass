@@ -7488,3 +7488,193 @@ videos.portrait = [
   { at: 29, build: pt12.rupert({ easel: 'done', bill: true, pose: 'happy' }) }, { at: 30, build: pt12.rupert({ easel: 'done', bill: true, pose: 'happy', lab: '$61,000' }) }, { at: 31, build: pt12.rupert({ canvas: true, easel: 'done', lab: 'NOT IN IT' }) }, { at: 32, build: pt12.rupert({ canvas: true, easel: 'done', lab: 'GRAVY' }) }, { at: 33, build: pt12.rupert({ canvas: true, easel: 'done', lab: '+ LAMP' }) },
   { at: 34, build: pt12.fam({ face: true, dry: true, shake: true }) },
 ];
+
+/* =========================== ONE TRIP GROCERIES / MONTGOMERY (batch 13, classic) =========================== */
+const L13 = (W, t, fg = '#d9342b') => t && camLabel(W, t, { bg: '#ffffff', fg });
+function bag13(s = 1) { const g = new THREE.Group(); g.add(box(0.3, 0.36, 0.2, 0xc8945a, 0, -0.18, 0)); g.add(blob(0.09, 0x6ad36a, 0.05, 0.02, 0)); g.add(box(0.05, 0.16, 0.05, 0xf2f2f2, -0.07, 0.02, 0)); g.scale.setScalar(s); return g; }
+function melon13(o = {}) { const g = new THREE.Group(); const m = new THREE.Mesh(new THREE.IcosahedronGeometry(0.34, 1), mat(0x2e8b3e)); m.scale.set(1.35, 1, 1); m.castShadow = true; g.add(m); for (let i = 0; i < 5; i++) { const s = box(0.06, 0.66, 0.05, 0x1f5a2a, 0, 0, 0); const p = new THREE.Group(); p.rotation.x = i * PI / 5; s.position.z = 0.33; p.add(s); g.add(p); } if (o.tag !== false) { const t = nameTag('MONTGOMERY', 0.42, 0.26); t.position.set(0, 0.02, 0.36); g.add(t); } return g; }
+function eggs13() { const g = new THREE.Group(); g.add(box(0.5, 0.1, 0.22, 0xe8e8e0, 0, 0, 0)); for (let i = 0; i < 6; i++) g.add(blob(0.05, 0xfff6e0, -0.2 + i * 0.08, 0.07, 0)); return g; }
+function youGR13(o = {}) {
+  const P = person({ shirt: 0xf28c28, pants: 0x3a4a6a, hair: 0xd9b84a, skin: 0xf6dcc0, shoe: 0x222222, brow: 0xb8902a, bun: true });
+  P.torso.add(box(0.74, 0.12, 0.44, 0xffffff, 0, 0.55, 0));
+  if (o.purple) for (const a of [P.lArm, P.rArm]) a.userData.end.material = mat(0x8a3ad9);
+  if (o.bags) {
+    for (const [arm, sx] of [['lArm', -1], ['rArm', 1]]) { for (let i = 0; i < 4; i++) { const b = bag13(0.8); b.position.set(sx * (0.06 + i * 0.12), -0.32 - i * 0.05, 0.1 - i * 0.04); P[arm].userData.end.add(b); } for (let i = 0; i < 3; i++) { const b = bag13(0.75); b.position.set(sx * (0.2 + i * 0.1), -0.3, -0.05 + i * 0.08); P[arm].add(b); } }
+    const mb = bag13(0.6); mb.position.set(0, 0.05, 0.4); P.head.add(mb);
+    if (o.melon !== false) { const M = melon13({ tag: o.tag }); M.scale.setScalar(0.75); M.position.set(0, -0.12, 0.5); P.head.add(M); P.melon = M; }
+  }
+  if (o.eggs) holdIn(P, eggs13(), 'rArm', -0.15, 0.2);
+  return P;
+}
+const F13 = 3.2;
+function aptGR13(W, o = {}) {
+  W.scene.add(box(80, 0.2, 80, 0x55555c, 0, -0.1, 0));
+  for (let i = 0; i < 10; i++) W.scene.add(box(0.12, 0.02, 2.6, 0xffffff, -9 + i * 2.4, 0.01, 4.5));
+  W.scene.add(box(12, F13 * 5 + 1, 4, 0xc9a27a, 0, (F13 * 5 + 1) / 2, -3.2));
+  W.scene.add(box(12.2, 0.4, 4.2, 0x8a5a3a, 0, F13 * 5 + 1.2, -3.2));
+  for (let f = 0; f < 5; f++) {
+    const y = f * F13;
+    for (const x of [-4.5, 3.5]) { const w = box(1.2, 1.1, 0.06, 0x9fd8ff, x, y + 1.8, -1.18); w.material = basic9(0x9fd8ff); W.scene.add(w); }
+    W.scene.add(box(0.95, 2.0, 0.06, [0x3b6fd6, 0xd9342b, 0x6ad36a, 0xb05be0, 0xffd21f][f], -1.2, y + 1.0, -1.17));
+    W.scene.add(plane(0.5, 0.3, fitTex9((f + 1) + 'B', 300, 180, '#ffffff', '#111'), -1.2, y + 1.7, -1.13, false));
+    if (f > 0) { W.scene.add(box(5.2, 0.2, 1.8, 0x9a9aa0, 0.4, y, -0.3)); W.scene.add(box(5.2, 0.08, 0.06, 0x444444, 0.4, y + 1.05, 0.58)); for (let x = -2.1; x <= 2.9; x += 0.5) W.scene.add(box(0.05, 1.05, 0.05, 0x444444, x, y + 0.52, 0.58)); }
+    const st = box(0.9, 0.12, 4.6, 0x8a8a90, 3.5, y + F13 / 2, -0.3); st.rotation.x = 0; st.rotation.z = 0; const sp = new THREE.Group(); sp.position.set(3.5, y + F13 / 2, -0.3); W.scene.add(sp);
+    for (let i = 0; i < 10; i++) sp.add(box(0.9, 0.14, 0.34, 0x8a8a90, 0, -F13 / 2 + (i + 0.5) * F13 / 10, -0.75 + 0.0)); 
+    const sg = sign9('FLOOR ' + (f + 1), 0.9, 0.3, '#ffd21f', '#111'); sg.position.set(1.0, y + 2.4, -1.12); W.scene.add(sg);
+  }
+  const el = new THREE.Group(); el.position.set(-4.6, 0, -1.15); W.scene.add(el); el.add(box(1.6, 2.3, 0.08, 0xb8b8c0, 0, 1.15, 0)); el.add(box(0.03, 2.2, 0.1, 0x666666, 0, 1.15, 0.02)); if (o.broken !== false) { const s = sign9('OUT OF ORDER', 1.3, 0.4, '#ffffff', '#d9342b'); s.position.set(0, 1.4, 0.08); s.rotation.z = 0.15; el.add(s); }
+  const C = car10(0xd9342b); C.position.set(-1.5, 0, 4.0); W.scene.add(C);
+  if (o.crush) { C.scale.y = 0.55; const sp2 = new THREE.Group(); sp2.position.set(-1.5, 1.0, 4.0); W.scene.add(sp2); const r = rng(3); for (let i = 0; i < 14; i++) { const p = box(0.2 + r() * 0.2, 0.06, 0.2 + r() * 0.2, i % 3 ? 0xe8322b : 0x2e8b3e, (r() - 0.5) * 2.4, r() * 0.1, (r() - 0.5) * 1.6); p.rotation.y = r() * 3; sp2.add(p); } }
+  return { C };
+}
+const floorAt13 = (f, x = 0.6) => [x, 0.3, 0, (f - 1) * F13 + 0.1];
+const gr13 = {
+  lot: (o = {}) => S9({ set: W => { const c = aptGR13(W, o); L13(W, o.lab, '#f28c28'); if (o.pile) { const r = rng(5); for (let i = 0; i < 23; i++) { const b = bag13(1.1); b.position.set(-0.2 + (r() - 0.5) * 2.6, 0.38, 2.4 + (r() - 0.5) * 1.4); b.rotation.y = r() * 3; W.scene.add(b); } const M = melon13(); M.position.set(1.0, 0.34, 3.2); W.scene.add(M); } return c; }, you: () => youGR13(o), at: o.at || [0.2, 1.8, 0.3], pose: o.pose || 'happy', cam: o.cam || 'body', r0: o.r0, r1: o.r1, ang: o.ang }),
+  melon: (o = {}) => S9({ set: W => { aptGR13(W); L13(W, o.lab, '#2e8b3e'); const M = melon13(); M.position.set(0, 0.34, 2.5); W.scene.add(M); return { M }; }, upd: (t, d, c) => { c.M.rotation.y = sin(t * 2) * 0.15; }, cam: cam10([0.5, 1.0, 4.6], [0, 0.4, 2.5], 0.4) }),
+  up: (o = {}) => S9({ set: W => { aptGR13(W); L13(W, o.lab, '#f28c28'); }, cam: cam10([0, 1.6, 14], [0, 10, -1], 1.0) }),
+  elev: (o = {}) => S9({ set: W => { aptGR13(W); L13(W, o.lab, '#d9342b'); }, you: () => youGR13(o), at: [-3.6, 0.4, -0.5], pose: o.pose || 'sad', cam: cam10([-2.0, 2.2, 5.0], [-4.0, 1.4, -1.0], 0.4) }),
+  land: (o = {}) => S9({ set: W => { const c = aptGR13(W, o); if (o.day) DAY11(W, o.day); L13(W, o.lab, '#f28c28'); return c; }, you: () => youGR13({ bags: true, ...o }), at: o.at || floorAt13(o.f || 1), pose: o.pose || 'hold', upd: (t, d, c) => { c.P.lArm.rotation.x = c.P.rArm.rotation.x = -0.9; if (o.walk) { c.P.lLeg.rotation.x = sin(t * 6) * 0.4; c.P.rLeg.rotation.x = -sin(t * 6) * 0.4; } if (o.shake) c.P.g.rotation.z = sin(t * 30) * 0.04; if (o.reach) { c.P.rArm.rotation.x = -0.2 + sin(t * 5) * 0.2; c.P.rArm.rotation.z = -0.3; } }, cam: o.cam || (o.face ? 'face' : 'body'), r0: o.r0, r1: o.r1, ang: o.ang ?? 0.35 }),
+  fall: (o = {}) => S9({ set: W => { const c = aptGR13(W); L13(W, o.lab, '#2e8b3e'); const M = melon13(); W.scene.add(M); c.M = M; const P = youGR13({ bags: false, purple: true }); P.g.position.set(0.6, F13 * 4 + 0.1, 0.3); W.scene.add(P.g); c.Y = P; return c; }, upd: (t, d, c) => { pose8(c.Y, 'shock', t); const k = clamp(t / d * 1.1); const y = lerp(F13 * 4 + 2.2, 1.0, k * k); c.M.position.set(lerp(0.9, -1.2, k), y, lerp(1.0, 3.8, k)); c.M.rotation.x = t * 6; }, cam: o.top ? cam10([2.6, F13 * 4 + 3.2, 3.6], [-0.4, F13 * 2, 2.6], 0.3) : cam10([4, 3, 12], [-0.5, F13 * 2, 1], 0.4) }),
+  crash: (o = {}) => S9({ set: W => { aptGR13(W, { crush: true }); L13(W, o.lab, '#d9342b'); }, cam: cam10([2.2, 2.4, 8.0], [-1.5, 0.8, 4.0], 0.4) }),
+};
+videos.groceries = [
+  { at: 0, build: gr13.lot({ pile: true, pose: 'happy' }) }, { at: 1, build: gr13.lot({ pile: true, lab: '23 BAGS', cam: 'wide' }) }, { at: 2, build: gr13.melon({}) }, { at: 3, build: gr13.melon({ lab: 'MONTGOMERY' }) },
+  { at: 4, build: gr13.up({}) }, { at: 5, build: gr13.up({ lab: '5TH FLOOR' }) }, { at: 6, build: gr13.elev({ lab: 'BROKEN' }) },
+  { at: 7, build: push8(W => aptGR13(W), () => youGR13({}), [0.2, 1.8, 0.3]) },
+  { at: 10, build: gr13.lot({ bags: true, pose: 'smug', at: [0.2, 1.8, 0.3] }) }, { at: 11, build: gr13.lot({ bags: true, pose: 'smug', lab: 'ONE TRIP', at: [0.2, 1.8, 0.3] }) },
+  { at: 12, build: gr13.land({ f: 1, at: [0.2, 1.8, 0.3], lab: 'FINGERS', ang: 0.7, r0: 4.2, r1: 3.6 }) }, { at: 13, build: gr13.land({ f: 1, at: [0.2, 1.8, 0.3], lab: 'ELBOWS', ang: -0.7, r0: 4.2, r1: 3.6 }) },
+  { at: 14, build: gr13.land({ f: 1, at: [0.2, 1.8, 0.3], face: true, lab: 'MOUTH' }) }, { at: 15, build: gr13.land({ f: 1, at: [0.2, 1.8, 0.3], face: true, lab: 'CHIN' }) },
+  { at: 16, build: gr13.land({ f: 1, walk: true, day: 'FLOOR 1' }) }, { at: 17, build: gr13.land({ f: 2, walk: true, purple: true, lab: 'PURPLE', cam: cam10([1.6, F13 + 1.8, 3.4], [0.6, F13 + 1.0, 0.3], 0.3) }) },
+  { at: 18, build: gr13.land({ f: 3, walk: true, purple: true, shake: true, day: 'FLOOR 3' }) }, { at: 19, build: gr13.land({ f: 3, purple: true, shake: true, face: true, pose: 'sad' }) }, { at: 20, build: gr13.land({ f: 3, purple: true, shake: true, face: true, pose: 'sad hold', lab: 'NO HANDS' }) },
+  { at: 21, build: gr13.land({ f: 5, purple: true, day: 'FLOOR 5', at: floorAt13(5, -0.4) }) }, { at: 22, build: gr13.land({ f: 5, purple: true, face: true, at: floorAt13(5, -0.4), lab: 'KEYS?' }) },
+  { at: 23, build: gr13.land({ f: 5, purple: true, at: floorAt13(5, -0.4), lab: 'POCKET', ang: -0.5, r0: 4.0, r1: 3.5 }) }, { at: 24, build: gr13.land({ f: 5, purple: true, at: floorAt13(5, -0.4), lab: '11 BAGS' }) },
+  { at: 25, build: gr13.land({ f: 5, purple: true, reach: true, shake: true, pose: 'gasp', at: floorAt13(5, -0.4) }) },
+  { at: 26, build: gr13.fall({ top: true }) }, { at: 27, build: gr13.fall({ lab: '5 FLOORS' }) }, { at: 28, build: gr13.crash({}) }, { at: 29, build: gr13.crash({ lab: 'YOUR CAR' }) },
+  { at: 30, build: gr13.land({ f: 5, purple: true, melon: false, pose: 'sad', at: floorAt13(5, -0.4), lab: '40 MINUTES' }) }, { at: 32, build: gr13.land({ f: 5, purple: true, tag: false, eggs: true, bags: false, face: true, pose: 'sad', at: floorAt13(5, -0.4), lab: 'EGGS' }) },
+  { at: 33, build: gr13.land({ f: 5, purple: true, bags: false, eggs: true, face: true, pose: 'sad', at: floorAt13(5, -0.4) }) },
+];
+
+/* =========================== LAWN MOWER DRIVE-THRU / BERNADETTE (batch 13, start at the ending) =========================== */
+const NW13 = { sky: 0x1a2340, hemi: 1.7, sun: 1.0, sunColor: 0xb0c0ff, fogNear: 25, fogFar: 70 };
+function youDT13(o = {}) {
+  const P = person({ shirt: 0x6a4a8a, pants: 0x8a8a8a, hair: 0x2b1a10, skin: 0xc68642, shoe: 0xf2f2f2, brow: 0x111111 });
+  P.torso.add(box(0.74, 0.3, 0.44, 0x8a6ab0, 0, 0.7, 0)); P.head.add(box(0.5, 0.08, 0.05, 0x111111, 0, 0.13, 0.31));
+  if (o.ride) { P.sit(); const M = mower11({ ribbon: false }); M.rotation.y = -PI / 2; M.position.set(0, 0.15, 0.25); P.g.add(M); const t = nameTag('BERNADETTE', 0.5, 0.3); t.position.set(0.71, 0.75, 0.45); t.rotation.y = PI / 2; M.add(t); P.mower = M; P.lArm.rotation.x = P.rArm.rotation.x = -0.9; }
+  return P;
+}
+function bun13(W, o = {}) {
+  W.scene.add(box(80, 0.2, 80, 0x3a5a3a, 0, -0.1, 0)); W.scene.add(box(16, 0.03, 9, 0x4a4a52, 0, 0.01, -1));
+  for (let i = 0; i < 8; i++) W.scene.add(box(0.8, 0.02, 0.12, 0xffd21f, -7 + i * 2, 0.03, 1.4));
+  const b = new THREE.Group(); b.position.set(0, 0, -4); W.scene.add(b);
+  b.add(box(8, 3.2, 3.6, 0xf2e0b8, 0, 1.6, 0)); b.add(box(8.4, 0.5, 4.0, 0x3b6fd6, 0, 3.4, 0));
+  b.add(plane(4.6, 0.8, chunkyText('BUN VOYAGE', 1100, 190, '#3b6fd6', '#ffd21f', 140), 0, 3.4, 2.02, false));
+  b.add(box(1.0, 2.0, 0.06, 0x555a60, -2.4, 1.0, 1.82)); const cs = sign9('CLOSED', 0.7, 0.3, '#ffffff', '#d9342b'); cs.position.set(-2.4, 1.3, 1.88); b.add(cs);
+  const win = box(1.4, 1.1, 0.06, 0xfff3a0, 2.2, 1.5, 1.82); win.material = basic9(o.locked ? 0x777780 : 0xfff3a0); b.add(win);
+  if (o.locked) for (let i = 0; i < 6; i++) b.add(box(1.4, 0.04, 0.08, 0x555560, 2.2, 1.0 + i * 0.2, 1.88));
+  const dts = sign9('DRIVE-THRU', 1.4, 0.35, '#ffd21f', '#111'); dts.position.set(2.2, 2.4, 1.86); b.add(dts);
+  if (o.worker) { const E = person9(4); E.head.add(box(0.64, 0.16, 0.64, 0x3b6fd6, 0, 0.66, 0)); E.g.position.set(2.2, -0.2, 2.0); E.g.scale.setScalar(0.9); b.add(E.g); b.userData.E = E; b.add(box(1.7, 1.0, 0.35, 0x8a8a92, 2.2, 0.5, 2.25)); }
+  const sp = new THREE.Group(); sp.position.set(-3.4, 0, 1.0); W.scene.add(sp); sp.add(box(0.12, 1.2, 0.12, 0x333333, 0, 0.6, 0)); sp.add(box(0.5, 0.5, 0.3, 0x3b6fd6, 0, 1.3, 0)); sp.add(box(0.3, 0.3, 0.02, 0x111111, 0, 1.3, 0.16));
+  const mb = sign9('MENU\nBURGER $4\nFRIES $2\nPIE $1', 1.4, 1.6, '#3b6fd6', '#ffffff'); mb.position.set(-4.4, 1.6, 0.4); W.scene.add(mb); W.scene.add(box(0.1, 0.8, 0.1, 0x333333, -4.4, 0.4, 0.38));
+  moon8(W, 6, 10, -25); starField(W, 120);
+  return { E: b.userData.E };
+}
+function homeDT13(W, o = {}) {
+  W.scene.add(box(80, 0.2, 80, 0x3a6a3a, 0, -0.1, 0)); const H = house(0xc8b0d8); H.position.set(-1.5, 0, -4); W.scene.add(H);
+  const G = new THREE.Group(); G.position.set(2.6, 0, -4); W.scene.add(G); G.add(box(3, 2.4, 3, 0xb8a0c8, 0, 1.2, 0)); G.add(box(2.4, 1.9, 0.06, 0x555a60, 0, 0.95, 1.52));
+  W.scene.add(box(2.6, 0.03, 4, 0x6a6a72, 2.6, 0.02, -0.5));
+  if (o.shop) { const s = paper9('CAR IN\nTHE SHOP', 0.9, 0.6, '#d9342b'); s.position.set(2.6, 1.4, -2.44); W.scene.add(s); }
+  moon8(W, 6, 10, -25); starField(W, 120);
+}
+function roadDT13(W, o = {}) {
+  W.scene.add(box(400, 0.2, 80, 0x3a6a3a, 0, -0.1, 0)); W.scene.add(box(400, 0.04, 3, 0x444450, 0, 0.02, 3.5));
+  for (let i = 0; i < 30; i++) { const H = house([0xc9a27a, 0xb0c0d8, 0xe0c0c0, 0xc8d8a0][i % 4]); H.position.set(-60 + i * 6, 0, -5); W.scene.add(H); }
+  if (o.stripes) for (let i = 0; i < 40; i++) W.scene.add(box(400, 0.02, 0.5, i % 2 ? 0x4a8a4a : 0x3a6a3a, 0, 0.005, -2.2 + i * 0.0 + (i % 6) * 0.55)).position.x = 0;
+  if (o.sign) { const s = signPost('BUN VOYAGE  6 MI', { bg: '#2e7a4a', fg: '#ffffff', w: 1.6, h: 0.4, pole: 1.6 }); s.position.set(3.0, 0, 1.6); W.scene.add(s); }
+  moon8(W, 6, 10, -25); starField(W, 120);
+}
+function puffs13(W, P, n = 6) { const ps = []; for (let i = 0; i < n; i++) { const b = blob(0.18, 0x555555); b.material = new THREE.MeshLambertMaterial({ color: 0x666666, transparent: true, opacity: 0.7 }); W.scene.add(b); ps.push(b); } return t => { const hp = new THREE.Vector3(); P.g.getWorldPosition(hp); ps.forEach((b, i) => { const k = (t * 0.7 + i / n) % 1; b.position.set(hp.x - 0.2 + k * 0.4, hp.y + 0.8 + k * 1.4, hp.z - 0.9 - k * 0.3); b.scale.setScalar(0.6 + k * 1.6); }); }; }
+const dt13 = {
+  lane: (o = {}) => S9({ w: NW13, set: W => { const c = bun13(W, o); L13(W, o.lab, '#3b6fd6'); if (o.word) { c.w = worldWord(W, o.word, { fg: '#d9342b', size: 0.5 }); c.w.position.set(-2.6, 2.6, 1.4); } if (o.puff) c.pf = true; return c; }, you: () => youDT13({ ride: true }), at: [-2.4, 1.6, PI / 2, -0.15], pose: o.pose || 'sit', props: (W, c) => { if (o.puff) c.pu = puffs13(W, c.P); }, upd: (t, d, c) => { c.P.sit(); c.P.lArm.rotation.x = c.P.rArm.rotation.x = -0.9; if (o.yell) { c.P.mouth.scale.set(2, 3 + sin(t * 20), 1); c.P.brow(-0.3); } if (!o.still) c.P.g.position.y += sin(t * 40) * 0.01; if (c.pu) c.pu(t); if (c.w) pulse(c.w, t, 1, 0.5); if (o.rew) return { rewind: true }; }, cam: o.cam || (o.face ? 'face' : 'body'), ang: o.ang ?? -0.6, r0: o.r0 ?? 5.0, r1: o.r1 ?? 4.4 }),
+  win: (o = {}) => S9({ w: NW13, set: W => { const c = bun13(W, { worker: true, locked: o.locked }); L13(W, o.lab, '#3b6fd6'); if (o.word) { const w = worldWord(W, o.word, { fg: '#3b6fd6', size: 0.4 }); w.position.set(2.2, 3.4, -1.8); } return c; }, upd: (t, d, c) => { if (c.E) { pose8(c.E, o.pose || 'gasp', t); c.E.g.position.y = o.locked ? -5 : -0.2; } }, cam: cam10([2.2, 1.8, 1.6], [2.2, 1.5, -2.4], 0.3) }),
+  lobby: (o = {}) => S9({ w: NW13, set: W => { bun13(W); L13(W, o.lab, '#d9342b'); }, cam: o.wide ? cam10([0, 2.2, 9], [0, 1.8, -2], 0.5) : cam10([-2.4, 1.4, 1.2], [-2.4, 1.2, -2.2], 0.3) }),
+  home: (o = {}) => S9({ w: NW13, set: W => { homeDT13(W, o); L13(W, o.lab, '#6a4a8a'); if (o.word) { const w = worldWord(W, o.word, { fg: '#d9342b', size: 0.35 }); w.position.set(0.6, 2.8, 1.0); } }, you: () => youDT13({ ride: o.ride }), at: o.ride ? [0.6, 1.0, 0.4, -0.15] : [0.0, 1.0, 0.2], pose: o.pose || (o.ride ? 'sit happy' : 'sad'), upd: (t, d, c) => { if (o.ride) { c.P.sit(); c.P.lArm.rotation.x = c.P.rArm.rotation.x = -0.9; } }, r0: o.r0, r1: o.r1, cam: o.shop ? cam10([1.2, 2.0, 4.5], [2.4, 1.2, -2.4], 0.4) : o.tag ? cam10([3.4, 1.9, 5.0], [0.6, 1.2, 1.0], 0.3) : (o.face ? 'face' : 'body'), ang: o.ang ?? 0.3 }),
+  road: (o = {}) => S9({ w: NW13, set: W => { roadDT13(W, o); if (o.day) DAY11(W, o.day); L13(W, o.lab, '#6a4a8a'); if (o.push) { const M = mower11({ ribbon: false }); W.scene.add(M); return { M }; } return {}; }, you: () => youDT13({ ride: !o.push }), at: o.push ? [-1, 1.2, PI / 2, 0] : [-1, (o.lawn ? -1.6 : 3.5), PI / 2, -0.15], pose: o.push ? 'walk sad' : (o.pose || 'sit'), upd: (t, d, c) => { const v = o.v ?? 0.5; c.P.g.position.x = -1 + v * t; if (!o.push) { c.P.sit(); c.P.lArm.rotation.x = c.P.rArm.rotation.x = -0.9; c.P.g.position.y = -0.15 + sin(t * 40) * 0.01; } else { c.P.lArm.rotation.x = c.P.rArm.rotation.x = -1.3; c.M.position.set(c.P.g.position.x + 1.2, 0, c.P.g.position.z); c.P.g.rotation.x = 0.15; } }, cam: o.face ? 'face' : 'body', ang: o.ang ?? -1.1, r0: o.r0 ?? 5.5, r1: o.r1 ?? 5.0 }),
+};
+videos.drivethru = [
+  { at: 0, build: dt13.lane({}) }, { at: 1, build: dt13.lane({ ang: -1.3, lab: 'ON A...' }) }, { at: 2, build: dt13.lane({ face: true, pose: 'sit sad', lab: 'LAWN MOWER' }) }, { at: 3, build: dt13.lane({ rew: true, still: true }) },
+  { at: 4, build: dt13.home({ lab: '2:00 AM' }) }, { at: 5, build: dt13.home({ face: true, pose: 'happy', word: 'BURGER', r0: 4.2, r1: 3.8 }) }, { at: 6, build: dt13.home({ shop: true, lab: 'IN THE SHOP' }) },
+  { at: 7, build: dt13.lobby({ lab: 'CLOSED' }) }, { at: 8, build: dt13.lobby({ wide: true, lab: 'DRIVE-THRU ONLY' }) },
+  { at: 9, build: push8(W => homeDT13(W), () => youDT13({}), [0, 1.4, 0.3]) },
+  { at: 12, build: dt13.home({ ride: true }) }, { at: 13, build: dt13.home({ ride: true, tag: true, lab: 'BERNADETTE' }) },
+  { at: 14, build: dt13.road({ v: 0.4, lab: 'TOP SPEED' }) }, { at: 15, build: dt13.road({ v: 0.4, lab: '4 MPH' }) }, { at: 16, build: dt13.road({ v: 0.4, sign: true }) }, { at: 17, build: dt13.road({ v: 0.4, sign: true, lab: '6 MILES' }) },
+  { at: 18, build: dt13.road({ v: 0.5, lawn: true, stripes: true }) }, { at: 19, build: dt13.road({ v: 0.5, lawn: true, stripes: true, lab: '3 LAWNS' }) }, { at: 20, build: dt13.road({ v: 0.4, lawn: true, stripes: true, face: true, pose: 'sit gasp', lab: 'OOPS' }) },
+  { at: 21, build: dt13.lane({}) }, { at: 22, build: dt13.lane({ ang: 0.9, lab: 'SPEAKER' }) }, { at: 23, build: dt13.lane({ word: 'BRRRRRR', ang: -1.0 }) }, { at: 24, build: dt13.win({ word: 'WHAT?', pose: 'talk' }) },
+  { at: 25, build: dt13.lane({ face: true, yell: true, word: 'BURGER!!', lab: 'YELLING' }) }, { at: 26, build: dt13.win({ pose: 'shock' }) }, { at: 27, build: dt13.win({ pose: 'shock', lab: 'BIKER GANG' }) },
+  { at: 28, build: dt13.win({ locked: true, lab: 'LOCKED' }) }, { at: 29, build: dt13.lane({ face: true, pose: 'sit sad', lab: 'NOTHING' }) },
+  { at: 30, build: dt13.lane({ puff: true, still: true, pose: 'sit shock', lab: 'NO GAS' }) }, { at: 31, build: dt13.road({ push: true, v: 0.6 }) }, { at: 32, build: dt13.road({ push: true, v: 0.6, lab: '6 MILES' }) },
+  { at: 33, build: dt13.road({ push: true, v: 0.6, face: true, ang: -0.8 }) },
+];
+
+/* =========================== BIRD FEEDER WAR / MITCHELL (batch 13, time skips) =========================== */
+function youBF13(o = {}) {
+  const P = person({ shirt: 0x2e7a4a, pants: 0xc8b27a, hair: 0x888888, skin: 0xf1c27d, shoe: 0x5a3a22, brow: 0x666666 });
+  for (let i = 0; i < 4; i++) P.torso.add(box(0.73, 0.04, 0.43, 0x1f5a2a, 0, 0.15 + i * 0.2, 0));
+  P.head.add(cyl(0.45, 0.45, 0.06, 0xc8b27a, 10, 0, 0.62, 0)); P.head.add(cyl(0.3, 0.32, 0.18, 0xc8b27a, 10, 0, 0.72, 0));
+  if (o.helmet) { const h = new THREE.Mesh(new THREE.SphereGeometry(0.4, 10, 6, 0, PI * 2, 0, PI / 2), mat(0x4a5a2a)); h.position.y = 0.6; P.head.add(h); for (const x of [-0.12, 0.12]) P.head.add(box(0.14, 0.05, 0.03, 0x111111, x, 0.25, 0.3)); }
+  if (o.bino) { const b = new THREE.Group(); b.add(cyl(0.07, 0.07, 0.18, 0x222222, 8, -0.08, 0, 0).rotateX(PI / 2)); b.add(cyl(0.07, 0.07, 0.18, 0x222222, 8, 0.08, 0, 0).rotateX(PI / 2)); b.position.set(0, 0.36, 0.4); P.head.add(b); P.bino = b; }
+  if (o.bucket) { const bk = cyl(0.16, 0.13, 0.28, 0x888888, 10, 0, 0, 0); bk.add(cyl(0.15, 0.15, 0.02, 0x222222, 10, 0, 0.13, 0)); holdIn(P, bk, 'rArm', -0.25, 0.05); }
+  if (o.shovel) { const s = new THREE.Group(); s.add(box(0.05, 1.3, 0.05, 0x8a5a2a, 0, 0.2, 0)); s.add(box(0.25, 0.3, 0.04, 0x888888, 0, -0.5, 0)); holdIn(P, s, 'rArm', -0.1, 0.15); }
+  return P;
+}
+function mitchell13(s = 1.6, tag = 'MITCHELL') { const q = squirrel12(tag); q.scale.setScalar(s); return q; }
+function feeder13(o = {}) {
+  const g = new THREE.Group(); const pole = cyl(0.06, 0.06, 1.7, o.grease ? 0x222222 : 0x777777, 8, 0, 0.85, 0); g.add(pole);
+  if (o.grease) { pole.material = new THREE.MeshPhongMaterial({ color: 0x3a3a20, shininess: 120, specular: 0xffffff }); for (let i = 0; i < 6; i++) g.add(box(0.05, 0.12, 0.05, 0x3a3a20, sin(i) * 0.06, 0.3 + i * 0.22, 0.06)); }
+  g.add(box(0.6, 0.06, 0.6, 0x9a6a3a, 0, 1.72, 0)); g.add(box(0.36, 0.4, 0.36, 0xfff0c0, 0, 1.95, 0));
+  const r = new THREE.Mesh(new THREE.ConeGeometry(0.5, 0.35, 4), mat(0xd9342b)); r.position.y = 2.32; r.rotation.y = PI / 4; r.castShadow = true; g.add(r);
+  for (let i = 0; i < 8; i++) g.add(box(0.05, 0.03, 0.05, 0xd9b84a, -0.2 + (i % 4) * 0.13, 1.77, -0.2 + Math.floor(i / 4) * 0.4));
+  if (o.cage) { const C = 0xcccccc; for (let i = 0; i <= 8; i++) { const a = i / 8 * PI * 2; g.add(box(0.03, 2.6, 0.03, C, sin(a) * 0.9, 1.3, Math.cos(a) * 0.9)); } for (const y of [0.4, 1.2, 2.0, 2.6]) { const ring = new THREE.Mesh(new THREE.TorusGeometry(0.9, 0.02, 4, 16), mat(C)); ring.rotation.x = PI / 2; ring.position.y = y; g.add(ring); } }
+  return g;
+}
+function yardBF13(W, o = {}) {
+  outside(W.scene, o.night ? 0x2e5a2e : 0x5cc85c, !o.night); const H = house(0xe0d0b0); H.position.set(-3.5, 0, -6.5); W.scene.add(H);
+  if (o.night) { moon8(W); starField(W, 120); }
+  const F = feeder13(o); F.position.set(0, 0, -1); W.scene.add(F);
+  if (o.moat) { const ring = new THREE.Mesh(new THREE.RingGeometry(1.2, 2.4, 24), new THREE.MeshLambertMaterial({ color: 0x3b8ad6 })); ring.rotation.x = -PI / 2; ring.position.set(0, 0.03, -1); W.scene.add(ring); const rim = new THREE.Mesh(new THREE.RingGeometry(2.4, 2.6, 24), mat(0x8a6a4a)); rim.rotation.x = -PI / 2; rim.position.set(0, 0.025, -1); W.scene.add(rim); }
+  if (o.piles) { for (let i = 0; i < 6; i++) W.scene.add(box(1.8, 0.12, 0.25, 0xc8945a, 2.8, 0.06 + i * 0.13, 0.6 + (i % 2) * 0.1)); for (let i = 0; i < 7; i++) { const b = box(0.45, 0.6, 0.25, 0xe8d8a0, -2.4 + (i % 4) * 0.5, 0.3 + Math.floor(i / 4) * 0.6, 0.6); W.scene.add(b); W.scene.add(plane(0.36, 0.2, fitTex9('SEED', 200, 110, '#e8d8a0', '#8a5a2a'), -2.4 + (i % 4) * 0.5, 0.35 + Math.floor(i / 4) * 0.6, 0.73, false)); } }
+  const c = { F };
+  if (o.mitch) { const M = mitchell13(1.6); W.scene.add(M); c.M = M; }
+  if (o.cousins) { c.cs = []; for (let i = 0; i < 6; i++) { const q = mitchell13(1.3, null); const a = i / 6 * PI * 2; q.position.set(sin(a) * 1.3, 0, -1 + Math.cos(a) * 1.3); q.rotation.y = a + PI; W.scene.add(q); c.cs.push(q); } }
+  if (o.cardinal) { const b = bird(0xd9342b); b.scale.setScalar(1.3); b.position.set(0.1, 1.76, -0.85); W.scene.add(b); c.B = b; }
+  if (o.chair) { const ch = chairB11(); ch.position.set(1.6, 0, 1.4); ch.rotation.y = -0.6 + PI; W.scene.add(ch); }
+  return c;
+}
+const bf13 = {
+  yard: (o = {}) => S9({ w: o.night ? NW13 : {}, set: W => { const c = yardBF13(W, o); if (o.day) DAY11(W, o.day); L13(W, o.lab, '#2e7a4a'); if (o.word) { const w = worldWord(W, o.word, { fg: '#d9342b', size: 0.35 }); w.position.set(1.4, 3.2, 1.0); } return c; }, you: o.you === false ? null : () => youBF13(o), at: o.at || [1.4, 1.2, -0.5], pose: o.pose || 'happy', upd: (t, d, c) => {
+      if (c.M) { const m = o.mpos || [0.0, 1.76, -0.75]; c.M.position.set(...m); if (o.flip) { const k = (t * 0.9) % 1; c.M.position.y = m[1] + sin(k * PI) * 0.8; c.M.rotation.x = -k * PI * 2; } else c.M.rotation.y = sin(t * 3) * 0.3; if (o.raft) { c.M.position.set(sin(t * 0.8) * 1.8, 0.12, -1 + Math.cos(t * 0.8) * 1.8); c.M.rotation.y = t * 0.8 + PI / 2; } if (o.eat) { c.M.position.set(1.7, 0, 0.5); c.M.rotation.y = 2.4; } }
+      if (c.cs) c.cs.forEach((q, i) => { q.position.y = Math.abs(sin(t * 6 + i)) * 0.15; });
+      if (c.B) c.B.userData.wings.forEach((w, i) => w.rotation.z = (i ? -1 : 1) * sin(t * 20) * 0.5);
+      if (c.P && o.sit) { c.P.sit(); c.P.g.position.y = -0.33; c.P.lArm.rotation.x = c.P.rArm.rotation.x = o.bino ? -2.2 : -0.6; c.P.lArm.rotation.z = 0.35; c.P.rArm.rotation.z = -0.35; }
+      if (c.P && o.sleep) { pose8(c.P, 'sleep', t); c.P.head.rotation.x = 0.35; zzz11(W0(c), c.P, t); }
+    }, props: (W, c) => { c.W = W; if (o.raft) { const R = new THREE.Group(); for (let i = 0; i < 4; i++) R.add(box(0.12, 0.06, 0.6, 0xc8945a, -0.2 + i * 0.13, 0, 0)); c.M.add(R); R.position.y = -0.02; R.scale.setScalar(1 / 1.6); } if (o.eat) { const s = sandwichB11(); s.scale.setScalar(0.8); s.position.set(0, 0.3, 0.3); c.M.add(s); } }, cam: o.cam || (o.face ? 'face' : 'body'), ang: o.ang ?? 0.4, r0: o.r0, r1: o.r1, ty: o.ty }),
+  close: (o = {}) => S9({ w: o.night ? NW13 : {}, set: W => { const c = yardBF13(W, o); if (o.day) DAY11(W, o.day); L13(W, o.lab, '#2e7a4a'); return c; }, upd: (t, d, c) => { if (c.M) { c.M.position.set(0.05, 1.76, -0.72); c.M.rotation.y = sin(t * 3) * 0.3; if (o.flip) { const k = (t * 0.9) % 1; c.M.position.y = 1.76 + sin(k * PI) * 0.6; c.M.rotation.x = -k * PI * 2; } } if (c.B) c.B.userData.wings.forEach((w, i) => w.rotation.z = (i ? -1 : 1) * sin(t * 20) * 0.5); }, cam: cam10(o.p || [0.8, 2.3, 2.4], o.q || [0, 1.9, -0.9], 0.3) }),
+};
+function W0(c) { return c.W; }
+videos.birdfeeder = [
+  { at: 0, build: bf13.yard({ day: 'DAY 1', cam: 'wide' }) }, { at: 1, build: bf13.close({ lab: 'BIRD FEEDER' }) }, { at: 2, build: bf13.close({ lab: '$19' }) },
+  { at: 3, build: bf13.yard({ face: true, lab: 'CARDINALS', pose: 'happy' }) }, { at: 4, build: bf13.close({ mitch: true }) }, { at: 5, build: bf13.close({ mitch: true, lab: 'MITCHELL' }) },
+  { at: 6, build: push8(W => yardBF13(W), () => youBF13({}), [1.0, 1.4, -0.3]) },
+  { at: 9, build: bf13.yard({ helmet: true, mitch: true, pose: 'angry fist', lab: 'WAR' }) },
+  { at: 10, build: bf13.yard({ grease: true, bucket: true, day: 'DAY 2', pose: 'smug' }) }, { at: 11, build: bf13.close({ grease: true, lab: 'GREASE', p: [0.9, 1.4, 2.2], q: [0, 1.0, -1] }) }, { at: 12, build: bf13.close({ grease: true, mitch: true, flip: true, lab: 'BACKFLIP', p: [1.4, 2.6, 4.0], q: [0, 2.0, -0.9] }) },
+  { at: 13, build: bf13.yard({ cage: true, day: 'DAY 5', pose: 'smug', cam: 'wide' }) }, { at: 14, build: bf13.yard({ cage: true, pose: 'smug', lab: 'CAGE', cam: 'wide' }) }, { at: 15, build: bf13.close({ cage: true, cousins: true, lab: 'COUSINS', p: [0, 2.6, 4.4], q: [0, 0.9, -1] }) },
+  { at: 16, build: bf13.yard({ cage: true, moat: true, shovel: true, day: 'DAY 12', at: [2.4, 1.4, -0.6], cam: 'wide' }) }, { at: 17, build: bf13.yard({ cage: true, moat: true, shovel: true, lab: 'MOAT', at: [2.4, 1.4, -0.6], cam: 'wide' }) },
+  { at: 18, build: bf13.yard({ cage: true, moat: true, mitch: true, raft: true, you: false, cam: cam10([0, 3.4, 4.6], [0, 0.3, -1], 0.4) }) }, { at: 19, build: bf13.yard({ cage: true, moat: true, mitch: true, raft: true, at: [2.6, 1.6, -0.6], pose: 'shock', lab: 'RAFT', cam: cam10([0.6, 3.0, 5.2], [0.6, 0.6, -0.6], 0.4) }) },
+  { at: 20, build: bf13.yard({ cage: true, moat: true, piles: true, day: 'DAY 30', cam: 'wide', at: [0.2, 1.4, 0] }) }, { at: 22, build: bf13.yard({ cage: true, moat: true, piles: true, face: true, pose: 'sad', lab: '$6,000', at: [0.2, 1.4, 0] }) }, { at: 23, build: bf13.yard({ cage: true, moat: true, piles: true, cam: 'wide', at: [0.2, 1.4, 0], lab: 'SEED + LUMBER' }) },
+  { at: 24, build: bf13.yard({ night: true, cage: true, moat: true, chair: true, sit: true, day: 'DAY 40', at: [1.6, 1.4, PI - 0.6] , ang: 0.5, cam: 'wide' }) },
+  { at: 25, build: bf13.yard({ night: true, cage: true, moat: true, chair: true, sit: true, bino: true, at: [1.6, 1.4, PI - 0.6], ang: 0.5 }) }, { at: 26, build: bf13.yard({ night: true, cage: true, moat: true, chair: true, sit: true, bino: true, at: [1.6, 1.4, PI - 0.6], face: true, ang: 0.3, lab: 'BINOCULARS' }) },
+  { at: 27, build: bf13.yard({ night: true, cage: true, moat: true, chair: true, sit: true, bino: true, at: [1.6, 1.4, PI - 0.6], ang: 0.5, lab: 'ALL NIGHT' }) },
+  { at: 28, build: bf13.yard({ cage: true, moat: true, chair: true, sit: true, sleep: true, at: [1.6, 1.4, PI - 0.6], face: true, r0: 3.8, r1: 3.4, ang: 0.4, day: 'DAY 41' }) },
+  { at: 29, build: bf13.close({ cage: true, cardinal: true, lab: 'CARDINAL!', p: [0.9, 2.2, 1.6], q: [0.1, 1.85, -0.85] }) }, { at: 30, build: bf13.yard({ cage: true, moat: true, chair: true, sit: true, sleep: true, at: [1.6, 1.4, PI - 0.6], face: true, ang: 0.3, lab: 'ASLEEP' }) },
+  { at: 31, build: bf13.yard({ cage: true, moat: true, chair: true, sit: true, sleep: true, mitch: true, eat: true, at: [1.6, 1.4, PI - 0.6], cam: cam10([3.8, 2.1, -2.2], [1.5, 1.0, 1.0], 0.3) }) }, { at: 32, build: bf13.yard({ cage: true, moat: true, chair: true, sit: true, sleep: true, mitch: true, eat: true, at: [1.6, 1.4, PI - 0.6], cam: cam10([3.8, 2.1, -2.2], [1.5, 1.0, 1.0], 0.3), lab: 'YOUR SANDWICH' }) },
+  { at: 33, build: bf13.yard({ cage: true, moat: true, chair: true, sit: true, at: [1.6, 1.4, PI - 0.6], face: true, ang: 0.5, pose: 'sad' }) },
+];
