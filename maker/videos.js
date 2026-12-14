@@ -7678,3 +7678,110 @@ videos.birdfeeder = [
   { at: 31, build: bf13.yard({ cage: true, moat: true, chair: true, sit: true, sleep: true, mitch: true, eat: true, at: [1.6, 1.4, PI - 0.6], cam: cam10([3.8, 2.1, -2.2], [1.5, 1.0, 1.0], 0.3) }) }, { at: 32, build: bf13.yard({ cage: true, moat: true, chair: true, sit: true, sleep: true, mitch: true, eat: true, at: [1.6, 1.4, PI - 0.6], cam: cam10([3.8, 2.1, -2.2], [1.5, 1.0, 1.0], 0.3), lab: 'YOUR SANDWICH' }) },
   { at: 33, build: bf13.yard({ cage: true, moat: true, chair: true, sit: true, at: [1.6, 1.4, PI - 0.6], face: true, ang: 0.5, pose: 'sad' }) },
 ];
+
+/* =========================== FERRIS WHEEL / NIGEL + RHONDA (batch 13, normal people vs you) =========================== */
+const FWR = 4.2, FWY = 5.0;
+function youFW13(o = {}) { const P = person({ shirt: 0xff6f91, pants: 0x26355e, hair: 0xd96a1a, skin: 0xf6dcc0, shoe: 0xffffff, brow: 0xb8501a, longHair: true }); P.head.add(box(0.66, 0.12, 0.66, 0x2ec4b6, 0, 0.58, 0)); if (o.ticket) holdIn(P, paper9('TICKET\n#606', 0.36, 0.42, '#d9342b', '#fff7c0'), 'rArm', -0.25, 0.15); if (o.fries) holdIn(P, fries13(), 'rArm', -0.2, 0.15); return P; }
+function fries13() { const g = new THREE.Group(); g.add(box(0.2, 0.22, 0.12, 0xd9342b, 0, 0, 0)); for (let i = 0; i < 6; i++) g.add(box(0.03, 0.2, 0.03, 0xffd21f, -0.07 + i * 0.028, 0.15, (i % 2) * 0.03)); return g; }
+function cornDog13() { const g = new THREE.Group(); g.add(box(0.03, 0.3, 0.03, 0xe8d8b0, 0, -0.1, 0)); const c = new THREE.Mesh(new THREE.CapsuleGeometry(0.06, 0.22, 2, 6), mat(0xc8842a)); c.position.y = 0.15; g.add(c); return g; }
+function nigel13(o = {}) { const p = pigeon8({ s: 1.6 }); const t = nameTag('NIGEL', 0.22, 0.14); t.position.set(0, 0.28, 0.2); p.userData.b.add(t); if (o.fries) { const f = fries13(); f.scale.setScalar(0.6); f.position.set(0, 0.25, 0.3); p.userData.b.add(f); } return p; }
+function rhonda13() { const P = person({ shirt: 0xffd21f, pants: 0x333333, hair: 0x8a8a8a, skin: 0x8d5524, shoe: 0x111111, cap: 0xd9342b, bun: true }); tag9(P.torso, 'RHONDA', 0, 0.55, 0.222, 0.36, 0.22); return P; }
+function wheel13(W, o = {}) {
+  const g = new THREE.Group(); g.position.set(0, FWY, -2); W.scene.add(g);
+  const rot = new THREE.Group(); g.add(rot);
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(FWR, 0.09, 6, 40), mat(0xffffff)); rot.add(rim);
+  const rim2 = rim.clone(); rim2.position.z = -0.8; rot.add(rim2);
+  for (let i = 0; i < 16; i++) { const a = i / 16 * PI * 2; const sp = box(0.06, FWR, 0.06, i % 2 ? 0xff6f91 : 0xffd21f, sin(a) * FWR / 2, Math.cos(a) * FWR / 2, -0.4); sp.rotation.z = -a; rot.add(sp); const bulb = blob(0.09, 0xffffff, sin(a) * FWR, Math.cos(a) * FWR, 0.1); bulb.material = basic9([0xff6f91, 0xffd21f, 0x3bb0ff][i % 3]); rot.add(bulb); }
+  rot.add(cyl(0.35, 0.35, 1.0, 0x888888, 10, 0, 0, -0.4).rotateX(PI / 2));
+  for (const s of [-1, 1]) { const l = box(0.25, FWY + 0.6, 0.25, 0x888888, s * 1.6, -FWY / 2, -0.4); l.rotation.z = s * 0.32; g.add(l); }
+  const gs = []; const cols = [0x3b6fd6, 0xd9342b, 0x6ad36a, 0xb05be0, 0xf28c28, 0x2ec4b6, 0xffd21f, 0xff6f91];
+  for (let i = 0; i < 8; i++) { const gd = new THREE.Group(); g.add(gd); gd.add(box(1.3, 0.12, 0.9, cols[i], 0, -1.05, -0.4)); gd.add(box(1.3, 0.5, 0.06, cols[i], 0, -0.8, 0.04)); gd.add(box(1.3, 0.5, 0.06, cols[i], 0, -0.8, -0.84)); gd.add(box(0.05, 1.0, 0.05, 0x666666, 0, -0.5, -0.4)); gs.push(gd); }
+  const c = { rot, gs, g };
+  c.spin = (t, w = 0.25) => { const a0 = t * w; rot.rotation.z = -a0; gs.forEach((gd, i) => { const a = a0 + i / 8 * PI * 2; gd.position.set(sin(a) * FWR, Math.cos(a) * FWR, 0.9); }); };
+  c.spin(o.t0 || 0);
+  return c;
+}
+function fair13(W, o = {}) {
+  W.scene.add(box(120, 0.2, 120, o.night ? 0x2e5a2e : 0x6ac86a, 0, -0.1, 0));
+  if (o.night) { moon8(W, -6, 14, -30); starField(W, 140); }
+  for (const [x, z, c] of [[-6, -4, 0xd9342b], [6.5, -5, 0x3b6fd6], [-9, -9, 0x6ad36a], [9, -10, 0xb05be0]]) { const t = new THREE.Group(); t.position.set(x, 0, z); W.scene.add(t); for (let i = 0; i < 8; i++) { const a = i / 8 * PI * 2; t.add(box(0.5, 2.0, 0.1, i % 2 ? 0xffffff : c, sin(a) * 1.4, 1.0, Math.cos(a) * 1.4)).rotation.y = a; } const r = new THREE.Mesh(new THREE.ConeGeometry(1.9, 1.4, 8), mat(c)); r.position.y = 2.7; r.castShadow = true; t.add(r); }
+  const bth = new THREE.Group(); bth.position.set(3.0, 0, 1.0); W.scene.add(bth); bth.add(box(1.4, 1.2, 1.0, 0xffffff, 0, 0.6, 0)); bth.add(box(1.6, 0.2, 1.2, 0xd9342b, 0, 2.3, 0)); for (const x of [-0.65, 0.65]) bth.add(box(0.08, 1.1, 0.08, 0xd9342b, x, 1.7, 0.45)); const ts = sign9('TICKETS', 1.2, 0.3, '#ffd21f', '#d9342b'); ts.position.set(0, 2.0, 0.6); bth.add(ts);
+  bth.add(box(0.08, 0.6, 0.08, 0x333333, 0.5, 1.5, 0.55)); bth.add(blob(0.1, 0xd9342b, 0.5, 1.8, 0.55));
+  return { bth };
+}
+function riderIn13(c, i, mk, o = {}) { const P = mk(); P.sit(); P.g.position.set(o.x ?? 0, -1.85, -0.3); P.g.scale.setScalar(0.85); P.g.userData.y0 = -1.85; c.gs[i].add(P.g); return P; }
+const fw13 = {
+  // wide shot of the wheel
+  wide: (o = {}) => S9({ w: o.night ? NW13 : {}, set: W => { fair13(W, o); const c = wheel13(W, o); if (o.normal) tN(W); if (o.day) DAY11(W, o.day); o.lab && camLabel(W, o.lab, { bg: '#ffffff', fg: '#ff6f91', y: o.normal ? 0.45 : 0.6 }); if (o.you) c.Y = riderIn13(c, 0, youFW13); return c; }, upd: (t, d, c) => { c.spin((o.t0 || 0) + t, o.w ?? 0.25); if (c.Y) pose8(c.Y, o.pose || 'happy', t); }, cam: cam10([0, 4.2, 15], [0, 4.6, -2], 0.8) }),
+  // you riding in your gondola
+  ride: (o = {}) => S9({ w: o.night ? NW13 : {}, set: W => { fair13(W, o); const c = wheel13(W, o); if (o.day) DAY11(W, o.day); o.lab && camLabel(W, o.lab, { bg: '#ffffff', fg: '#ff6f91', y: o.normal ? 0.45 : 0.6 }); c.P = riderIn13(c, 0, () => youFW13(o)); if (o.normal) { tN(W); c.P2 = riderIn13(c, 0, normalGuy, { x: 0.35 }); c.P.g.visible = false; c.P.g.position.x = -0.35; c.P3 = riderIn13(c, 0, normalGuy, { x: -0.35 }); } if (o.nigel) { const N = nigel13({ fries: true }); N.position.set(0.55, -0.4, -0.2); c.gs[0].add(N); c.N = N; } return c; }, upd: (t, d, c, W) => { c.spin(o.t0 ?? PI, o.w ?? 0.08); pose8(c.P, o.pose || 'happy', t); if (c.P2) { pose8(c.P2, 'happy', t); pose8(c.P3, 'happy', t); } if (c.N) c.N.userData.b.userData.wings.forEach((w, i) => w.rotation.z = (i ? -1 : 1) * sin(t * 18) * 0.6); const gd = c.gs[0]; W.scene.updateMatrixWorld(true); const p = new THREE.Vector3(); gd.getWorldPosition(p); const k = ease(t / d); look(W.camera, [p.x + (o.cx ?? 1.2), p.y - 0.3 + (o.cy ?? 0.3), p.z + lerp(4.0, 3.4, k)], [p.x, p.y - 0.65, p.z - 0.3]); }, cam: () => {} }),
+  // ground: normal people / ticket / Rhonda
+  ground: (o = {}) => S9({ w: o.night ? NW13 : {}, set: W => { const f = fair13(W, o); const c = wheel13(W, o); if (o.normal) tN(W); if (o.day) DAY11(W, o.day); o.lab && camLabel(W, o.lab, { bg: '#ffffff', fg: '#ff6f91', y: o.normal ? 0.45 : 0.6 }); return c; }, you: o.mk || (() => youFW13(o)), at: o.at || [1.6, 2.6, 0], pose: o.pose || 'happy', ex: o.ex || [], upd: (t, d, c) => { c.spin(t, 0.2); if (o.cdog) { } }, props: (W, c) => { if (o.cdog) { holdIn(c.P, cornDog13(), 'rArm', -0.2, 0.15); c.ex.forEach(e => holdIn(e.P, cornDog13(), 'rArm', -0.2, 0.15)); } if (o.lever) { c.P.rArm.rotation.x = -1.0; } }, cam: o.cam || (o.face ? 'face' : 'body'), ang: o.ang ?? 0.4, r0: o.r0, r1: o.r1 }),
+  truck: (o = {}) => S9({ set: W => { W.scene.add(box(600, 0.2, 80, 0x6ac86a, 0, -0.1, 0)); W.scene.add(box(600, 0.04, 4, 0x444450, 0, 0.02, 0)); for (let i = 0; i < 40; i++) { W.scene.add(tree(-100 + i * 6, -6 - (i % 3), 1.3)); } o.lab && camLabel(W, o.lab, { bg: '#ffffff', fg: '#ff6f91', y: o.normal ? 0.45 : 0.6 }); if (o.sign) { const s = signPost('NEXT TOWN 40 MI', { bg: '#2e7a4a', fg: '#ffffff', w: 1.6, h: 0.4, pole: 1.6 }); s.position.set(8, 0, 2.6); W.scene.add(s); } const T = new THREE.Group(); W.scene.add(T); T.add(box(2.0, 2.0, 2.2, 0xd9342b, 5.5, 1.4, 0)); T.add(box(1.7, 0.9, 2.24, 0x9fd8ff, 5.8, 1.9, 0)); T.add(box(9, 0.4, 2.4, 0x555555, 0, 0.8, 0)); for (const x of [-3.5, 0, 3.5, 5.5]) for (const z of [-1.1, 1.1]) T.add(cyl(0.45, 0.45, 0.3, 0x222222, 10, x, 0.45, z).rotateX(PI / 2)); const sub = { scene: T }; const c = wheel13({ scene: T }); c.g.position.set(-0.5, 1.0 + 0.55 * FWY, 0); c.g.scale.setScalar(0.55); c.g.rotation.y = PI / 2; c.Y = riderIn13(c, 0, youFW13); c.T = T; return c; }, upd: (t, d, c, W) => { c.T.position.x = -6 + t * 3; c.spin(0, 0); pose8(c.Y, o.pose || 'shock', t); W.scene.updateMatrixWorld(true); look(W.camera, [c.T.position.x + 3, 3.4, 9.5], [c.T.position.x, 2.8, 0]); }, cam: () => {} }),
+  news: (o = {}) => S9({ set: W => { room(W.scene, 0x2a3a6a, 0x333344, 14, false); W.scene.add(box(3, 1.0, 1.0, 0xffffff, 0, 0.5, 0.2)); W.scene.add(box(3.1, 0.15, 0.4, 0xd9342b, 0, 0.6, 0.72)); const s = sign9('CHANNEL 9 NEWS', 2.6, 0.4, '#d9342b', '#ffffff'); s.position.set(0, 3.4, -2.85); W.scene.add(s); const scr = sign9('FERRIS WHEEL\nPERSON\nDAY 3', 1.8, 1.3, '#111a3a', '#ffd21f'); scr.position.set(1.4, 2.2, -2.8); W.scene.add(scr); L13(W, o.lab, '#d9342b'); }, you: () => person9(1), at: [-0.4, -0.4, 0.2], pose: 'talk', cam: cam10([0.2, 2.0, 5.2], [0.3, 1.8, -1], 0.4) }),
+};
+videos.ferris = [
+  { at: 0, build: fw13.wide({ normal: true }) }, { at: 1, build: fw13.ride({ normal: true, w: 0.2, t0: 0.6 }) }, { at: 2, build: fw13.wide({ normal: true, lab: 'ONCE', w: 0.6 }) }, { at: 3, build: fw13.wide({ normal: true, lab: '4 MINUTES', w: 0.6 }) },
+  { at: 4, build: fw13.ground({ ticket: true, at: [3.0, 2.4, 0.1], ex: [[rhonda13, [3.0, 0.25, 0, 0], 'talk']], ang: 0.2 }) }, { at: 5, build: fw13.ground({ ticket: true, face: true, at: [3.0, 2.4, 0.1], ex: [[rhonda13, [3.0, 0.25, 0, 0], 'talk']] }) }, { at: 6, build: fw13.ground({ ticket: true, at: [3.0, 2.4, 0.1], lab: '#606', face: true, ang: -0.3, ex: [[rhonda13, [3.0, 0.25, 0, 0], 'talk']] }) },
+  { at: 7, build: fw13.ground({ normal: true, mk: normalGuy, at: [-0.4, 2.4, 0.3], ex: [[normalGuy, [0.6, 2.2, -0.2, 0], 'happy walk']], pose: 'walk happy' }) }, { at: 8, build: fw13.ground({ normal: true, mk: normalGuy, at: [-0.4, 2.4, 0.3], ex: [[normalGuy, [0.6, 2.2, -0.2, 0], 'happy walk']], pose: 'walk happy', lab: 'BOTTOM' }) },
+  { at: 9, build: push8(W => { fair13(W); wheel13(W); }, () => youFW13({}), [1.0, 2.6, 0]) },
+  { at: 12, build: fw13.ride({ t0: PI * 0.95, pose: 'happy armsup' }) }, { at: 13, build: fw13.wide({ you: true, night: true, day: 'DAY 3', w: 0.3 }) },
+  { at: 14, build: fw13.ground({ normal: true, mk: normalGuy, cdog: true, at: [-0.4, 2.4, 0.3], ex: [[normalGuy, [0.6, 2.2, -0.2, 0], 'happy']] }) }, { at: 15, build: fw13.ground({ normal: true, mk: normalGuy, cdog: true, at: [-0.4, 2.4, 0.3], ex: [[normalGuy, [0.6, 2.2, -0.2, 0], 'happy']], lab: 'CORN DOG' }) },
+  { at: 16, build: fw13.ride({ t0: PI * 0.97, pose: 'sad' }) }, { at: 17, build: fw13.ride({ t0: PI * 0.97, pose: 'gasp', lab: 'BIRD FOOD' }) }, { at: 18, build: fw13.ride({ t0: PI * 0.97, nigel: true, cx: 1.6 }) }, { at: 19, build: fw13.ride({ t0: PI * 0.97, nigel: true, fries: true, pose: 'happy', lab: 'FRIES' }) },
+  { at: 20, build: fw13.ground({ normal: true, night: true, mk: normalGuy, at: [-0.4, 2.4, 0.3], ex: [[normalGuy, [0.6, 2.2, 0.3, 0], 'walk']], pose: 'walk' }) }, { at: 21, build: fw13.ground({ normal: true, night: true, mk: normalGuy, at: [-0.4, 2.4, 0.3], ex: [[normalGuy, [0.6, 2.2, 0.3, 0], 'walk']], pose: 'walk', lab: 'HOME' }) },
+  { at: 22, build: fw13.truck({}) }, { at: 23, build: fw13.truck({ lab: 'WITH YOU ON IT' }) }, { at: 24, build: fw13.truck({ lab: 'ON A TRUCK' }) }, { at: 25, build: fw13.truck({ sign: true, lab: 'NEXT TOWN' }) },
+  { at: 26, build: fw13.news({}) }, { at: 27, build: fw13.news({ lab: 'BREAKING' }) }, { at: 28, build: fw13.news({ lab: 'CH. 9' }) },
+  { at: 29, build: fw13.ground({ mk: rhonda13, at: [2.4, 2.0, -0.3], lever: true, pose: 'angry', lab: 'RHONDA' }) }, { at: 30, build: fw13.ground({ mk: rhonda13, at: [2.4, 2.0, -0.3], lever: true, pose: 'smug', lab: 'STOP' }) },
+  { at: 31, build: fw13.ground({ at: [0.8, 2.6, 0.2], pose: 'walk' }) }, { at: 32, build: fw13.ground({ ticket: true, at: [3.0, 2.4, 0.1], pose: 'happy', ex: [[rhonda13, [3.0, 0.25, 0, 0], 'angry']], lab: '#607' }) },
+  { at: 33, build: fw13.ground({ ticket: true, face: true, at: [3.0, 2.4, 0.1], pose: 'happy', ex: [[rhonda13, [3.0, 0.25, 0, 0], 'angry']] }) },
+];
+
+/* =========================== LEMONADE STAND / PIPPA + PUDDING (batch 13, classic) =========================== */
+function youLM13(o = {}) { const P = person({ shirt: 0x2f7de1, pants: 0x333333, hair: 0x111111, skin: 0xe0ac69, shoe: 0x111111, brow: 0x111111 }); P.torso.add(box(0.16, 0.6, 0.02, 0xd9342b, 0, 0.45, 0.215)); P.head.add(box(0.56, 0.12, 0.05, 0x111111, 0, 0.12, 0.3)); if (o.staff) { P.torso.add(box(0.6, 0.7, 0.03, 0xffd21f, 0, 0.35, 0.22)); tag9(P.torso, 'STAFF', 0, 0.55, 0.24, 0.32, 0.2); P.head.add(box(0.64, 0.14, 0.64, 0xffd21f, 0, 0.66, 0)); P.head.add(box(0.5, 0.05, 0.3, 0xffd21f, 0, 0.6, 0.4)); } return P; }
+function pippa13(o = {}) { const P = person({ shirt: 0xffd21f, pants: 0xffd21f, dress: true, hair: 0xd96a1a, skin: 0xf6dcc0, shoe: 0xff6f91, brow: 0xb8501a }); for (const x of [-0.36, 0.36]) P.head.add(box(0.14, 0.34, 0.14, 0xd96a1a, x, 0.4, -0.05)); if (o.tie) P.torso.add(box(0.12, 0.5, 0.02, 0x3b6fd6, 0, 0.45, 0.215)); P.g.scale.setScalar(0.62); return P; }
+function pudding13() { const D = dog(0xe8c88a); const t = nameTag('PUDDING', 0.3, 0.19); t.position.set(0, 0.6, 0.56); D.add(t); return D; }
+function standLM13(text, o = {}) {
+  const g = new THREE.Group(); g.add(box(1.8, 0.9, 0.8, o.c ?? 0xf2f2f2, 0, 0.45, 0)); g.add(box(1.9, 0.08, 0.9, 0xffd21f, 0, 0.92, 0));
+  for (const x of [-0.85, 0.85]) g.add(box(0.08, 2.3, 0.08, 0xc8945a, x, 2.05, -0.3)); const s = sign9(text, 1.8, 0.55, o.bg ?? '#ffd21f', o.fg ?? '#d9342b'); s.position.set(0, 3.05, -0.3); g.add(s);
+  if (o.bucket) { const b = cyl(0.25, 0.2, 0.35, 0x888888, 10, 0.5, 1.13, 0.1); g.add(b); g.add(cyl(0.23, 0.23, 0.02, 0xfff36b, 10, 0.5, 1.3, 0.1)); } else { g.add(cyl(0.14, 0.14, 0.4, 0xfff36b, 10, 0.4, 1.16, 0)); }
+  for (let i = 0; i < 4; i++) g.add(cyl(0.06, 0.05, 0.14, 0xffffff, 8, -0.6 + i * 0.18, 1.03, 0.15));
+  if (o.closed) { const c = sign9('CLOSED', 1.2, 0.4, '#ffffff', '#111'); c.position.set(0, 0.5, 0.42); c.rotation.z = -0.12; g.add(c); }
+  return g;
+}
+function streetLM13(W, o = {}) {
+  outside(W.scene, 0x5cc85c, false); W.scene.add(sunSprite()); W.scene.add(box(2.6, 0.04, 80, 0x555a60, 0, 0.02, 0)); for (let i = 0; i < 12; i++) W.scene.add(box(0.12, 0.02, 1.0, 0xffd21f, 0, 0.05, -20 + i * 3));
+  for (const [x, c] of [[-5.5, 0xe0c0c0], [5.5, 0xb0c0d8]]) { const H = house(c); H.position.set(x, 0, -6); W.scene.add(H); }
+  const c = {};
+  const n = o.stands ?? 1; c.ps = [];
+  for (let i = 0; i < n; i++) { const S = standLM13(i ? "PIPPA'S #" + (i + 1) : 'LEMONADE\n50 CENTS'); S.position.set(-3.0 - i * 0.0, 0, -1.2 - i * 2.6); if (i) S.position.x = -3.0 - (i % 2) * 2.4; W.scene.add(S); c.ps.push(S); }
+  if (o.pippa !== false) { const Pp = pippa13(o); Pp.g.position.set(...(o.ppAt || [-3.0, 0, -2.0])); W.scene.add(Pp.g); c.Pp = Pp; }
+  if (o.mine) { const S = standLM13(o.sign ?? 'ARTISAN\nLEMONADE $400', { bucket: true, bg: '#2a2a2a', fg: '#ffd21f', closed: o.closed }); S.position.set(3.0, 0, -1.2); W.scene.add(S); c.mine = S; }
+  if (o.line) { c.line = []; for (let i = 0; i < 4; i++) { const P = person9(i); P.g.position.set(-3.0 + (i % 2 ? 0.3 : -0.3), 0, 0.2 + i * 0.9); P.g.rotation.y = PI; W.scene.add(P.g); c.line.push(P); } }
+  if (o.staffKids) { c.kids = []; for (let i = 0; i < 3; i++) { const K = kid10(i, { s: 0.6 }); K.head.add(box(0.64, 0.14, 0.64, 0xffd21f, 0, 0.66, 0)); K.g.position.set(-5.4 + i * 1.2, 0, -2.6 - (i % 2) * 2.4); W.scene.add(K.g); c.kids.push(K); } }
+  if (o.money) { for (let i = 0; i < 8; i++) { const m = money(1.2); m.position.set(-3.4 + (i % 4) * 0.2, 0.97 + Math.floor(i / 4) * 0.04, -1.0); m.rotation.y = i; W.scene.add(m); } }
+  return c;
+}
+const lm13 = {
+  st: (o = {}) => S9({ set: W => { const c = streetLM13(W, o); if (o.day) DAY11(W, o.day); L13(W, o.lab, '#d9a400'); return c; }, you: o.you ? () => youLM13(o) : null, at: o.at || [3.0, -2.0, 0], pose: o.pose || 'smug', ex: o.dog ? [[pudding13, [3.5, -0.4, PI, 0], null]] : [], upd: (t, d, c) => { if (c.Pp) pose8(c.Pp, o.ppose || 'happy talk', t); if (c.line) c.line.forEach((P, i) => { if (o.walkBy) { P.g.rotation.y = -PI / 2; P.g.position.x = 4 - t * 2 - i * 1.2; P.g.position.z = 1.0; walkCycle(P, t + i); } }); if (c.kids) c.kids.forEach((K, i) => pose8(K, 'happy talk', t + i)); if (o.dog) { const D = c.ex[0].P; } }, props: (W, c) => { if (o.dog) { const D = pudding13(); D.position.set(3.5, 0, -0.5); D.rotation.y = PI; W.scene.add(D); c.D = D; } }, cam: o.cam || (o.wide ? cam10([0, 5.0, 15], [0, 1.2, -2], 0.8) : o.face ? 'face' : 'body'), ang: o.ang ?? 0, r0: o.r0, r1: o.r1, facing: 0 }),
+};
+// dog shots need custom update: re-declare with a light wrapper
+const lmDog13 = (o = {}) => S9({ set: W => { const c = streetLM13(W, { mine: true, pippa: false }); L13(W, o.lab, '#d9a400'); const D = pudding13(); D.position.set(3.6, 0, -0.55); D.rotation.y = PI * 0.9; W.scene.add(D); c.D = D; return c; }, upd: (t, d, c) => { if (o.drink) { c.D.userData.head && (c.D.userData.head.rotation.x = 0.4 + sin(t * 12) * 0.15); } c.D.rotation.z = sin(t * 8) * 0.03; }, cam: cam10([4.8, 1.6, 2.6], [3.3, 0.8, -0.8], 0.3) });
+const lmPippa13 = (o = {}) => S9({ set: W => { const c = streetLM13(W, o); L13(W, o.lab, '#d9a400'); return c; }, upd: (t, d, c) => { pose8(c.Pp, o.ppose || 'happy talk', t); }, cam: (t, d, c, W) => camFace(W, c.Pp, t, d, { r0: 4.4, r1: 3.8, ang: 0.15 }) });
+videos.lemonade = [
+  { at: 0, build: lm13.st({ line: true, wide: true }) }, { at: 1, build: lm13.st({ line: true, cam: cam10([0.6, 2.2, 1.0], [-3.0, 1.2, -1.6], 0.3), lab: 'LEMONADE' }) }, { at: 2, build: lmPippa13({ lab: 'PIPPA' }) }, { at: 3, build: lm13.st({ cam: cam10([-2.2, 2.0, 2.6], [-3.0, 1.9, -1.4], 0.3), lab: '50 CENTS' }) },
+  { at: 4, build: lmPippa13({ money: true, ppose: 'happy armsup', lab: '$11' }) },
+  { at: 5, build: lm13.st({ you: true, at: [3.0, 1.6, -0.6], face: true, ang: 0.3, r0: 3.8, r1: 3.3, pose: 'smug' }) }, { at: 6, build: lm13.st({ you: true, at: [3.0, 1.6, -0.6], face: true, ang: 0.3, r0: 3.8, r1: 3.3, pose: 'smug', lab: 'A BUSINESS' }) },
+  { at: 7, build: push8(W => streetLM13(W), () => youLM13({}), [3.0, 1.6, -0.6]) },
+  { at: 10, build: lm13.st({ you: true, mine: true, sign: 'OPEN SOON' }) }, { at: 11, build: lm13.st({ you: true, mine: true, wide: true, lab: 'ACROSS THE STREET' }) },
+  { at: 12, build: lm13.st({ you: true, mine: true, cam: cam10([3.4, 2.8, 2.6], [3.0, 2.5, -1.4], 0.3) }) }, { at: 13, build: lm13.st({ you: true, mine: true, cam: cam10([3.4, 2.8, 2.6], [3.0, 2.5, -1.4], 0.3), lab: '$400' }) },
+  { at: 14, build: lm13.st({ you: true, mine: true, face: true, ang: 0.3, r0: 3.8, r1: 3.3, lab: 'PER CUP' }) }, { at: 15, build: lm13.st({ you: true, mine: true, pose: 'smug', lab: 'ARTISAN' }) },
+  { at: 16, build: lm13.st({ you: true, mine: true, line: true, walkBy: true, pose: 'sad', wide: true, lab: 'NOBODY' }) },
+  { at: 17, build: lmDog13({ lab: 'PUDDING' }) }, { at: 18, build: lmDog13({ drink: true }) }, { at: 19, build: lmDog13({ drink: true, lab: 'FREE' }) },
+  { at: 20, build: lm13.st({ you: true, mine: true, sign: 'ARTISAN\nLEMONADE $400', day: 'DAY 2', pose: 'sad' }) }, { at: 21, build: lm13.st({ you: true, mine: true, sign: 'ARTISAN\nLEMONADE $399', pose: 'happy' }) }, { at: 22, build: lm13.st({ you: true, mine: true, sign: 'ARTISAN\nLEMONADE $399', cam: cam10([3.4, 2.8, 2.6], [3.0, 2.5, -1.4], 0.3), lab: '$399' }) },
+  { at: 23, build: lm13.st({ stands: 2, line: true, mine: true, wide: true, lab: 'STAND #2' }) }, { at: 24, build: lm13.st({ stands: 3, line: true, mine: true, wide: true, lab: 'STAND #3' }) }, { at: 25, build: lm13.st({ stands: 3, staffKids: true, mine: true, wide: true, lab: 'EMPLOYEES' }) },
+  { at: 26, build: lm13.st({ you: true, mine: true, closed: true, day: 'DAY 5', pose: 'sad' }) }, { at: 27, build: lm13.st({ you: true, mine: true, closed: true, face: true, ang: 0.3, r0: 3.8, r1: 3.3, pose: 'sad', lab: 'BANKRUPT' }) },
+  { at: 28, build: lm13.st({ you: true, mine: true, closed: true, pippa: true, tie: true, ppAt: [2.0, 0, 0.9], at: [3.0, 0.4, -0.6], pose: 'sad', cam: cam10([1.2, 2.2, 4.4], [2.6, 1.2, -0.4], 0.3) }) }, { at: 29, build: lm13.st({ you: true, mine: true, closed: true, tie: true, ppAt: [2.0, 0, 0.9], at: [3.0, 0.4, -0.6], pose: 'sad', cam: cam10([1.2, 2.2, 4.4], [2.6, 1.2, -0.4], 0.3), lab: '50 CENTS' }) },
+  { at: 30, build: lm13.st({ you: true, staff: true, stands: 3, at: [-1.8, -1.6, 0], pose: 'happy', tie: true, lab: 'STAFF' }) }, { at: 31, build: lmPippa13({ tie: true, ppose: 'smug', lab: "SHE'S 8" }) },
+  { at: 32, build: lm13.st({ you: true, staff: true, stands: 3, at: [-1.8, -1.6, 0], pose: 'happy', tie: true, face: true }) }, { at: 33, build: lm13.st({ you: true, staff: true, stands: 3, at: [-1.8, -1.6, 0], pose: 'happy armsup', tie: true, lab: 'GREAT BOSS' }) },
+  { at: 34, build: lm13.st({ you: true, staff: true, stands: 3, at: [-1.8, -1.6, 0], pose: 'happy', tie: true, face: true }) },
+];

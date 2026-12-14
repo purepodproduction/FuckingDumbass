@@ -1,0 +1,199 @@
+{
+ "duration": 37.838,
+ "captions": [
+  {
+   "text": "YOU'RE IN A DRIVE-THRU",
+   "start": 0.3,
+   "end": 1.66
+  },
+  {
+   "text": "ON A",
+   "start": 1.78,
+   "end": 2.452
+  },
+  {
+   "text": "FUCKING LAWN MOWER",
+   "start": 2.452,
+   "end": 3.724
+  },
+  {
+   "text": "LET'S GO BACK",
+   "start": 3.924,
+   "end": 4.727
+  },
+  {
+   "text": "IT'S TWO A.M",
+   "start": 4.727,
+   "end": 5.871
+  },
+  {
+   "text": "YOU WANT A BURGER",
+   "start": 5.911,
+   "end": 6.8
+  },
+  {
+   "text": "YOUR CAR IS IN THE SHOP",
+   "start": 6.8,
+   "end": 8.078
+  },
+  {
+   "text": "THE LOBBY IS CLOSED",
+   "start": 8.118,
+   "end": 9.235
+  },
+  {
+   "text": "DRIVE-THRU ONLY",
+   "start": 9.235,
+   "end": 10.307
+  },
+  {
+   "text": "SO YOU",
+   "start": 10.347,
+   "end": 10.957
+  },
+  {
+   "text": "BEING A",
+   "start": 10.957,
+   "end": 11.622
+  },
+  {
+   "text": "FUCKING DUMBASS",
+   "start": 11.622,
+   "end": 12.517
+  },
+  {
+   "text": "TAKE THE LAWN MOWER",
+   "start": 12.767,
+   "end": 13.931
+  },
+  {
+   "text": "HER NAME IS BERNADETTE",
+   "start": 13.931,
+   "end": 15.251
+  },
+  {
+   "text": "TOP SPEED",
+   "start": 15.291,
+   "end": 15.916
+  },
+  {
+   "text": "FOUR MILES AN HOUR",
+   "start": 15.916,
+   "end": 16.98
+  },
+  {
+   "text": "THE BURGER PLACE IS",
+   "start": 16.98,
+   "end": 17.926
+  },
+  {
+   "text": "SIX MILES AWAY",
+   "start": 17.926,
+   "end": 18.835
+  },
+  {
+   "text": "YOU MOW",
+   "start": 18.875,
+   "end": 19.383
+  },
+  {
+   "text": "THREE LAWNS ON THE WAY",
+   "start": 19.383,
+   "end": 20.557
+  },
+  {
+   "text": "BY ACCIDENT",
+   "start": 20.557,
+   "end": 21.253
+  },
+  {
+   "text": "YOU PULL UP",
+   "start": 21.293,
+   "end": 21.9
+  },
+  {
+   "text": "TO THE SPEAKER",
+   "start": 21.9,
+   "end": 22.647
+  },
+  {
+   "text": "BERNADETTE IS TOO LOUD",
+   "start": 22.647,
+   "end": 23.77
+  },
+  {
+   "text": "THEY CAN'T HEAR YOU",
+   "start": 23.81,
+   "end": 24.756
+  },
+  {
+   "text": "YOU YELL YOUR ORDER",
+   "start": 24.756,
+   "end": 25.835
+  },
+  {
+   "text": "THEY THINK YOU'RE A",
+   "start": 25.955,
+   "end": 27.147
+  },
+  {
+   "text": "FUCKING MOTORCYCLE GANG",
+   "start": 27.147,
+   "end": 28.781
+  },
+  {
+   "text": "THEY LOCK THE WINDOW",
+   "start": 28.981,
+   "end": 30.064
+  },
+  {
+   "text": "YOU GET NOTHING",
+   "start": 30.064,
+   "end": 30.934
+  },
+  {
+   "text": "BERNADETTE RUNS OUT OF GAS",
+   "start": 30.974,
+   "end": 32.504
+  },
+  {
+   "text": "YOU PUSH HER HOME",
+   "start": 32.504,
+   "end": 33.45
+  },
+  {
+   "text": "SIX MILES",
+   "start": 33.49,
+   "end": 34.441
+  },
+  {
+   "text": "SO YOU'RE A",
+   "start": 34.891,
+   "end": 35.8
+  },
+  {
+   "text": "FUCKING DUMBASS",
+   "start": 35.8,
+   "end": 36.838
+  }
+ ],
+ "swears": [
+  [
+   2.101,
+   2.63
+  ],
+  [
+   11.456,
+   11.856
+  ],
+  [
+   27.013,
+   27.513
+  ],
+  [
+   35.646,
+   36.121
+  ]
+ ],
+ "provider": "kokoro:bm_george:1"
+}
