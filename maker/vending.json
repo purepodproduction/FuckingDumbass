@@ -1,0 +1,204 @@
+{
+ "duration": 37.575,
+ "captions": [
+  {
+   "text": "YOU LIVE IN A",
+   "start": 0.3,
+   "end": 1.365
+  },
+  {
+   "text": "FUCKING VENDING MACHINE",
+   "start": 1.365,
+   "end": 2.794
+  },
+  {
+   "text": "LET'S GO BACK",
+   "start": 2.994,
+   "end": 3.854
+  },
+  {
+   "text": "IT'S YOUR LUNCH BREAK",
+   "start": 3.854,
+   "end": 4.946
+  },
+  {
+   "text": "YOU WANT PRETZELS",
+   "start": 4.986,
+   "end": 5.907
+  },
+  {
+   "text": "SLOT B-SEVEN",
+   "start": 5.907,
+   "end": 6.958
+  },
+  {
+   "text": "YOU PUT IN A DOLLAR",
+   "start": 6.998,
+   "end": 8.034
+  },
+  {
+   "text": "THE PRETZELS GET STUCK",
+   "start": 8.034,
+   "end": 9.161
+  },
+  {
+   "text": "JUST HANGING THERE",
+   "start": 9.201,
+   "end": 10.189
+  },
+  {
+   "text": "YOU NAME THEM GERALD",
+   "start": 10.189,
+   "end": 11.316
+  },
+  {
+   "text": "SO YOU",
+   "start": 11.356,
+   "end": 11.967
+  },
+  {
+   "text": "BEING A",
+   "start": 11.967,
+   "end": 12.632
+  },
+  {
+   "text": "FUCKING DUMBASS",
+   "start": 12.632,
+   "end": 13.526
+  },
+  {
+   "text": "REACH IN FOR GERALD",
+   "start": 13.776,
+   "end": 14.976
+  },
+  {
+   "text": "YOUR ARM GOES IN",
+   "start": 14.976,
+   "end": 15.966
+  },
+  {
+   "text": "THEN YOUR SHOULDER",
+   "start": 16.006,
+   "end": 16.965
+  },
+  {
+   "text": "THEN YOUR HEAD",
+   "start": 16.965,
+   "end": 17.79
+  },
+  {
+   "text": "THEN ALL OF YOU",
+   "start": 17.83,
+   "end": 18.768
+  },
+  {
+   "text": "YOU'RE INSIDE",
+   "start": 18.768,
+   "end": 19.624
+  },
+  {
+   "text": "IT'S COLD IN THERE",
+   "start": 19.664,
+   "end": 20.679
+  },
+  {
+   "text": "YOUR COWORKER LINDA",
+   "start": 20.679,
+   "end": 21.731
+  },
+  {
+   "text": "WALKS IN",
+   "start": 21.731,
+   "end": 22.333
+  },
+  {
+   "text": "SHE PUTS IN A DOLLAR",
+   "start": 22.373,
+   "end": 23.387
+  },
+  {
+   "text": "SHE PRESSES B-SEVEN",
+   "start": 23.387,
+   "end": 24.681
+  },
+  {
+   "text": "SHE GETS GERALD",
+   "start": 24.721,
+   "end": 25.746
+  },
+  {
+   "text": "YOU WATCH HER EAT GERALD",
+   "start": 25.746,
+   "end": 27.068
+  },
+  {
+   "text": "THROUGH THE GLASS",
+   "start": 27.108,
+   "end": 27.927
+  },
+  {
+   "text": "DAY THREE",
+   "start": 27.927,
+   "end": 28.642
+  },
+  {
+   "text": "PEOPLE KEEP BUYING YOU",
+   "start": 28.682,
+   "end": 29.826
+  },
+  {
+   "text": "BY ACCIDENT",
+   "start": 29.826,
+   "end": 30.544
+  },
+  {
+   "text": "YOU COST",
+   "start": 30.544,
+   "end": 31.133
+  },
+  {
+   "text": "A DOLLAR TWENTY-FIVE",
+   "start": 31.133,
+   "end": 32.222
+  },
+  {
+   "text": "YOU'RE THE",
+   "start": 32.342,
+   "end": 32.97
+  },
+  {
+   "text": "FUCKING BEST SELLER",
+   "start": 32.97,
+   "end": 34.178
+  },
+  {
+   "text": "SO YOU'RE A",
+   "start": 34.628,
+   "end": 35.537
+  },
+  {
+   "text": "FUCKING DUMBASS",
+   "start": 35.537,
+   "end": 36.575
+  }
+ ],
+ "swears": [
+  [
+   1.253,
+   1.703
+  ],
+  [
+   12.466,
+   12.866
+  ],
+  [
+   32.717,
+   33.267
+  ],
+  [
+   35.383,
+   35.858
+  ]
+ ],
+ "provider": "kokoro:bm_george:1"
+}
