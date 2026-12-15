@@ -1,0 +1,210 @@
+{
+ "duration": 36.088,
+ "captions": [
+  {
+   "text": "IT'S THREE A.M",
+   "start": 0.3,
+   "end": 1.503
+  },
+  {
+   "text": "YOUR SMOKE ALARM BEEPS",
+   "start": 1.503,
+   "end": 2.851
+  },
+  {
+   "text": "LOW BATTERY",
+   "start": 2.891,
+   "end": 3.741
+  },
+  {
+   "text": "EVERY FORTY SECONDS",
+   "start": 3.741,
+   "end": 4.951
+  },
+  {
+   "text": "IT'S ON THE CEILING",
+   "start": 4.991,
+   "end": 5.895
+  },
+  {
+   "text": "THE CEILING IS",
+   "start": 5.895,
+   "end": 6.723
+  },
+  {
+   "text": "FOURTEEN FEET HIGH",
+   "start": 6.723,
+   "end": 7.732
+  },
+  {
+   "text": "YOU DON'T HAVE A LADDER",
+   "start": 7.772,
+   "end": 8.869
+  },
+  {
+   "text": "SO YOU",
+   "start": 8.909,
+   "end": 9.52
+  },
+  {
+   "text": "BEING A",
+   "start": 9.52,
+   "end": 10.185
+  },
+  {
+   "text": "FUCKING DUMBASS",
+   "start": 10.185,
+   "end": 11.079
+  },
+  {
+   "text": "BUILD A TOWER",
+   "start": 11.329,
+   "end": 12.236
+  },
+  {
+   "text": "THE COUCH",
+   "start": 12.236,
+   "end": 12.899
+  },
+  {
+   "text": "A TABLE",
+   "start": 12.939,
+   "end": 13.57
+  },
+  {
+   "text": "A CHAIR",
+   "start": 13.57,
+   "end": 14.24
+  },
+  {
+   "text": "THE MICROWAVE",
+   "start": 14.28,
+   "end": 15.2
+  },
+  {
+   "text": "A BUCKET",
+   "start": 15.2,
+   "end": 15.914
+  },
+  {
+   "text": "YOU CLIMB UP",
+   "start": 15.954,
+   "end": 16.766
+  },
+  {
+   "text": "IT WOBBLES",
+   "start": 16.766,
+   "end": 17.502
+  },
+  {
+   "text": "YOUR CAT, PICKLES, WATCHES",
+   "start": 17.542,
+   "end": 19.104
+  },
+  {
+   "text": "BEEP",
+   "start": 19.104,
+   "end": 19.578
+  },
+  {
+   "text": "YOU REACH",
+   "start": 19.618,
+   "end": 20.208
+  },
+  {
+   "text": "YOU TOUCH IT!",
+   "start": 20.208,
+   "end": 20.881
+  },
+  {
+   "text": "THE MICROWAVE",
+   "start": 20.921,
+   "end": 21.69
+  },
+  {
+   "text": "FALLS FIRST",
+   "start": 21.69,
+   "end": 22.41
+  },
+  {
+   "text": "THEN YOU",
+   "start": 22.41,
+   "end": 22.957
+  },
+  {
+   "text": "THROUGH THE COFFEE TABLE",
+   "start": 22.997,
+   "end": 24.198
+  },
+  {
+   "text": "YOU CALL THE FIRE DEPARTMENT",
+   "start": 24.198,
+   "end": 25.634
+  },
+  {
+   "text": "A FIREFIGHTER NAMED ROSALIND",
+   "start": 25.674,
+   "end": 27.327
+  },
+  {
+   "text": "FIXES IT",
+   "start": 27.327,
+   "end": 27.959
+  },
+  {
+   "text": "IN NINE SECONDS",
+   "start": 27.959,
+   "end": 28.912
+  },
+  {
+   "text": "SHE LEAVES",
+   "start": 28.952,
+   "end": 29.641
+  },
+  {
+   "text": "BEEP",
+   "start": 29.641,
+   "end": 30.089
+  },
+  {
+   "text": "IT'S A DIFFERENT ONE",
+   "start": 30.129,
+   "end": 31.13
+  },
+  {
+   "text": "IN THE",
+   "start": 31.25,
+   "end": 31.812
+  },
+  {
+   "text": "FUCKING KITCHEN",
+   "start": 31.812,
+   "end": 32.691
+  },
+  {
+   "text": "SO YOU'RE A",
+   "start": 33.141,
+   "end": 34.05
+  },
+  {
+   "text": "FUCKING DUMBASS",
+   "start": 34.05,
+   "end": 35.088
+  }
+ ],
+ "swears": [
+  [
+   10.018,
+   10.418
+  ],
+  [
+   31.581,
+   32.031
+  ],
+  [
+   33.896,
+   34.371
+  ]
+ ],
+ "provider": "kokoro:bm_george:1"
+}
