@@ -1,0 +1,199 @@
+{
+ "duration": 37.814,
+ "captions": [
+  {
+   "text": "YOU HAVE FOUR HUNDRED",
+   "start": 0.3,
+   "end": 1.475
+  },
+  {
+   "text": "FUCKING RABBITS",
+   "start": 1.475,
+   "end": 2.494
+  },
+  {
+   "text": "LET'S GO BACK",
+   "start": 2.693,
+   "end": 3.578
+  },
+  {
+   "text": "YOU WANT TO LEARN MAGIC",
+   "start": 3.578,
+   "end": 4.794
+  },
+  {
+   "text": "YOU BUY A TOP HAT",
+   "start": 4.834,
+   "end": 5.904
+  },
+  {
+   "text": "NINE DOLLARS",
+   "start": 5.904,
+   "end": 6.77
+  },
+  {
+   "text": "YOU NEED A RABBIT",
+   "start": 6.81,
+   "end": 7.923
+  },
+  {
+   "text": "SO YOU",
+   "start": 7.963,
+   "end": 8.573
+  },
+  {
+   "text": "BEING A",
+   "start": 8.573,
+   "end": 9.238
+  },
+  {
+   "text": "FUCKING DUMBASS",
+   "start": 9.238,
+   "end": 10.133
+  },
+  {
+   "text": "BUY TWO RABBITS",
+   "start": 10.383,
+   "end": 11.33
+  },
+  {
+   "text": "MORTIMER AND SUSAN",
+   "start": 11.33,
+   "end": 12.572
+  },
+  {
+   "text": "THE PET STORE GUY, RAY",
+   "start": 12.612,
+   "end": 13.889
+  },
+  {
+   "text": "SAYS THEY'RE BOTH BOYS",
+   "start": 13.889,
+   "end": 15.088
+  },
+  {
+   "text": "WEEK ONE",
+   "start": 15.088,
+   "end": 15.728
+  },
+  {
+   "text": "RAY WAS WRONG",
+   "start": 15.768,
+   "end": 16.707
+  },
+  {
+   "text": "WEEK SIX",
+   "start": 16.707,
+   "end": 17.408
+  },
+  {
+   "text": "FORTY RABBITS",
+   "start": 17.448,
+   "end": 18.276
+  },
+  {
+   "text": "THEY'RE IN THE DISHWASHER",
+   "start": 18.276,
+   "end": 19.438
+  },
+  {
+   "text": "WEEK TEN",
+   "start": 19.478,
+   "end": 20.168
+  },
+  {
+   "text": "TWO HUNDRED RABBITS",
+   "start": 20.168,
+   "end": 21.229
+  },
+  {
+   "text": "ONE IS DRIVING YOUR",
+   "start": 21.349,
+   "end": 22.648
+  },
+  {
+   "text": "FUCKING CAR",
+   "start": 22.648,
+   "end": 23.643
+  },
+  {
+   "text": "WEEK FIFTEEN",
+   "start": 23.843,
+   "end": 24.693
+  },
+  {
+   "text": "FOUR HUNDRED",
+   "start": 24.693,
+   "end": 25.482
+  },
+  {
+   "text": "YOU DO YOUR MAGIC SHOW",
+   "start": 25.522,
+   "end": 26.717
+  },
+  {
+   "text": "YOU REACH INTO THE HAT",
+   "start": 26.717,
+   "end": 27.887
+  },
+  {
+   "text": "YOU PULL OUT A RABBIT",
+   "start": 27.927,
+   "end": 29.027
+  },
+  {
+   "text": "THEN ANOTHER",
+   "start": 29.027,
+   "end": 29.779
+  },
+  {
+   "text": "THEN THREE HUNDRED",
+   "start": 29.819,
+   "end": 30.805
+  },
+  {
+   "text": "AND NINETY-EIGHT MORE",
+   "start": 30.805,
+   "end": 31.863
+  },
+  {
+   "text": "THE AUDIENCE RUNS",
+   "start": 31.863,
+   "end": 32.926
+  },
+  {
+   "text": "RAY ASKS FOR ONE BACK",
+   "start": 32.966,
+   "end": 34.417
+  },
+  {
+   "text": "SO YOU'RE A",
+   "start": 34.867,
+   "end": 35.776
+  },
+  {
+   "text": "FUCKING DUMBASS",
+   "start": 35.776,
+   "end": 36.814
+  }
+ ],
+ "swears": [
+  [
+   1.515,
+   1.89
+  ],
+  [
+   9.072,
+   9.472
+  ],
+  [
+   22.73,
+   23.105
+  ],
+  [
+   35.622,
+   36.097
+  ]
+ ],
+ "provider": "kokoro:bm_george:1"
+}
