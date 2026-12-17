@@ -9210,3 +9210,275 @@ videos.sandwich = [
   { at: 32, build: swS({ dog: true, medal: true, dogAt: [0.4, 0.6, 0.2], you: false, upd2: (t, d, c, W) => { if (!c.cf) c.cf = confetti(W, 50, 2, 3); c.cf(t); }, cam: cam10([1.0, 1.6, 3.8], [0.4, 0.7, 0.6], 0.2), lab: 'HERO' }) },
   { at: 33, build: swS({ pile: true, at: [0.2, 1.4, 0], pose: 'sad', upd2: (t, d, c) => { }, cam: 'face', r0: 3.0, r1: 2.6 }) },
 ];
+
+/* =========================== batch 16 shared helpers =========================== */
+const G16 = (setFn, mk, updFn) => { const base = K14(setFn, mk); return (o = {}) => base({ ...o, upd: (t, d, c, W) => updFn ? updFn(t, d, c, W, o) : (o.upd2 && o.upd2(t, d, c, W)) }); };
+const flame16 = (r = 0.12, h = 0.4, c = 0xffa22c) => { const f = new THREE.Mesh(new THREE.ConeGeometry(r, h, 8), new THREE.MeshBasicMaterial({ color: c })); return f; };
+const camFollow16 = (dx, dy, dz, ty = 1.4, ox = 0) => (t, d, c, W) => { W.scene.updateMatrixWorld(true); const p = new THREE.Vector3(); c.P.g.getWorldPosition(p); look(W.camera, [p.x + dx, p.y + dy, p.z + dz], [p.x + ox, p.y + ty, p.z]); };
+function scatter16(W, n, x0, x1, z0, z1, colors, mk, seed = 4) { const r = rng(seed); const a = []; for (let i = 0; i < n; i++) { const m = mk(colors[i % colors.length], r); m.position.set(lerp(x0, x1, r()), m.position.y, lerp(z0, z1, r())); m.userData.r = [r(), r(), r()]; m.userData.p0 = m.position.clone(); W.scene.add(m); a.push(m); } return a; }
+const FALL16 = [0xe8632b, 0xf2a62c, 0xd9342b, 0xc8842a, 0xffc93a];
+function leaf16(c, r) { const m = box(0.16, 0.02, 0.11, c, 0, 0.012, 0); m.rotation.y = r() * 6; m.castShadow = false; return m; }
+function autumnTree16(x, z, s = 1, c = 0xe8832b) { const g = tree(x, z, s); g.children[1].material = mat(c); return g; }
+
+/* =========================== LEAFBLOWER / THUNDER STEVE (batch 16, classic) =========================== */
+function youLB16(o = {}) { const P = person({ shirt: 0x2e8b57, pants: 0x6b4a2e, hair: 0x1a1a1a, skin: 0x8d5524, shoe: 0x3a2a1a, cap: 0xf2c230, brow: 0x1a1a1a }); for (let i = 0; i < 3; i++) P.torso.add(box(0.74, 0.04, 0.44, 0x1f5f3a, 0, 0.2 + i * 0.25, 0)); if (o.blower) { const B = blowerLB16(o); B.position.set(0.15, 0.35, 0.55); if (o.down) { B.rotation.x = PI / 2; B.position.set(0.1, -0.1, 0.45); B.userData.fl.rotation.x = PI / 2; B.userData.fl.position.set(0, 0.42, 0.75); } P.torso.add(B); P.B = B; P.lArm.rotation.x = P.rArm.rotation.x = o.down ? -0.5 : -1.1; } return P; }
+function blowerLB16(o = {}) { const g = new THREE.Group(); g.add(box(0.5, 0.45, 0.55, 0xf28c28, 0, 0, 0)); const tb = cyl(0.1, 0.13, 1.1, 0x333333, 10, 0, -0.05, 0.75); tb.rotation.x = PI / 2; g.add(tb); const jet = cyl(0.2, 0.24, 0.8, 0xb8bec6, 12, 0, 0.42, -0.05); jet.rotation.x = PI / 2; g.add(jet); g.add(cyl(0.16, 0.16, 0.05, 0x222222, 12, 0, 0.42, 0.36).rotateX(PI / 2)); g.add(box(0.06, 0.25, 0.06, 0xd9342b, 0.27, 0.05, 0)); const fl = flame16(0.17, 0.7); fl.rotation.x = -PI / 2; fl.position.set(0, 0.42, -0.8); g.add(fl); g.userData.fl = fl; fl.visible = !!o.on; if (o.tag) hello15(g, 'THUNDER STEVE', 0, 0.05, 0.28, 0.42, 0.24); const wind = []; if (o.on && !o.noWind) for (let i = 0; i < 8; i++) { const w = glow15(box(0.03, 0.03, 0.4, 0xffffff), 0xffffff); g.add(w); wind.push(w); } g.userData.wind = wind; return g; }
+function norbert16(o = {}) { const P = oldMan(); P.torso.children[0].material = mat(0x6a7fa0); hello15(P.torso, 'NORBERT', 0.17, 0.62, 0.225, 0.3, 0.19); if (o.hat !== false) { const h = new THREE.Group(); h.position.y = 0.62; P.head.add(h); h.add(box(0.66, 0.12, 0.66, 0x5a4a3a, 0, 0, 0)); h.add(box(0.5, 0.05, 0.3, 0x5a4a3a, 0, -0.04, 0.4)); P.hat = h; } if (o.rake) { const r = new THREE.Group(); r.add(box(0.05, 1.7, 0.05, 0xc49a62, 0, 0, 0)); r.add(box(0.6, 0.06, 0.08, 0x777777, 0, -0.85, 0.05)); r.position.set(0, -0.2, 0.25); r.rotation.x = 0.5; P.rArm.userData.end.add(r); P.rArm.rotation.x = -0.9; P.rake = r; } if (o.blower) { const B = blowerLB16({ on: true }); B.scale.setScalar(0.8); B.position.set(-0.1, 0.35, 0.5); P.torso.add(B); P.B = B; P.lArm.rotation.x = P.rArm.rotation.x = -1.1; } return P; }
+function yardLB16(W, o = {}) {
+  W.scene.add(box(80, 0.2, 80, 0x6fb84a, 0, -0.1, 0)); W.scene.add(sunSprite());
+  const H = yourHouse(); H.position.set(-0.5, 0, -8); W.scene.add(H); const H2 = house(0xd8c8a0); H2.position.set(9, 0, -8); W.scene.add(H2);
+  for (const [x, z, s, c] of [[-5, -5, 1.3, 0xe8832b], [4.2, -5.5, 1.1, 0xd9342b], [13, -4, 1.4, 0xf2a62c], [-9, -3, 1.2, 0xffc93a]]) W.scene.add(autumnTree16(x, z, s, c));
+  const c = {};
+  if (o.fence !== false) { const f = new THREE.Group(); for (let x = -5; x <= 3; x += 0.6) { const b = box(0.26, 1.2, 0.08, 0xffffff, x, 0.6, -4.2); f.add(b); } f.add(box(8.2, 0.1, 0.05, 0xeeeeee, -1, 0.9, -4.26)); W.scene.add(f); c.fence = f; }
+  if (o.fenceN) { const f = new THREE.Group(); for (let i = 0; i < 9; i++) { const b = box(0.26, 1.2, 0.08, 0xffffff, 0, 0.12, 0); b.rotation.set(PI / 2, 0, i * 0.7); b.position.set(6.2 + (i % 3) * 0.7, 0.06 + Math.floor(i / 3) * 0.09, 0.3 + (i % 2) * 0.5); f.add(b); } W.scene.add(f); }
+  if (o.mb !== false) { const m = mailbox(2.6, 1.6); W.scene.add(m); c.mb = m; }
+  if (o.leaves !== false && o.leaves !== 0) c.leaves = scatter16(W, o.leaves ?? 150, -3.8, 3.2, -3.8, 2.8, FALL16, leaf16, 4);
+  if (o.nleaves) c.nleaves = scatter16(W, o.nleaves, 4.8, 11, -3.5, 3, FALL16, leaf16, 9);
+  if (o.pile) { const g = new THREE.Group(); g.position.set(...(o.pileAt || [7.6, 0, 1.2])); W.scene.add(g); const k = o.pile; g.add(blob(1, 0xe8732b, 0, 0, 0, 1)); g.children[0].scale.set(1.3 * k, 0.55 * k, 1.1 * k); const r = rng(2); for (let i = 0; i < 40 * k; i++) { const l = leaf16(FALL16[i % 5], r); const a = r() * 6, rr = r() * 1.1 * k; l.position.set(Math.cos(a) * rr, 0.5 * k * Math.sqrt(1 - Math.min(1, rr / (1.3 * k)) ** 2) + 0.02, sin(a) * rr * 0.85); l.rotation.set(r(), r() * 6, r()); g.add(l); } c.pile = g; }
+  if (o.norb) { const N = norbert16(o.norb); N.g.position.set(...(o.norbAt || [6.2, 0, 0.6])); N.g.rotation.y = o.norbRy ?? -0.4; W.scene.add(N.g); c.N = N; }
+  if (o.falling) c.falling = scatter16(W, 30, -3, 3, -3, 2, FALL16, leaf16, 7);
+  return c;
+}
+function skyLB16(W, o = {}) { W.scene.add(sunSprite(-6, 6, -30, 7)); const r = rng(3); const cl = []; for (let i = 0; i < 9; i++) { const C = cloud(0xffffff, 6, i + 2); C.position.set((r() - 0.5) * 30, (r() - 0.5) * 10, -6 - r() * 20); C.scale.setScalar(0.8 + r()); W.scene.add(C); cl.push(C); } const g = box(200, 0.2, 200, 0x6fb84a, 0, o.groundY ?? -40, 0); W.scene.add(g); for (let i = 0; i < 30; i++) W.scene.add(autumnTree16((r() - 0.5) * 60, (r() - 0.5) * 60 - 10, 3, FALL16[i % 5])).children.at(-1).position.y = (o.groundY ?? -40); return { cl }; }
+const lbUpd = (t, d, c, W, o) => {
+  if (c.P && c.P.B) { const B = c.P.B; if (o.on) { B.userData.fl.scale.set(1, 1 + sin(t * 40) * 0.3, 1); B.userData.wind.forEach((w, i) => { const k = (t * 3 + i / 8) % 1; w.position.set(sin(i * 3) * 0.15, -0.05 + Math.cos(i * 5) * 0.12, 1.3 + k * 2.5); w.scale.z = 1 - k * 0.5; }); c.P.g.rotation.z = sin(t * 50) * 0.015; } if (o.sputter) B.userData.fl.visible = sin(t * 13) > 0.3 && t < d * 0.6; }
+  if (o.blow && c.leaves) c.leaves.forEach(l => { const [a, b, e] = l.userData.r; const k = Math.max(0, t - a * 0.6); l.position.set(l.userData.p0.x + k * (5 + b * 6), l.userData.p0.y + k * (0.8 + e * 2) + sin(k * 6 + a * 9) * 0.3, l.userData.p0.z + sin(k * 3 + b * 7) * 0.8); l.rotation.set(k * 6 * a, k * 5, k * 4 * e); });
+  if (o.fenceFly && c.fence) { const k = Math.max(0, t - 0.3); c.fence.children.forEach((b, i) => { b.position.x += 0; b.rotation.z = -k * (2 + (i % 3)); b.position.y = 0.6 + k * (1 + (i % 4) * 0.4); b.userData.x0 ??= b.position.x; b.position.x = b.userData.x0 + k * (4 + (i % 5)); }); }
+  if (o.mbFly && c.mb) { const k = Math.max(0, t - 0.2); c.mb.position.set(2.6 + k * 5, k * 2.2, 1.6 - k * 0.3); c.mb.rotation.set(k * 3, 0, -k * 4); }
+  if (o.hatFly && c.N && c.N.hat) { const k = Math.max(0, t - 0.4); c.N.hat.position.set(k * 3, 0.62 + k * 2, -k * 0.5); c.N.hat.rotation.set(k * 4, k * 2, k * 6); }
+  if (o.rakeMove && c.N && c.N.rake) { c.N.rArm.rotation.x = -0.9 + sin(t * 4) * 0.3; c.N.lArm.rotation.x = -0.6 + sin(t * 4) * 0.2; }
+  if (c.N && o.npose) pose8(c.N, o.npose, t);
+  if (o.falling && c.falling) c.falling.forEach(l => { const [a, b, e] = l.userData.r; const k = (t * 0.25 + a) % 1; l.position.set(l.userData.p0.x + sin(t * 2 + b * 9) * 0.4, 4.5 - k * 4.5, l.userData.p0.z); l.rotation.set(t * 3 * a, t * 2, t * 3 * e); });
+  if (o.rise && c.P) { c.P.g.position.y = (o.at?.[3] ?? 0) + Math.pow(Math.max(0, t - 0.2), 1.6) * o.rise; }
+  if (o.fly && c.P) { c.P.g.position.y = (o.at?.[3] ?? 0) + sin(t * 3) * 0.2; c.P.g.rotation.z = sin(t * 2) * 0.1; if (c.cl) c.cl.forEach((C, i) => C.position.y -= 0.0); }
+  if (o.cloudsDown && c.cl) c.cl.forEach((C, i) => { C.userData.y0 ??= C.position.y; C.position.y = C.userData.y0 - t * 4; });
+  if (o.dropFall && c.P) { c.P.g.position.y = Math.max(0.5, (o.at?.[3] ?? 6) - t * t * 2.5); c.P.g.rotation.x = sin(t * 5) * 0.3; c.P.lArm.rotation.z = -2.5 + sin(t * 20) * 0.4; c.P.rArm.rotation.z = 2.5 - sin(t * 20) * 0.4; }
+  if (o.inPile && c.P) { c.P.g.position.y = o.at?.[3] ?? -0.9; }
+  if (o.pig) { if (!c.pg) { const p = pigeon8({ s: 2.0 }); const b = p.children[0]; hello15(b, 'RONALD', 0, 0.16, 0.2, 0.22, 0.14); if (o.sadPig) for (const s2 of [-1, 1]) { const br = box(0.08, 0.02, 0.02, 0x222222, s2 * 0.06, 0.39, 0.205); br.rotation.z = s2 * 0.4; b.add(br); } p.position.set(...(o.pigAt || [1.2, 2.2, 0.5])); p.rotation.y = o.pigRy ?? -1.2; W.scene.add(p); c.pg = p; } const w = c.pg.children[0].userData.wings; if (w) { w[0].rotation.z = sin(t * 30) * 0.8; w[1].rotation.z = -sin(t * 30) * 0.8; } if (o.pigMove) c.pg.position.x = (o.pigAt?.[0] ?? 1.2) - t * o.pigMove; }
+  if (o.thud && t < 0.4) return { flash: 0.5 - t };
+  return o.upd2 && o.upd2(t, d, c, W);
+};
+const lbS = G16((W, o) => { const c = o.sky ? skyLB16(W, o) : yardLB16(W, o); return c; }, o => youLB16(o), lbUpd);
+const lbSky = { sky: 0x8fd0ff };
+videos.leafblower = [
+  { at: 0, build: lbS({ at: [0, 1.0, 0], pose: 'happy', cam: cam10([1.5, 3.2, 8.6], [0.2, 1.2, 0], 0.6), lab: 'FALL' }) },
+  { at: 1, build: lbS({ falling: true, you: false, cam: cam10([0.6, 1.0, 4.2], [0, 1.4, 0], 0.3) }) },
+  { at: 2, build: lbS({ at: [0.2, 1.4, 0], pose: 'flat', cam: cam10([0.4, 4.4, 7.6], [0.0, 0.9, -0.4], 0.4) }) },
+  { at: 3, build: lbS({ at: [0.2, 1.4, 0.3], pose: 'shock', cam: 'face', r0: 2.8, r1: 2.3, lab: '412' }) },
+  { at: 4, build: lbS({ at: [0.2, 1.4, 0.3], pose: 'smug point', cam: cam10([1.2, 2.2, 4.8], [0.2, 1.4, 0.6], 0.3) }) },
+  { at: 5, build: lbS({ leaves: 10, norb: { rake: true }, norbAt: [6.2, 0, 0.6], norbRy: -0.3, you: false, npose: 'flat', cam: cam10([5.0, 2.4, 4.6], [6.2, 1.6, 0.6], 0.3), lab: 'NORBERT' }) },
+  { at: 6, build: lbS({ leaves: 10, nleaves: 40, norb: { rake: true }, norbAt: [6.2, 0, 0.6], norbRy: -0.3, rakeMove: true, you: false, cam: cam10([4.2, 2.6, 5.0], [6.2, 1.3, 0.6], 0.3), lab: 'A RAKE' }) },
+  { at: 7, build: lbS({ leaves: 10, pile: 1, norb: { rake: true }, norbAt: [6.0, 0, -0.2], norbRy: -0.2, npose: 'smug', you: false, cam: cam10([5.2, 2.6, 6.2], [6.8, 1.0, 0.4], 0.3), lab: '1 HOUR' }) },
+  { at: 8, build: push8(W => yardLB16(W, {}), () => youLB16(), [0.2, 1.0, 0]) },
+  { at: 11, build: lbS({ blower: true, at: [0.2, 1.0, 0.2], pose: 'happy', cam: cam10([2.0, 2.4, 5.6], [0.3, 1.4, 0.6], 0.4), lab: 'LEAF BLOWER' }) },
+  { at: 12, build: lbS({ blower: true, at: [0.2, 1.0, 0.2], pose: 'smug', cam: cam10([2.4, 1.9, 3.6], [0.4, 1.4, 1.0], 0.3), lab: 'A BIG ONE' }) },
+  { at: 13, build: lbS({ blower: true, on: true, noWind: true, at: [0.2, 1.0, -0.5], pose: 'happy', cam: cam10([-2.0, 2.3, 3.8], [0.2, 1.7, 0.7], 0.2), lab: 'JET ENGINE' }) },
+  { at: 14, build: lbS({ blower: true, tag: true, at: [0.2, 1.0, 0.2], pose: 'happy', cam: cam10([1.6, 2.1, 4.4], [0.3, 1.6, 0.6], 0.3) }) },
+  { at: 15, build: lbS({ blower: true, on: true, at: [-1.5, 1.0, PI / 2 - 0.6], pose: 'shock', cam: cam10([0.8, 2.4, 5.4], [-0.9, 1.7, 1.0], 0.3), lab: 'ON' }) },
+  { at: 16, build: lbS({ blower: true, on: true, blow: true, at: [-2.2, 0.8, PI / 2], pose: 'happy', cam: cam10([-0.8, 3.0, 8.4], [-1.5, 1.0, 0], 0.4) }) },
+  { at: 17, build: lbS({ blower: true, on: true, blow: true, fenceFly: true, at: [-2.6, -2.4, PI / 2 + 0.3], pose: 'shock', cam: cam10([-1.4, 3.0, 4.6], [-1.8, 1.2, -3.0], 0.4), lab: 'THE FENCE' }) },
+  { at: 18, build: lbS({ blower: true, on: true, leaves: 20, blow: true, fence: false, mbFly: true, at: [-0.8, 1.6, PI / 2], pose: 'shock', cam: cam10([3.0, 2.4, 6.6], [3.2, 1.4, 1.2], 0.3), lab: 'MAILBOX' }) },
+  { at: 19, build: lbS({ leaves: 0, fence: false, mb: false, norb: {}, norbAt: [6.2, 0, 0.6], norbRy: -1.2, hatFly: true, npose: 'shock', you: false, upd2: () => ({ tint: 'rgba(255,255,255,0.08)' }), cam: cam10([4.4, 2.4, 3.6], [6.2, 2.0, 0.6], 0.2), lab: 'THE HAT' }) },
+  { at: 20, build: lbS({ leaves: 0, fence: false, mb: false, norb: { hat: false }, norbAt: [6.2, 0, 0.6], norbRy: -0.6, npose: 'angry fist', you: false, cam: (t, d, c, W) => camFace(W, c.N, t, d, { r0: 2.8, r1: 2.3 }) }) },
+  { at: 21, build: lbS({ blower: true, down: true, on: true, noWind: true, fence: false, mb: false, leaves: 0, at: [0, 0.6, 0.2], pose: 'smug', cam: cam10([2.4, 2.2, 5.6], [0, 1.4, 0.6], 0.3), lab: 'DOWN' }) },
+  { at: 22, build: lbS({ blower: true, down: true, on: true, noWind: true, fence: false, mb: false, leaves: 0, rise: 2.2, at: [0, 0.6, 0.2], pose: 'shock', cam: camFollow16(1.6, 0.8, 5.2, 1.2) }) },
+  { at: 23, build: lbS({ sky: true, w: lbSky, blower: true, down: true, on: true, noWind: true, fly: true, at: [0, 0, 0.3, 0], pose: 'shock', cam: cam10([1.4, -0.6, 6.2], [0, 1.2, 0], 0.4), lab: 'REALLY UP' }) },
+  { at: 24, build: lbS({ sky: true, w: lbSky, blower: true, tag: true, down: true, on: true, noWind: true, fly: true, at: [0, 0, 0.2, 0], pose: 'happy', cam: cam10([1.4, 1.3, 4.8], [0, 1.2, 0], 0.3) }) },
+  { at: 25, build: lbS({ sky: true, w: lbSky, blower: true, down: true, on: true, noWind: true, fly: true, cloudsDown: true, at: [0, 0, 0.6, 0], pose: 'happy armsup', cam: cam10([-2.6, 0.2, 6.0], [0, 1.0, 0], 0.5), lab: 'FLYING' }) },
+  { at: 26, build: lbS({ sky: true, w: lbSky, blower: true, down: true, on: true, noWind: true, fly: true, pig: true, pigAt: [3.2, 2.3, 0.6], pigMove: 1.4, pigRy: -1.4, at: [0, 0, 0.4, 0], pose: 'gasp', cam: cam10([1.0, 2.0, 6.4], [0.6, 1.6, 0], 0.4) }) },
+  { at: 27, build: lbS({ sky: true, w: lbSky, pig: true, pigAt: [0, 0, 0], pigRy: 0.3, you: false, cam: cam10([0.3, 0.9, 1.9], [0, 0.65, 0], 0.2), lab: 'RONALD' }) },
+  { at: 28, build: lbS({ sky: true, w: lbSky, pig: true, sadPig: true, pigAt: [0, 0, 0], pigRy: 0.1, you: false, cam: cam10([0.15, 0.8, 1.3], [0, 0.7, 0], 0.15) }) },
+  { at: 29, build: lbS({ sky: true, w: lbSky, blower: true, down: true, on: true, noWind: true, sputter: true, at: [0, 0, 0.3, 0], pose: 'shock', cam: cam10([1.6, 1.8, 4.8], [0, 1.5, 0], 0.3), lab: 'NO GAS' }) },
+  { at: 30, build: lbS({ leaves: 0, fence: false, mb: false, pile: 1, norb: {}, norbAt: [5.4, 0, 2.6], norbRy: 0.6, npose: 'shock', blower: true, down: true, dropFall: true, at: [7.6, 1.2, 0, 4.5], pose: 'shock', cam: cam10([3.6, 3.0, 9.6], [7.0, 2.4, 1.0], 0.4) }) },
+  { at: 31, build: lbS({ leaves: 0, fence: false, mb: false, pile: 1.3, inPile: true, thud: true, blower: true, down: true, at: [7.6, 1.2, 0.2, -0.9], pose: 'shock', cam: cam10([6.0, 2.4, 5.4], [7.6, 0.8, 1.2], 0.3) }) },
+  { at: 32, build: lbS({ leaves: 0, fence: false, mb: false, nleaves: 160, pile: 1.6, inPile: true, at: [7.6, 1.2, 0.2, -0.9], pose: 'sad', cam: cam10([3.4, 4.6, 9.4], [6.6, 0.4, 0.6], 0.4), lab: 'ALL OF THEM' }) },
+  { at: 33, build: lbS({ leaves: 0, fence: false, mb: false, nleaves: 160, pile: 1.6, norb: { hat: false }, norbAt: [5.6, 0, 3.0], norbRy: 0.5, npose: 'angry', inPile: true, at: [7.6, 1.2, 0.2, -0.9], pose: 'sad', cam: cam10([4.2, 2.8, 7.6], [6.4, 1.2, 1.6], 0.3) }) },
+  { at: 34, build: lbS({ leaves: 0, fence: false, mb: false, nleaves: 160, fenceN: true, you: false, cam: cam10([5.2, 2.2, 3.4], [6.8, 0.2, 0.4], 0.3), lab: '+ YOUR FENCE' }) },
+  { at: 35, build: lbS({ leaves: 0, fence: false, mb: false, nleaves: 60, norb: { hat: false, blower: true }, norbAt: [6.0, 0.6, -0.6], npose: 'angry', you: false, camR: 1, upd2: (t, d, c) => { const B = c.N.B; B.userData.fl.visible = true; B.userData.fl.scale.y = 1 + sin(t * 40) * 0.3; c.N.g.rotation.z = sin(t * 50) * 0.015; }, cam: cam10([4.8, 2.6, 5.2], [6.0, 1.9, 0.6], 0.3), lab: 'REVENGE' }) },
+  { at: 36, build: lbS({ leaves: 0, fence: false, mb: false, nleaves: 160, pile: 1.6, inPile: true, at: [7.6, 1.2, 0.2, -0.9], pose: 'sad', cam: 'face', r0: 3.0, r1: 2.5 }) },
+];
+
+/* =========================== MUSEUM / LINDA (batch 16, start at the ending) =========================== */
+const BONE16 = 0xf0e6c8;
+function youMU16(o = {}) { const P = person({ shirt: 0xff6f91, pants: 0x3a3a4a, hair: 0xd9532a, skin: 0xf6dcc0, shoe: 0xffffff, brow: 0xa03a1a, longHair: true }); P.torso.add(box(0.5, 0.6, 0.22, 0x2ec4b6, 0, 0.45, -0.3)); if (o.bone) holdIn(P, box(0.12, 0.5, 0.12, BONE16), 'rArm', -0.15, 0.1); return P; }
+function pam16() { const P = person({ shirt: 0x26355e, pants: 0x1a1f33, hair: 0x6a4a2a, skin: 0xc68642, shoe: 0x111111, cap: 0x1a1f33, bun: true }); P.torso.add(box(0.12, 0.12, 0.02, 0xffd21f, -0.2, 0.65, 0.22)); hello15(P.torso, 'PAM', 0.17, 0.55, 0.225, 0.26, 0.17); return P; }
+function linda16(o = {}) {
+  const L = new THREE.Group(); const B = (w, h, d, x, y, z, par = L) => { const m = box(w, h, d, BONE16, x, y, z); par.add(m); return m; };
+  for (let i = 0; i < 8; i++) B(0.22, 0.22, 0.22, -0.9 + i * 0.3, 2.95 + sin(i * 0.4) * 0.05, 0);
+  for (let i = 0; i < 6; i++) { const r = new THREE.Mesh(new THREE.TorusGeometry(0.82 - Math.abs(i - 2.5) * 0.06, 0.05, 4, 14, PI * 1.7), mat(BONE16)); r.rotation.set(0, PI / 2, PI / 2 + PI * 0.15); r.position.set(-0.75 + i * 0.3, 2.2, 0); L.add(r); }
+  const tail = new THREE.Group(); for (let i = 0; i < 9; i++) B(0.26 - i * 0.02, 0.24 - i * 0.02, 0.24 - i * 0.02, -0.3 - i * 0.34, -i * 0.12, 0, tail);
+  const head = new THREE.Group(); for (let i = 0; i < 3; i++) B(0.2, 0.2, 0.2, 0.25 + i * 0.25, i * 0.22, 0, head); const sk = new THREE.Group(); sk.position.set(1.15, 0.75, 0); head.add(sk); B(0.9, 0.45, 0.5, 0.25, 0.1, 0, sk); B(0.75, 0.12, 0.42, 0.25, -0.25, 0, sk); for (const z of [-0.26, 0.26]) { sk.add(box(0.16, 0.14, 0.02, 0x2a2020, 0.05, 0.22, z)); } for (let i = 0; i < 6; i++) sk.add(box(0.05, 0.1, 0.44, 0xffffff, -0.05 + i * 0.1, -0.15, 0));
+  const swap = o.swap; head.position.set(swap ? -1.0 : 1.4, 2.95, 0); tail.position.set(swap ? 1.4 : -1.0, 2.9, 0); if (swap) { head.rotation.y = PI; tail.rotation.y = PI; tail.rotation.z = -0.35; }
+  L.add(head, tail);
+  const legs = []; for (const z of [-0.45, 0.45]) { const lg = new THREE.Group(); lg.position.set(-0.3, 2.1, z); L.add(lg); B(0.3, 1.0, 0.26, 0, -0.45, 0, lg); B(0.2, 0.95, 0.2, 0.12, -1.35, 0, lg); const ft = new THREE.Group(); ft.position.set(0.12, -1.95, 0); lg.add(ft); B(0.5, 0.12, 0.34, 0.15, 0.06, 0, ft); const toes = []; for (const tz of [-0.11, 0, 0.11]) { const t = B(0.28, 0.08, 0.08, 0.5, 0.04, tz, ft); toes.push(t); } legs.push({ lg, ft, toes }); }
+  for (const z of [-0.35, 0.35]) { const a = B(0.1, 0.45, 0.1, 1.05, 2.05, z); a.rotation.z = 0.8; }
+  const R = legs[1]; L.userData = { head, tail, legs, R, toe: R.toes[2] };
+  if (o.toeOff) { R.ft.remove(R.toes[2]); }
+  if (o.toeWrong) { R.toes[2].rotation.y = PI / 2; R.toes[2].position.set(0.2, 0.12, 0.25); }
+  if (o.footOff) { R.lg.remove(R.ft); R.ft.position.set(0.9, 0.0, 0.9); L.add(R.ft); R.ft.rotation.y = 0.8; }
+  if (o.legOff) { L.remove(R.lg); R.lg.position.set(0.6, 0.15, 1.1); R.lg.rotation.set(0, 0.3, PI / 2); L.add(R.lg); }
+  return L;
+}
+function hallMU16(W, o = {}) {
+  room(W.scene, 0x3f6f7f, 0x8a6a4a, 24, false); W.scene.add(box(24, 0.4, 0.1, 0xd9b84a, 0, 5.0, -2.9));
+  W.scene.add(plane(4.2, 0.6, chunkyText('NATURAL HISTORY', 1400, 200, '#3f6f7f', '#ffe9b0', 150), 0, 5.8, -2.88, false));
+  for (const x of [-4.2, 4.2]) { W.scene.add(cyl(0.3, 0.3, 7, 0xe8e0d0, 10, x, 3.5, -2.4)); }
+  W.scene.add(box(6.6, 0.25, 2.4, 0x5a4a3a, 0, 0.12, -0.7)); W.scene.add(box(6.8, 0.06, 2.6, 0xd9b84a, 0, 0.26, -0.7));
+  const c = {}; if (o.linda !== false) { const L = linda16(o); L.position.set(0, 0.28, -0.7); W.scene.add(L); c.L = L; }
+  for (const x of [-3.0, 3.0]) W.scene.add(cyl(0.05, 0.12, 0.9, 0xd9b84a, 8, x, 0.45, 1.0)); W.scene.add(box(6.0, 0.05, 0.05, 0xd9342b, 0, 0.82, 1.0));
+  const pl = sign9(o.plaque || 'LINDA · 70,000,000 YRS', 1.4, 0.36, '#d9b84a', '#111'); pl.position.set(1.6, 0.75, 1.1); pl.rotation.x = -0.5; W.scene.add(pl);
+  const dn = new THREE.Group(); dn.add(box(0.06, 1.2, 0.06, 0x333333, 0, 0.6, 0)); const sg = sign9('DO NOT TOUCH', 0.9, 0.4, '#d9342b', '#fff'); sg.position.y = 1.3; dn.add(sg); dn.position.set(-1.8, 0, 1.25); W.scene.add(dn);
+  if (o.banner) { const b = sign9('LINDA TWO', 3.0, 0.8, '#ffd21f', '#d9342b'); b.position.set(0, 4.3, -2.8); W.scene.add(b); }
+  if (o.tickets) { const b = sign9(o.tickets, 1.6, 0.7, '#ffffff', '#111'); b.position.set(-3.4, 2.4, -2.8); W.scene.add(b); }
+  if (o.desk) { W.scene.add(box(2.4, 1.1, 0.8, 0x7a4f2a, 3.0, 0.55, 2.2)); const b = sign9('TICKETS $9', 1.4, 0.45, '#ffffff', '#111'); b.position.set(3.0, 2.2, 2.0); W.scene.add(b); }
+  if (o.crowd) { c.cr = crowd9(W, o.crowd, true); }
+  if (o.pam) { const P2 = pam16(); const pa = o.pamAt || [3.6, 1.8, 0]; P2.g.position.set(pa[0], 0, pa[1]); P2.g.rotation.y = pa[2] ?? 0; W.scene.add(P2.g); c.Pm = P2; }
+  if (o.dropToe && c.L) { const t = c.L.userData.toe; c.toe = t; }
+  return c;
+}
+const muUpd = (t, d, c, W, o) => {
+  if (o.inRibs && c.P) { c.P.g.position.y = 1.05; c.P.lLeg.rotation.x = sin(t * 7) * 0.4; c.P.rLeg.rotation.x = -sin(t * 7) * 0.4; }
+  if (o.touch && c.P) { c.P.rArm.rotation.x = -1.2 - 0.2 * ease(t / d); c.P.g.rotation.x = 0.15; }
+  if (o.dropToe && c.toe) { const k = clamp(t / 0.6); c.toe.position.y = 0.04 - k * k * 0.3; c.toe.rotation.z = k * 1.2; }
+  if (o.dropFoot && c.L) { const ft = c.L.userData.R.ft; const k = clamp(t / 0.6); ft.rotation.z = -k * 0.6; ft.position.y = -1.95 - k * 0.3; }
+  if (o.dropLeg && c.L) { const lg = c.L.userData.R.lg; const k = clamp((t - 0.1) / 0.6); lg.rotation.z = k * k * 1.5; lg.position.y = 2.1 - k * 1.3; lg.position.x = -0.3 + k * 1.0; }
+  if (c.Pm) { if (o.pamTurn) c.Pm.g.rotation.y = lerp(PI, 0.4, ease(clamp((t - 0.2) / 0.5))); if (o.pamWalk) { c.Pm.g.position.x = (o.pamAt?.[0] ?? 3) - t * 1.6; walkCycle(c.Pm, t); } if (o.ppose) pose8(c.Pm, o.ppose, t); }
+  if (o.cheer && c.cr) c.cr.forEach((Q, i) => { Q.lArm.rotation.z = -2.6 + sin(t * 9 + i) * 0.3; Q.rArm.rotation.z = 2.6 - sin(t * 9 + i) * 0.3; Q.g.position.y = Math.abs(sin(t * 7 + i)) * 0.1; });
+  if (o.fix && c.P) { c.P.rArm.rotation.x = -1.5 + sin(t * 20) * 0.8; c.P.lArm.rotation.x = -1.5 - sin(t * 20) * 0.8; c.P.g.position.x = (o.at?.[0] ?? 0) + sin(t * 9) * 0.4; }
+  if (o.hide && c.P) { const k = clamp(t / d); c.P.g.position.x = lerp(o.at[0], 0, k); hop(c.P, t, true); }
+  if (o.rew) return REW12;
+  return o.upd2 && o.upd2(t, d, c, W);
+};
+const muS = G16(hallMU16, o => youMU16(o), muUpd);
+const MUW = { sky: 0x3f6f7f, fogNear: 40, fogFar: 120 };
+const ribs = (o = {}) => muS({ w: MUW, swap: true, inRibs: true, at: [0, -0.7, 0.25, 1.05], pose: 'sad', ...o });
+const muCrowd = [[-2.4, 2.2], [-1.2, 2.6], [0.2, 2.3], [1.4, 2.7], [2.6, 2.2], [-1.8, 3.4], [0.8, 3.5], [2.2, 3.6]];
+videos.museum = [
+  { at: 0, build: ribs({ cam: cam10([2.4, 3.0, 9.8], [0, 2.2, -0.6], 0.6), lab: 'STUCK' }) },
+  { at: 1, build: ribs({ pose: 'shock', cam: cam10([0.7, 3.0, 2.6], [0, 2.7, -0.6], 0.3) }) },
+  { at: 2, build: ribs({ rew: true, cam: cam10([2.4, 3.0, 9.8], [0, 2.2, -0.6], 0.3) }) },
+  { at: 3, build: muS({ w: MUW, at: [0.8, 3.6, 0.3], pose: 'happy walk', upd2: (t, d, c) => { c.P.g.position.z = 4.2 - t * 0.6; }, cam: cam10([1.2, 2.6, 8.6], [0.8, 1.8, 2.6], 0.4), lab: 'THE MUSEUM' }) },
+  { at: 4, build: muS({ w: MUW, at: [0.8, 3.2, 0.2], pose: 'happy', cam: 'face', r0: 2.8, r1: 2.3, lab: 'TUESDAY' }) },
+  { at: 5, build: muS({ w: MUW, desk: true, at: [1.6, 3.4, -0.4], pose: 'smug', cam: cam10([0.4, 2.6, 7.4], [2.0, 1.8, 2.6], 0.3), lab: '$9' }) },
+  { at: 6, build: muS({ w: MUW, at: [1.2, 2.6, -0.6], pose: 'gasp', cam: cam10([1.4, 3.0, 10.6], [0.4, 2.2, 0], 0.6) }) },
+  { at: 7, build: muS({ w: MUW, you: false, cam: cam10([3.4, 4.2, 3.4], [2.6, 4.0, -0.7], 0.3), lab: 'LINDA' }) },
+  { at: 8, build: muS({ w: MUW, you: false, cam: cam10([1.7, 1.7, 3.0], [1.6, 0.8, 1.1], 0.2) }) },
+  { at: 9, build: muS({ w: MUW, you: false, cam: cam10([-1.4, 1.5, 3.4], [-1.8, 1.3, 1.25], 0.2) }) },
+  { at: 10, build: muS({ w: MUW, at: [-1.0, 2.2, -0.3], pose: 'smug', cam: cam10([-0.6, 2.2, 6.2], [-1.3, 1.6, 1.4], 0.3), lab: 'DO NOT TOUCH' }) },
+  { at: 11, build: push8(W => { W.scene.background = new THREE.Color(0x3f6f7f); hallMU16(W, {}); }, () => youMU16(), [0.6, 2.4, 0.2]) },
+  { at: 14, build: muS({ w: MUW, touch: true, at: [1.6, 0.1, -PI / 2], pose: 'smug', cam: cam10([1.6, 2.0, 4.8], [1.0, 1.2, 0], 0.3) }) },
+  { at: 15, build: muS({ w: MUW, you: false, cam: cam10([-0.5, 0.8, 1.5], [0.2, 0.5, -0.2], 0.15), lab: 'ONE TOE' }) },
+  { at: 16, build: muS({ w: MUW, dropToe: true, you: false, cam: cam10([-0.5, 0.8, 1.5], [0.2, 0.5, -0.2], 0.1) }) },
+  { at: 17, build: muS({ w: MUW, toeOff: true, bone: true, at: [0.5, 1.4, -0.4], pose: 'gasp hold', cam: cam10([1.6, 2.2, 4.6], [0.4, 1.3, 0.6], 0.3) }) },
+  { at: 18, build: muS({ w: MUW, toeWrong: true, you: false, cam: cam10([-0.5, 0.8, 1.5], [0.2, 0.5, -0.2], 0.15), lab: 'WRONG WAY' }) },
+  { at: 19, build: muS({ w: MUW, toeWrong: true, dropFoot: true, at: [1.4, 1.6, -0.5], pose: 'shock', cam: cam10([2.4, 2.2, 6.4], [1.0, 1.2, 0.4], 0.3), lab: 'THE FOOT' }) },
+  { at: 20, build: muS({ w: MUW, footOff: true, dropLeg: true, at: [1.9, 1.8, -0.5], pose: 'shock', cam: cam10([1.8, 2.6, 7.8], [0.6, 1.4, 0.2], 0.4), lab: 'THE LEG' }) },
+  { at: 21, build: muS({ w: MUW, legOff: true, footOff: true, you: false, pam: true, pamAt: [3.4, 2.2, -0.3], ppose: 'flat', cam: cam10([2.6, 2.6, 6.4], [3.3, 1.8, 2.2], 0.3), lab: 'PAM' }) },
+  { at: 22, build: muS({ w: MUW, legOff: true, footOff: true, pam: true, pamAt: [2.7, 3.2, PI], pamTurn: true, ppose: 'angry', at: [1.1, 1.6, 0.6], pose: 'shock', cam: cam10([2.0, 2.8, 9.4], [2.0, 1.6, 1.8], 0.4) }) },
+  { at: 23, build: muS({ w: MUW, legOff: true, footOff: true, hide: true, at: [2.0, 1.4, -0.3], pose: 'shock', cam: cam10([1.4, 2.6, 7.6], [0.8, 1.6, 0.4], 0.4), lab: 'HIDE' }) },
+  { at: 24, build: muS({ w: MUW, legOff: true, footOff: true, inRibs: true, at: [0, -0.7, 0.25, 1.05], pose: 'shock', cam: cam10([1.8, 3.0, 8.6], [0, 2.2, -0.6], 0.4), lab: 'INSIDE LINDA' }) },
+  { at: 25, build: muS({ w: MUW, legOff: true, footOff: true, inRibs: true, at: [0, -0.7, 0.25, 1.05], pose: 'shock', cam: cam10([0.7, 3.0, 2.6], [0, 2.7, -0.6], 0.3) }) },
+  { at: 26, build: muS({ w: MUW, legOff: true, footOff: true, inRibs: true, at: [0, -0.7, 0.25, 1.05], pose: 'gasp', pam: true, pamAt: [2.4, 1.8, -PI / 2], pamWalk: true, ppose: 'flat', cam: cam10([0.8, 2.8, 8.6], [0.4, 2.0, 0.6], 0.4) }) },
+  { at: 27, build: muS({ w: MUW, you: false, pam: true, pamAt: [0.6, 2.4, 0.2], ppose: 'flat', cam: cam10([1.0, 2.5, 5.4], [0.6, 2.0, 2.4], 0.3), lab: 'NOTHING' }) },
+  { at: 28, build: muS({ w: MUW, legOff: true, footOff: true, fix: true, bone: true, at: [0.4, 1.6, 0], pose: 'shock', cam: cam10([1.2, 2.6, 7.4], [0.4, 1.6, 0.4], 0.4), lab: 'FIX IT' }) },
+  { at: 29, build: muS({ w: MUW, swap: true, fix: true, bone: true, at: [0.4, 1.6, 0], pose: 'angry', upd2: () => ({ flash: 0.12 }), cam: cam10([0.8, 2.6, 6.6], [0.4, 1.8, 0.4], 0.3), lab: 'FAST' }) },
+  { at: 30, build: muS({ w: MUW, swap: true, you: false, cam: cam10([2.6, 3.2, 10.4], [0, 2.2, -0.6], 0.5) }) },
+  { at: 31, build: muS({ w: MUW, swap: true, you: false, cam: cam10([3.2, 3.8, 6.4], [2.2, 3.1, -0.6], 0.3), lab: 'TAIL' }) },
+  { at: 32, build: ribs({ cam: cam10([1.8, 3.0, 8.4], [0, 2.2, -0.6], 0.4) }) },
+  { at: 33, build: ribs({ cam: cam10([0.7, 3.0, 2.6], [0, 2.7, -0.6], 0.3) }) },
+  { at: 34, build: ribs({ crowd: muCrowd, cheer: true, pose: 'shock', cam: cam10([3.4, 3.6, 10.4], [0, 2.0, 0.4], 0.5) }) },
+  { at: 35, build: ribs({ banner: true, crowd: muCrowd, cheer: true, cam: cam10([1.6, 3.8, 10.4], [0, 3.0, -0.6], 0.5) }) },
+  { at: 36, build: ribs({ banner: true, you: false, cam: cam10([0.4, 4.0, 3.6], [0, 4.2, -2.8], 0.3), lab: 'LINDA TWO' }) },
+  { at: 37, build: ribs({ tickets: 'TICKETS $14', you: false, cam: cam10([-2.4, 2.6, 4.4], [-3.4, 2.3, -2.8], 0.3) }) },
+  { at: 38, build: ribs({ tickets: 'TICKETS $14', you: false, cam: cam10([-3.0, 2.5, 2.0], [-3.4, 2.4, -2.8], 0.2), lab: '$14' }) },
+  { at: 39, build: ribs({ plaque: 'EXHIBIT: YOU', cam: cam10([1.6, 2.8, 6.6], [0.8, 2.0, 0.0], 0.3) }) },
+  { at: 40, build: ribs({ banner: true, cam: cam10([0.7, 3.0, 2.8], [0, 2.7, -0.6], 0.3) }) },
+];
+
+/* =========================== MARATHON / GREG AND ALSO GREG (batch 16, time skips) =========================== */
+function youMA16(o = {}) { const P = person({ shirt: 0x9ad3f0, pants: 0x3a3a3a, hair: 0x2b1a10, skin: 0xe0ac69, shoe: o.orange ? 0xff7a00 : 0xffffff, brow: 0x2b1a10 }); P.head.add(box(0.64, 0.1, 0.64, 0xd9342b, 0, 0.5, 0)); if (o.orange) [P.lLeg, P.rLeg].forEach(l => glow15(l.userData.end, 0xff7a00)); if (o.bib) { const b = plane(0.4, 0.3, chunkyText('1047', 400, 300, '#ffffff', '#111', 200), 0, 0.5, 0.215, false); P.torso.add(b); } if (o.gregs) { const a = hello15(P.lLeg.userData.end, 'GREG', 0, 0.02, 0.24, 0.26, 0.17); const b2 = hello15(P.rLeg.userData.end, 'ALSO GREG', 0, 0.02, 0.24, 0.3, 0.19); } return P; }
+function dana16() { const P = person({ shirt: 0x6ad36a, pants: 0x222222, hair: 0x2b1a10, skin: 0xe0ac69, shoe: 0xffffff, bun: true, brow: 0x2b1a10 }); P.torso.add(plane(0.4, 0.3, chunkyText('0002', 400, 300, '#ffffff', '#111', 200), 0, 0.5, 0.215, false)); hello15(P.torso, 'DANA', 0.2, 0.78, 0.225, 0.24, 0.15); return P; }
+function banana16() { const P = person({ shirt: 0xffe135, pants: 0xffe135, hair: null, skin: 0xf1c27d, shoe: 0x6a4a2a }); const c = new THREE.Mesh(new THREE.CapsuleGeometry(0.46, 1.6, 4, 10), mat(0xffe135)); c.position.set(0, 1.3, -0.22); c.rotation.z = 0.12; P.g.add(c); P.g.add(box(0.14, 0.3, 0.14, 0x6a4a2a, -0.1, 2.55, -0.25)); return P; }
+function golfCart16() { const g = new THREE.Group(); g.add(box(1.4, 0.5, 2.2, 0xffffff, 0, 0.55, 0)); g.add(box(1.3, 0.12, 0.7, 0x2b2b2b, 0, 0.86, -0.2)); g.add(box(1.3, 0.6, 0.1, 0x2b2b2b, 0, 1.15, -0.55)); for (const [x, z] of [[-0.62, -0.9], [0.62, -0.9], [-0.62, 0.7], [0.62, 0.7]]) g.add(box(0.06, 1.4, 0.06, 0xdddddd, x, 1.5, z)); g.add(box(1.5, 0.08, 1.9, 0x2e8b57, 0, 2.2, -0.1)); for (const x of [-0.72, 0.72]) for (const z of [-0.75, 0.75]) { const w = cyl(0.24, 0.24, 0.16, 0x222222, 10, x, 0.24, z); w.rotation.z = PI / 2; g.add(w); } g.add(box(0.06, 0.3, 0.06, 0x333333, 0.3, 1.05, 0.55)); return g; }
+function arch16(text, z = 0, c = '#d9342b') { const g = new THREE.Group(); for (const x of [-3.2, 3.2]) g.add(box(0.4, 4.2, 0.4, 0xd9342b, x, 2.1, 0)); const s = sign9(text, 6.0, 0.9, c, '#fff'); s.position.y = 4.0; g.add(s); g.position.z = z; return g; }
+function raceMA16(W, o = {}) {
+  W.scene.add(box(80, 0.2, 140, 0x6fb84a, 0, -0.1, -40)); W.scene.add(box(7, 0.04, 140, 0x5a5a60, 0, 0.02, -40)); for (let z = 20; z > -110; z -= 3) W.scene.add(box(0.15, 0.05, 1.4, 0xffffff, 0, 0.03, z)); W.scene.add(sunSprite());
+  for (let z = 6; z > -100; z -= 9) { W.scene.add(tree(-6, z, 1.2)); W.scene.add(tree(6.5, z - 4, 1.4)); }
+  for (let z = 4; z > -40; z -= 4) { W.scene.add(cyl(0.05, 0.22, 0.5, 0xff7a00, 8, -3.6, 0.25, z)); W.scene.add(cyl(0.05, 0.22, 0.5, 0xff7a00, 8, 3.6, 0.25, z)); }
+  const c = {}; if (o.arch !== false) W.scene.add(arch16(o.archText || 'CITY MARATHON', o.archZ ?? -2, o.archC));
+  if (o.runners) { c.run = o.runners.map(([x, z], i) => { const P = i === o.danaIdx ? dana16() : person9(i + 2); P.g.position.set(x, 0, z); P.g.userData.z0 = z; P.g.rotation.y = o.runRy ?? 0; W.scene.add(P.g); return P; }); }
+  if (o.dana) { const D = dana16(); D.g.position.set(...(o.danaAt || [1.2, 0, 1])); D.g.rotation.y = o.danaRy ?? 0; W.scene.add(D.g); c.D = D; }
+  if (o.banana) { const Bn = banana16(); Bn.g.position.set(...(o.bananaAt || [0.8, 0, 0])); W.scene.add(Bn.g); c.Bn = Bn; }
+  if (o.cart) { const G = golfCart16(); G.position.set(...(o.cartAt || [0, 0, 0])); W.scene.add(G); c.G = G; const Dr = oldMan(); sitPose(Dr); Dr.g.position.set(0.32, 0.55, -0.15); Dr.g.userData.y0 = 0.55; Dr.g.scale.setScalar(0.85); G.add(Dr.g); c.Dr = Dr; }
+  if (o.dq) { const Q = person({ shirt: 0xffffff, pants: 0x111111, hair: 0x888888, skin: 0xf1c27d, cap: 0x111111 }); for (let i = 0; i < 4; i++) Q.torso.add(box(0.73, 0.1, 0.43, 0x111111, 0, 0.15 + i * 0.2, 0)); const s = sign9('DISQUALIFIED', 1.4, 0.4, '#d9342b', '#fff'); s.position.set(0, 0.1, 0.1); s.rotation.x = 2.6; Q.rArm.userData.end.add(s); Q.rArm.rotation.x = -2.6; Q.g.position.set(...(o.dqAt || [-1.4, 0, 0.6])); Q.g.rotation.y = 0.4; W.scene.add(Q.g); c.Q = Q; }
+  if (o.horn) { const h = new THREE.Group(); h.add(cyl(0.05, 0.25, 0.5, 0xd9342b, 10, 0, 0, 0)); h.children[0].rotation.x = PI / 2; h.add(box(0.12, 0.25, 0.12, 0x222222, 0, -0.1, -0.25)); c.horn = h; }
+  return c;
+}
+function homeMA16(W, o = {}) {
+  room(W.scene, 0xf0d8a8, 0x9a7a5a); const c = {};
+  if (o.couch) { const C = couch(0xb05be0); C.position.set(0, 0, -1.6); W.scene.add(C); c.C = C; }
+  if (o.pancakes) { W.scene.add(box(2.2, 0.08, 1.2, 0xb5784a, 0, 1.0, 0)); for (const [x, z] of [[-1, -0.5], [1, -0.5], [-1, 0.5], [1, 0.5]]) W.scene.add(box(0.08, 1.0, 0.08, 0x8a5a2a, x, 0.5, z)); W.scene.add(cyl(0.45, 0.45, 0.03, 0xffffff, 16, 0, 1.06, 0.1)); const st = new THREE.Group(); st.position.set(0.55, 1.08, 0.1); W.scene.add(st); for (let i = 0; i < (o.pancakes); i++) st.add(cyl(0.36, 0.36, 0.07, 0xd9a050, 14, (i % 2) * 0.02, 0.035 + i * 0.075, 0)); st.add(box(0.14, 0.05, 0.14, 0xfff3a0, 0, o.pancakes * 0.075 + 0.02, 0)); c.st = st; }
+  if (o.shoebox) { const b = new THREE.Group(); b.add(box(0.8, 0.35, 0.5, 0xff7a00, 0, 0.17, 0)); b.add(box(0.84, 0.1, 0.54, 0xffffff, 0, 0.36, 0)); b.position.set(-1.0, 0, 0.6); W.scene.add(b); }
+  return c;
+}
+function streetMA16(W) { outside(W.scene, 0x5cc85c, false); W.scene.add(box(40, 0.04, 3, 0x9a9a9a, 0, 0.02, 1.5)); const m = mailbox(1.6, 0.4); W.scene.add(m); const H = yourHouse(); H.position.set(-4, 0, -6); W.scene.add(H); W.scene.add(tree(3, -4)); return {}; }
+const maUpd = (t, d, c, W, o) => {
+  if (o.sprint && c.P) { runCycle(c.P, t, 18); c.P.g.position.z = (o.at?.[1] ?? 0) + t * o.sprint; }
+  if (o.jog && c.P) { runCycle(c.P, t, 8); c.P.g.position.z = (o.at?.[1] ?? 0) + t * o.jog; c.P.mouth.scale.set(1.6, 2.6, 1); }
+  if (c.run) c.run.forEach((R, i) => { if (o.runV != null) { runCycle(R, t + i * 0.3, 12); R.g.position.z = R.g.userData.z0 + t * o.runV; } });
+  if (o.lie && c.P) { c.P.g.rotation.x = -PI / 2; c.P.g.position.y = 0.3; c.P.mouth.scale.set(1.4, 2.4 + sin(t * 6), 1); c.P.torsoMesh.scale.y = 1 + 0.12 * sin(t * 8); }
+  if (o.couchLie && c.P) { c.P.g.rotation.order = 'YXZ'; c.P.g.rotation.set(-PI / 2, PI / 2, 0); c.P.g.position.set(1.2, 0.92, -1.5); }
+  if (o.eat && c.P) { c.P.rArm.rotation.x = -1.6 + sin(t * 12) * 0.5; c.P.mouth.scale.set(1.5, 1.4 + Math.abs(sin(t * 12)) * 1.5, 1); }
+  if (o.bnRun && c.Bn) { runCycle(c.Bn, t, 9); c.Bn.g.position.z = (o.bananaAt?.[2] ?? 0) + t * o.bnRun; }
+  if (o.cartV && c.G) { c.G.position.z = (o.cartAt?.[2] ?? 0) + t * o.cartV; }
+  if (c.D && o.dpose) pose8(c.D, o.dpose, t);
+  if (o.danaRun && c.D) { runCycle(c.D, t, 12); c.D.g.position.z = (o.danaAt?.[2] ?? 0) + t * o.danaRun; }
+  if (o.zzz && c.P) { if (!c.z) { c.z = wordSprite('Z Z Z', { bg: null, fg: '#3b6fd6', size: 0.4, w: 600, h: 260, font: 200 }); W.scene.add(c.z); } c.z.position.set(-0.6, 1.6 + (t * 0.3 % 0.5), -1.3); }
+  if (o.horn && c.horn && c.P) { }
+  return o.upd2 && o.upd2(t, d, c, W);
+};
+const maS = G16((W, o) => o.home ? homeMA16(W, o) : o.street ? streetMA16(W, o) : raceMA16(W, o), o => youMA16(o), maUpd);
+const maRun = [[-2.2, -1.4], [-1.0, -1.8], [0.4, -1.2], [1.6, -1.6], [2.6, -1.0], [-1.6, -3.0], [-0.2, -3.2], [1.2, -3.4], [2.4, -2.8], [-2.6, -4.4], [0.6, -4.6], [2.0, -4.8]];
+const dayL = n => ({ lab: 'DAY ' + n, lfg: '#3b6fd6' });
+videos.marathon = [
+  { at: 0, build: maS({ at: [0, 2.2, 0], bib: true, pose: 'happy', cam: cam10([1.2, 2.6, 9.0], [0, 2.4, 0], 0.5) }) },
+  { at: 1, build: maS({ at: [0, 2.2, 0], bib: true, pose: 'smug', cam: 'face', r0: 2.8, r1: 2.3, lab: 'MARATHON' }) },
+  { at: 2, build: maS({ arch: false, at: [0.6, 0, PI], pose: 'flat', cam: cam10([1.4, 3.0, 5.2], [0.2, 1.2, -12], 0.6), lab: '26 MILES' }) },
+  { at: 3, build: maS({ at: [0.2, 2.2, 0], bib: true, pose: 'shock', cam: 'face', r0: 2.6, r1: 2.2, lab: '1 WEEK' }) },
+  { at: 4, build: maS({ you: false, dana: true, danaAt: [0, 0, 2.0], dpose: 'smug', cam: cam10([0.8, 2.4, 6.6], [0, 1.7, 2.0], 0.3), lab: 'DANA' }) },
+  { at: 5, build: maS({ you: false, arch: false, dana: true, danaAt: [0, 0, -2], danaRun: 3.0, cam: (t, d, c, W) => { const z = c.D.g.position.z; look(W.camera, [2.2, 2.0, z + 4.2], [0, 1.5, z]); }, lab: '1 YEAR' }) },
+  { at: 6, build: push8(W => { W.scene.background = new THREE.Color(0xbfe3ff); raceMA16(W, {}); }, () => youMA16({ bib: true }), [0, 2.2, 0]) },
+  { at: 9, build: maS({ home: true, at: [0, 0.6, 0], pose: 'smug point', cam: 'body', lab: '1 WEEK' }) },
+  { at: 10, build: maS({ home: true, shoebox: true, at: [0, 0.6, 0.3], pose: 'happy', cam: 'body', ...dayL(1) }) },
+  { at: 11, build: maS({ home: true, orange: true, shoebox: true, at: [0, 0.6, 0.3], pose: 'happy', cam: cam10([1.0, 2.0, 5.6], [0, 1.3, 0.3], 0.4), ...dayL(1) }) },
+  { at: 12, build: maS({ home: true, orange: true, at: [0, 0.6, 0], pose: 'happy', cam: cam10([0.5, 0.7, 2.4], [0, 0.2, 0.6], 0.2), lab: 'ORANGE', lfg: '#ff7a00' }) },
+  { at: 13, build: maS({ street: true, orange: true, jog: 0.6, at: [-2.0, 1.6, PI / 2 + 0.4], pose: 'flat', cam: cam10([0.6, 2.4, 7.4], [-0.6, 1.4, 0.8], 0.3), ...dayL(2) }) },
+  { at: 14, build: maS({ street: true, orange: true, jog: 0, at: [0.4, 1.4, 0.6], pose: 'flat', cam: cam10([1.4, 2.6, 6.6], [1.0, 1.4, 0.6], 0.3), lab: 'MAILBOX' }) },
+  { at: 15, build: maS({ street: true, orange: true, lie: true, at: [0.4, 1.8, 0.4], pose: 'flat', cam: cam10([1.6, 2.6, 4.8], [0.6, 0.4, 1.2], 0.3), ...dayL(2) }) },
+  { at: 16, build: maS({ home: true, orange: true, pancakes: 11, at: [0, -0.8, 0], pose: 'happy', cam: cam10([1.4, 2.6, 4.6], [0, 1.4, 0], 0.3), ...dayL(3) }) },
+  { at: 17, build: maS({ home: true, orange: true, pancakes: 11, eat: true, at: [0, -0.8, 0], pose: 'happy', cam: cam10([1.2, 2.4, 3.4], [0, 1.6, -0.2], 0.3), lab: '11 PANCAKES' }) },
+  { at: 18, build: maS({ home: true, orange: true, pancakes: 3, eat: true, at: [0, -0.8, 0], pose: 'smug', cam: 'face', r0: 2.8, r1: 2.3, lab: 'ENERGY' }) },
+  { at: 19, build: maS({ home: true, orange: true, gregs: true, at: [0, 0.4, 0], pose: 'happy', cam: 'body', ...dayL(4) }) },
+  { at: 20, build: maS({ home: true, orange: true, gregs: true, at: [0, 0.4, 0], pose: 'happy', cam: cam10([0.5, 0.9, 2.6], [0, 0.25, 0.4], 0.2) }) },
+  { at: 21, build: maS({ home: true, orange: true, gregs: true, at: [0, 0.4, 0], pose: 'flat', cam: cam10([0.2, 0.5, 1.7], [0, 0.15, 0.4], 0.15), lab: 'GREG & ALSO GREG' }) },
+  { at: 22, build: maS({ home: true, couch: true, couchLie: true, orange: true, at: [0, 0, 0], pose: 'smug', cam: cam10([0.6, 2.4, 3.8], [-0.4, 1.0, -1.4], 0.3), ...dayL(5) }) },
+  { at: 23, build: maS({ home: true, couch: true, couchLie: true, orange: true, at: [0, 0, 0], pose: 'happy', cam: cam10([-0.2, 2.2, 1.6], [-0.6, 1.2, -1.4], 0.2), lab: 'REST' }) },
+  { at: 24, build: maS({ home: true, couch: true, couchLie: true, zzz: true, orange: true, at: [0, 0, 0], pose: 'sleep', cam: cam10([0.6, 2.4, 3.8], [-0.4, 1.0, -1.4], 0.3), ...dayL(6) }) },
+  { at: 25, build: maS({ home: true, couch: true, couchLie: true, zzz: true, orange: true, at: [0, 0, 0], pose: 'sleep', upd2: (t, d, c) => { c.P.g.position.y = 0.9 + Math.abs(sin(t * 3)) * 0.05; }, cam: cam10([-0.2, 2.2, 1.6], [-0.6, 1.2, -1.4], 0.2), lab: 'HARDER' }) },
+  { at: 26, build: maS({ arch: true, archText: 'START', runners: maRun, at: [0, 1.2, 0], bib: true, orange: true, pose: 'smug', cam: cam10([1.4, 3.0, 8.4], [0, 1.6, -1], 0.4), ...dayL(7) }) },
+  { at: 27, build: maS({ arch: true, archText: 'START', runners: maRun, danaIdx: 2, at: [0, 1.2, 0], bib: true, orange: true, pose: 'happy', cam: cam10([3.6, 5.0, 11.0], [0, 1.4, -1.6], 0.5), lab: 'RACE DAY' }) },
+  { at: 28, build: maS({ arch: true, archText: 'START', you: false, upd2: (t, d, c, W) => { if (!c.Hp) { const Q = person9(5); Q.g.position.set(-3.0, 0, 2.5); Q.g.rotation.y = 0.5; Q.rArm.rotation.x = -2.6; W.scene.add(Q.g); const h = cyl(0.05, 0.22, 0.45, 0xd9342b, 10, 0, 0, 0.2); h.rotation.x = PI / 2; Q.rArm.userData.end.add(h); c.Hp = Q; c.w = wordSprite('HONK', { bg: '#fff', fg: '#d9342b', size: 0.5 }); W.scene.add(c.w); } pulse(c.w, t, 1, 0.9); c.w.position.set(-1.6, 3.7, 2.5); c.Hp.mouth.scale.set(1.6, 2.2, 1); }, cam: cam10([-1.4, 2.8, 8.0], [-2.4, 2.2, 2.5], 0.3) }) },
+  { at: 29, build: maS({ arch: true, archText: 'START', runners: maRun, runV: 2, sprint: 9, at: [0, 1.2, 0], bib: true, orange: true, pose: 'happy', cam: (t, d, c, W) => { const z = c.P.g.position.z; look(W.camera, [2.6, 2.4, z + 6], [0, 1.4, z - 1]); }, lab: 'SPRINT' }) },
+  { at: 30, build: maS({ arch: false, runners: maRun, runV: 2, sprint: 2.2, at: [0, 4.0, 0], bib: true, orange: true, pose: 'happy armsup', cam: (t, d, c, W) => { const z = c.P.g.position.z; look(W.camera, [1.8, 2.6, z + 5], [0, 1.4, z - 2]); }, lab: '1ST PLACE' }) },
+  { at: 31, build: maS({ arch: false, at: [0, 0, 0], bib: true, orange: true, jog: 1.0, pose: 'happy', cam: (t, d, c, W) => { const z = c.P.g.position.z; look(W.camera, [1.0, 2.2, z + 3.2], [0, 2.0, z]); }, lab: '9 SECONDS' }) },
+  { at: 32, build: maS({ arch: false, runners: maRun.map(([x, z]) => [x, z - 4]), runV: 7, jog: 1.0, at: [0.4, 0, 0], bib: true, orange: true, pose: 'shock', cam: (t, d, c, W) => { const z = c.P.g.position.z; look(W.camera, [2.0, 2.4, z + 5.4], [0, 1.4, z - 1]); } }) },
+  { at: 33, build: maS({ arch: false, jog: 0.5, at: [0.4, 0, 0], bib: true, orange: true, pose: 'sad', cam: (t, d, c, W) => { const z = c.P.g.position.z; look(W.camera, [2.6, 3.6, z - 7], [0, 1.2, z]); }, lab: 'LAST' }) },
+  { at: 34, build: maS({ arch: false, banana: true, bananaAt: [-0.8, 0, -1.2], bnRun: 0.9, jog: 0.8, at: [0.8, 0, 0], bib: true, orange: true, pose: 'sad', cam: (t, d, c, W) => { const z = c.P.g.position.z; look(W.camera, [1.4, 2.6, z + 6.2], [0, 1.5, z - 0.6]); } }) },
+  { at: 35, build: maS({ arch: false, banana: true, bananaAt: [0, 0, 0], bnRun: 0.9, you: false, cam: (t, d, c, W) => { const z = c.Bn.g.position.z; look(W.camera, [0.9, 2.6, z + 3.4], [0, 2.0, z]); }, lab: 'BANANA' }) },
+  { at: 36, build: maS({ arch: false, at: [0.4, -20, 0], bib: true, orange: true, lie: true, pose: 'flat', cam: cam10([1.8, 3.0, -17.0], [0.4, 0.4, -21.0], 0.3), lab: 'MILE 2' }) },
+  { at: 37, build: maS({ arch: false, cart: true, cartAt: [0, 0, 0], cartV: 4, at: [-1.4, 0.8, 0], bib: true, orange: true, pose: 'wave', cam: cam10([2.6, 2.6, 6.6], [-0.4, 1.3, 0.6], 0.3) }) },
+  { at: 38, build: maS({ arch: false, cart: true, cartAt: [0, 0, 0], cartV: 6, at: [0, 0, 0], bib: true, orange: true, pose: 'happy armsup', upd2: (t, d, c) => { if (c.P.g.parent !== c.G) { c.G.add(c.P.g); sitPose(c.P); c.P.g.scale.setScalar(0.85); } c.P.g.position.set(-0.32, 0.55, -0.15); c.P.lArm.rotation.z = -2.6 + sin(t * 8) * 0.2; c.P.rArm.rotation.z = 2.6 - sin(t * 8) * 0.2; }, cam: (t, d, c, W) => { const z = c.G.position.z; look(W.camera, [2.6, 2.6, z + 5.2], [0, 1.4, z]); }, lab: 'GOLF CART' }) },
+  { at: 39, build: maS({ archText: 'FINISH', archC: '#2e8b57', archZ: 0, cart: true, cartAt: [0, 0, -3], cartV: 2.5, dana: true, danaAt: [1.8, 0, -6], danaRun: 1.6, dpose: 'shock', at: [0, 0, 0], bib: true, orange: true, pose: 'happy', upd2: (t, d, c) => { if (c.P.g.parent !== c.G) { c.G.add(c.P.g); sitPose(c.P); c.P.g.scale.setScalar(0.85); } c.P.g.position.set(-0.32, 0.55, -0.15); }, cam: cam10([3.4, 3.4, 9.2], [0.4, 1.8, -2.4], 0.4) }) },
+  { at: 40, build: maS({ archText: 'FINISH', archC: '#2e8b57', archZ: -3, dq: true, dqAt: [-1.4, 0, 0.6], at: [0.6, 0.8, -0.3], bib: true, orange: true, pose: 'sad', cam: cam10([0.2, 2.6, 7.2], [-0.3, 1.8, 0.6], 0.3) }) },
+  { at: 41, build: maS({ archText: 'FINISH', archC: '#2e8b57', archZ: -3, at: [0.2, 0.8, 0], bib: true, orange: true, pose: 'sad', cam: 'face', r0: 3.0, r1: 2.5 }) },
+];
