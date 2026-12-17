@@ -9720,3 +9720,149 @@ videos.testdrive = [
   { at: 40, build: tdS({ lake: true, you: false, chip: { sold: true }, chipAt: [-1.0, 4.4, PI], cpose: 'happy', grin: true, sparkle: true, cam: cam10([-0.4, 2.6, -1.6], [-0.8, 1.6, 4.4], 0.3), lab: 'BOUGHT IT' }) },
   { at: 41, build: inCar({ ...LK, ypose: 'sad', sink: false, upd2: (t, d, c) => { c.C.position.y = -0.75; }, cam: drvCam(2.0, 0.3, 1.4, 1.5) }) },
 ];
+
+/* =========================== FLAMINGO / ROSEMARY (batch 16, time skips) =========================== */
+function flam16(o = {}) { const g = new THREE.Group(); const C = o.real ? 0xff8fa8 : 0xff5fa2; g.add(box(0.05, 0.7, 0.05, o.real ? 0xf2707a : 0x333333, 0, 0.35, 0)); const b = new THREE.Mesh(new THREE.IcosahedronGeometry(0.28, 0), mat(C)); b.scale.set(1, 0.75, 1.4); b.position.set(0, 0.85, -0.05); g.add(b); g.add(box(0.07, 0.55, 0.07, C, 0, 1.2, 0.2)); g.add(box(0.14, 0.14, 0.18, C, 0, 1.5, 0.24)); g.add(box(0.06, 0.08, 0.14, 0x222222, 0, 1.46, 0.38)); if (o.real) { const wl = box(0.04, 0.3, 0.5, 0xff7090, -0.24, 0.9, -0.05), wr = box(0.04, 0.3, 0.5, 0xff7090, 0.24, 0.9, -0.05); g.add(wl, wr); g.userData.wings = [wl, wr]; } if (o.hat) { g.add(cyl(0.16, 0.16, 0.02, 0x111111, 10, 0, 1.58, 0.24)); g.add(cyl(0.09, 0.09, 0.2, 0x111111, 10, 0, 1.68, 0.24)); } if (o.tag) { const t = nameTag(o.tag, 0.36, 0.22); t.position.set(0, 0.85, 0.36); g.add(t); } g.scale.setScalar(o.s ?? 1); return g; }
+function youFM16(o = {}) { const P = person({ shirt: 0x6ad3c8, pants: 0xf2f2f2, hair: 0xd9b84a, skin: 0xf6dcc0, shoe: 0xff5fa2, brow: 0xa08030, longHair: true }); for (let i = 0; i < 4; i++) P.torso.add(box(0.14, 0.14, 0.02, 0xffd21f, -0.2 + (i % 2) * 0.4, 0.25 + Math.floor(i / 2) * 0.35, 0.215)); if (o.hold) { const f = flam16({ s: 0.6 }); f.rotation.x = -0.3; P.torso.add(f); f.position.set(0.5, -0.1, 0.35); P.rArm.rotation.x = -0.6; P.held = f; } return P; }
+function herb16(o = {}) { const P = person({ shirt: 0x8a6a8a, pants: 0x5a5a4a, hair: 0x999999, skin: 0xe0b090, shoe: 0x3a2a1a, brow: 0x777777 }); P.torso.add(box(0.74, 0.86, 0.44, 0x5a7a5a, 0, 0.43, 0)); P.torso.add(box(0.2, 0.86, 0.45, 0x8a6a8a, 0, 0.43, 0)); for (const x of [-0.12, 0.12]) { const gl = new THREE.Mesh(new THREE.TorusGeometry(0.08, 0.018, 4, 8), mat(0x333333)); gl.position.set(x, 0.36, 0.31); P.head.add(gl); } hello15(P.torso, 'HERB', 0.2, 0.68, 0.225, 0.24, 0.15); if (o.letter) { const s = sign9(o.letter, 0.7, 0.5, '#fffdf0', '#d9342b'); s.position.set(0, -0.15, 0.15); s.rotation.x = 1.2; P.rArm.userData.end.add(s); P.rArm.rotation.x = -1.25; } if (o.suitcase) { const sc = suitcase(); sc.scale.setScalar(0.8); sc.position.set(0, -1.0, 0); P.rArm.userData.end.add(sc); } return P; }
+function streetFM16(W, o = {}) {
+  W.scene.add(box(80, 0.2, 80, 0x6fc85c, 0, -0.1, 0)); W.scene.add(box(80, 0.05, 4, 0x5a5a60, 0, 0.02, 7.5)); W.scene.add(box(80, 0.06, 1.2, 0xd8d8d0, 0, 0.03, 5.0)); W.scene.add(sunSprite());
+  const H = yourHouse(); H.position.set(-4, 0, -4); W.scene.add(H); const H2 = house(0xc8d8b0); H2.position.set(5, 0, -4); W.scene.add(H2);
+  W.scene.add(box(2.4, 0.05, 6, 0x8a8a8a, 7.6, 0.03, 1.3));
+  const c = {};
+  if (o.hedge !== false) { c.hedge = []; for (let z = -1.6; z <= 4.2; z += 0.75) { const h = box(0.9, 1.1, 0.8, 0x2e7a35, 1.0, 0.55, z); W.scene.add(h); c.hedge.push(h); } if (o.eaten) c.hedge.forEach((h, i) => { h.scale.y = i % 2 ? 0.25 : 0.4; h.position.y = h.scale.y * 0.55; }); }
+  if (o.car) { const C = car10(0x8a9ab0); C.position.set(7.6, 0, 1.6); C.rotation.y = PI / 2; W.scene.add(C); c.C = C; }
+  if (o.sold) { const s = signPost('SOLD', { w: 1.0, h: 0.45, pole: 1.3 }); s.position.set(4.2, 0, 3.6); W.scene.add(s); }
+  const r = rng(o.seed || 7); c.fl = [];
+  const add = (x, y, z, ry, oo = {}) => { const f = flam16(oo); f.position.set(x, y, z); f.rotation.y = ry; W.scene.add(f); c.fl.push(f); return f; };
+  if (o.rose) c.rose = add(...(o.roseAt || [-2.4, 0, 2.2]), 0.3, { tag: 'ROSEMARY' });
+  for (let i = 0; i < (o.mine || 0); i++) add(lerp(-7.5, -0.4, r()), 0, lerp(-1.4, 4.3, r()), (r() - 0.5) * 2, { hat: o.hatIdx === i });
+  for (let i = 0; i < (o.roof || 0); i++) add(-4 + (r() - 0.5) * 4, 3.2, -4 + (r() - 0.5) * 3, (r() - 0.5) * 2);
+  for (let i = 0; i < (o.herbs || 0); i++) { const x = lerp(1.8, 9.5, r()), z = lerp(-1.4, 4.3, r()); add(x, 0, z, (r() - 0.5) * 2); }
+  if (o.real) { c.real = []; for (let i = 0; i < o.real; i++) { const f = flam16({ real: true, s: 1.1 }); f.position.set(lerp(-8, 10, r()), 0, lerp(-1.5, 6.5, r())); f.rotation.y = (r() - 0.5) * 3; f.userData.ph = r() * 6; f.userData.y0 = o.fly ? 6 + r() * 8 : 0; W.scene.add(f); c.real.push(f); } }
+  if (o.herb) { const Hb = herb16(o.herb); const a = o.herbAt || [3.2, 2.6, -0.4]; Hb.g.position.set(a[0], 0, a[1]); Hb.g.rotation.y = a[2]; W.scene.add(Hb.g); c.Hb = Hb; }
+  if (o.mailbox) { const m = mailbox(-1.2, 4.2); W.scene.add(m); }
+  return c;
+}
+const fmUpd = (t, d, c, W, o) => {
+  if (c.Hb) { if (o.hpose) pose8(c.Hb, o.hpose, t); if (o.hwalk) { walkCycle(c.Hb, t); c.Hb.g.position.x = o.herbAt[0] + t * o.hwalk; } if (o.search) { c.Hb.g.rotation.y = o.herbAt[2] + sin(t * 3) * 0.8; c.Hb.rArm.rotation.x = -1.4; } }
+  if (c.real) c.real.forEach((f, i) => { const w = f.userData.wings; const fly = o.fly ? Math.max(0, f.userData.y0 - t * 6) : 0; f.position.y = fly; if (w) { const a = fly > 0 || o.party ? sin(t * 20 + f.userData.ph) * 0.9 : 0.1; w[0].rotation.z = a; w[1].rotation.z = -a; } if (o.party) { f.position.y = Math.abs(sin(t * 6 + f.userData.ph)) * 0.25; f.rotation.y += 0.02; } if (o.peck) f.children[2].rotation.x = 0; });
+  if (o.peckHedge && c.real) c.real.forEach((f, i) => { f.rotation.x = 0.35 + sin(t * 10 + i) * 0.25; });
+  if (o.place && c.P && c.P.held) { const k = clamp(t / d); c.P.g.position.x = o.at[0] + k * 1.6; walkCycle(c.P, t); c.P.rArm.rotation.x = -0.6; }
+  if (o.fallIn && c.fl.length && !c.dropped) { c.dropped = true; }
+  return o.upd2 && o.upd2(t, d, c, W);
+};
+const fmS = G16(streetFM16, o => youFM16(o), fmUpd);
+const dayF = n => ({ lab: 'DAY ' + n, lfg: '#ff5fa2' });
+videos.flamingo = [
+  { at: 0, build: fmS({ hold: true, at: [-2.6, 2.4, 0.3], pose: 'happy', cam: cam10([-1.6, 2.6, 7.4], [-2.4, 1.5, 2.2], 0.4), lab: 'PLASTIC FLAMINGO' }) },
+  { at: 1, build: fmS({ rose: true, at: [-3.6, 2.0, 0.6], pose: 'happy', cam: cam10([-1.0, 3.6, 10.4], [-2.6, 1.2, 1.0], 0.5) }) },
+  { at: 2, build: fmS({ rose: true, at: [-3.6, 2.0, 0.6], pose: 'smug', cam: cam10([-2.0, 1.6, 4.4], [-2.4, 1.0, 2.2], 0.3), lab: '$6' }) },
+  { at: 3, build: fmS({ rose: true, you: false, cam: cam10([-2.2, 1.3, 3.8], [-2.4, 1.1, 2.2], 0.2), lab: 'ROSEMARY' }) },
+  { at: 4, build: fmS({ rose: true, herb: {}, herbAt: [3.2, 2.4, -0.5], hpose: 'angry', you: false, cam: cam10([2.6, 2.4, 6.4], [3.2, 1.7, 2.4], 0.3), lab: 'HERB' }) },
+  { at: 5, build: fmS({ rose: true, herb: {}, herbAt: [3.0, 2.4, -0.6], hpose: 'angry talk point', you: false, cam: (t, d, c, W) => camFace(W, c.Hb, t, d, { r0: 2.8, r1: 2.3 }), lab: 'TACKY' }) },
+  { at: 6, build: push8(W => { streetFM16(W, { rose: true }); }, () => youFM16(), [-2.2, 3.0, 0]) },
+  { at: 9, build: fmS({ rose: true, hold: true, at: [-3.4, 3.0, 0.5], pose: 'smug', cam: cam10([-1.8, 2.4, 7.6], [-2.8, 1.4, 2.4], 0.4), lab: 'ANOTHER ONE' }) },
+  { at: 10, build: fmS({ rose: true, mine: 1, seed: 3, at: [-3.5, 3.2, 0.4], pose: 'happy', cam: cam10([-1.0, 3.2, 11.0], [-2.6, 1.2, 1.2], 0.5), ...dayF(1) }) },
+  { at: 11, build: fmS({ rose: true, mine: 1, seed: 3, you: false, cam: cam10([-2.0, 2.0, 8.0], [-3.0, 0.9, 1.4], 0.3), lab: '2' }) },
+  { at: 12, build: fmS({ rose: true, mine: 8, at: [-3.5, 3.4, 0.4], pose: 'happy', cam: cam10([-1.0, 3.6, 12.0], [-2.6, 1.2, 1.2], 0.5), ...dayF(2) }) },
+  { at: 13, build: fmS({ rose: true, mine: 8, you: false, cam: cam10([-1.6, 4.4, 9.6], [-3.4, 0.6, 1.2], 0.4), lab: '9' }) },
+  { at: 14, build: fmS({ rose: true, mine: 8, herb: { letter: 'DEAR NEIGHBOR: NO.' }, herbAt: [-0.6, 3.4, -0.4], hpose: 'angry', you: false, cam: cam10([0.2, 2.6, 7.4], [-0.6, 1.7, 3.4], 0.3) }) },
+  { at: 15, build: fmS({ mine: 40, rose: true, at: [-4.6, 4.0, 0.2], pose: 'happy armsup', cam: cam10([-1.4, 4.4, 13.0], [-3.0, 1.2, 1.0], 0.5), ...dayF(3) }) },
+  { at: 16, build: fmS({ mine: 40, rose: true, you: false, cam: cam10([0.4, 6.0, 11.0], [-3.4, 0.6, 1.0], 0.4), lab: '40' }) },
+  { at: 17, build: fmS({ mine: 40, rose: true, hatIdx: 3, you: false, cam: (t, d, c, W) => { const f = c.fl.find(f => f.children.length > 6) || c.fl[4]; const p = f.position; look(W.camera, [p.x + 1.0, 2.0, p.z + 3.4], [p.x, 1.3, p.z]); }, lab: 'A HAT' }) },
+  { at: 18, build: fmS({ mine: 120, roof: 40, rose: true, at: [-1.4, 4.6, 0.2], pose: 'happy', cam: cam10([1.0, 5.4, 15.0], [-3.0, 1.6, 0.0], 0.6), ...dayF(4) }) },
+  { at: 19, build: fmS({ mine: 120, roof: 40, rose: true, you: false, cam: cam10([0.0, 9.0, 13.0], [-3.6, 0.8, 0.0], 0.5), lab: '200' }) },
+  { at: 20, build: fmS({ mine: 60, roof: 50, rose: true, you: false, cam: cam10([-2.2, 6.0, 4.8], [-4.0, 4.0, -3.0], 0.4), lab: 'THE ROOF' }) },
+  { at: 21, build: fmS({ mine: 120, roof: 40, herbs: 30, car: true, rose: true, you: false, cam: cam10([4.0, 5.0, 14.0], [2.0, 1.0, 1.0], 0.5), ...dayF(5) }) },
+  { at: 22, build: fmS({ mine: 30, herbs: 70, car: true, herb: {}, herbAt: [5.2, 3.8, 0.4], search: true, hpose: 'shock', you: false, cam: cam10([6.2, 3.0, 9.6], [6.4, 1.3, 2.4], 0.4), lab: 'CAR?' }) },
+  { at: 23, build: fmS({ mine: 130, roof: 40, hold: true, at: [-0.4, 4.6, 0.4], pose: 'shock', cam: cam10([0.6, 3.0, 9.4], [-1.0, 1.4, 3.0], 0.4), ...dayF(6) }) },
+  { at: 24, build: fmS({ mine: 130, roof: 40, hold: true, at: [-0.4, 4.6, 0.4], pose: 'sad', cam: 'face', r0: 3.0, r1: 2.5, lab: 'NO LAWN' }) },
+  { at: 25, build: fmS({ mine: 100, hold: true, place: true, hedge: true, at: [-0.4, 4.7, PI / 2], pose: 'smug', cam: cam10([1.6, 2.8, 10.0], [0.8, 1.4, 3.0], 0.4) }) },
+  { at: 26, build: fmS({ mine: 100, herbs: 50, car: true, at: [3.4, 3.4, 0.3], pose: 'smug', cam: cam10([4.4, 3.6, 11.0], [4.0, 1.2, 1.4], 0.5), lab: "HERB'S LAWN" }) },
+  { at: 27, build: fmS({ mine: 100, herbs: 70, car: true, real: 20, fly: true, you: false, cam: cam10([1.0, 3.0, 13.0], [1.0, 5.0, 0], 0.5), ...dayF(7) }) },
+  { at: 28, build: fmS({ mine: 100, herbs: 70, car: true, real: 30, fly: true, at: [0.0, 5.4, 0.2], pose: 'shock', cam: cam10([0.6, 2.2, 10.0], [0.2, 2.6, 4.0], 0.4), lab: 'REAL ONES' }) },
+  { at: 29, build: fmS({ mine: 80, herbs: 60, real: 120, party: true, you: false, cam: cam10([1.0, 8.0, 16.0], [1.0, 0.6, 1.0], 0.6), lab: '400' }) },
+  { at: 30, build: fmS({ mine: 60, herbs: 40, real: 60, party: true, at: [0.4, 5.6, 0.2], pose: 'shock', upd2: (t, d, c, W) => { if (!c.cf) c.cf = confetti(W, 60, 4, 6); c.cf(t); }, cam: cam10([1.2, 3.0, 11.0], [0.4, 1.4, 3.0], 0.4) }) },
+  { at: 31, build: fmS({ mine: 60, herbs: 40, real: 60, party: true, at: [0.4, 5.6, 0.2], pose: 'happy dance', upd2: (t, d, c, W) => { if (!c.cf) c.cf = confetti(W, 60, 4, 6); c.cf(t); }, cam: cam10([1.2, 3.0, 11.0], [0.4, 1.4, 3.0], 0.4), lab: 'PARTY' }) },
+  { at: 32, build: fmS({ mine: 30, real: 18, peckHedge: true, you: false, upd2: (t, d, c) => { c.real.forEach((f, i) => { f.position.set(0.3 + (i % 2) * 1.4, 0, -1.4 + i * 0.35); f.rotation.y = i % 2 ? -PI / 2 : PI / 2; }); }, cam: cam10([3.4, 2.6, 6.6], [1.0, 0.8, 1.2], 0.4) }) },
+  { at: 33, build: fmS({ mine: 30, real: 18, eaten: true, peckHedge: true, herb: {}, herbAt: [4.4, 2.2, -0.9], hpose: 'shock', you: false, upd2: (t, d, c) => { c.real.forEach((f, i) => { f.position.set(0.3 + (i % 2) * 1.4, 0, -1.4 + i * 0.35); f.rotation.y = i % 2 ? -PI / 2 : PI / 2; }); }, cam: cam10([3.6, 2.8, 7.8], [2.2, 1.2, 1.2], 0.4), lab: 'THE HEDGE' }) },
+  { at: 34, build: fmS({ mine: 60, herbs: 30, eaten: true, herb: { suitcase: true }, herbAt: [5.0, 5.0, PI / 2], hwalk: 1.2, hpose: 'sad', you: false, cam: (t, d, c, W) => { const x = c.Hb.g.position.x; look(W.camera, [x - 0.6, 2.6, 10.4], [x, 1.5, 5.0]); }, lab: 'BYE HERB' }) },
+  { at: 35, build: fmS({ mine: 60, herbs: 30, eaten: true, sold: true, at: [3.0, 3.8, 0], pose: 'happy armsup', cam: cam10([3.4, 2.8, 9.2], [3.4, 1.4, 3.0], 0.4), lab: 'SOLD' }) },
+  { at: 36, build: fmS({ mine: 120, herbs: 120, roof: 40, eaten: true, sold: true, rose: true, roseAt: [0.0, 0, 4.8], you: false, cam: cam10([0.6, 6.0, 15.0], [0.6, 1.0, 0.6], 0.5), lab: 'FLAMINGO TOWN' }) },
+  { at: 37, build: fmS({ mine: 100, herbs: 80, eaten: true, sold: true, at: [-0.2, 5.0, 0.2], pose: 'sad', cam: 'face', r0: 3.0, r1: 2.5 }) },
+];
+
+/* =========================== MATTRESS / FORT COMFY (batch 16, normal people vs you) =========================== */
+function youMT16(o = {}) { const pj = o.pj; const P = person({ shirt: pj ? 0x6a8ad8 : 0xd9342b, pants: pj ? 0x6a8ad8 : 0x3a3a3a, hair: 0x5a3a22, skin: 0xd9a066, shoe: pj ? 0xffffff : 0x222222, brow: 0x3a2414 }); if (pj) { for (let i = 0; i < 6; i++) P.torso.add(box(0.08, 0.08, 0.02, 0xffffff, -0.22 + (i % 3) * 0.22, 0.25 + Math.floor(i / 3) * 0.35, 0.215)); const cap = new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.7, 8), mat(0x6a8ad8)); cap.position.set(0, 0.95, -0.05); cap.rotation.x = -0.4; P.head.add(cap); P.head.add(blob(0.09, 0xffffff, 0, 1.2, -0.3)); } else { P.torso.add(box(0.5, 0.3, 0.02, 0xffffff, 0, 0.5, 0.215)); } if (o.bag) { const b = box(0.4, 0.5, 0.25, 0x6a8ad8, 0, -0.35, 0.05); P.rArm.userData.end.add(b); } return P; }
+function bernard16(o = {}) { const P = person({ shirt: 0xffffff, pants: 0x2a3a5a, hair: 0x6a4a2a, skin: 0xf1c27d, shoe: 0x111111, brow: 0x4a2a10 }); P.torso.add(box(0.74, 0.7, 0.44, 0x2a3a5a, 0, 0.5, 0)); P.torso.add(box(0.24, 0.7, 0.45, 0xffffff, 0, 0.5, 0)); P.torso.add(box(0.08, 0.5, 0.03, 0x2ec4b6, 0, 0.55, 0.23)); P.head.add(box(0.3, 0.06, 0.04, 0x6a4a2a, 0, 0.21, 0.3)); hello15(P.torso, 'BERNARD', 0.2, 0.68, 0.235, 0.26, 0.16); if (o.bill) { const s = sign9(o.bill, 0.9, 0.6, '#fffdf0', '#111'); s.position.set(0, -0.2, 0.15); s.rotation.x = 1.2; P.rArm.userData.end.add(s); P.rArm.rotation.x = -1.25; } return P; }
+const BEDS16 = []; for (const z of [-1.3, 2.3]) for (const x of [-4.2, -1.4, 1.4, 4.2]) BEDS16.push([x, z]);
+function storeMT16(W, o = {}) {
+  room(W.scene, 0xcfe3f2, 0x9a9aa8, 16, false); W.scene.add(plane(4.0, 0.7, chunkyText('SLEEPY TIME MATTRESS', 1400, 240, '#cfe3f2', '#3b5a9a', 150), 0, 5.0, -2.88, false));
+  const clk = sign9(o.clock || '2:00 PM', 1.4, 0.5, '#111111', '#ff4040'); clk.position.set(3.0, 3.6, -2.85); W.scene.add(clk);
+  const c = { beds: [] }; const cols = [0xffffff, 0xdfe8ff, 0xfff3e0, 0xe8ffe8];
+  BEDS16.forEach(([x, z], i) => { const g = new THREE.Group(); g.add(box(1.7, 0.45, 2.4, 0x5a6a8a, 0, 0.22, 0)); g.add(box(1.65, 0.35, 2.35, cols[i % 4], 0, 0.62, 0)); for (let k = -1; k <= 1; k++) g.add(box(1.5, 0.02, 0.05, 0xccccdd, 0, 0.8, k * 0.7)); g.add(box(0.6, 0.15, 0.4, 0xffffff, 0, 0.87, -0.85)); const n = i === 1 ? 41 : 30 + i * 3; const s = sign9('#' + n, 0.5, 0.3, '#ffd21f', '#111'); s.position.set(0.5, 0.95, 1.18); s.rotation.x = -0.3; g.add(s); g.position.set(x, 0, z); W.scene.add(g); c.beds.push(g); });
+  if (o.night) { W.scene.background = new THREE.Color(0x101828); }
+  if (o.fort) { const F = new THREE.Group(); const r = rng(3); const pc = [0xffffff, 0xffd6e8, 0xd6e8ff, 0xfff3b0, 0xd6ffd6]; for (let i = 0; i < (o.fortN || 160); i++) { const a = r() * PI * 2, h = r(); const rr = 2.0 * Math.sqrt(1 - h * h) + 0.2; if (Math.abs(a - PI / 2) < 0.45 && h < 0.55) continue; const p = box(0.6, 0.22, 0.42, pc[i % 5], Math.cos(a) * rr, h * 2.1 + 0.1, sin(a) * rr); p.rotation.set(r() * 0.5, a, r() * 0.5); F.add(p); } const fl = new THREE.Group(); fl.add(box(0.05, 1.6, 0.05, 0x8a6a3a, 0, 0.8, 0)); const sock = new THREE.Group(); sock.add(box(0.22, 0.5, 0.06, 0x3b6fd6, 0.16, 1.35, 0)); sock.add(box(0.3, 0.16, 0.06, 0x3b6fd6, 0.3, 1.16, 0)); sock.add(box(0.22, 0.08, 0.07, 0xffffff, 0.16, 1.58, 0)); fl.add(sock); fl.position.set(0, 2.2, 0); F.add(fl); c.sock = sock; const sg = sign9('FORT COMFY', 1.3, 0.4, '#ffffff', '#d9342b'); sg.position.set(0, 2.5, 2.1); F.add(sg); F.position.set(...(o.fortAt || [0, 0, 0.6])); W.scene.add(F); c.F = F; }
+  if (o.bern) { const B = bernard16(o.bern); const a = o.bernAt || [2.2, 4.4, -0.4]; B.g.position.set(a[0], 0, a[1]); B.g.rotation.y = a[2]; W.scene.add(B.g); c.B = B; }
+  if (o.norm) { const N = normalGuy(); const a = o.norm; N.g.position.set(a[0], a[3] || 0, a[1]); N.g.rotation.y = a[2] || 0; N.g.userData.y0 = a[3] || 0; W.scene.add(N.g); c.N = N; }
+  if (o.pile) { const r = rng(5); for (let i = 0; i < 40; i++) W.scene.add(box(0.6, 0.22, 0.42, [0xffffff, 0xffd6e8, 0xd6e8ff][i % 3], -4 + r() * 2.5, 0.1 + Math.floor(i / 8) * 0.22, -2 + r() * 1.2)); }
+  return c;
+}
+const lieOn = (P, bed, t) => { P.g.rotation.set(-PI / 2, 0, 0); P.g.position.set(bed.position.x, 1.02, bed.position.z + 1.15); };
+const mtUpd = (t, d, c, W, o) => {
+  if (o.lie != null && c.P) lieOn(c.P, c.beds[o.lie], t);
+  if (o.nlie != null && c.N) lieOn(c.N, c.beds[o.nlie], t);
+  if (c.N) { if (o.npose) pose8(c.N, o.npose, t); if (o.nwalk) { walkCycle(c.N, t); c.N.g.position.z = o.norm[1] + t * 0.9; } }
+  if (c.B) { if (o.bpose) pose8(c.B, o.bpose, t); if (o.rage) { c.B.g.position.y = Math.abs(sin(t * 10)) * 0.15; c.B.lArm.rotation.z = -2.6 + sin(t * 14) * 0.3; c.B.rArm.rotation.z = 2.6 - sin(t * 14) * 0.3; } }
+  if (o.hop && c.P) { const i = Math.min(7, Math.floor(t / d * 8)); const b = c.beds[i]; c.P.g.rotation.set(0, 0, 0); c.P.g.position.set(b.position.x, 0.8 + Math.abs(sin(t * 8)) * 0.5, b.position.z + 0.3); c.P.lArm.rotation.z = -2.4; c.P.rArm.rotation.z = 2.4; }
+  if (o.zzz && c.P) { if (!c.z) { c.z = wordSprite('Z Z Z', { bg: null, fg: '#9fd8ff', size: 0.5, w: 600, h: 260, font: 200 }); W.scene.add(c.z); } const hp = new THREE.Vector3(); c.P.head.getWorldPosition(hp); c.z.position.set(hp.x + 0.5, hp.y + 0.7 + (t * 0.3 % 0.4), hp.z); }
+  if (o.wake && c.P) { c.P.eyes.forEach(e => e.scale.y = 1.4); c.P.noBlink = true; }
+  if (o.build && c.F) { const k = clamp(t / d * 1.1); c.F.children.forEach((p, i, A) => p.visible = i / A.length <= k); }
+  if (c.sock && o.wave) c.sock.rotation.y = sin(t * 4) * 0.5;
+  if (o.inFort && c.P) { c.P.g.position.set(0, 0, 1.9); }
+  if (o.night && c.P && !c.ew) { eyeWhites(c.P); c.ew = 1; }
+  return o.upd2 && o.upd2(t, d, c, W);
+};
+const mtS = G16(storeMT16, o => youMT16(o), mtUpd);
+const NT16 = { sky: 0x101828, hemi: 0.9, sun: 0.5, sunColor: 0x9fb0ff };
+const lieCam = (i, dx = 1.4, dy = 3.0, dz = 1.2) => (t, d, c, W) => { const b = c.beds[i].position; look(W.camera, [b.x + dx, dy, b.z + dz], [b.x, 1.0, b.z - 0.9]); };
+videos.mattress = [
+  { at: 0, build: mtS({ tagN: true, you: false, norm: [1.4, 4.4, 0.2], npose: 'flat', cam: cam10([1.8, 3.0, 9.4], [1.0, 1.4, 1.0], 0.5) }) },
+  { at: 1, build: mtS({ tagN: true, you: false, norm: [1.4, 4.2, 0.2], npose: 'happy', cam: cam10([1.8, 2.4, 7.6], [1.4, 1.5, 3.4], 0.3), lab: 'MATTRESS' }) },
+  { at: 2, build: mtS({ tagN: true, you: false, norm: [0, 0, 0], nlie: 1, npose: 'flat', cam: lieCam(1) }) },
+  { at: 3, build: mtS({ tagN: true, you: false, norm: [0, 0, 0], nlie: 1, npose: 'happy', cam: lieCam(1, 0.9, 2.8, 0.9), lab: '5 SECONDS' }) },
+  { at: 4, build: mtS({ tagN: true, you: false, norm: [-1.4, 3.6, 0.2], npose: 'happy talk', cam: (t, d, c, W) => camFace(W, c.N, t, d, { r0: 2.8, r1: 2.3 }) }) },
+  { at: 5, build: mtS({ tagN: true, you: false, norm: [-1.4, 3.6, 0.2], npose: 'happy', cam: (t, d, c, W) => camFace(W, c.N, t, d, { r0: 2.6, r1: 2.2 }), lab: 'NICE' }) },
+  { at: 6, build: mtS({ tagN: true, you: false, norm: [0, 3.4, 0], nwalk: true, npose: 'happy', cam: (t, d, c, W) => { const z = c.N.g.position.z; look(W.camera, [0.8, 2.6, z + 4.4], [0, 1.5, z]); }, lab: 'HOME' }) },
+  { at: 7, build: push8(W => { storeMT16(W, {}); }, () => youMT16(), [0, 4.4, 0]) },
+  { at: 10, build: mtS({ hop: true, at: [0, 0, 0], pose: 'happy', cam: (t, d, c, W) => { const p = c.P.g.position; look(W.camera, [p.x + 1.6, 4.2, p.z + 7.4], [p.x, 1.6, p.z]); }, lab: 'EVERY ONE' }) },
+  { at: 11, build: mtS({ hop: true, at: [0, 0, 0], pose: 'happy', cam: (t, d, c, W) => { const p = c.P.g.position; look(W.camera, [p.x + 1.2, 3.0, p.z + 6.0], [p.x, 2.2, p.z]); }, lab: '64' }) },
+  { at: 12, build: mtS({ pj: true, at: [0, 4.4, 0], pose: 'smug', cam: 'body', lab: 'PAJAMAS' }) },
+  { at: 13, build: mtS({ pj: true, bag: true, at: [0, 4.4, 0], pose: 'happy', cam: 'face', r0: 3.0, r1: 2.5 }) },
+  { at: 14, build: mtS({ pj: true, bern: {}, bernAt: [1.3, 4.0, -0.5], bpose: 'flat', at: [-0.6, 4.2, 0.4], pose: 'happy', cam: cam10([0.4, 2.6, 10.2], [0.35, 1.6, 4.0], 0.4), lab: 'BERNARD' }) },
+  { at: 15, build: mtS({ pj: true, bern: {}, bernAt: [0.6, 4.0, 0], bpose: 'talk point', you: false, cam: (t, d, c, W) => camFace(W, c.B, t, d, { r0: 3.0, r1: 2.5 }), lab: 'CLOSES AT 9' }) },
+  { at: 16, build: mtS({ pj: true, lie: 1, zzz: true, at: [0, 0, 0], pose: 'sleep', cam: lieCam(1) }) },
+  { at: 17, build: mtS({ pj: true, lie: 1, zzz: true, at: [0, 0, 0], pose: 'sleep', cam: lieCam(1, 2.4, 3.0, 2.6) }) },
+  { at: 18, build: mtS({ pj: true, you: false, cam: (t, d, c, W) => { const b = c.beds[1].position; look(W.camera, [b.x + 1.0, 1.3, b.z + 2.6], [b.x + 0.5, 0.95, b.z + 1.2]); }, lab: '#41' }) },
+  { at: 19, build: mtS({ w: NT16, night: true, clock: '9:00 PM', pj: true, lie: 1, at: [0, 0, 0], pose: 'sleep', cam: cam10([0.6, 4.4, 10.4], [0, 1.4, 0], 0.5), lab: 'CLOSED' }) },
+  { at: 20, build: mtS({ w: NT16, night: true, clock: '3:00 AM', pj: true, lie: 1, wake: true, at: [0, 0, 0], pose: 'shock', cam: lieCam(1, 1.2, 2.8, 0.9), lab: '3 A.M.' }) },
+  { at: 21, build: mtS({ w: NT16, night: true, clock: '3:00 AM', pj: true, at: [0, 4.2, 0], pose: 'shock', cam: cam10([0.4, 3.6, 10.0], [0, 1.8, 1.0], 0.4), lab: 'ALONE' }) },
+  { at: 22, build: mtS({ tagN: true, you: false, norm: [0, 4.0, 0], npose: 'flat', upd2: (t, d, c) => { c.N.rArm.rotation.x = -0.3; c.N.rArm.rotation.z = 2.7; }, cam: (t, d, c, W) => camFace(W, c.N, t, d, { r0: 3.0, r1: 2.5 }) }) },
+  { at: 23, build: mtS({ tagN: true, you: false, norm: [0, 4.0, 0], npose: 'talk', upd2: (t, d, c, W) => { c.N.rArm.rotation.x = -0.3; c.N.rArm.rotation.z = 2.7; }, cam: (t, d, c, W) => camFace(W, c.N, t, d, { r0: 2.8, r1: 2.3 }), lab: 'PHONE' }) },
+  { at: 24, build: mtS({ w: NT16, night: true, clock: '3:30 AM', pj: true, fort: true, build: true, at: [1.6, 2.4, -0.5], pose: 'happy', cam: cam10([1.0, 3.6, 9.6], [0.6, 1.2, 0.6], 0.4), lab: 'A FORT' }) },
+  { at: 25, build: mtS({ w: NT16, night: true, clock: '4:00 AM', pj: true, fort: true, at: [2.4, 2.6, -0.5], pose: 'happy', cam: cam10([1.8, 2.8, 8.6], [0.8, 1.2, 0.6], 0.4), lab: 'PILLOWS' }) },
+  { at: 26, build: mtS({ w: NT16, night: true, clock: '4:30 AM', pj: true, fort: true, fortN: 300, you: false, cam: cam10([0.0, 4.6, 8.6], [0, 1.2, 0.6], 0.4), lab: '300' }) },
+  { at: 27, build: mtS({ w: NT16, night: true, pj: true, fort: true, fortN: 300, at: [1.9, 3.0, -0.5], pose: 'smug', cam: cam10([1.8, 2.8, 8.4], [1.2, 1.6, 1.6], 0.4) }) },
+  { at: 28, build: mtS({ w: NT16, night: true, pj: true, fort: true, fortN: 300, you: false, cam: cam10([0.0, 3.2, 5.6], [0, 2.4, 2.6], 0.3), lab: 'FORT COMFY' }) },
+  { at: 29, build: mtS({ w: NT16, night: true, pj: true, fort: true, fortN: 300, wave: true, you: false, cam: cam10([0.8, 3.8, 4.0], [0.2, 3.6, 0.6], 0.3), lab: 'A FLAG' }) },
+  { at: 30, build: mtS({ w: NT16, night: true, pj: true, fort: true, fortN: 300, wave: true, you: false, cam: cam10([0.5, 3.8, 2.6], [0.2, 3.7, 0.6], 0.2), lab: 'A SOCK' }) },
+  { at: 31, build: mtS({ clock: '8:00 AM', pj: true, fort: true, fortN: 300, bern: {}, bernAt: [-1.6, 4.6, 0.4], bpose: 'shock', you: false, cam: cam10([-0.6, 3.0, 10.6], [-1.0, 1.6, 2.0], 0.4) }) },
+  { at: 32, build: mtS({ clock: '8:00 AM', you: false, cam: cam10([2.6, 3.4, 0.4], [3.0, 3.5, -2.8], 0.2), lab: '8 A.M.' }) },
+  { at: 33, build: mtS({ clock: '8:00 AM', pj: true, fort: true, fortN: 300, bern: {}, bernAt: [-1.6, 4.0, 0.4], bpose: 'angry', you: false, cam: (t, d, c, W) => camFace(W, c.B, t, d, { r0: 3.0, r1: 2.5 }) }) },
+  { at: 34, build: mtS({ clock: '8:00 AM', pj: true, fort: true, fortN: 300, bern: {}, bernAt: [-1.6, 4.0, 0.4], bpose: 'angry', rage: true, you: false, upd2: () => ({ tint: 'rgba(255,0,0,0.12)' }), cam: (t, d, c, W) => camFace(W, c.B, t, d, { r0: 3.4, r1: 2.8 }), lab: 'FURIOUS' }) },
+  { at: 35, build: mtS({ clock: '8:00 AM', pj: true, fort: true, fortN: 300, bern: { bill: '64 MATTRESSES' }, bernAt: [-1.4, 4.0, 0.5], bpose: 'smug', inFort: true, at: [0, 2.0, 0], pose: 'sad', cam: cam10([-0.4, 2.8, 10.2], [-0.4, 1.6, 2.6], 0.4) }) },
+  { at: 36, build: mtS({ clock: '8:00 AM', pj: true, fort: true, fortN: 300, bern: { bill: '64 MATTRESSES' }, bernAt: [-0.2, 4.0, 0.2], bpose: 'smug', you: false, cam: cam10([0.0, 2.4, 7.6], [-0.1, 1.7, 4.0], 0.3), lab: '$$$$$' }) },
+  { at: 37, build: mtS({ clock: 'HOME', pj: true, fort: true, fortN: 300, wave: true, inFort: true, at: [0, 2.0, 0], pose: 'happy', cam: cam10([0.6, 3.4, 9.6], [0, 1.8, 1.4], 0.4), lab: 'HOME SWEET HOME' }) },
+  { at: 38, build: mtS({ pj: true, fort: true, fortN: 300, inFort: true, at: [0, 2.0, 0], pose: 'sad', cam: 'face', r0: 3.0, r1: 2.5 }) },
+];
