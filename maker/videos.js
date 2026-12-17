@@ -9866,3 +9866,73 @@ videos.mattress = [
   { at: 37, build: mtS({ clock: 'HOME', pj: true, fort: true, fortN: 300, wave: true, inFort: true, at: [0, 2.0, 0], pose: 'happy', cam: cam10([0.6, 3.4, 9.6], [0, 1.8, 1.4], 0.4), lab: 'HOME SWEET HOME' }) },
   { at: 38, build: mtS({ pj: true, fort: true, fortN: 300, inFort: true, at: [0, 2.0, 0], pose: 'sad', cam: 'face', r0: 3.0, r1: 2.5 }) },
 ];
+
+/* =========================== ATM / MARGARET (batch 16, classic) =========================== */
+function youAT16(o = {}) { const P = person({ shirt: 0xb05be0, pants: 0x2a2a3a, hair: 0x3a2a1a, skin: 0xe0ac69, shoe: 0xffffff, brow: 0x2a1a0a }); P.torso.add(box(0.74, 0.12, 0.44, 0xffd21f, 0, 0.6, 0)); P.hairMesh.scale.set(1.25, o.messy ? 3.2 : 1.6, 1.25); P.hairMesh.position.y = o.messy ? 0.8 : 0.68; if (o.card) { const cd = box(0.22, 0.14, 0.02, 0x3b6fd6); holdIn(P, cd, 'rArm', -0.12, 0.12); } return P; }
+function atmTex16(text, bg = '#1f4f7a', fg = '#ffffff') { return fitTex9(text, 640, 480, bg, fg); }
+function atmMachine16(o = {}) { const g = new THREE.Group(); g.add(box(0.5, 2.3, 1.3, 0x8a96a6, 0, 1.15, 0)); g.add(box(0.1, 0.9, 1.1, 0x5a6676, 0.27, 1.75, 0)); const sc = plane(0.95, 0.68, atmTex16(o.screen || 'HELLO', o.bg, o.fg), 0.33, 1.8, 0, false); sc.rotation.y = PI / 2; g.add(sc); g.userData.sc = sc; g.add(box(0.3, 0.06, 0.5, 0x6a7686, 0.35, 1.28, -0.2)); for (let i = 0; i < 12; i++) g.add(box(0.05, 0.04, 0.09, 0xdddddd, 0.38, 1.32, -0.36 + (i % 4) * 0.11)).children.at(-1).position.y = 1.31; g.add(box(0.06, 0.05, 0.3, 0x111111, 0.27, 1.55, 0.35)); g.add(glow15(box(0.03, 0.03, 0.32, 0x6ad36a), 0x6ad36a)).children.at(-1).position.set(0.28, 1.6, 0.35); g.add(box(0.06, 0.08, 0.6, 0x111111, 0.27, 0.95, 0)); const pl = plane(0.6, 0.18, chunkyText('MARGARET', 600, 180, '#d9b84a', '#111', 130), 0.33, 2.4, 0, false); pl.rotation.y = PI / 2; g.add(pl); return g; }
+function streetAT16(W, o = {}) {
+  W.scene.add(box(60, 0.2, 60, 0x9a9a9a, 0, -0.1, 0)); for (let z = -8; z < 20; z += 1.2) W.scene.add(box(0.02, 0.01, 0.02, 0x888888, 0, 0.002, z)); W.scene.add(box(4, 0.05, 60, 0x555a60, 6.5, 0.02, 0)); W.scene.add(sunSprite(10, 14, -20, 7));
+  const wall = box(0.6, 7, 40, 0xb5583a, -1.8, 3.5, 0); W.scene.add(wall); for (let y = 0.5; y < 7; y += 0.6) W.scene.add(box(0.02, 0.04, 40, 0x9a4a2a, -1.49, y, 0)); W.scene.add(plane(3.2, 0.7, chunkyText('FIRST BANK OF BANK', 1400, 300, '#2a3a5a', '#ffd21f', 170), -1.48, 4.2, 0, false)).children.at(-1).rotation.y = PI / 2;
+  for (const z of [-4, 4]) { const w = box(0.06, 1.8, 2.0, 0x9fd8ff, -1.48, 2.0, z); W.scene.add(w); }
+  const c = {}; const M = atmMachine16(o); M.position.set(-1.6, 0, 0); W.scene.add(M); c.M = M;
+  if (o.line) { c.line = []; for (let i = 0; i < o.line; i++) { const Q = person9(i + 1); Q.g.position.set(-0.6 + ((i % 2) * 0.3), 0, 1.0 + i * 0.85); Q.g.rotation.y = PI + 0.1; W.scene.add(Q.g); c.line.push(Q); } }
+  if (o.chairGuy) { const Q = person9(3); const ch = new THREE.Group(); ch.add(box(0.7, 0.08, 0.7, 0x3b6fd6, 0, 0.5, 0)); ch.add(box(0.7, 0.7, 0.08, 0x3b6fd6, 0, 0.85, 0.32)); for (const x of [-0.3, 0.3]) for (const z of [-0.3, 0.3]) ch.add(box(0.05, 0.5, 0.05, 0xcccccc, x, 0.25, z)); ch.position.set(...o.chairGuy); ch.rotation.y = 0.3; W.scene.add(ch); sitPose(Q); Q.g.position.set(0, 0.5, 0); Q.g.userData.y0 = 0.5; ch.add(Q.g); c.CG = Q; if (o.pizza) { const pz = new THREE.Group(); pz.add(box(0.6, 0.08, 0.6, 0xd8b98a, 0, 0, 0)); pz.add(cyl(0.26, 0.26, 0.03, 0xe8a040, 12, 0, 0.05, 0)); for (let i = 0; i < 5; i++) pz.add(cyl(0.04, 0.04, 0.02, 0xd9342b, 8, sin(i * 1.3) * 0.15, 0.07, Math.cos(i * 1.3) * 0.15)); pz.position.set(0, 0.95, -0.35); ch.add(pz); } }
+  if (o.dog) { const D = dog(0xc8843a); D.position.set(...o.dog); D.rotation.y = -0.5; hello15(D, 'MEATBALL', 0, 0.62, 0.53, 0.32, 0.2); const hat = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.35, 8), mat(0xff6f91)); hat.position.set(0, 0.38, 0); D.userData.head.add(hat); W.scene.add(D); c.D = D; }
+  if (o.rain) { c.cash = []; const r = rng(9); for (let i = 0; i < (o.rain || 60); i++) { const m = money(1); m.userData.s = [r(), r(), r()]; W.scene.add(m); c.cash.push(m); } }
+  return c;
+}
+const atUpd = (t, d, c, W, o) => {
+  if (c.P) { if (o.armIn) { c.P.rArm.rotation.x = -1.57; if (o.tug) { c.P.g.position.x = (o.at?.[0] ?? -0.83) + Math.abs(sin(t * 6)) * 0.1; c.P.g.rotation.z = sin(t * 6) * 0.05; } } if (o.type) { c.P.rArm.rotation.x = -1.3 + Math.abs(sin(t * 14)) * 0.2; } if (o.reach) { c.P.rArm.rotation.x = -1.57 * clamp(t / d * 1.5); } }
+  if (c.M && o.shake) c.M.position.x = -1.6 + sin(t * 40) * 0.02;
+  if (c.line) c.line.forEach((Q, i) => { if (o.lpose) pose8(Q, o.lpose, t + i); if (o.grab) { Q.lArm.rotation.z = -2.6 + sin(t * 10 + i) * 0.4; Q.rArm.rotation.z = 2.6 - sin(t * 10 + i) * 0.4; Q.g.position.y = Math.abs(sin(t * 8 + i)) * 0.2; } });
+  if (c.CG && o.eatPizza) { c.CG.rArm.rotation.x = -1.6 + sin(t * 8) * 0.3; }
+  if (c.cash) c.cash.forEach((m, i) => { const [a, b, e] = m.userData.s; const k = (t * (0.5 + b * 0.4) + e) % 1; m.position.set(-1.2 + a * (o.rainW || 4), 6 - k * 6, -2 + b * (o.rainD || 8)); m.rotation.set(t * 3 * a, t * 2 * b, t * 4 * e); });
+  if (o.spit && c.M) { if (!c.sp) { c.sp = []; for (let i = 0; i < 14; i++) { const m = money(0.8); W.scene.add(m); c.sp.push(m); } } c.sp.forEach((m, i) => { const k = (t * 1.5 + i / 14) % 1; m.position.set(-1.25 + k * 2.4, 1.0 + sin(k * PI) * 1.2, (i % 5 - 2) * 0.25 + k * (i % 3 - 1)); m.rotation.set(k * 5, i, k * 3); }); }
+  if (c.D) c.D.userData.tail.rotation.y = sin(t * 12) * 0.6;
+  return o.upd2 && o.upd2(t, d, c, W);
+};
+const atS = G16(streetAT16, o => youAT16(o), atUpd);
+const atFace = (r0 = 2.0) => (t, d, c, W) => { const hp = headPos(c.P); look(W.camera, [-1.1, hp.y + 0.1, hp.z + r0], [hp.x, hp.y - 0.35, hp.z]); };
+const atSide = cam10([-1.1, 2.5, 3.6], [-0.85, 1.7, -0.3], 0.4);
+const atScr = (text, bg, fg, lab) => atS({ screen: text, bg, fg, you: false, cam: cam10([0.3, 1.95, 1.4], [-1.27, 1.8, 0], 0.15), lab });
+videos.atm = [
+  { at: 0, build: atS({ messy: true, at: [1.4, 1.6, 0.1], pose: 'sad', cam: 'body', lab: '$20' }) },
+  { at: 1, build: atS({ messy: true, at: [1.4, 1.6, 0.1], pose: 'sad', cam: 'face', r0: 3.2, r1: 2.7, lab: 'HAIRCUT' }) },
+  { at: 2, build: atS({ messy: true, at: [1.0, 2.6, -PI / 2 - 0.5], pose: 'happy walk', upd2: (t, d, c) => { c.P.g.position.x = 1.0 - t * 0.5; c.P.g.position.z = 2.6 - t * 0.7; }, cam: cam10([2.2, 2.8, 7.4], [-0.6, 1.6, 0.6], 0.4), lab: 'CASH MACHINE' }) },
+  { at: 3, build: atS({ screen: 'HELLO :)', messy: true, at: [-0.8, -0.4, -PI / 2 + 0.6], pose: 'happy', cam: cam10([0.6, 2.6, 3.6], [-1.2, 1.9, 0], 0.3), lab: 'MARGARET' }) },
+  { at: 4, build: atScr('ENTER PIN') },
+  { at: 5, build: atScr('PIN: _ _ _ _', '#1f4f7a', '#ffd21f', 'PIN') },
+  { at: 6, build: atS({ screen: 'PIN: _ _ _ _', messy: true, at: [-0.8, -0.4, -PI / 2 + 0.6], pose: 'shock', cam: atFace(2.2), lab: 'FORGOT IT' }) },
+  { at: 7, build: push8(W => { streetAT16(W, {}); }, () => youAT16({ messy: true }), [0.6, 1.6, 0]) },
+  { at: 10, build: atS({ screen: 'PIN: _ _ _ _', messy: true, type: true, at: [-0.8, -0.4, -PI / 2 + 0.6], pose: 'smug', cam: atSide, lab: 'GUESS' }) },
+  { at: 11, build: atScr('1 2 3 4', '#1f4f7a', '#ffd21f') },
+  { at: 12, build: atScr('WRONG', '#d9342b', '#ffffff', 'WRONG') },
+  { at: 13, build: atS({ screen: 'PIN: _ _ _ _', messy: true, type: true, at: [-0.8, -0.4, -PI / 2 + 0.6], pose: 'smug', cam: atFace(2.4), lab: 'BIRTHDAY' }) },
+  { at: 14, build: atScr('WRONG', '#d9342b', '#ffffff', 'WRONG') },
+  { at: 15, build: atS({ screen: 'PIN: _ _ _ _', messy: true, type: true, dog: [1.0, 0, 1.6], at: [-0.8, -0.4, -PI / 2 + 0.6], pose: 'happy', cam: cam10([1.8, 2.4, 5.6], [0.0, 1.2, 0.6], 0.4) }) },
+  { at: 16, build: atS({ dog: [0.2, 0, 1.0], you: false, cam: cam10([0.9, 1.3, 3.0], [0.2, 0.9, 1.0], 0.3), lab: 'MEATBALL' }) },
+  { at: 17, build: atScr('WRONG!!!', '#d9342b', '#ffffff', 'WRONG') },
+  { at: 18, build: atS({ screen: 'NOM NOM', bg: '#111111', fg: '#6ad36a', shake: true, messy: true, at: [-0.8, -0.4, -PI / 2 + 0.6], pose: 'shock', cam: atSide, lab: 'CARD: EATEN' }) },
+  { at: 19, build: atS({ screen: 'NOM NOM', bg: '#111111', fg: '#6ad36a', messy: true, reach: true, at: [-0.83, -0.4, -PI / 2 + 0.6], pose: 'angry', cam: atSide }) },
+  { at: 20, build: atS({ screen: 'NOM NOM', bg: '#111111', fg: '#6ad36a', messy: true, reach: true, at: [-0.83, -0.4, -PI / 2 + 0.6], pose: 'smug', cam: cam10([0.4, 2.2, 3.0], [-0.9, 1.7, 0.3], 0.3) }) },
+  { at: 21, build: atS({ screen: 'GULP', bg: '#111111', fg: '#6ad36a', shake: true, messy: true, armIn: true, tug: true, at: [-0.83, -0.4, -PI / 2 + 0.6], pose: 'shock', cam: atSide, lab: 'YOUR ARM' }) },
+  { at: 22, build: atS({ screen: 'GULP', bg: '#111111', fg: '#6ad36a', messy: true, armIn: true, at: [-0.83, -0.4, -PI / 2 + 0.6], pose: 'shock', cam: cam10([-0.3, 2.1, 2.8], [-1.0, 1.7, -0.2], 0.2), lab: 'TO THE ELBOW' }) },
+  { at: 23, build: atS({ screen: 'MINE NOW', bg: '#111111', fg: '#6ad36a', messy: true, armIn: true, tug: true, at: [-0.83, -0.4, -PI / 2 + 0.6], pose: 'angry', cam: atSide, lab: 'STUCK' }) },
+  { at: 24, build: atS({ w: { sky: 0xf2905a, sunColor: 0xffb070 }, screen: 'MINE NOW', bg: '#111111', fg: '#6ad36a', messy: true, armIn: true, at: [-0.83, -0.4, -PI / 2 + 0.6], pose: 'sleep sad', cam: cam10([0.8, 2.6, 4.6], [-0.9, 1.6, 0], 0.4), lab: '6 HOURS' }) },
+  { at: 25, build: atS({ screen: 'MINE NOW', bg: '#111111', fg: '#6ad36a', messy: true, armIn: true, line: 6, lpose: 'flat', at: [-0.83, -0.4, -PI / 2 + 0.6], pose: 'sad', cam: cam10([3.4, 3.0, 8.0], [-0.4, 1.4, 2.6], 0.4), lab: 'A LINE' }) },
+  { at: 26, build: atS({ screen: 'MINE NOW', bg: '#111111', fg: '#6ad36a', messy: true, armIn: true, line: 14, lpose: 'angry', at: [-0.83, -0.4, -PI / 2 + 0.6], pose: 'sad', cam: cam10([5.4, 4.2, 12.0], [-0.2, 1.2, 5.0], 0.5), lab: '14 PEOPLE' }) },
+  { at: 27, build: atS({ screen: 'MINE NOW', bg: '#111111', fg: '#6ad36a', you: false, line: 4, chairGuy: [0.9, 0, 4.4], lpose: 'flat', cam: cam10([1.6, 2.6, 10.0], [0.9, 1.5, 4.4], 0.3), lab: 'A CHAIR' }) },
+  { at: 28, build: atS({ screen: 'MINE NOW', bg: '#111111', fg: '#6ad36a', you: false, chairGuy: [0.9, 0, 4.4], pizza: true, eatPizza: true, cam: cam10([1.4, 2.4, 9.0], [0.9, 1.4, 4.4], 0.3), lab: 'PIZZA' }) },
+  { at: 29, build: atScr('BEEP', '#ffd21f', '#111', 'BEEP') },
+  { at: 30, build: atS({ screen: 'HAVE MONEY', bg: '#2e8b3e', fg: '#ffffff', spit: true, messy: true, armIn: true, at: [-0.83, -0.4, -PI / 2 + 0.6], pose: 'shock', cam: atSide }) },
+  { at: 31, build: atS({ screen: 'HAVE MONEY', bg: '#2e8b3e', fg: '#ffffff', spit: true, rain: 40, rainW: 3, rainD: 4, messy: true, armIn: true, at: [-0.83, -0.4, -PI / 2 + 0.6], pose: 'happy', cam: cam10([1.4, 2.6, 5.4], [-0.6, 1.6, 0.6], 0.4), lab: 'LOTS' }) },
+  { at: 32, build: atS({ screen: '$$$$$$', bg: '#2e8b3e', fg: '#ffffff', spit: true, rain: 120, line: 14, lpose: 'gasp', messy: true, armIn: true, at: [-0.83, -0.4, -PI / 2 + 0.6], pose: 'happy', cam: cam10([5.0, 4.0, 11.0], [-0.2, 1.6, 4.0], 0.5) }) },
+  { at: 33, build: atS({ screen: '$$$$$$', bg: '#2e8b3e', fg: '#ffffff', spit: true, rain: 120, messy: true, armIn: true, at: [-0.83, -0.4, -PI / 2 + 0.6], pose: 'happy', upd2: (t, d, c) => { c.P.lArm.rotation.z = -2.6 + sin(t * 10) * 0.3; }, cam: cam10([1.2, 2.4, 4.4], [-0.6, 1.8, 0.4], 0.3), lab: 'MONEY RAIN' }) },
+  { at: 34, build: atS({ screen: '$$$$$$', bg: '#2e8b3e', fg: '#ffffff', rain: 80, line: 14, grab: true, you: false, cam: cam10([4.6, 3.6, 12.0], [-0.2, 1.4, 5.0], 0.5) }) },
+  { at: 35, build: atS({ screen: 'BYE', bg: '#111111', fg: '#ffffff', line: 6, grab: true, you: false, upd2: (t, d, c) => { c.line.forEach((Q, i) => { Q.g.rotation.y = 0; Q.g.position.z += 0.05; walkCycle(Q, t + i); }); }, cam: cam10([3.0, 2.6, 9.6], [-0.2, 1.4, 4.0], 0.4), lab: 'ALL OF IT' }) },
+  { at: 36, build: atS({ screen: 'BYE', bg: '#111111', fg: '#ffffff', messy: true, at: [-0.3, 0.4, -PI / 2 + 0.6], pose: 'sad', upd2: (t, d, c) => { c.P.rArm.rotation.x = -0.4 + sin(t * 6) * 0.3; c.P.g.position.x = -0.3 + Math.min(0.4, t * 0.8); }, cam: cam10([1.4, 2.4, 4.8], [-0.4, 1.6, 0.4], 0.3), lab: 'ARM: BACK' }) },
+  { at: 37, build: atS({ screen: 'NO CARD', bg: '#d9342b', fg: '#ffffff', messy: true, at: [0.0, 0.6, 0.3], pose: 'sad', cam: 'face', r0: 3.0, r1: 2.5, lab: 'NO CARD' }) },
+  { at: 38, build: atS({ screen: '$0.00', bg: '#d9342b', fg: '#ffffff', messy: true, at: [0.0, 0.6, 0.3], pose: 'sad', cam: 'body', lab: '$0' }) },
+  { at: 39, build: atS({ screen: 'BYE', bg: '#111111', fg: '#ffffff', messy: true, at: [0.0, 0.6, 0.3], pose: 'sad', cam: 'face', r0: 3.0, r1: 2.5 }) },
+];
