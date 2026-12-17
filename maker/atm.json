@@ -1,0 +1,225 @@
+{
+ "duration": 44.4,
+ "captions": [
+  {
+   "text": "YOU NEED TWENTY DOLLARS",
+   "start": 0.3,
+   "end": 1.673
+  },
+  {
+   "text": "FOR A HAIRCUT",
+   "start": 1.673,
+   "end": 2.609
+  },
+  {
+   "text": "YOU GO TO THE CASH MACHINE",
+   "start": 2.649,
+   "end": 4.129
+  },
+  {
+   "text": "YOU CALL HER MARGARET",
+   "start": 4.129,
+   "end": 5.336
+  },
+  {
+   "text": "SHE ASKS FOR",
+   "start": 5.376,
+   "end": 6.214
+  },
+  {
+   "text": "YOUR PIN",
+   "start": 6.214,
+   "end": 7.09
+  },
+  {
+   "text": "YOU FORGOT YOUR PIN",
+   "start": 7.09,
+   "end": 8.498
+  },
+  {
+   "text": "SO YOU",
+   "start": 8.538,
+   "end": 9.207
+  },
+  {
+   "text": "BEING A",
+   "start": 9.207,
+   "end": 9.93
+  },
+  {
+   "text": "FUCKING DUMBASS",
+   "start": 9.93,
+   "end": 10.9
+  },
+  {
+   "text": "GUESS",
+   "start": 11.15,
+   "end": 11.688
+  },
+  {
+   "text": "ONE TWO THREE FOUR",
+   "start": 11.688,
+   "end": 12.913
+  },
+  {
+   "text": "WRONG",
+   "start": 12.953,
+   "end": 13.525
+  },
+  {
+   "text": "YOUR BIRTHDAY",
+   "start": 13.525,
+   "end": 14.365
+  },
+  {
+   "text": "WRONG",
+   "start": 14.405,
+   "end": 14.935
+  },
+  {
+   "text": "YOUR DOG'S BIRTHDAY",
+   "start": 14.935,
+   "end": 16.141
+  },
+  {
+   "text": "HIS NAME IS MEATBALL",
+   "start": 16.181,
+   "end": 17.577
+  },
+  {
+   "text": "WRONG",
+   "start": 17.577,
+   "end": 18.15
+  },
+  {
+   "text": "MARGARET EATS YOUR CARD",
+   "start": 18.19,
+   "end": 19.56
+  },
+  {
+   "text": "YOU REACH IN",
+   "start": 19.56,
+   "end": 20.361
+  },
+  {
+   "text": "TO GET IT BACK",
+   "start": 20.361,
+   "end": 21.131
+  },
+  {
+   "text": "MARGARET EATS YOUR ARM",
+   "start": 21.171,
+   "end": 22.581
+  },
+  {
+   "text": "UP TO THE ELBOW",
+   "start": 22.581,
+   "end": 23.643
+  },
+  {
+   "text": "YOU'RE STUCK",
+   "start": 23.683,
+   "end": 24.368
+  },
+  {
+   "text": "SIX HOURS",
+   "start": 24.368,
+   "end": 25.239
+  },
+  {
+   "text": "A LINE FORMS BEHIND YOU",
+   "start": 25.279,
+   "end": 26.906
+  },
+  {
+   "text": "FOURTEEN PEOPLE",
+   "start": 26.906,
+   "end": 27.971
+  },
+  {
+   "text": "ONE GUY BRINGS A CHAIR",
+   "start": 28.011,
+   "end": 29.48
+  },
+  {
+   "text": "THEN A PIZZA",
+   "start": 29.48,
+   "end": 30.399
+  },
+  {
+   "text": "MARGARET BEEPS",
+   "start": 30.439,
+   "end": 31.422
+  },
+  {
+   "text": "SHE GIVES YOU MONEY",
+   "start": 31.422,
+   "end": 32.465
+  },
+  {
+   "text": "LOTS OF MONEY",
+   "start": 32.505,
+   "end": 33.6
+  },
+  {
+   "text": "IT'S",
+   "start": 33.72,
+   "end": 34.153
+  },
+  {
+   "text": "FUCKING RAINING MONEY",
+   "start": 34.153,
+   "end": 35.678
+  },
+  {
+   "text": "THE FOURTEEN PEOPLE",
+   "start": 35.878,
+   "end": 36.961
+  },
+  {
+   "text": "TAKE IT ALL",
+   "start": 36.961,
+   "end": 37.726
+  },
+  {
+   "text": "YOU GET YOUR ARM BACK",
+   "start": 37.726,
+   "end": 38.868
+  },
+  {
+   "text": "NO CARD",
+   "start": 38.908,
+   "end": 39.701
+  },
+  {
+   "text": "NO TWENTY DOLLARS",
+   "start": 39.701,
+   "end": 40.838
+  },
+  {
+   "text": "SO YOU'RE A",
+   "start": 41.288,
+   "end": 42.313
+  },
+  {
+   "text": "FUCKING DUMBASS",
+   "start": 42.313,
+   "end": 43.4
+  }
+ ],
+ "swears": [
+  [
+   9.751,
+   10.176
+  ],
+  [
+   34.035,
+   34.622
+  ],
+  [
+   42.119,
+   42.619
+  ]
+ ],
+ "provider": "kokoro:bm_george:1"
+}
