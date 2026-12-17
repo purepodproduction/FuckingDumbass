@@ -10071,3 +10071,74 @@ videos.tortoise = [
   { at: 36, build: ttS({ postcard: true, at: [0, 1.2, 0], pose: 'sad', cam: cam10([0.3, 2.3, 4.2], [0, 1.6, 0.4], 0.3), lab: 'A POSTCARD' }) },
   { at: 37, build: ttS({ postcard: true, at: [0, 1.2, 0], pose: 'sad', cam: 'face', r0: 3.0, r1: 2.5 }) },
 ];
+
+/* =========================== COASTER / SCREAMING POSSUM (batch 16, normal people vs you) =========================== */
+function youCO16(o = {}) { const sk = o.blue ? 0x6ab0e8 : 0xf1c27d; const P = person({ shirt: 0x6ad36a, pants: 0x8a5a2a, hair: 0xd9342b, skin: sk, shoe: 0xffffff, brow: 0x9a2a1a }); P.torso.add(box(0.74, 0.25, 0.44, 0xffffff, 0, 0.55, 0)); if (o.cape) { const cp = new THREE.Group(); cp.position.set(0, 0.85, -0.24); P.torso.add(cp); const pl = box(0.8, 1.3, 0.03, 0xd9342b, 0, -0.65, 0); cp.add(pl); P.cape = cp; } if (o.food) { const cd = new THREE.Group(); for (let i = 0; i < 3; i++) { const d = cornDog13(); d.position.x = (i - 1) * 0.08; d.rotation.z = (i - 1) * 0.2; cd.add(d); } holdIn(P, cd, 'lArm', -0.1, 0.1); } if (o.slushie) { const s = new THREE.Group(); s.add(cyl(0.12, 0.09, 0.35, 0xffffff, 10, 0, 0, 0)); s.add(blob(0.12, 0x3b8bff, 0, 0.2, 0)); s.add(cyl(0.015, 0.015, 0.3, 0xff6f91, 4, 0.04, 0.3, 0)); holdIn(P, s, 'rArm', -0.12, 0.1); } return P; }
+function coasterCar16(o = {}) { const g = new THREE.Group(); g.add(box(2.6, 0.5, 1.3, 0x3b6fd6, 0, 0.45, 0)); g.add(box(0.6, 0.6, 1.3, 0xffd21f, 1.5, 0.5, 0)); for (const x of [-0.9, 0.4]) g.add(box(0.15, 0.6, 1.2, 0x2a4a9a, x - 0.35, 0.95, 0)); for (const x of [-1.0, 1.0]) for (const z of [-0.55, 0.55]) { const w = cyl(0.15, 0.15, 0.1, 0x333333, 8, x, 0.15, z); w.rotation.x = PI / 2; g.add(w); } return g; }
+function possumSign16() { const s = sign9('THE SCREAMING POSSUM', 3.4, 0.8, '#b05be0', '#ffd21f'); return s; }
+function parkCO16(W, o = {}) {
+  W.scene.add(box(160, 0.2, 160, 0x6ac86a, 0, -0.1, 0)); W.scene.add(sunSprite()); W.scene.add(box(6, 0.1, 80, 0xd8c8a8, 0, 0.0, 0));
+  const L = new THREE.Group(); L.position.set(0, 0, -7); W.scene.add(L); for (const z of [-0.5, 0.5]) { const t = new THREE.Mesh(new THREE.TorusGeometry(4, 0.1, 6, 40), mat(0xd9342b)); t.position.set(0, 4.6, z); L.add(t); } for (const x of [-3.2, 3.2]) L.add(box(0.25, 4.2, 0.25, 0xcccccc, x, 2.1, -0.9)); L.add(box(0.25, 9, 0.25, 0xcccccc, 0, 4.5, -1.0)); for (const z of [-0.5, 0.5]) L.add(box(40, 0.12, 0.12, 0xd9342b, 0, 0.62, z)); for (let x = -18; x <= 18; x += 3) L.add(box(0.2, 0.6, 1.2, 0x999999, x, 0.3, 0)); c_ps(L);
+  const c = { L };
+  const s = possumSign16(); s.position.set(-4.0, 3.2, -5.4); W.scene.add(s); W.scene.add(box(0.15, 3.2, 0.15, 0x666666, -5.6, 1.6, -5.5)); W.scene.add(box(0.15, 3.2, 0.15, 0x666666, -2.4, 1.6, -5.5));
+  const st = new THREE.Group(); st.position.set(5.0, 0, -1.0); W.scene.add(st); st.add(box(2.2, 1.4, 1.2, 0xffffff, 0, 0.7, 0)); st.add(box(2.4, 0.3, 1.4, 0xffd21f, 0, 2.6, 0)); for (const x of [-1.05, 1.05]) st.add(box(0.1, 1.2, 0.1, 0xffd21f, x, 2.0, 0.6)); const ss = sign9('CORN DOGS', 1.8, 0.4, '#ffd21f', '#d9342b'); ss.position.set(0, 3.1, 0.7); st.add(ss); c.stand = st;
+  for (const [x, z, col] of [[-9, -12, 0xd9342b], [10, -14, 0x3b6fd6], [-12, 4, 0xb05be0]]) { const t = new THREE.Group(); t.position.set(x, 0, z); W.scene.add(t); for (let i = 0; i < 8; i++) { const a = i / 8 * PI * 2; t.add(box(0.5, 2.0, 0.1, i % 2 ? 0xffffff : col, sin(a) * 1.4, 1.0, Math.cos(a) * 1.4)).children.at(-1).rotation.y = a; } const r = new THREE.Mesh(new THREE.ConeGeometry(1.8, 1.4, 8), mat(col)); r.position.y = 2.7; t.add(r); }
+  if (o.teacups) { const T = new THREE.Group(); T.position.set(...(o.teaAt || [-4.5, 0, 2])); W.scene.add(T); T.add(cyl(3.0, 3.0, 0.25, 0xffd6e8, 24, 0, 0.12, 0)); c.cups = []; for (let i = 0; i < 4; i++) { const a = i / 4 * PI * 2; const cu = new THREE.Group(); cu.position.set(Math.cos(a) * 1.8, 0.25, sin(a) * 1.8); T.add(cu); cu.add(cyl(0.75, 0.5, 0.8, [0x6ad3c8, 0xff6f91, 0xffd21f, 0xb05be0][i], 12, 0, 0.4, 0)); cu.add(cyl(0.68, 0.68, 0.05, 0xffffff, 12, 0, 0.78, 0)); c.cups.push(cu); } c.T = T; }
+  if (o.car) { const C = coasterCar16(); C.position.set(...(o.carAt || [0, 0.6, -7])); W.scene.add(C); c.C = C; if (o.riders) { c.riders = o.riders.map(([kind, x, z], i) => { const P = kind === 'you' ? youCO16(o) : normalGuy(); seatIn16(C, P, x, z, 0.72); P.g.position.y = 0.45; P.g.userData.y0 = 0.45; if (kind !== 'you' && o.belts) P.torso.add(box(0.76, 0.1, 0.46, 0x111111, 0, 0.3, 0)); return { kind, P }; }); } }
+  if (o.norm) { const N = normalGuy(); const a = o.norm; N.g.position.set(a[0], 0, a[1]); N.g.rotation.y = a[2] || 0; W.scene.add(N.g); c.N = N; if (o.ncorn) { const d = cornDog13(); holdIn(N, d, 'rArm', -0.1, 0.1); } if (o.balloon) { const b = blob(0.35, 0xff6f91, 0, 1.6, 0.0, 1); const s2 = box(0.01, 1.3, 0.01, 0xffffff, 0, 0.9, 0); const bg = new THREE.Group(); bg.add(b, s2); N.rArm.userData.end.add(bg); } }
+  return c;
+}
+function c_ps(L) { }
+const loopPos = (a, R = 4, cy = 4.6) => [sin(a) * R, cy - Math.cos(a) * R];
+const coUpd = (t, d, c, W, o) => {
+  if (c.C) { if (o.carV) c.C.position.x = (o.carAt?.[0] ?? 0) + t * o.carV; if (o.loopA != null) { const a = o.loopA + t * (o.loopV ?? 2); const [x, y] = loopPos(a); c.C.position.set(x, y + 0.0 + (o.loopIn ? 0 : 0), -7); c.C.rotation.z = a; } }
+  if (c.riders) c.riders.forEach(({ kind, P }, i) => { if (kind === 'you') { if (o.ypose) pose8(P, o.ypose, t); if (o.armsUp) { P.lArm.rotation.z = -2.7 + sin(t * 9) * 0.2; P.rArm.rotation.z = 2.7 - sin(t * 9) * 0.2; P.lArm.rotation.x = P.rArm.rotation.x = 0; } if (P.cape && o.flap) P.cape.rotation.x = -0.9 - Math.abs(sin(t * 14)) * 0.5; } else { if (o.npose) pose8(P, o.npose, t + i); if (o.scream) P.mouth.scale.set(1.8, 3.2 + sin(t * 30 + i), 1); } });
+  if (c.N) { if (o.nposeN) pose8(c.N, o.nposeN, t); if (o.nwalk) { walkCycle(c.N, t); c.N.g.position.z = o.norm[1] + t * 0.8; } if (o.neat) c.N.rArm.rotation.x = -1.6 + sin(t * 8) * 0.3; }
+  if (c.P) { if (c.P.cape && o.flap) c.P.cape.rotation.x = -0.9 - Math.abs(sin(t * 14)) * 0.5; if (o.flyP) { c.P.g.rotation.set(0, 0, -1.3); c.P.lArm.rotation.z = -2.9; c.P.rArm.rotation.z = 2.9; c.P.g.position.x = (o.at?.[0] ?? 0) + t * o.flyP; c.P.g.position.y = (o.at?.[3] ?? 8) + sin(t * 3) * 0.3; } if (o.inCup && c.cups) { const cu = c.cups[0]; if (c.P.g.parent !== cu) { cu.add(c.P.g); } c.P.g.position.set(0, 0.0, 0); c.P.g.rotation.y = t * 4; c.P.g.userData.y0 = 0; } if (o.walkY) { walkCycle(c.P, t, 6, 0.4); c.P.g.position.z = (o.at?.[1] ?? 0) + t * 0.6; } }
+  if (c.T && o.spinT) { c.T.rotation.y = t * 1.5; c.cups.forEach((cu, i) => cu.rotation.y = t * 4 * (i % 2 ? 1 : -1)); }
+  return o.upd2 && o.upd2(t, d, c, W);
+};
+const coS = G16(parkCO16, o => youCO16(o), coUpd);
+const NR = [['n', -0.5, -0.3], ['n', -0.5, 0.3], ['n', 0.75, -0.3], ['n', 0.75, 0.3]];
+const YR = [['n', -0.5, -0.3], ['you', -0.5, 0.3], ['n', 0.75, -0.3], ['n', 0.75, 0.3]];
+const carCam = (dx, dy, dz, ty = 1.9) => (t, d, c, W) => { const p = c.C.position; look(W.camera, [p.x + dx, p.y + dy, p.z + dz], [p.x + 0.3, p.y + ty, p.z]); };
+videos.coaster = [
+  { at: 0, build: coS({ tagN: true, car: true, riders: NR, npose: 'happy', carAt: [-4, 0.6, -7], carV: 3, you: false, cam: carCam(3.4, 2.4, 3.6) }) },
+  { at: 1, build: coS({ tagN: true, car: true, riders: NR, npose: 'happy', loopA: -0.6, loopV: 2.2, you: false, cam: cam10([2.0, 5.0, 8.4], [0, 4.2, -7], 0.5), lab: 'ROLLER COASTER' }) },
+  { at: 2, build: coS({ tagN: true, car: true, riders: NR, npose: 'flat', carAt: [0, 0.6, -7], carV: 0.6, you: false, cam: carCam(3.4, 2.4, 3.6), lab: 'ARMS IN' }) },
+  { at: 3, build: coS({ tagN: true, car: true, riders: NR, scream: true, npose: 'shock', loopA: 2.8, loopV: 0.6, you: false, cam: cam10([1.6, 6.0, 5.4], [0, 7.4, -7], 0.3) }) },
+  { at: 4, build: coS({ tagN: true, you: false, norm: [-1.2, -3.6, 0.3], nposeN: 'happy', nwalk: true, cam: (t, d, c, W) => { const z = c.N.g.position.z; look(W.camera, [-0.4, 2.4, z + 4.6], [-1.2, 1.5, z]); }, lab: 'OFF' }) },
+  { at: 5, build: push8(W => { parkCO16(W, {}); }, () => youCO16(), [0, 1.6, 0]) },
+  { at: 8, build: coS({ car: true, riders: YR, armsUp: true, ypose: 'happy', npose: 'shock', carAt: [-4, 0.6, -7], carV: 4, you: false, cam: carCam(3.4, 2.4, 3.6) }) },
+  { at: 9, build: coS({ car: true, riders: YR, armsUp: true, ypose: 'happy', npose: 'sad', loopA: 1.0, loopV: 3, you: false, cam: cam10([2.0, 5.0, 8.4], [0, 4.2, -7], 0.5), lab: '47 TIMES' }) },
+  { at: 10, build: coS({ car: true, riders: [['you', -0.5, 0.3]], armsUp: true, ypose: 'happy', carAt: [-1, 0.6, -7], carV: 2, you: false, upd2: (t, d, c, W) => { if (!c.cnt) { c.cnt = wordSprite('RIDE #47', { bg: '#ffd21f', fg: '#111', size: 0.5 }); W.scene.add(c.cnt); } c.cnt.position.set(c.C.position.x, 3.0, -7); }, cam: carCam(3.4, 2.4, 3.6), lab: 'IN A ROW' }) },
+  { at: 11, build: coS({ tagN: true, you: false, norm: [4.2, 1.0, -0.3], ncorn: true, nposeN: 'happy', cam: cam10([3.6, 2.4, 5.6], [4.4, 1.6, 0.4], 0.3) }) },
+  { at: 12, build: coS({ tagN: true, you: false, norm: [4.2, 1.0, -0.3], ncorn: true, neat: true, nposeN: 'happy', cam: (t, d, c, W) => camFace(W, c.N, t, d, { r0: 2.9, r1: 2.4 }), lab: 'AFTER' }) },
+  { at: 13, build: coS({ food: true, slushie: true, at: [3.8, 1.4, -0.3], pose: 'happy', cam: cam10([3.4, 2.4, 6.4], [4.2, 1.5, 0.6], 0.4), lab: 'BEFORE' }) },
+  { at: 14, build: coS({ food: true, slushie: true, at: [3.8, 1.4, -0.3], pose: 'happy', upd2: (t, d, c) => { c.P.lArm.rotation.x = -1.4; }, cam: cam10([3.2, 2.4, 4.8], [3.8, 1.8, 1.4], 0.3), lab: '3 CORN DOGS' }) },
+  { at: 15, build: coS({ food: true, slushie: true, at: [3.8, 1.4, -0.3], pose: 'smug', upd2: (t, d, c) => { c.P.rArm.rotation.x = -1.4; }, cam: cam10([3.6, 2.4, 4.6], [3.8, 1.9, 1.4], 0.3), lab: 'BLUE SLUSHIE', lfg: '#3b8bff' }) },
+  { at: 16, build: coS({ tagN: true, car: true, belts: true, riders: NR, npose: 'flat', carAt: [0, 0.6, -7], you: false, cam: carCam(3.4, 2.4, 3.6) }) },
+  { at: 17, build: coS({ tagN: true, car: true, belts: true, riders: NR, npose: 'smug', carAt: [0, 0.6, -7], you: false, cam: carCam(3.4, 2.4, 3.6), lab: 'SEATBELT' }) },
+  { at: 18, build: coS({ cape: true, flap: true, at: [-0.4, 1.2, 0.3], pose: 'smug', cam: cam10([0.8, 2.4, 6.0], [-0.2, 1.4, 0.8], 0.4), lab: 'A CAPE' }) },
+  { at: 19, build: coS({ you: false, cam: cam10([-3.0, 3.4, 3.6], [-4.0, 3.2, -5.4], 0.3) }) },
+  { at: 20, build: coS({ you: false, cam: cam10([-3.8, 3.3, -1.6], [-4.0, 3.2, -5.4], 0.3), lab: 'SCREAMING POSSUM' }) },
+  { at: 21, build: coS({ car: true, cape: true, riders: YR, ypose: 'smug', npose: 'shock', scream: true, loopA: 2.4, loopV: 1.2, you: false, cam: cam10([2.0, 5.0, 8.4], [0, 4.6, -7], 0.4), lab: 'LOOP 1' }) },
+  { at: 22, build: coS({ car: true, cape: true, riders: YR, ypose: 'smug', npose: 'shock', carAt: [1, 0.6, -7], carV: 2, you: false, cam: carCam(3.4, 2.4, 3.6), lab: 'FINE' }) },
+  { at: 23, build: coS({ car: true, cape: true, flap: true, riders: YR, ypose: 'happy', npose: 'shock', scream: true, loopA: 2.2, loopV: 1.4, you: false, cam: cam10([2.0, 5.0, 8.4], [0, 4.6, -7], 0.4), lab: 'LOOP 2' }) },
+  { at: 24, build: coS({ car: true, cape: true, flap: true, riders: YR, ypose: 'shock', npose: 'shock', carAt: [1, 0.6, -7], carV: 3, you: false, cam: carCam(3.4, 2.4, 3.6) }) },
+  { at: 25, build: coS({ car: true, cape: true, flap: true, riders: YR, ypose: 'shock', npose: 'shock', carAt: [1, 0.6, -7], carV: 3, you: false, upd2: (t, d, c) => { const P = c.riders[1].P; P.g.position.y = 0.45 + Math.abs(sin(t * 10)) * 0.25; }, cam: carCam(3.4, 2.4, 3.6), lab: 'WIND' }) },
+  { at: 26, build: coS({ car: true, cape: true, flap: true, riders: YR, ypose: 'shock', npose: 'shock', scream: true, loopA: 2.6, loopV: 1.0, you: false, cam: cam10([2.0, 5.0, 8.4], [0, 4.6, -7], 0.4), lab: 'LOOP 3' }) },
+  { at: 27, build: coS({ cape: true, flap: true, flyP: 1.5, at: [0, -7, 0, 9.2], pose: 'shock', cam: (t, d, c, W) => { const p = c.P.g.position; look(W.camera, [p.x + 2.4, p.y + 0.6, p.z + 5.6], [p.x + 1.2, p.y + 0.1, p.z]); } }) },
+  { at: 28, build: coS({ cape: true, flap: true, flyP: 2.0, at: [0, -7, 0, 10.2], pose: 'happy', cam: (t, d, c, W) => { const p = c.P.g.position; look(W.camera, [p.x + 1.9, p.y + 0.7, p.z + 4.0], [p.x + 1.2, p.y + 0.1, p.z]); }, lab: 'FLYING' }) },
+  { at: 29, build: coS({ teacups: true, cape: true, flap: true, flyP: 2.5, at: [-4, 0, 0, 12], pose: 'happy', cam: (t, d, c, W) => { const p = c.P.g.position; look(W.camera, [p.x + 1.6, p.y + 3.0, p.z + 7.4], [p.x + 1.2, p.y - 0.8, p.z]); }, lab: 'THE PARK' }) },
+  { at: 30, build: coS({ cape: true, flap: true, flyP: 1.0, at: [3.8, -1.0, 0, 4.2], pose: 'happy', cam: cam10([6.0, 3.2, 8.0], [4.8, 3.2, -1.0], 0.4), lab: 'CORN DOGS' }) },
+  { at: 31, build: coS({ teacups: true, teaAt: [0, 0, 0], cape: true, flap: true, at: [0, 0, 0, 3], pose: 'shock', upd2: (t, d, c) => { c.P.g.position.set(-1.8, Math.max(0.3, 4 - t * 5), 0); c.P.g.rotation.x = -0.6; }, cam: cam10([1.4, 3.6, 7.6], [-1.0, 1.4, 0], 0.4) }) },
+  { at: 32, build: coS({ teacups: true, teaAt: [0, 0, 0], cape: true, inCup: true, at: [0, 0, 0], pose: 'shock', cam: cam10([3.4, 3.6, 5.6], [1.7, 1.9, 0], 0.4), lab: 'TEACUPS' }) },
+  { at: 33, build: coS({ teacups: true, teaAt: [0, 0, 0], cape: true, inCup: true, spinT: true, at: [0, 0, 0], pose: 'shock', cam: cam10([0.0, 6.0, 8.0], [0, 0.6, 0], 0.4), lab: 'SPIN' }) },
+  { at: 34, build: coS({ teacups: true, teaAt: [0, 0, 0], cape: true, blue: true, inCup: true, spinT: true, at: [0, 0, 0], pose: 'sad', cam: cam10([0.0, 6.0, 8.0], [0, 0.6, 0], 0.4), lab: '1 HOUR' }) },
+  { at: 35, build: coS({ tagN: true, you: false, norm: [0.4, 1.0, 0.1], balloon: true, nposeN: 'happy', cam: cam10([0.6, 2.4, 6.6], [0.4, 1.6, 1.0], 0.4) }) },
+  { at: 36, build: coS({ tagN: true, you: false, norm: [0.4, 0.4, 0], balloon: true, nposeN: 'happy', nwalk: true, cam: (t, d, c, W) => { const z = c.N.g.position.z; look(W.camera, [0.8, 2.4, z + 4.8], [0.4, 1.6, z]); }, lab: 'HAPPY' }) },
+  { at: 37, build: coS({ cape: true, blue: true, slushie: true, walkY: true, at: [0, 0.4, 0], pose: 'sad', cam: (t, d, c, W) => { const z = c.P.g.position.z; look(W.camera, [0.6, 2.4, z + 5.0], [0, 1.5, z]); } }) },
+  { at: 38, build: coS({ cape: true, blue: true, slushie: true, at: [0, 0.8, 0], pose: 'sad', cam: 'face', r0: 3.0, r1: 2.5, lab: 'BLUE', lfg: '#3b8bff' }) },
+  { at: 39, build: coS({ cape: true, blue: true, slushie: true, at: [0, 0.8, 0], pose: 'sad', cam: 'face', r0: 2.8, r1: 2.4 }) },
+];
