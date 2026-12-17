@@ -1,0 +1,230 @@
+{
+ "duration": 44.1,
+ "captions": [
+  {
+   "text": "YOU'RE STUCK INSIDE",
+   "start": 0.3,
+   "end": 1.665
+  },
+  {
+   "text": "A FUCKING DINOSAUR",
+   "start": 1.665,
+   "end": 3.0
+  },
+  {
+   "text": "LET'S GO BACK",
+   "start": 3.2,
+   "end": 4.118
+  },
+  {
+   "text": "YOU VISIT THE MUSEUM",
+   "start": 4.118,
+   "end": 5.371
+  },
+  {
+   "text": "ON A TUESDAY",
+   "start": 5.411,
+   "end": 6.402
+  },
+  {
+   "text": "TICKETS ARE NINE DOLLARS",
+   "start": 6.402,
+   "end": 7.901
+  },
+  {
+   "text": "THERE'S A DINOSAUR SKELETON",
+   "start": 7.941,
+   "end": 9.515
+  },
+  {
+   "text": "HER NAME IS LINDA",
+   "start": 9.515,
+   "end": 10.856
+  },
+  {
+   "text": "SEVENTY MILLION YEARS OLD",
+   "start": 10.896,
+   "end": 12.402
+  },
+  {
+   "text": "THE SIGN SAYS",
+   "start": 12.402,
+   "end": 13.28
+  },
+  {
+   "text": "DO NOT TOUCH",
+   "start": 13.28,
+   "end": 14.072
+  },
+  {
+   "text": "SO YOU",
+   "start": 14.112,
+   "end": 14.78
+  },
+  {
+   "text": "BEING A",
+   "start": 14.78,
+   "end": 15.504
+  },
+  {
+   "text": "FUCKING DUMBASS",
+   "start": 15.504,
+   "end": 16.474
+  },
+  {
+   "text": "TOUCH IT",
+   "start": 16.724,
+   "end": 17.311
+  },
+  {
+   "text": "JUST ONE TOE",
+   "start": 17.311,
+   "end": 18.342
+  },
+  {
+   "text": "THE TOE FALLS OFF",
+   "start": 18.382,
+   "end": 19.585
+  },
+  {
+   "text": "YOU PUT IT BACK",
+   "start": 19.585,
+   "end": 20.469
+  },
+  {
+   "text": "WRONG WAY",
+   "start": 20.509,
+   "end": 21.263
+  },
+  {
+   "text": "THEN THE FOOT FALLS OFF",
+   "start": 21.263,
+   "end": 22.578
+  },
+  {
+   "text": "THEN THE LEG",
+   "start": 22.618,
+   "end": 23.457
+  },
+  {
+   "text": "A GUARD NAMED PAM",
+   "start": 23.457,
+   "end": 24.583
+  },
+  {
+   "text": "TURNS AROUND",
+   "start": 24.583,
+   "end": 25.442
+  },
+  {
+   "text": "YOU HIDE",
+   "start": 25.482,
+   "end": 26.184
+  },
+  {
+   "text": "INSIDE LINDA",
+   "start": 26.184,
+   "end": 27.188
+  },
+  {
+   "text": "IN HER RIBS",
+   "start": 27.227,
+   "end": 28.108
+  },
+  {
+   "text": "PAM WALKS BY",
+   "start": 28.108,
+   "end": 29.19
+  },
+  {
+   "text": "SHE SEES NOTHING",
+   "start": 29.23,
+   "end": 30.297
+  },
+  {
+   "text": "YOU FIX LINDA",
+   "start": 30.297,
+   "end": 31.333
+  },
+  {
+   "text": "FAST",
+   "start": 31.373,
+   "end": 31.805
+  },
+  {
+   "text": "NOW HER TAIL",
+   "start": 31.805,
+   "end": 32.601
+  },
+  {
+   "text": "IS ON HER FACE",
+   "start": 32.601,
+   "end": 33.459
+  },
+  {
+   "text": "AND YOU'RE STUCK",
+   "start": 33.499,
+   "end": 34.252
+  },
+  {
+   "text": "IN HER RIBS",
+   "start": 34.252,
+   "end": 35.009
+  },
+  {
+   "text": "THE MUSEUM LOVES IT",
+   "start": 35.009,
+   "end": 36.203
+  },
+  {
+   "text": "THEY CALL IT",
+   "start": 36.243,
+   "end": 36.855
+  },
+  {
+   "text": "LINDA TWO",
+   "start": 36.855,
+   "end": 37.562
+  },
+  {
+   "text": "TICKETS ARE",
+   "start": 37.562,
+   "end": 38.233
+  },
+  {
+   "text": "FOURTEEN DOLLARS NOW",
+   "start": 38.233,
+   "end": 39.323
+  },
+  {
+   "text": "YOU'RE THE EXHIBIT",
+   "start": 39.363,
+   "end": 40.538
+  },
+  {
+   "text": "SO YOU'RE A",
+   "start": 40.988,
+   "end": 42.013
+  },
+  {
+   "text": "FUCKING DUMBASS",
+   "start": 42.013,
+   "end": 43.1
+  }
+ ],
+ "swears": [
+  [
+   1.743,
+   2.118
+  ],
+  [
+   15.325,
+   15.75
+  ],
+  [
+   41.819,
+   42.319
+  ]
+ ],
+ "provider": "kokoro:bm_george:1"
+}
