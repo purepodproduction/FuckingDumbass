@@ -1,0 +1,235 @@
+{
+ "duration": 40.739,
+ "captions": [
+  {
+   "text": "DAY ONE",
+   "start": 0.3,
+   "end": 1.005
+  },
+  {
+   "text": "IT SNOWS",
+   "start": 1.005,
+   "end": 1.754
+  },
+  {
+   "text": "THIRTY-ONE INCHES",
+   "start": 1.794,
+   "end": 3.256
+  },
+  {
+   "text": "SO YOU",
+   "start": 3.296,
+   "end": 3.965
+  },
+  {
+   "text": "BEING A",
+   "start": 3.965,
+   "end": 4.688
+  },
+  {
+   "text": "FUCKING DUMBASS",
+   "start": 4.688,
+   "end": 5.658
+  },
+  {
+   "text": "BUILD AN IGLOO",
+   "start": 5.908,
+   "end": 6.895
+  },
+  {
+   "text": "IN YOUR DRIVEWAY",
+   "start": 6.895,
+   "end": 7.936
+  },
+  {
+   "text": "YOU NAME IT",
+   "start": 7.976,
+   "end": 8.591
+  },
+  {
+   "text": "FROSTBERT",
+   "start": 8.591,
+   "end": 9.203
+  },
+  {
+   "text": "DAY TWO",
+   "start": 9.203,
+   "end": 9.822
+  },
+  {
+   "text": "YOU MOVE IN",
+   "start": 9.862,
+   "end": 10.695
+  },
+  {
+   "text": "WITH YOUR COUCH",
+   "start": 10.695,
+   "end": 11.685
+  },
+  {
+   "text": "AND YOUR TV",
+   "start": 11.725,
+   "end": 12.801
+  },
+  {
+   "text": "AND YOUR GOLDFISH, RON",
+   "start": 12.801,
+   "end": 14.203
+  },
+  {
+   "text": "DAY THREE",
+   "start": 14.243,
+   "end": 15.04
+  },
+  {
+   "text": "YOU'RE COLD",
+   "start": 15.04,
+   "end": 15.829
+  },
+  {
+   "text": "SO YOU BRING",
+   "start": 15.869,
+   "end": 16.537
+  },
+  {
+   "text": "A SPACE HEATER",
+   "start": 16.537,
+   "end": 17.407
+  },
+  {
+   "text": "DAY FOUR",
+   "start": 17.407,
+   "end": 18.043
+  },
+  {
+   "text": "FROSTBERT",
+   "start": 18.083,
+   "end": 18.737
+  },
+  {
+   "text": "IS DRIPPING",
+   "start": 18.737,
+   "end": 19.516
+  },
+  {
+   "text": "YOU TURN THE HEATER UP",
+   "start": 19.516,
+   "end": 20.56
+  },
+  {
+   "text": "TO ELEVEN",
+   "start": 20.6,
+   "end": 21.403
+  },
+  {
+   "text": "DAY FIVE",
+   "start": 21.403,
+   "end": 22.209
+  },
+  {
+   "text": "FROSTBERT",
+   "start": 22.249,
+   "end": 22.862
+  },
+  {
+   "text": "IS A PUDDLE",
+   "start": 22.862,
+   "end": 23.563
+  },
+  {
+   "text": "YOUR COUCH",
+   "start": 23.563,
+   "end": 24.202
+  },
+  {
+   "text": "IS IN THE PUDDLE",
+   "start": 24.202,
+   "end": 25.063
+  },
+  {
+   "text": "RON IS FINE",
+   "start": 25.103,
+   "end": 26.143
+  },
+  {
+   "text": "RON LOVES IT",
+   "start": 26.143,
+   "end": 27.077
+  },
+  {
+   "text": "DAY SIX",
+   "start": 27.117,
+   "end": 27.891
+  },
+  {
+   "text": "IT'S SEVENTY DEGREES",
+   "start": 27.891,
+   "end": 29.161
+  },
+  {
+   "text": "YOUR NEIGHBORS",
+   "start": 29.201,
+   "end": 29.918
+  },
+  {
+   "text": "WEAR SHORTS",
+   "start": 29.918,
+   "end": 30.643
+  },
+  {
+   "text": "YOU'RE SITTING",
+   "start": 30.643,
+   "end": 31.317
+  },
+  {
+   "text": "IN YOUR DRIVEWAY",
+   "start": 31.317,
+   "end": 32.256
+  },
+  {
+   "text": "ON A WET COUCH",
+   "start": 32.296,
+   "end": 33.334
+  },
+  {
+   "text": "WATCHING TV",
+   "start": 33.334,
+   "end": 34.438
+  },
+  {
+   "text": "THE TV IS",
+   "start": 34.558,
+   "end": 35.853
+  },
+  {
+   "text": "FUCKING UNPLUGGED",
+   "start": 35.853,
+   "end": 37.178
+  },
+  {
+   "text": "SO YOU'RE A",
+   "start": 37.628,
+   "end": 38.653
+  },
+  {
+   "text": "FUCKING DUMBASS",
+   "start": 38.653,
+   "end": 39.739
+  }
+ ],
+ "swears": [
+  [
+   4.509,
+   4.934
+  ],
+  [
+   35.751,
+   36.276
+  ],
+  [
+   38.458,
+   38.958
+  ]
+ ],
+ "provider": "kokoro:bm_george:1"
+}
