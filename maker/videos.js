@@ -10486,3 +10486,77 @@ videos.skilift = [
   { at: 38, build: skS({ w: NSK, chairs: false, lot: true, big: true, dark: true, onCar: true, pose: 'sad', cam: 'face', ang: 0, r0: 3.0, r1: 2.6 }) },
   { at: 39, build: skS({ w: NSK, chairs: false, lot: true, big: true, dark: true, onCar: true, pose: 'sad', cam: 'face', ang: 0, r0: 2.6, r1: 2.3 }) },
 ];
+
+/* =========================== AQUARIUM / PROFESSOR WIGGLES (batch 17, start at the ending) =========================== */
+function hatAQ17() { const g = new THREE.Group(); g.add(cyl(0.48, 0.48, 0.05, 0xd9342b, 12, 0, 0, 0)); g.add(cyl(0.3, 0.33, 0.32, 0xd9342b, 12, 0, 0.18, 0)); g.add(cyl(0.335, 0.335, 0.07, 0x111111, 12, 0, 0.08, 0)); return g; }
+function fishAQ17(half, tag) { const g = new THREE.Group(); g.add(box(half ? 0.35 : 0.6, 0.22, 0.12, 0x8ab0c8, half ? 0.12 : 0, 0, 0)); if (!half) g.add(box(0.16, 0.24, 0.04, 0x6a90a8, -0.36, 0, 0)); else g.add(box(0.02, 0.2, 0.11, 0xd86a6a, -0.06, 0, 0)); for (const s of [-1, 1]) g.add(box(0.04, 0.04, 0.01, 0x111111, 0.22, 0.04, s * 0.065)); if (tag) { const t = hello15(g, 'PATRICIA', 0.12, -0.02, 0.07, 0.24, 0.15); } return g; }
+function youAQ17(o = {}) { const P = person({ shirt: o.wet ? 0x2a7a9a : 0x48c8f0, pants: o.wet ? 0x5a4a3a : 0x8a7a5a, hair: 0xe8d070, skin: 0xf6dcc0, shoe: 0xffffff, brow: 0xb8a040 }); if (o.hat !== false) { const h = hatAQ17(); h.position.y = 0.68; P.head.add(h); P.hat = h; } if (o.fish) { const f = fishAQ17(o.fish === 'half', o.tag); f.rotation.y = PI; f.scale.setScalar(1.5); holdIn(P, f, 'rArm', -0.12, 0.12); P.rArm.rotation.x = -1.2; } return P; }
+function wiggles17(o = {}) { const g = new THREE.Group(); const b = box(0.7, 0.7, 2.0, 0x7a8a9a, 0, 0, 0); g.add(b); g.add(box(0.6, 0.25, 1.9, 0xe8eef2, 0, -0.3, 0)); g.add(box(0.5, 0.5, 0.5, 0x7a8a9a, 0, 0.05, 1.15)); g.add(box(0.24, 0.18, 0.45, 0x8a9aaa, 0, -0.05, 1.55)); g.add(box(0.2, 0.03, 0.3, 0x3a2a2a, 0, -0.12, 1.55)); const fin = box(0.1, 0.5, 0.4, 0x6a7a8a, 0, 0.55, -0.1); fin.rotation.x = -0.4; g.add(fin); for (const s of [-1, 1]) { const f = box(0.5, 0.06, 0.25, 0x6a7a8a, s * 0.5, -0.2, 0.4); f.rotation.z = s * -0.4; g.add(f); } const tl = new THREE.Group(); tl.position.z = -1.0; g.add(tl); tl.add(box(0.3, 0.3, 0.5, 0x7a8a9a, 0, 0, -0.2)); tl.add(box(1.0, 0.08, 0.3, 0x6a7a8a, 0, 0, -0.5)); for (const s of [-1, 1]) { g.add(box(0.03, 0.1, 0.1, 0x111111, s * 0.26, 0.12, 1.25)); const fr = new THREE.Mesh(new THREE.TorusGeometry(0.09, 0.015, 4, 10), mat(0x111111)); fr.position.set(s * 0.26, 0.12, 1.25); fr.rotation.y = PI / 2; g.add(fr); } g.add(box(0.3, 0.14, 0.06, 0xd9342b, 0, -0.18, 0.88)); g.add(box(0.08, 0.08, 0.08, 0xb0202b, 0, -0.18, 0.92)); if (o.tag !== false) { const t = hello15(g, 'PROF. WIGGLES', 0.36, 0.05, 0.3, 0.42, 0.26); t.rotation.y = PI / 2; } if (o.hat) { const h = hatAQ17(); h.position.set(0, 0.32, 1.1); h.scale.setScalar(0.9); g.add(h); } g.userData.tl = tl; return g; }
+function trainer17(o = {}) { const P = person({ shirt: 0x111111, pants: 0x111111, hair: 0x2b1a10, skin: 0x8d5524, shoe: 0x111111, longHair: true, brow: 0x111111 }); P.torso.add(box(0.74, 0.2, 0.44, 0x2ec4b6, 0, 0.5, 0)); P.head.add(box(0.06, 0.06, 0.12, 0xcccccc, 0.08, 0.15, 0.35)); if (o.fish) { const f = fishAQ17(false); f.rotation.z = PI / 2; holdIn(P, f, 'rArm', -0.25, 0.12); P.rArm.rotation.x = -2.8; } if (o.mic) { holdIn(P, box(0.06, 0.2, 0.06, 0x333333), 'lArm', -0.05, 0.12); P.lArm.rotation.x = -1.8; } return P; }
+const SEAT17 = r => 0.45 + r * 0.5;
+function arenaAQ17(W, o = {}) {
+  W.scene.add(box(40, 0.6, 30, 0x8a9aa8, 0, -0.3, 13.5)); W.scene.add(box(40, 0.6, 30, 0x8a9aa8, 0, -0.3, -24)); W.scene.add(box(14, 0.6, 8, 0x8a9aa8, -13, -0.3, -4.5)); W.scene.add(box(14, 0.6, 8, 0x8a9aa8, 13, -0.3, -4.5));
+  W.scene.add(box(12, 0.1, 7, 0x1f6fb0, 0, -2.0, -4)); const wt = new THREE.Mesh(new THREE.BoxGeometry(12, 0.05, 7), new THREE.MeshLambertMaterial({ color: 0x3fa8ff, transparent: true, opacity: 0.75 })); wt.position.set(0, -0.25, -4); W.scene.add(wt); W.scene.add(box(12.2, 0.15, 0.15, 0xffffff, 0, 0.05, -0.45));
+  W.scene.add(box(20, 6, 0.4, 0x2a5a8a, 0, 3, -12)); const sg = sign9('DOLPHIN SHOW', 5, 1.0, '#ffd21f', '#1e3a8a'); sg.position.set(0, 4.6, -11.7); W.scene.add(sg); for (let i = 0; i < 6; i++) W.scene.add(blob(0.5, 0x2ec4b6, -8 + i * 3.2, 1.0 + (i % 2) * 0.5, -11.7));
+  W.scene.add(box(3, 0.6, 2, 0xdddddd, 0, 0.3, -8.6));
+  for (let r = 0; r < 7; r++) { W.scene.add(box(18, SEAT17(r), 1.0, r === 0 ? 0x2ec4b6 : 0x3b6fd6, 0, SEAT17(r) / 2, 0.8 + r * 1.0)); }
+  const sz = sign9('SPLASH ZONE', 1.8, 0.4, '#ffffff', '#1f6fb0'); sz.position.set(-3.6, 0.3, 0.26); sz.rotation.y = PI; W.scene.add(sz);
+  const c = {};
+  if (o.crowd) { const r = rng(5); c.cr = []; const n = o.crowd === true ? 46 : o.crowd; for (let i = 0; i < n; i++) { const row = 1 + (i % 6), x = -8 + ((i * 7) % 17) + r() * 0.3; if (row <= 1 && Math.abs(x) < 1.2) continue; const P = person9(i); P.sit(); P.lArm.rotation.x = P.rArm.rotation.x = -0.6; P.g.position.set(x, SEAT17(row) - 0.95, 0.8 + row * 1.0); P.g.rotation.y = PI; W.scene.add(P.g); c.cr.push(P); } }
+  if (o.dol) { const D = wiggles17({ hat: o.dhat }); D.position.set(...o.dol); D.rotation.y = o.dol[3] ?? 0; W.scene.add(D); c.D = D; }
+  if (o.trainer) { const T = trainer17({ fish: o.tfish, mic: o.mic }); T.g.position.set(0, 0.6, -8.6); W.scene.add(T.g); c.T = T; }
+  if (o.nums) { c.nums = [1, 2, 3, 4, 5, 6].map(n => { const s = wordSprite(String(n), { bg: '#ffd21f', fg: '#111', size: 0.5, w: 300, h: 300 }); W.scene.add(s); return s; }); }
+  if (o.drip) { c.dr = []; for (let i = 0; i < 12; i++) { const d = glow15(box(0.04, 0.1, 0.04, 0x7fd0ff), 0x7fd0ff); W.scene.add(d); c.dr.push(d); } }
+  return c;
+}
+const aqUpd = (t, d, c, W, o) => {
+  if (c.D) { const D = c.D; D.userData.tl.rotation.x = sin(t * 8) * 0.3; if (o.dswim) { const a = (o.da0 ?? 0) + t * o.dswim; D.position.set(Math.cos(a) * 1.8, o.dol[1] + sin(t * 4) * 0.08, -4 + sin(a) * 2.0); D.rotation.y = -a + (o.dswim > 0 ? PI : 0); } if (o.djump) { const k = (t * 0.7) % 1; D.position.set(lerp(-4, 4, k), -0.6 + sin(k * PI) * 4, -4); D.rotation.set(-(k - 0.5) * 2.2, PI / 2, 0); } if (o.nod) D.rotation.x = sin(t * 10) * 0.2; if (o.dbob) D.position.y = o.dol[1] + sin(t * 3) * 0.1; }
+  if (c.T) { if (o.tpose) pose8(c.T, o.tpose, t); if (o.ttalk) talkMouth(c.T, t); }
+  if (c.cr) c.cr.forEach((P, i) => { if (o.cpose) pose8(P, o.cpose, t + i); if (o.clap) { P.lArm.rotation.x = P.rArm.rotation.x = -1.3; P.lArm.rotation.z = -0.3 - Math.abs(sin(t * 12 + i)) * 0.3; P.rArm.rotation.z = 0.3 + Math.abs(sin(t * 12 + i)) * 0.3; } if (o.cheer) { P.lArm.rotation.z = -2.6 + sin(t * 9 + i) * 0.3; P.rArm.rotation.z = 2.6 - sin(t * 9 + i) * 0.3; } });
+  if (c.nums) c.nums.forEach((s, i) => { const vis = t * 3.2 > i; s.visible = vis; s.position.set(-2.5 + i * 1.0, 3.2, -4); });
+  if (c.P) { const P = c.P; if (o.seat) { P.sit(); P.lArm.rotation.x = P.rArm.rotation.x = -0.6; if (o.fish) P.rArm.rotation.x = -1.3; } if (o.leap) { const k = clamp(t / (d * 0.8)); P.g.position.set(0, SEAT17(1) - 0.2 + sin(k * PI) * 3 - k * 1.8, lerp(1.8, -3.0, k)); P.g.rotation.x = -k * 1.2; pose8(P, 'armsup', t); } if (o.flail) { P.g.position.y = -1.6 + sin(t * 6) * 0.15; P.lArm.rotation.z = -2.6 + sin(t * 14) * 0.6; P.rArm.rotation.z = 2.6 - sin(t * 14) * 0.6; } if (o.ride && c.D) { const D = c.D; const fw = new THREE.Vector3(0, 0, 1.9).applyAxisAngle(new THREE.Vector3(0, 1, 0), D.rotation.y); P.g.position.set(D.position.x + fw.x, -1.0, D.position.z + fw.z); P.g.rotation.set(0, D.rotation.y + PI, 0); P.lArm.rotation.z = -2.4; P.rArm.rotation.z = 2.4; } if (o.thrown) { const k = clamp(t / (d * 0.85)); P.g.position.set(lerp(0, 0, k), lerp(-1.0, SEAT17(1) - 0.2, k) + sin(k * PI) * 4, lerp(-3, 1.8, k)); P.g.rotation.x = k * PI * 2; if (k >= 1) { P.g.rotation.x = 0; P.sit(); } } if (c.dr) { const h = headPos(P); c.dr.forEach((dd, i) => { const k = (t * 1.5 + i / 12) % 1; dd.position.set(h.x + sin(i * 2.3) * 0.35, h.y + 0.2 - k * 1.8, h.z + Math.cos(i * 1.7) * 0.25); }); } if (o.slime) P.rArm.rotation.z = sin(t * 18) * 0.15; }
+  return o.upd2 && o.upd2(t, d, c, W);
+};
+const aqS = G16(arenaAQ17, o => youAQ17(o), aqUpd);
+const ME17 = [0.3, 1.8, PI, SEAT17(1) - 0.95];
+const myFace = (r0 = 2.6, r1 = 2.2, ang = 0.25) => (t, d, c, W) => camFace(W, c.P, t, d, { r0, r1, ang });
+videos.aquarium = [
+  { at: 0, build: aqS({ wet: true, drip: true, seat: true, hat: false, fish: 'half', crowd: true, cpose: 'happy', at: ME17, pose: 'sad', cam: cam10([0.6, 2.4, -3.0], [0.3, 1.2, 1.8], 0.6), lab: 'SOAKED', lfg: '#1f6fb0' }) },
+  { at: 1, build: aqS({ wet: true, drip: true, seat: true, hat: false, fish: 'half', at: ME17, pose: 'sad', cam: myFace(2.4, 2.0, -0.4), lab: 'A FISH' }) },
+  { at: 2, build: aqS({ dol: [0, 0.0, -2.2, 0], dhat: true, dbob: true, you: false, cam: cam10([2.4, 2.6, 3.0], [0, 0.3, -2.2], 0.3) }) },
+  { at: 3, build: aqS({ dol: [0, 0.0, -2.2, 0], dhat: true, dbob: true, nod: true, you: false, cam: cam10([0.9, 1.6, 0.8], [0, 0.4, -2.0], 0.3), lab: 'YOUR HAT' }) },
+  { at: 4, build: aqS({ dol: [0, 0.0, -2.2, 0], dhat: true, dbob: true, you: false, upd2: () => REW12, cam: cam10([2.4, 2.6, 3.0], [0, 0.3, -2.2], 0.3) }) },
+  { at: 5, build: aqS({ crowd: true, cpose: 'happy', you: false, cam: cam10([0, 7.0, 13.0], [0, 1.5, -4], 0.6), lab: 'AQUARIUM', lfg: '#1f6fb0' }) },
+  { at: 6, build: aqS({ crowd: true, cpose: 'happy', dol: [0, 0, -4], djump: true, you: false, cam: cam10([0, 7.6, 12.0], [0, 2.0, -5], 0.5), lab: 'DOLPHIN SHOW' }) },
+  { at: 7, build: aqS({ crowd: true, cpose: 'happy', seat: true, at: ME17, pose: 'happy', cam: cam10([1.6, 2.4, -2.6], [0.3, 1.0, 1.8], 0.4), lab: 'ROW 1' }) },
+  { at: 8, build: aqS({ seat: true, at: ME17, pose: 'happy', cam: cam10([-2.4, 1.6, -1.6], [-2.0, 0.6, 0.8], 0.4), lab: 'SPLASH ZONE', lfg: '#1f6fb0' }) },
+  { at: 9, build: aqS({ dol: [0, 0.0, -3.0, 0], dbob: true, you: false, cam: cam10([2.4, 1.6, 0.2], [0, 0.2, -3.0], 0.4) }) },
+  { at: 10, build: aqS({ dol: [0, 0.0, -3.0, -PI / 2], dbob: true, you: false, cam: cam10([0.6, 1.6, 0.8], [0, 0.2, -3.0], 0.3), lab: 'PROF. WIGGLES', lfg: '#7a8a9a' }) },
+  { at: 11, build: aqS({ dol: [0, 0.0, -3.0, 0], dbob: true, nod: true, nums: true, you: false, cam: cam10([0.6, 2.4, 3.6], [0, 1.6, -3.4], 0.4), lab: 'GENIUS' }) },
+  { at: 12, build: aqS({ trainer: true, tfish: true, ttalk: true, mic: true, you: false, cam: faceOf17(c => c.T, { r0: 3.4, r1: 2.8 }) }) },
+  { at: 13, build: aqS({ trainer: true, tfish: true, ttalk: true, mic: true, crowd: true, cpose: 'happy', you: false, cam: cam10([0, 3.4, 4.0], [0, 2.0, -8.6], 0.5), lab: 'FEED HIM?' }) },
+  { at: 14, build: push8(W => { arenaAQ17(W, {}); }, () => youAQ17(), [0.3, -1.6, PI]) },
+  { at: 17, build: aqS({ leap: true, crowd: true, cpose: 'shock', at: [0, 1.8, PI], pose: 'shock', cam: (t, d, c, W) => { const p = c.P.g.position; look(W.camera, [p.x + 6.5, p.y + 1.0, p.z + 0.5], [p.x, p.y + 1.0, p.z]); }, lab: 'SPLASH' }) },
+  { at: 18, build: aqS({ flail: true, wet: true, at: [0.3, -2.4, PI], pose: 'shock', cam: cam10([1.4, 1.8, 0.6], [0.3, 0.0, -2.4], 0.3), lab: 'SHOES ON' }) },
+  { at: 19, build: aqS({ flail: true, wet: true, at: [0.3, -2.4, PI], pose: 'shock', cam: cam10([0.3, 1.4, -0.6], [0.3, 0.9, -2.4], 0.3), lab: 'HAT ON' }) },
+  { at: 20, build: aqS({ flail: true, wet: true, crowd: true, cpose: 'gasp', at: [0.3, -2.4, PI], pose: 'shock', upd2: (t, d, c) => { c.P.g.position.y = -1.6 - Math.max(0, sin(t * 3)) * 0.8; }, cam: cam10([1.4, 2.0, 0.2], [0.3, 0.2, -2.4], 0.3), lab: 'CAN\'T SWIM' }) },
+  { at: 21, build: aqS({ dol: [-3, 0.0, -4.2, PI / 2], dbob: true, upd2: (t, d, c) => { c.D.position.x = -3 + t * 2.2; }, you: false, cam: cam10([1.4, 1.8, 0.4], [-1.0, 0.0, -4.2], 0.3) }) },
+  { at: 22, build: aqS({ dol: [0, 0.0, -3], dswim: 0.9, da0: PI / 2, wet: true, ride: true, at: [0, 0, 0], pose: 'shock', cam: cam10([0.8, 3.6, 3.8], [0, 0.0, -3.6], 0.4), lab: 'SAVED' }) },
+  { at: 23, build: aqS({ dol: [0, 0.0, -3], dswim: 1.1, da0: PI / 2 + 1.0, wet: true, ride: true, at: [0, 0, 0], pose: 'shock', cam: cam10([0, 7.5, 6.0], [0, -0.2, -4.0], 0.4) }) },
+  { at: 24, build: aqS({ dol: [0, 0.0, -3], dswim: 1.3, da0: 0, wet: true, ride: true, crowd: true, cpose: 'happy', at: [0, 0, 0], pose: 'happy', cam: cam10([0, 7.5, 6.0], [0, -0.2, -4.0], 0.4), lab: 'AROUND' }) },
+  { at: 25, build: aqS({ dol: [0, 0.0, -3], dswim: 2.2, da0: 2, wet: true, ride: true, at: [0, 0, 0], pose: 'happy', upd2: (t, d, c, W) => { if (!c.n) c.n = camLabel(W, 'LAP 9', { bg: '#ffd21f', fg: '#111', y: -0.35, size: 0.16 }); }, cam: cam10([0, 7.5, 6.0], [0, -0.2, -4.0], 0.4), lab: '9 LAPS' }) },
+  { at: 26, build: aqS({ crowd: true, clap: true, cpose: 'happy', you: false, cam: cam10([-3.0, 2.6, -2.0], [0, 1.8, 3.6], 0.4), lab: 'CLAP CLAP' }) },
+  { at: 27, build: aqS({ crowd: 80, cheer: true, cpose: 'happy', you: false, cam: cam10([0, 4.6, -6.0], [0, 2.0, 3.6], 0.6), lab: '300 PEOPLE' }) },
+  { at: 28, build: aqS({ crowd: true, clap: true, cpose: 'happy', you: false, cam: cam10([1.0, 2.2, -1.0], [0.6, 2.0, 3.8], 0.4) }) },
+  { at: 29, build: aqS({ dol: [0, 0.0, -3], dswim: 1.0, da0: PI / 2, wet: true, ride: true, crowd: true, cheer: true, at: [0, 0, 0], pose: 'happy', upd2: (t, d, c) => { c.P.lArm.rotation.z = -2.6 + sin(t * 9) * 0.3; }, cam: cam10([7.0, 3.0, -1.0], [0, 0.2, -3.5], 0.4), lab: 'THE SHOW' }) },
+  { at: 30, build: aqS({ dol: [0, 0.0, -3.0, 0], dbob: true, nod: true, wet: true, thrown: true, at: [0, -3, PI], pose: 'shock', cam: cam10([5.0, 3.0, 2.2], [0, 2.0, -0.6], 0.4), lab: 'YEET' }) },
+  { at: 31, build: aqS({ wet: true, drip: true, seat: true, hat: false, crowd: true, cpose: 'happy', at: ME17, pose: 'shock', cam: cam10([1.4, 2.2, -1.8], [0.3, 1.0, 1.8], 0.4), lab: 'BACK' }) },
+  { at: 32, build: aqS({ dol: [0, 0.0, -2.2, 0], dhat: true, dbob: true, nod: true, you: false, cam: cam10([1.0, 1.6, 1.0], [0, 0.4, -2.0], 0.3), lab: 'MINE NOW' }) },
+  { at: 33, build: aqS({ wet: true, drip: true, seat: true, hat: false, fish: true, at: ME17, pose: 'happy', cam: myFace(2.6, 2.2, -0.4), lab: 'A FISH' }) },
+  { at: 34, build: aqS({ wet: true, seat: true, hat: false, fish: 'half', at: ME17, pose: 'sad', cam: (t, d, c, W) => { const p = new THREE.Vector3(); W.scene.updateMatrixWorld(true); c.P.rArm.userData.end.getWorldPosition(p); look(W.camera, [p.x - 0.6, p.y + 0.5, p.z - 1.4], [p.x, p.y - 0.1, p.z]); }, lab: 'HALF' }) },
+  { at: 35, build: aqS({ wet: true, drip: true, seat: true, hat: false, fish: 'half', slime: true, at: ME17, pose: 'shock', cam: myFace(2.6, 2.2, -0.3) }) },
+  { at: 36, build: aqS({ wet: true, drip: true, seat: true, hat: false, fish: 'half', slime: true, at: ME17, pose: 'angry', cam: myFace(2.3, 2.0, -0.3), lab: 'SLIMY', lfg: '#2e8b3e' }) },
+  { at: 37, build: aqS({ wet: true, seat: true, hat: false, fish: 'half', tag: true, at: ME17, pose: 'happy', cam: (t, d, c, W) => { const p = new THREE.Vector3(); W.scene.updateMatrixWorld(true); c.P.rArm.userData.end.getWorldPosition(p); look(W.camera, [p.x - 0.5, p.y + 0.4, p.z - 1.3], [p.x, p.y - 0.1, p.z]); }, lab: 'PATRICIA' }) },
+  { at: 38, build: aqS({ wet: true, drip: true, seat: true, hat: false, fish: 'half', tag: true, crowd: true, cpose: 'happy', at: ME17, pose: 'happy', cam: cam10([0.6, 2.4, -3.0], [0.3, 1.2, 1.8], 0.4) }) },
+  { at: 39, build: aqS({ wet: true, drip: true, seat: true, hat: false, fish: 'half', tag: true, at: ME17, pose: 'happy', cam: myFace(2.5, 2.1, 0.2) }) },
+];
