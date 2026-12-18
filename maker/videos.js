@@ -10997,7 +10997,7 @@ function beachSC17(W, o = {}) {
   const dune = new THREE.Mesh(new THREE.SphereGeometry(4, 16, 8, 0, PI * 2, 0, PI / 2), mat(SAND17)); dune.scale.y = 0.35; dune.position.set(6.5, 0, 2.0); W.scene.add(dune);
   const c = { sea };
   const tc = castle17({ s: 1.1, flag: 0x3b8bff, wet: false }); tc.position.set(6.0, 1.3, 1.8); W.scene.add(tc); c.TC = tc;
-  if (o.tanner) { const T = tanner17({ pail: true }); T.g.position.set(6.9, 1.2, 2.4); T.g.rotation.y = -0.5; T.g.userData.y0 = 1.2; W.scene.add(T.g); c.T = T; }
+  if (o.tanner) { const T = tanner17({ pail: true }); T.g.position.set(7.4, 1.25, 2.8); T.g.rotation.y = 0; T.g.userData.y0 = 1.25; W.scene.add(T.g); c.T = T; }
   if (o.fort) { const F = castle17({ s: o.fort, moat: o.moat, bridge: o.bridge, shop: o.shop, wet: o.wet }); F.position.set(0, 0, -1.0); if (o.melt) F.scale.y *= (1 - o.melt); W.scene.add(F); c.F = F; if (o.fortTag) { const t = hello15(F, 'FORT SNICKERDOODLE', 0, 0.15, 0.62, 0.42, 0.26); } }
   if (o.exc) { const E = excavator17(); E.position.set(...o.exc); E.rotation.y = o.exc[3] ?? 0; W.scene.add(E); c.E = E; if (o.rentSign) { const s = sign9('RENT ME\n$9,000', 1.4, 0.8, '#ffffff', '#d9342b'); s.position.set(o.exc[0] - 1.8, 1.5, o.exc[2] + 1.0); W.scene.add(s); W.scene.add(box(0.08, 1.2, 0.08, 0x8a6a3a, o.exc[0] - 1.8, 0.6, o.exc[2] + 0.9)); } }
   if (o.line) { c.ln = crowd9(W, [[0.4, 7.0], [0.1, 8.2], [0.5, 9.4], [0.0, 10.6], [0.4, 11.8], [0.0, 13.0]], true); }
@@ -11019,15 +11019,15 @@ const BIG17 = 7;
 videos.sandcastle = [
   { at: 0, build: scS({ at: [0, 2.4, 0], pose: 'happy', cam: cam10([0.6, 2.6, 8.4], [0, 1.4, 0.6], 0.5), ...hr(1) }) },
   { at: 1, build: scS({ at: [0, 2.4, 0], pose: 'happy', cam: cam10([1.2, 4.0, 12.6], [0, 1.0, -1.0], 0.6), lab: 'THE BEACH' }) },
-  { at: 2, build: scS({ fort: 0.35, kneel: true, at: [0.9, -0.4, -PI / 2 - 0.4], pose: 'happy', cam: cam10([1.6, 2.0, 3.6], [0.2, 0.5, -0.8], 0.4), lab: 'SANDCASTLE' }) },
+  { at: 2, build: scS({ fort: 0.35, kneel: true, at: [0.9, -0.4, -PI / 2 - 0.4], pose: 'happy', cam: cam10([2.2, 2.4, 4.4], [0.4, 0.9, -0.6], 0.4), lab: 'SANDCASTLE' }) },
   { at: 3, build: scS({ fort: 0.35, you: false, cam: cam10([0.3, 0.7, 0.8], [0, 0.3, -1.0], 0.3), lab: 'SMALL' }) },
-  { at: 4, build: scS({ fort: 0.35, kneel: true, at: [0.9, -0.4, -PI / 2 - 0.4], pose: 'smug', cam: cam10([1.6, 2.0, 3.6], [0.2, 0.5, -0.8], 0.4) }) },
+  { at: 4, build: scS({ fort: 0.35, kneel: true, at: [0.9, -0.4, -PI / 2 - 0.4], pose: 'smug', cam: cam10([2.2, 2.4, 4.4], [0.4, 0.9, -0.6], 0.4) }) },
   { at: 5, build: scS({ fort: 0.35, fortTag: true, you: false, cam: cam10([0.2, 0.55, 0.4], [0, 0.32, -1.0], 0.2), lab: 'FORT SNICKERDOODLE', lfg: '#c8842a' }) },
-  { at: 6, build: scS({ fort: 0.35, tanner: true, tdig: true, at: [-1.0, 1.2, 0.2], pose: 'happy', cam: cam10([1.6, 3.0, 9.6], [2.6, 1.4, 0.6], 0.5), ...hr(2) }) },
+  { at: 6, build: scS({ fort: 0.35, tanner: true, tdig: true, at: [-1.0, 1.2, 0.2], pose: 'happy', cam: cam10([5.2, 3.4, 7.4], [5.4, 1.8, 1.8], 0.5), ...hr(2) }) },
   { at: 7, build: scS({ fort: 0.35, tanner: true, you: false, cam: cam10([5.2, 3.2, 6.0], [6.0, 2.2, 1.8], 0.4) }) },
-  { at: 8, build: scS({ fort: 0.35, tanner: true, tpose: 'smug', you: false, cam: cam10([3.2, 2.0, 5.2], [3.0, 1.0, 0.4], 0.4), lab: 'BIGGER' }) },
-  { at: 9, build: scS({ tanner: true, tpose: 'happy', you: false, cam: faceOf17(c => c.T, { facing: -0.5, r0: 2.4, r1: 2.0 }), lab: 'AGE 6' }) },
-  { at: 10, build: scS({ tanner: true, tpose: 'smug', you: false, cam: faceOf17(c => c.T, { facing: -0.5, r0: 2.2, r1: 1.8 }), lab: 'TANNER', lfg: '#3b8bff' }) },
+  { at: 8, build: scS({ fort: 0.35, tanner: true, tpose: 'smug', you: false, cam: cam10([4.4, 2.8, 5.6], [5.8, 1.9, 1.8], 0.4), lab: 'BIGGER' }) },
+  { at: 9, build: scS({ tanner: true, tpose: 'happy', you: false, cam: faceOf17(c => c.T, { facing: 0, r0: 2.4, r1: 2.0 }), lab: 'AGE 6' }) },
+  { at: 10, build: scS({ tanner: true, tpose: 'smug', you: false, cam: faceOf17(c => c.T, { facing: 0, r0: 2.2, r1: 1.8 }), lab: 'TANNER', lfg: '#3b8bff' }) },
   { at: 11, build: push8(W => { beachSC17(W, {}); }, () => youSC17(), [0, 2.0, 0]) },
   { at: 14, build: scS({ exc: [-2.4, 0, 2.6, 0.4], rentSign: true, hardhat: true, at: [0.6, 3.6, -0.4], pose: 'happy', cam: cam10([1.6, 3.4, 11.0], [-0.8, 1.6, 2.4], 0.5), lab: 'EXCAVATOR', lfg: '#c89a00' }) },
   { at: 15, build: scS({ exc: [-1.2, 0, 3.4, PI], edig: true, hardhat: true, inCab: true, fort: 3, pose: 'happy', cam: cam10([4.0, 5.0, 12.0], [0, 2.4, 0.0], 0.5), ...hr(3) }) },
@@ -11052,8 +11052,8 @@ videos.sandcastle = [
   { at: 34, build: scS({ tide: 36, tanner: true, tpose: 'smug', you: false, w: { sky: 0x8ab0c8 }, cam: cam10([5.2, 3.2, 6.0], [6.0, 2.2, 1.8], 0.4), lab: 'FINE' }) },
   { at: 35, build: scS({ tide: 36, tanner: true, tpose: 'smug', you: false, w: { sky: 0x8ab0c8 }, cam: cam10([0.0, 2.0, 12.0], [5.0, 1.4, 1.8], 0.4) }) },
   { at: 36, build: scS({ tide: 36, tanner: true, tpose: 'smug', you: false, w: { sky: 0x8ab0c8 }, cam: cam10([0.4, 1.0, 10.0], [5.0, 1.8, 1.8], 0.4), lab: 'HIGHER UP' }) },
-  { at: 37, build: scS({ tide: 36, tanner: true, tpose: 'smug', you: false, w: { sky: 0x8ab0c8 }, cam: faceOf17(c => c.T, { facing: -0.5, r0: 2.4, r1: 2.0 }) }) },
-  { at: 38, build: scS({ tide: 36, tanner: true, tpose: 'smug', you: false, w: { sky: 0x8ab0c8 }, cam: faceOf17(c => c.T, { facing: -0.5, r0: 2.0, r1: 1.7 }), lab: 'SMARTER' }) },
+  { at: 37, build: scS({ tide: 36, tanner: true, tpose: 'smug', you: false, w: { sky: 0x8ab0c8 }, cam: faceOf17(c => c.T, { facing: 0, r0: 2.4, r1: 2.0 }) }) },
+  { at: 38, build: scS({ tide: 36, tanner: true, tpose: 'smug', you: false, w: { sky: 0x8ab0c8 }, cam: faceOf17(c => c.T, { facing: 0, r0: 2.0, r1: 1.7 }), lab: 'SMARTER' }) },
   { at: 39, build: scS({ tide: 28, at: [0, 6.0, 0], pose: 'sad', w: { sky: 0x8ab0c8 }, cam: 'face', r0: 3.0, r1: 2.6 }) },
   { at: 40, build: scS({ tide: 28, at: [0, 6.0, 0], pose: 'sad', w: { sky: 0x8ab0c8 }, cam: 'face', r0: 2.7, r1: 2.3 }) },
 ];
