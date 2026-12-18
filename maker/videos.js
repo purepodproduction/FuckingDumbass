@@ -10142,3 +10142,115 @@ videos.coaster = [
   { at: 38, build: coS({ cape: true, blue: true, slushie: true, at: [0, 0.8, 0], pose: 'sad', cam: 'face', r0: 3.0, r1: 2.5, lab: 'BLUE', lfg: '#3b8bff' }) },
   { at: 39, build: coS({ cape: true, blue: true, slushie: true, at: [0, 0.8, 0], pose: 'sad', cam: 'face', r0: 2.8, r1: 2.4 }) },
 ];
+
+/* =========================== BATCH 17 shared helpers =========================== */
+const ZERO17 = () => {};
+// instanced field of tall things (grass, corn): returns { set(i,h), pos, n, mesh, update() }
+function field17(W, { x0 = -8, x1 = 8, z0 = -6, z1 = 4, step = 0.28, h = 0.9, w = 0.06, color = 0x4aa83a, keep, jit = 0.4, seed = 5 } = {}) {
+  const r = rng(seed); const pos = [];
+  for (let x = x0; x <= x1; x += step) for (let z = z0; z <= z1; z += step) { const px = x + (r() - 0.5) * step * jit, pz = z + (r() - 0.5) * step * jit; if (!keep || keep(px, pz)) pos.push([px, pz, 0.8 + r() * 0.4]); }
+  const mesh = new THREE.InstancedMesh(new THREE.BoxGeometry(w, 1, w), mat(color), pos.length); mesh.castShadow = false; mesh.receiveShadow = true; mesh.frustumCulled = false; W.scene.add(mesh);
+  const hs = pos.map(p => h * p[2]); const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), S = new THREE.Vector3(), T = new THREE.Vector3();
+  const update = () => { pos.forEach(([x, z], i) => { const hh = Math.max(0.001, hs[i]); T.set(x, hh / 2, z); S.set(1, hh, 1); M.compose(T, Q, S); mesh.setMatrixAt(i, M); }); mesh.instanceMatrix.needsUpdate = true; };
+  update();
+  return { pos, hs, mesh, update, cutAt(x, z, rad, to = 0.08) { let ch = false; pos.forEach(([px, pz], i) => { if (hs[i] > to && (px - x) ** 2 + (pz - z) ** 2 < rad * rad) { hs[i] = to; ch = true; } }); if (ch) update(); }, cutIf(fn, to = 0.08) { pos.forEach(([px, pz], i) => { if (fn(px, pz)) hs[i] = to; }); update(); } };
+}
+const followObj17 = (get, dx, dy, dz, ty = 1.0, tx = 0) => (t, d, c, W) => { const p = get(c); look(W.camera, [p.x + dx, p.y + dy, p.z + dz], [p.x + tx, p.y + ty, p.z]); };
+const faceOf17 = (get, o = {}) => (t, d, c, W) => camFace(W, get(c), t, d, o);
+function glasses17(P, c = 0x111111) { for (const x of [-0.12, 0.12]) { const f = new THREE.Mesh(new THREE.TorusGeometry(0.07, 0.015, 4, 10), mat(c)); f.position.set(x, 0.36, 0.31); P.head.add(f); } P.head.add(box(0.08, 0.015, 0.02, c, 0, 0.37, 0.31)); }
+function puffs17(W, n = 6, color = 0x777777) { const ps = []; for (let i = 0; i < n; i++) { const b = blob(0.18, color); b.castShadow = false; W.scene.add(b); ps.push(b); } return (t, x, y, z) => ps.forEach((b, i) => { const k = (t * 0.8 + i / n) % 1; b.position.set(x + sin(i * 2.1) * 0.2 * k, y + k * 1.4, z + Math.cos(i * 1.7) * 0.2 * k); b.scale.setScalar(0.5 + k * 1.2); }); }
+function speed17(W, n = 14) { const ls = []; for (let i = 0; i < n; i++) { const s = glow15(box(0.03, 0.03, 1.4, 0xffffff), 0xffffff); W.scene.add(s); ls.push(s); } return (t, p) => ls.forEach((s, i) => { const k = (t * 3 + i / n) % 1; s.position.set(p.x + sin(i * 2.3) * 0.9, 0.3 + (i % 5) * 0.3, p.z - 0.6 - k * 4); }); }
+
+/* =========================== LAWNMOWER / DUCHESS (batch 17, classic) =========================== */
+function youLM17(o = {}) { const P = person({ shirt: 0xf28c28, pants: 0x3b5a8a, hair: 0x6a3a1a, skin: 0xe0ac69, cap: 0x2e8b57, brow: 0x4a2a10 }); if (o.note) { const n = paper9('PLEASE.', 0.5, 0.36); holdIn(P, n, 'rArm', -0.1, 0.2); n.rotation.x = -1.3; P.rArm.rotation.x = -1.2; } if (o.holder) { const h = cyl(0.09, 0.07, 0.16, 0x222222, 10); holdIn(P, h, 'rArm', -0.1, 0.12); P.rArm.rotation.x = -1.4; } return P; }
+function phyllis17(o = {}) { const P = person({ shirt: 0xb05be0, pants: 0xb05be0, dress: true, hair: 0xdddddd, bun: true, skin: 0xf6dcc0, shoe: 0x6a3a2a, brow: 0xaaaaaa }); glasses17(P); if (o.ruler) { const r = new THREE.Group(); r.add(box(0.1, 1.1, 0.02, 0xffd21f, 0, -0.55, 0)); for (let i = 0; i < 10; i++) r.add(box(0.05, 0.012, 0.025, 0x111111, 0.025, -0.05 - i * 0.1, 0)); holdIn(P, r, 'rArm', -0.05, 0.08); } return P; }
+function duchess17(o = {}) {
+  const G = new THREE.Group(); const m = mower11({ ribbon: false }); m.rotation.y = -PI / 2; G.add(m);
+  const cups = []; for (const [x, z] of [[-0.18, 0.32], [0.18, 0.32], [-0.18, 0.6], [0.18, 0.6]]) { const cu = cyl(0.08, 0.07, 0.12, 0x222222, 10, x, 0.99, z); G.add(cu); cups.push(cu); if (o.drinks) G.add(cyl(0.06, 0.06, 0.22, [0xd9342b, 0x3b8bff, 0xffd21f, 0x6ad36a][cups.length - 1], 10, x, 1.1, z)); }
+  if (o.tag !== false) hello15(G, 'DUCHESS', 0, 0.55, 0.77, 0.42, 0.26);
+  if (o.bow) { G.add(box(0.12, 0.12, 1.5, 0xff6f91, 0, 1.0, 0.05)); G.add(box(0.95, 0.12, 0.12, 0xff6f91, 0, 1.0, 0.1)); for (const sd of [-1, 1]) { const b = box(0.35, 0.25, 0.08, 0xff6f91, sd * 0.2, 1.15, 0.1); b.rotation.z = sd * 0.5; G.add(b); } }
+  if (o.rider) { const P = youLM17(o); P.sit(); P.g.scale.setScalar(0.85); P.g.position.set(0, 0.0, -0.32); P.lArm.rotation.x = P.rArm.rotation.x = -1.05; G.add(P.g); G.userData.R = P; }
+  G.userData.cups = cups; return G;
+}
+function yardLM17(W, o = {}) {
+  W.scene.add(box(80, 0.2, 80, 0x5aa84a, 0, -0.1, 0)); W.scene.add(sunSprite()); W.scene.add(fence(-9, -16, 16)); W.scene.add(gnome(-3.6, -2.4, 0.4));
+  const h = house(0xe9d8b4); h.position.set(-3.5, 0, -6); W.scene.add(h); const h2 = house(0xc6dff2); h2.position.set(6.5, 0, -6); W.scene.add(h2); W.scene.add(tree(-8, -4), tree(11, -3, 1.3));
+  for (let z = -4.5; z <= 4.5; z += 0.5) W.scene.add(box(0.1, 0.7, 0.1, 0xffffff, 2.5, 0.35, z)); W.scene.add(box(0.06, 0.08, 9.2, 0xffffff, 2.5, 0.6, 0));
+  const c = {}; const tall = o.short ? 0.1 : 0.9;
+  c.gr = field17(W, { x0: -7.5, x1: 2.3, z0: -4.4, z1: 5, h: tall, seed: 3 });
+  c.gr2 = field17(W, { x0: 2.7, x1: 10, z0: -4.4, z1: 5, h: 0.12, seed: 4, color: 0x5cc85c });
+  if (o.tulips !== false) { c.tul = []; for (let i = 0; i < 41; i++) { const x = 3.3 + (i % 14) * 0.35, z = -3.6 + Math.floor(i / 14) * 0.35; const g = new THREE.Group(); g.position.set(x, 0, z); g.add(box(0.04, 0.4, 0.04, 0x2e8b3e, 0, 0.2, 0)); const fl = box(0.14, 0.16, 0.14, [0xff3b6b, 0xffd21f, 0xff8f2a, 0xb05be0][i % 4], 0, 0.45, 0); g.add(fl); g.userData.fl = fl; W.scene.add(g); c.tul.push(g); if (o.tulips === 'cut') { fl.visible = false; g.children[0].scale.y = 0.2; g.children[0].position.y = 0.04; } } }
+  if (o.door) { const n = paper9('PLEASE.', 0.5, 0.4); n.position.set(-3.5, 1.3, -4.45); W.scene.add(n); c.note = n; }
+  if (o.ruler) { const r = new THREE.Group(); r.add(box(0.12, 1.0, 0.03, 0xffd21f, 0, 0.5, 0)); for (let i = 0; i < 10; i++) r.add(box(0.06, 0.015, 0.035, 0x111111, 0.03, 0.1 * i + 0.05, 0)); r.position.set(...o.ruler); W.scene.add(r); const s = sign9('9.5 IN', 0.5, 0.22, '#ffffff', '#d9342b'); s.position.set(o.ruler[0], 1.15, o.ruler[2]); W.scene.add(s); }
+  if (o.phyl) { const Q = phyllis17({ ruler: o.pruler }); Q.g.position.set(o.phyl[0], 0, o.phyl[1]); Q.g.rotation.y = o.phyl[2] ?? -0.5; W.scene.add(Q.g); c.Q = Q; }
+  return c;
+}
+function parkLM17(W, o = {}) { W.scene.add(box(200, 0.2, 200, 0x5cc85c, 0, -0.1, 0)); W.scene.add(sunSprite()); for (let i = 0; i < 14; i++) W.scene.add(tree(-14 + i * 2.2 + (i % 2) * 0.6, -6 - (i % 3) * 2, 1.2)); const b = new THREE.Group(); b.add(box(1.8, 0.08, 0.5, 0x8a5a2a, 0, 0.5, 0)); b.add(box(1.8, 0.4, 0.08, 0x8a5a2a, 0, 0.8, -0.22)); for (const x of [-0.8, 0.8]) b.add(box(0.08, 0.5, 0.4, 0x333333, x, 0.25, 0)); b.position.set(-2.5, 0, -2); W.scene.add(b); const s = signPost('PARK', { w: 0.9, h: 0.4, pole: 1.6 }); s.position.set(2.6, 0, -1.5); W.scene.add(s); const c = {}; c.gr = field17(W, { x0: -8, x1: 8, z0: -3, z1: 12, h: 0.5, seed: 9, color: 0x4aa83a }); return c; }
+function golfLM17(W, o = {}) { W.scene.add(box(200, 0.2, 200, 0x6ad36a, 0, -0.1, 0)); W.scene.add(sunSprite()); const gn = cyl(4, 4, 0.04, 0x8ee68a, 24, 0, 0.02, -2); W.scene.add(gn); W.scene.add(cyl(0.1, 0.1, 0.05, 0x111111, 10, 0.6, 0.03, -2.4)); W.scene.add(box(0.04, 2.0, 0.04, 0xffffff, 0.6, 1.0, -2.4)); W.scene.add(plane(0.6, 0.4, chunkyText('9', 300, 200, '#d9342b', '#ffffff', 170), 0.9, 1.8, -2.4, false)); for (let i = 0; i < 10; i++) W.scene.add(tree(-12 + i * 2.6, -9 - (i % 2) * 2, 1.3)); const sb = cyl(1.4, 1.4, 0.03, 0xf2e0a0, 16, -3.5, 0.02, 1.0); W.scene.add(sb); const c = {}; if (o.clive) { const C = person({ shirt: 0xff9ab8, pants: 0xf2f2f2, hair: 0xc8a050, skin: 0xf1c27d, shoe: 0xffffff, cap: 0xffffff }); const club = new THREE.Group(); club.add(box(0.03, 1.0, 0.03, 0xcccccc, 0, -0.5, 0)); club.add(box(0.14, 0.06, 0.06, 0x333333, 0.05, -1.0, 0)); holdIn(C, club, 'rArm', -0.05, 0.05); C.g.position.set(...o.clive); C.g.rotation.y = o.cliveRy ?? 0.4; W.scene.add(C.g); c.C = C; hello15(C.torso, 'CLIVE', 0.15, 0.62, 0.22, 0.26, 0.16); if (o.ball) { const bl = blob(0.07, 0xffffff, 0, 0.07, 0, 1); bl.position.set(o.clive[0] + 0.5, 0.07, o.clive[1] + 0.5); W.scene.add(bl); c.ball = bl; } } return c; }
+function cornLM17(W, o = {}) { W.scene.add(box(200, 0.2, 200, 0x4a2a10, 0, -0.1, 0)); W.scene.add(sunSprite()); const smile = (x, z) => { const ex = (Math.hypot(x + 3, z + 3) < 1.3) || (Math.hypot(x - 3, z + 3) < 1.3); const r = Math.hypot(x, z + 1); const m = r > 4.2 && r < 5.6 && z > 0.4; return ex || m; }; const c = {}; c.corn = field17(W, { x0: -9, x1: 9, z0: -9, z1: 8, step: 0.45, h: 2.2, w: 0.4, jit: 0.1, color: 0xc8b040, seed: 7 }); if (o.smile) c.corn.cutIf((x, z) => smile(x, z), 0.05); if (o.lane) c.corn.cutIf((x, z) => Math.abs(x - o.lane) < 0.8 && z > -3, 0.05); return c; }
+function townLM17(W, o = {}) { W.scene.add(box(200, 0.2, 200, 0x6aa84a, 0, -0.1, 0)); W.scene.add(box(4, 0.04, 200, 0x555a60, 0, 0.01, 0)); for (let i = 0; i < 20; i++) W.scene.add(box(0.12, 0.05, 1.2, 0xffd21f, 0, 0.03, 20 - i * 4)); W.scene.add(sunSprite()); const c = {}; if (o.town) { for (const [x, z, col] of [[-6, -8, 0xf2c6c6], [6, -9, 0xe9d8b4], [-6, -16, 0xc6f2d6], [6, -17, 0xf2e6a0]]) { const h = house(col); h.position.set(x, 0, z); h.rotation.y = x < 0 ? PI / 2 : -PI / 2; W.scene.add(h); } const s = sign9('WELCOME TO\nLOWER BUTTERBEAN\nPOP. 212', 2.6, 1.3, '#2e7a4a', '#ffffff'); s.position.set(-3.4, 2.0, -1); s.rotation.y = 0.5; W.scene.add(s); for (const x of [-4.4, -2.4]) W.scene.add(box(0.1, 1.4, 0.1, 0x666666, x + 0.0, 0.7, -1 + (x + 3.4) * -0.55)); } if (o.mi) { const s = sign9(o.mi, 1.6, 0.6, '#2e7a4a', '#ffffff'); s.position.set(2.8, 1.9, -1); s.rotation.y = -0.5; W.scene.add(s); W.scene.add(box(0.1, 1.6, 0.1, 0x666666, 2.8, 0.8, -1)); } for (let i = 0; i < 16; i++) W.scene.add(tree((i % 2 ? 1 : -1) * (9 + (i % 3)), 10 - i * 5, 1.2)); return c; }
+function heli17(W) { const g = new THREE.Group(); g.add(box(2.2, 1.3, 1.3, 0x3b6fd6, 0, 0, 0)); const w = box(0.06, 0.8, 1.1, 0x9fd8ff, 1.12, 0.1, 0); g.add(w); g.add(box(2.4, 0.3, 0.3, 0x3b6fd6, -2.0, 0.2, 0)); g.add(box(0.3, 0.8, 0.1, 0x3b6fd6, -3.1, 0.5, 0)); g.add(box(0.1, 0.4, 0.1, 0x333333, 0, 0.85, 0)); const rot = new THREE.Group(); rot.position.y = 1.05; rot.add(box(5, 0.06, 0.25, 0x222222)); rot.add(box(0.25, 0.06, 5, 0x222222)); g.add(rot); for (const z of [-0.5, 0.5]) g.add(box(2.2, 0.08, 0.08, 0x333333, 0, -0.95, z)); g.add(plane(1.2, 0.45, chunkyText('NEWS 7', 600, 220, '#ffffff', '#d9342b', 170), 0, 0, 0.66, false)); g.userData.rot = rot; W.scene.add(g); return g; }
+function lmSet(W, o = {}) {
+  const c = o.park ? parkLM17(W, o) : o.golf ? golfLM17(W, o) : o.corn ? cornLM17(W, o) : (o.town || o.road) ? townLM17(W, o) : yardLM17(W, o);
+  if (o.clear && c.gr) c.gr.cutIf((x, z) => Math.hypot(x - o.clear[0], z - o.clear[1]) < (o.clear[2] || 2.2));
+  if (o.mower) { const M = duchess17({ rider: o.ride, drinks: o.drinks, bow: o.bow, tag: o.mtag, holder: o.holder }); M.position.set(...o.mower.slice(0, 3)); M.rotation.y = o.mower[3] ?? 0; W.scene.add(M); c.M = M; c.R = M.userData.R; if (o.price) { const p = priceSprite('$1,899', 0.4); p.position.set(o.mower[0] + 0.8, 1.8, o.mower[2]); W.scene.add(p); } }
+  if (o.heli) { c.H = heli17(W); c.H.position.set(...o.heli); }
+  if (o.speed) c.sp = speed17(W);
+  if (o.smoke) c.pf = puffs17(W, 7, 0x666666);
+  return c;
+};
+const lmUpd = (t, d, c, W, o) => {
+  if (c.M) { const M = c.M; if (o.drive) { const v = o.drive; M.position.x = o.mower[0] + sin(M.rotation.y) * v * t; M.position.z = o.mower[2] + Math.cos(M.rotation.y) * v * t; } if (o.rumble) { M.position.y = (o.mower[1] || 0) + Math.abs(sin(t * 30)) * 0.03; M.rotation.z = sin(t * 25) * 0.02; } const cut = c.gr; if (cut && o.cutting) cut.cutAt(M.position.x, M.position.z + 0.2, 0.75); if (c.gr2 && o.cutting) c.gr2.cutAt(M.position.x, M.position.z + 0.2, 0.75); if (c.corn && o.cutting) c.corn.cutAt(M.position.x, M.position.z + 0.3, 0.8, 0.05); if (c.tul && o.cutting) c.tul.forEach(g => { if (Math.hypot(g.position.x - M.position.x, g.position.z - M.position.z) < 0.9 && g.userData.fl.visible) { g.userData.fl.visible = false; g.children[0].scale.y = 0.2; g.children[0].position.y = 0.04; if (!c.flying) c.flying = []; const f = g.userData.fl.clone(); f.visible = true; W.scene.add(f); f.userData.v = [(Math.random() - 0.5) * 3, 4 + Math.random() * 2, (Math.random() - 0.5) * 3, t, g.position.x, g.position.z]; c.flying.push(f); } }); if (c.flying) c.flying.forEach(f => { const [vx, vy, vz, t0, x0, z0] = f.userData.v; const k = t - t0; f.position.set(x0 + vx * k, Math.max(0.1, 0.45 + vy * k - 5 * k * k), z0 + vz * k); f.rotation.set(k * 5, k * 3, 0); }); if (c.sp) c.sp(t, M.position); if (c.pf) c.pf(t, M.position.x - 0.6, M.position.y + 1.2, M.position.z - 0.9); }
+  if (c.R) { if (o.rpose) pose8(c.R, o.rpose, t); if (o.rwave) { c.R.rArm.rotation.x = 0; c.R.rArm.rotation.z = 2.6 + sin(t * 10) * 0.3; } if (o.pull) { c.R.rArm.rotation.x = -0.6 - Math.abs(sin(t * 6)) * 0.8; } if (o.holder) { c.R.rArm.rotation.x = -1.6; } }
+  if (c.Q) { if (o.qpose) pose8(c.Q, o.qpose, t); if (o.measure) { c.Q.g.rotation.x = 0; c.Q.torso.rotation.x = 0.4; c.Q.head.position.z = 0.25; c.Q.head.position.y = 1.72; c.Q.rArm.rotation.x = -0.6; } }
+  if (c.C) { if (o.cpose) pose8(c.C, o.cpose, t); if (o.swing) c.C.rArm.rotation.x = -0.3 + sin(t * 3) * 0.3; }
+  if (c.ball && o.ballCut && c.M) { if (c.M.position.z > c.ball.position.z - 0.4) c.ball.visible = false; }
+  if (c.H) { c.H.userData.rot.rotation.y = t * 25; if (o.hv) c.H.position.x = o.heli[0] + t * o.hv; c.H.position.y = o.heli[1] + sin(t * 2) * 0.15; }
+  if (c.P && o.walk) { walkCycle(c.P, t, 6, 0.4); c.P.g.position.z = (o.at?.[1] ?? 0) + t * o.walk; }
+  return o.upd2 && o.upd2(t, d, c, W);
+};
+const lmS = G16(lmSet, o => youLM17(o), lmUpd);
+const mCam = (dx, dy, dz, ty = 1.0) => followObj17(c => c.M.position, dx, dy, dz, ty);
+const rFace = (o = {}) => faceOf17(c => c.R, { r0: 2.2, r1: 1.9, ...o });
+videos.lawnmower = [
+  { at: 0, build: lmS({ at: [-1.5, 1.4, 0.3], pose: 'sad', cam: cam10([-0.6, 2.4, 6.8], [-1.4, 1.5, 1.2], 0.5), lab: 'LONG GRASS', lfg: '#2e8b3e' }) },
+  { at: 1, build: lmS({ ruler: [-1.0, 0, 2.6], you: false, cam: cam10([-0.8, 1.6, 4.8], [-1.0, 0.8, 2.6], 0.3), lab: '9.5 INCHES' }) },
+  { at: 2, build: lmS({ phyl: [3.6, -0.4, -0.6], qpose: 'angry', you: false, cam: faceOf17(c => c.Q, { r0: 2.8, r1: 2.3 }), lab: 'PHYLLIS', lfg: '#b05be0' }) },
+  { at: 3, build: lmS({ phyl: [1.0, 2.4, -0.3], pruler: true, measure: true, qpose: 'angry', you: false, clear: [1.0, 2.6, 1.6], cam: cam10([2.4, 2.6, 6.4], [1.0, 1.2, 2.4], 0.4), lab: 'MEASURED' }) },
+  { at: 4, build: lmS({ door: true, you: false, cam: cam10([-3.3, 1.8, -2.4], [-3.5, 1.35, -4.45], 0.3), lab: 'A NOTE' }) },
+  { at: 5, build: lmS({ note: true, at: [-3.0, -2.6, 0.2], pose: 'sad', cam: 'face', r0: 3.0, r1: 2.5 }) },
+  { at: 6, build: lmS({ door: true, you: false, cam: cam10([-3.45, 1.4, -3.5], [-3.5, 1.32, -4.45], 0.2), lab: 'PLEASE' }) },
+  { at: 7, build: push8(W => { yardLM17(W, {}); }, () => youLM17(), [-1.5, 1.6, 0]) },
+  { at: 10, build: lmS({ clear: [0, 1.5, 2.6], mower: [0.6, 0, 1.6, -0.5], bow: true, price: true, at: [-1.0, 1.4, 0.5], pose: 'happy', cam: cam10([0.4, 2.4, 6.6], [-0.1, 1.0, 1.4], 0.4), lab: 'RIDING MOWER' }) },
+  { at: 11, build: lmS({ clear: [0, 1.6, 2.4], mower: [0, 0, 1.6, 0.6], you: false, cam: cam10([1.2, 1.6, 4.4], [0, 0.6, 1.6], 0.4), lab: 'RED' }) },
+  { at: 12, build: lmS({ clear: [0, 1.6, 2.4], mower: [0, 0, 1.6, 0], drinks: true, you: false, cam: cam10([0.9, 2.2, 3.4], [0, 1.0, 2.1], 0.3), lab: '4 CUP HOLDERS' }) },
+  { at: 13, build: lmS({ clear: [0, 1.6, 2.6], mower: [0.4, 0, 1.6, -0.3], at: [-0.5, 1.9, 0.6], pose: 'happy', upd2: (t, d, c) => { c.P.rArm.rotation.x = -1.2 + sin(t * 6) * 0.2; }, cam: cam10([0.2, 2.4, 5.8], [0.0, 1.4, 1.8], 0.3), lab: 'DUCHESS' }) },
+  { at: 14, build: lmS({ clear: [-1, 1.2, 2.4], mower: [-1, 0, 1.2, 0], ride: true, rumble: true, rpose: 'smug', you: false, cam: cam10([0.2, 2.6, 5.0], [-1, 1.3, 1.2], 0.4), lab: 'VROOM' }) },
+  { at: 15, build: lmS({ mower: [-1, 0, -1.0, 0], ride: true, rumble: true, drive: 1.6, cutting: true, rpose: 'shock', you: false, cam: mCam(1.0, 2.4, 4.4, 1.2), lab: 'NO STOPPING' }) },
+  { at: 16, build: lmS({ mower: [-5, 0, 1.0, PI / 2], ride: true, rumble: true, drive: 2.4, cutting: true, rpose: 'shock', you: false, upd2: (t, d, c) => { if (t < 0.05) c.gr.cutIf((x, z) => Math.abs(z - 2.6) < 0.7 || Math.abs(z + 0.6) < 0.7); }, cam: cam10([-3.0, 4.6, 8.0], [-3.0, 0.6, 0.8], 0.5) }) },
+  { at: 17, build: lmS({ mower: [1.2, 0, 1.0, PI / 2], ride: true, rumble: true, drive: 2.2, cutting: true, rpose: 'shock', phyl: [6.4, 1.8, -1.0], qpose: 'shock', you: false, upd2: (t, d, c) => { if (t < 0.05) c.gr.cutIf(() => true); }, cam: cam10([3.8, 2.8, 7.6], [3.6, 0.9, 1.0], 0.4), lab: "PHYLLIS'S LAWN" }) },
+  { at: 18, build: lmS({ mower: [3.0, 0, -3.3, PI / 2], ride: true, rumble: true, drive: 2.2, cutting: true, rpose: 'shock', you: false, upd2: (t, d, c) => { if (t < 0.05) c.gr.cutIf(() => true); }, cam: cam10([4.6, 2.6, 2.4], [4.3, 0.7, -3.2], 0.3), lab: 'TULIPS' }) },
+  { at: 19, build: lmS({ tulips: 'cut', you: false, phyl: [7.4, -2.4, -1.0], qpose: 'sad', upd2: (t, d, c) => { if (t < 0.05) c.gr.cutIf(() => true); }, cam: cam10([5.4, 1.4, -0.2], [5.4, 0.3, -3.3], 0.3), lab: '41 TULIPS' }) },
+  { at: 20, build: lmS({ mower: [6, 0, -1.0, 0], ride: true, rumble: true, drive: 1.5, pull: true, rpose: 'shock', you: false, upd2: (t, d, c) => { if (t < 0.05) c.gr.cutIf(() => true); }, cam: rFace({ ang: 0.3 }), lab: 'BRAKE' }) },
+  { at: 21, build: lmS({ mower: [6, 0, 0.6, 0], ride: true, holder: true, rumble: true, drive: 1.5, rpose: 'shock', you: false, upd2: (t, d, c) => { if (t < 0.05) c.gr.cutIf(() => true); }, cam: mCam(0.9, 1.6, 2.6, 1.1), lab: 'CUP HOLDER' }) },
+  { at: 22, build: lmS({ park: true, mower: [-4, 0, 2.0, PI / 2], ride: true, rumble: true, drive: 2.6, cutting: true, rpose: 'shock', you: false, cam: mCam(0.8, 2.4, 5.6, 1.0), lab: 'THE PARK' }) },
+  { at: 23, build: lmS({ golf: true, mower: [-2.2, 0, 0.6, PI / 2 - 0.3], ride: true, rumble: true, drive: 2.6, rpose: 'shock', you: false, cam: cam10([1.4, 3.0, 8.4], [0, 0.8, -0.4], 0.4), lab: 'GOLF COURSE' }) },
+  { at: 24, build: lmS({ golf: true, clive: [1.6, 0.8, -0.5], ball: true, cpose: 'happy', swing: true, you: false, cam: faceOf17(c => c.C, { r0: 3.0, r1: 2.5 }), lab: 'CLIVE', lfg: '#ff6f91' }) },
+  { at: 25, build: lmS({ golf: true, clive: [1.6, 0.8, -0.5], ball: true, ballCut: true, cpose: 'shock', mower: [2.1, 0, -2.6, 0], ride: true, rumble: true, drive: 3.0, rpose: 'happy', you: false, cam: cam10([5.0, 2.8, 5.6], [1.8, 1.2, 0.6], 0.4), lab: 'NO BALL' }) },
+  { at: 26, build: lmS({ road: true, mower: [0, 0, 6, PI], ride: true, rumble: true, drive: 9, speed: true, rpose: 'shock', you: false, upd2: (t, d, c) => { c.R.g.rotation.x = -0.15; }, cam: mCam(1.6, 1.6, -3.6, 1.1) }) },
+  { at: 27, build: lmS({ road: true, mower: [0, 0, 6, PI], ride: true, rumble: true, drive: 11, speed: true, rpose: 'shock', you: false, cam: rFace({ facing: PI, ang: 0.4, r0: 2.0, r1: 1.8 }), lab: '40 MPH' }) },
+  { at: 28, build: lmS({ corn: true, lane: 0, mower: [0, 0, 7, PI], ride: true, rumble: true, drive: 3, cutting: true, rpose: 'shock', you: false, cam: mCam(0.4, 6.5, 3.4, 1.0), lab: 'CORNFIELD', lfg: '#c8a020' }) },
+  { at: 29, build: lmS({ corn: true, smile: true, you: false, w: { fogNear: 60, fogFar: 160 }, cam: cam10([0.1, 26, 3.0], [0, 0, -1.0], 0.0), lab: ':)' }) },
+  { at: 30, build: lmS({ corn: true, smile: true, heli: [-3, 7, -2], hv: 0.6, you: false, w: { fogNear: 60, fogFar: 160 }, cam: cam10([4.0, 5.4, 9.0], [-1.6, 6.0, -2], 0.5), lab: 'NEWS 7' }) },
+  { at: 31, build: lmS({ corn: true, smile: true, heli: [7, 9, -9], you: false, w: { fogNear: 60, fogFar: 160 }, upd2: (t, d, c, W) => { if (!c.live) { c.live = camLabel(W, '● LIVE', { bg: '#d9342b', fg: '#ffffff', y: 0.75, size: 0.14 }); } }, cam: cam10([0.0, 20, 6.0], [0, 0, -1.2], 0.3), lab: 'ON THE NEWS' }) },
+  { at: 32, build: lmS({ corn: true, smile: true, lane: 6, mower: [6.0, 0, 4.0, PI], ride: true, rumble: true, rwave: true, rpose: 'happy', you: false, cam: (t, d, c, W) => { const p = c.M.position; look(W.camera, [p.x + 0.6, p.y + 5.2, p.z + 2.2], [p.x, p.y + 1.4, p.z]); }, lab: 'HI' }) },
+  { at: 33, build: lmS({ road: true, mower: [0.2, 0, 0, 0.3], ride: true, smoke: true, rpose: 'sad', you: false, cam: cam10([1.8, 2.0, 4.6], [0.2, 1.0, 0], 0.4), lab: 'NO GAS' }) },
+  { at: 34, build: lmS({ road: true, mi: 'HOME\n14 MILES', mower: [0.2, 0, 0, 0.3], ride: true, smoke: true, rpose: 'sad', you: false, cam: cam10([0.6, 2.2, 5.8], [1.6, 1.4, -0.5], 0.4), lab: '14 MILES' }) },
+  { at: 35, build: lmS({ town: true, mower: [0.4, 0, 1.0, 0.2], ride: true, rpose: 'sad', you: false, cam: cam10([-0.8, 2.6, 8.4], [-1.4, 1.6, -0.6], 0.4) }) },
+  { at: 36, build: lmS({ town: true, you: false, cam: cam10([-1.8, 2.2, 2.2], [-3.4, 2.0, -1], 0.3), lab: 'LOWER BUTTERBEAN', lfg: '#2e7a4a' }) },
+  { at: 37, build: lmS({ road: true, walk: -0.9, at: [0.6, 2, PI], pose: 'sad', cam: (t, d, c, W) => { const p = c.P.g.position; look(W.camera, [p.x + 1.2, 2.2, p.z - 5.0], [p.x, 1.4, p.z]); }, lab: 'WALKING' }) },
+  { at: 38, build: lmS({ at: [-1.5, 1.8, 0.3], pose: 'sad', cam: cam10([-0.4, 2.2, 6.6], [-1.4, 1.1, 1.8], 0.4) }) },
+  { at: 39, build: lmS({ ruler: [-0.7, 0, 2.2], phyl: [0.4, 2.2, -0.6], qpose: 'angry', at: [-1.5, 1.8, 0.3], pose: 'sad', cam: cam10([-0.4, 3.0, 8.6], [-0.5, 1.5, 1.6], 0.4), lab: 'STILL LONG' }) },
+  { at: 40, build: lmS({ at: [-1.5, 1.8, 0.3], pose: 'sad', cam: 'face', r0: 3.0, r1: 2.5 }) },
+  { at: 41, build: lmS({ at: [-1.5, 1.8, 0.3], pose: 'sad', cam: 'face', r0: 2.7, r1: 2.3 }) },
+];
