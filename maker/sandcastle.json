@@ -1,0 +1,225 @@
+{
+ "duration": 40.636,
+ "captions": [
+  {
+   "text": "HOUR ONE",
+   "start": 0.3,
+   "end": 1.065
+  },
+  {
+   "text": "YOU'RE AT THE BEACH",
+   "start": 1.065,
+   "end": 2.045
+  },
+  {
+   "text": "YOU BUILD A SANDCASTLE",
+   "start": 2.085,
+   "end": 3.375
+  },
+  {
+   "text": "IT'S SMALL",
+   "start": 3.375,
+   "end": 4.128
+  },
+  {
+   "text": "YOU NAME IT",
+   "start": 4.168,
+   "end": 4.84
+  },
+  {
+   "text": "FORT SNICKERDOODLE",
+   "start": 4.84,
+   "end": 5.766
+  },
+  {
+   "text": "HOUR TWO",
+   "start": 5.766,
+   "end": 6.471
+  },
+  {
+   "text": "A KID'S CASTLE",
+   "start": 6.511,
+   "end": 7.388
+  },
+  {
+   "text": "IS BIGGER",
+   "start": 7.388,
+   "end": 8.034
+  },
+  {
+   "text": "THE KID IS SIX",
+   "start": 8.034,
+   "end": 9.052
+  },
+  {
+   "text": "HIS NAME IS TANNER",
+   "start": 9.092,
+   "end": 10.574
+  },
+  {
+   "text": "SO YOU",
+   "start": 10.614,
+   "end": 11.283
+  },
+  {
+   "text": "BEING A",
+   "start": 11.283,
+   "end": 12.007
+  },
+  {
+   "text": "FUCKING DUMBASS",
+   "start": 12.007,
+   "end": 12.977
+  },
+  {
+   "text": "RENT AN EXCAVATOR",
+   "start": 13.227,
+   "end": 14.58
+  },
+  {
+   "text": "HOUR THREE",
+   "start": 14.58,
+   "end": 15.397
+  },
+  {
+   "text": "FORT SNICKERDOODLE",
+   "start": 15.437,
+   "end": 16.435
+  },
+  {
+   "text": "IS FORTY FEET TALL",
+   "start": 16.435,
+   "end": 17.706
+  },
+  {
+   "text": "IT HAS A MOAT",
+   "start": 17.706,
+   "end": 18.567
+  },
+  {
+   "text": "AND A DRAWBRIDGE",
+   "start": 18.607,
+   "end": 19.605
+  },
+  {
+   "text": "AND A GIFT SHOP",
+   "start": 19.605,
+   "end": 20.559
+  },
+  {
+   "text": "HOUR FOUR",
+   "start": 20.599,
+   "end": 21.268
+  },
+  {
+   "text": "PEOPLE PAY",
+   "start": 21.268,
+   "end": 22.011
+  },
+  {
+   "text": "FIVE DOLLARS TO GO IN",
+   "start": 22.011,
+   "end": 23.256
+  },
+  {
+   "text": "YOU MAKE",
+   "start": 23.296,
+   "end": 23.816
+  },
+  {
+   "text": "THREE HUNDRED DOLLARS",
+   "start": 23.816,
+   "end": 24.873
+  },
+  {
+   "text": "HOUR FIVE",
+   "start": 24.873,
+   "end": 25.607
+  },
+  {
+   "text": "THE TIDE COMES IN",
+   "start": 25.647,
+   "end": 26.732
+  },
+  {
+   "text": "FORT SNICKERDOODLE",
+   "start": 26.732,
+   "end": 27.711
+  },
+  {
+   "text": "IS GONE",
+   "start": 27.711,
+   "end": 28.357
+  },
+  {
+   "text": "SO IS THE EXCAVATOR",
+   "start": 28.397,
+   "end": 29.76
+  },
+  {
+   "text": "IT COST",
+   "start": 29.76,
+   "end": 30.402
+  },
+  {
+   "text": "NINE THOUSAND DOLLARS",
+   "start": 30.402,
+   "end": 31.614
+  },
+  {
+   "text": "TANNER'S CASTLE",
+   "start": 31.654,
+   "end": 32.495
+  },
+  {
+   "text": "IS FINE",
+   "start": 32.495,
+   "end": 33.116
+  },
+  {
+   "text": "HE BUILT IT",
+   "start": 33.116,
+   "end": 33.764
+  },
+  {
+   "text": "HIGHER UP",
+   "start": 33.764,
+   "end": 34.387
+  },
+  {
+   "text": "HE'S SIX AND",
+   "start": 34.507,
+   "end": 35.558
+  },
+  {
+   "text": "FUCKING SMARTER THAN YOU",
+   "start": 35.558,
+   "end": 37.075
+  },
+  {
+   "text": "SO YOU'RE A",
+   "start": 37.525,
+   "end": 38.55
+  },
+  {
+   "text": "FUCKING DUMBASS",
+   "start": 38.55,
+   "end": 39.636
+  }
+ ],
+ "swears": [
+  [
+   11.828,
+   12.253
+  ],
+  [
+   35.531,
+   35.931
+  ],
+  [
+   38.355,
+   38.855
+  ]
+ ],
+ "provider": "kokoro:bm_george:1"
+}
