@@ -10560,3 +10560,82 @@ videos.aquarium = [
   { at: 38, build: aqS({ wet: true, drip: true, seat: true, hat: false, fish: 'half', tag: true, crowd: true, cpose: 'happy', at: ME17, pose: 'happy', cam: cam10([0.6, 2.4, -3.0], [0.3, 1.2, 1.8], 0.4) }) },
   { at: 39, build: aqS({ wet: true, drip: true, seat: true, hat: false, fish: 'half', tag: true, at: ME17, pose: 'happy', cam: myFace(2.5, 2.1, 0.2) }) },
 ];
+
+/* =========================== IGLOO / FROSTBERT (batch 17, time skips) =========================== */
+function youIG17(o = {}) { const P = person({ shirt: 0x8a5ad8, pants: 0x3a3a4a, hair: 0x5a3a22, skin: 0xe0ac69, shoe: 0x6a4a2a, brow: 0x3a2414 }); if (!o.warm) { P.torso.add(box(0.8, 0.9, 0.5, 0x8a5ad8, 0, 0.42, 0)); P.head.add(box(0.64, 0.26, 0.64, 0xff6f91, 0, 0.62, 0)); P.head.add(blob(0.13, 0xffffff, 0, 0.82, 0)); P.torso.add(box(0.8, 0.14, 0.5, 0xd9342b, 0, 0.85, 0)); } if (o.shiver) P.brows.forEach(b => b.material = mat(0xcfe8ff)); return P; }
+function igloo17(o = {}) { const g = new THREE.Group(); const r = 2.2; const geo = o.cut ? new THREE.SphereGeometry(r, 16, 8, PI, PI, 0, PI / 2) : new THREE.SphereGeometry(r, 16, 8, 0, PI * 2, 0, PI / 2); const d = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color: 0xf4fbff, flatShading: true, side: THREE.DoubleSide })); d.castShadow = true; d.receiveShadow = true; g.add(d); const lines = new THREE.Mesh(new THREE.SphereGeometry(r + 0.01, 16, 8, o.cut ? PI : 0, o.cut ? PI : PI * 2, 0, PI / 2), new THREE.MeshBasicMaterial({ color: 0xb8d0e0, wireframe: true })); g.add(lines); if (!o.cut) { const tn = new THREE.Group(); tn.position.set(0, 0, r - 0.2); g.add(tn); tn.add(box(1.2, 1.2, 1.0, 0xf4fbff, 0, 0.6, 0.3)); tn.add(box(0.8, 0.9, 0.05, 0x223344, 0, 0.45, 0.82)); if (o.tag !== false) hello15(tn, 'FROSTBERT', 0, 1.0, 0.82, 0.5, 0.3); } g.userData.d = d; g.userData.lines = lines; return g; }
+function heater17() { const g = new THREE.Group(); g.add(box(0.6, 0.8, 0.3, 0x9aa0a6, 0, 0.4, 0)); for (let i = 0; i < 4; i++) g.add(glow15(box(0.46, 0.06, 0.02, 0xff5a1a), 0xff5a1a)).children.at(-1).position.set(0, 0.3 + i * 0.12, 0.16); const dial = plane(0.18, 0.18, chunkyText('11', 200, 200, '#ffffff', '#d9342b', 150), 0.18, 0.74, 0.16, false); g.add(dial); return g; }
+function bowl17() { const g = new THREE.Group(); g.add(box(0.4, 0.5, 0.4, 0x8a5a2a, 0, 0.25, 0)); const b = new THREE.Mesh(new THREE.SphereGeometry(0.25, 10, 8), new THREE.MeshLambertMaterial({ color: 0xbfe8ff, transparent: true, opacity: 0.4 })); b.position.y = 0.72; g.add(b); const f = goldfish(); f.position.y = 0.72; g.add(f); g.userData.f = f; hello15(g, 'RON', 0, 0.3, 0.21, 0.26, 0.16); return g; }
+function drivewayIG17(W, o = {}) {
+  const warm = o.day6; W.scene.add(box(80, 0.2, 80, warm ? 0x6ac86a : 0xf4f8fc, 0, -0.1, 0)); W.scene.add(box(4.4, 0.03, 16, warm ? 0x7a7f88 : 0xe8eef4, 0, 0.01, 0)); W.scene.add(sunSprite());
+  const h = house(0xc6dff2); h.position.set(0, 0, -8); W.scene.add(h); for (const x of [-9, 9]) { const h2 = house(x < 0 ? 0xf2c6c6 : 0xe9d8b4); h2.position.set(x, 0, -8); W.scene.add(h2); } W.scene.add(tree(-5, -4, 1.2), tree(5.5, -5));
+  if (!warm) for (let i = 0; i < 12; i++) { const r = rng(i + 3); W.scene.add(blob(0.6 + r(), 0xffffff, (r() - 0.5) * 20, 0, -3 - r() * 8)); }
+  const c = {};
+  if (o.snowing) c.sn = snow(W.scene, 260);
+  if (o.ruler) { const r = new THREE.Group(); r.add(box(0.12, 1.4, 0.03, 0xffd21f, 0, 0.7, 0)); for (let i = 0; i < 14; i++) r.add(box(0.06, 0.015, 0.035, 0x111111, 0.03, 0.1 * i + 0.05, 0)); r.position.set(1.0, 0, 2.0); W.scene.add(r); W.scene.add(box(3, 0.8, 3, 0xffffff, 1.0, 0.4, 1.6)); const s = sign9('31 IN', 0.6, 0.26, '#ffffff', '#1e3a8a'); s.position.set(1.0, 1.65, 2.0); W.scene.add(s); }
+  if (o.igloo) { const I = igloo17({ cut: o.cut }); I.position.set(0, 0, -1); const m = o.melt || 0; I.scale.set(1 + m * 0.15, 1 - m * 0.65, 1 + m * 0.15); W.scene.add(I); c.I = I; }
+  if (o.puddle) { const p = cyl(3.4, 3.4, 0.06, 0x4fb0e8, 20, 0, 0.04, -1); p.material = new THREE.MeshLambertMaterial({ color: 0x4fb0e8, transparent: true, opacity: 0.85 }); W.scene.add(p); }
+  if (o.couch) { const C = couch(0x3d8b4f); C.position.set(0, o.puddle ? -0.05 : 0, -1.7); W.scene.add(C); c.C = C; }
+  if (o.tv) { const T = tvObj(); T.position.set(0, 0, 0.6); T.rotation.y = PI; T.scale.setScalar(0.7); W.scene.add(T); c.TV = T; if (o.plug) { const pl = box(0.15, 0.1, 0.2, 0x111111, 0.8, 0.05, 1.6); W.scene.add(pl); W.scene.add(box(0.03, 0.03, 1.0, 0x111111, 0.6, 0.03, 1.1)); const s = wordSprite('UNPLUGGED', { bg: '#d9342b', fg: '#fff', size: 0.3 }); s.position.set(0.8, 0.5, 1.6); W.scene.add(s); c.ups = s; } }
+  if (o.ron) { const B = bowl17(); B.position.set(1.7, o.puddle ? 0 : 0, -1.4); W.scene.add(B); c.B = B; }
+  if (o.heater) { const H = heater17(); H.position.set(-1.4, 0, -0.4); H.rotation.y = 0.6; W.scene.add(H); c.H = H; }
+  if (o.drips) { c.dr = []; for (let i = 0; i < 26; i++) { const d = glow15(box(0.05, 0.14, 0.05, 0x7fd0ff), 0x7fd0ff); W.scene.add(d); c.dr.push(d); } }
+  if (o.neighbors) { c.nb = [[-4.5, 2.0], [4.4, 1.6], [-3.2, 3.6]].map(([x, z], i) => { const N = person9(i + 2); for (const L of [N.lLeg, N.rLeg]) L.children[0].material = mat([0xf1c27d, 0x8d5524, 0xf6dcc0][i]); N.torso.add(box(0.75, 0.3, 0.44, [0xff6f91, 0x3b8bff, 0xffd21f][i], 0, -0.05, 0)); N.head.add(box(0.44, 0.1, 0.03, 0x111111, 0, 0.36, 0.31)); N.g.position.set(x, 0, z); N.g.rotation.y = -Math.atan2(x, 3) * 0.6; W.scene.add(N.g); return N; }); }
+  return c;
+}
+const igUpd = (t, d, c, W, o) => {
+  if (c.sn) c.sn(t);
+  if (c.B) { const f = c.B.userData.f; f.position.x = sin(t * 2) * 0.08; f.rotation.y = t * 2; if (o.ronHappy) { f.position.y = 0.72 + Math.abs(sin(t * 6)) * 0.08; } }
+  if (c.dr) c.dr.forEach((dd, i) => { const a = i / 26 * PI * 2; const k = (t * 1.2 + (i * 0.37) % 1) % 1; const rr = 2.0 * (1 + (o.melt || 0) * 0.15); dd.position.set(Math.cos(a) * rr * 0.9, 2.0 * (1 - (o.melt || 0) * 0.65) * (1 - k) * 0.6, -1 + sin(a) * rr * 0.9); });
+  if (c.nb) c.nb.forEach((N, i) => { pose8(N, o.npose || 'happy', t + i); });
+  if (c.P) { if (o.sit) { c.P.sit(); c.P.g.position.y = (o.at?.[3] ?? 0) - 0.45; c.P.lArm.rotation.x = c.P.rArm.rotation.x = -0.6; } if (o.shake) c.P.g.position.x = (o.at?.[0] ?? 0) + sin(t * 40) * 0.02; if (o.turn) { c.P.rArm.rotation.x = -1.2; c.P.rArm.rotation.z = sin(t * 8) * 0.3; } if (o.carry) { c.P.lArm.rotation.x = c.P.rArm.rotation.x = -1.3; walkCycle(c.P, t, 6, 0.3); c.P.lArm.rotation.x = c.P.rArm.rotation.x = -1.3; } }
+  if (c.ups) pulse(c.ups, t, 1, 0.9);
+  return o.upd2 && o.upd2(t, d, c, W);
+};
+const igS = G16(drivewayIG17, o => youIG17(o), igUpd);
+const SNW17 = { sky: 0xc8d8e8, hemi: 2.4, sun: 1.8 };
+const dayI = (n, o = {}) => ({ lab: 'DAY ' + n, lfg: '#1e3a8a', ...o });
+const INS = [0, -1.4, 0, 0.5];
+videos.igloo = [
+  { at: 0, build: igS({ w: SNW17, snowing: true, at: [0, 2.6, 0], pose: 'happy', cam: cam10([0.6, 2.6, 8.4], [0, 1.4, 1.0], 0.5), ...dayI(1) }) },
+  { at: 1, build: igS({ w: SNW17, snowing: true, at: [0, 2.6, 0], pose: 'happy', upd2: (t, d, c) => { c.P.head.rotation.x = -0.4; }, cam: 'face', r0: 3.0, r1: 2.5, lab: 'SNOW' }) },
+  { at: 2, build: igS({ w: SNW17, snowing: true, ruler: true, you: false, cam: cam10([1.6, 1.9, 4.6], [1.0, 1.2, 2.0], 0.3), lab: '31 INCHES' }) },
+  { at: 3, build: push8(W => { W.scene.background = new THREE.Color(0xc8d8e8); drivewayIG17(W, {}); }, () => youIG17(), [0, 2.0, 0]) },
+  { at: 6, build: igS({ w: SNW17, igloo: true, at: [2.6, 1.6, -0.5], pose: 'happy', cam: cam10([3.4, 3.0, 9.6], [1.4, 1.4, 0.0], 0.5), lab: 'AN IGLOO' }) },
+  { at: 7, build: igS({ w: SNW17, igloo: true, you: false, cam: cam10([4.0, 6.0, 12.0], [0, 1.0, -2.0], 0.5), lab: 'DRIVEWAY' }) },
+  { at: 8, build: igS({ w: SNW17, igloo: true, at: [1.7, 2.2, -0.4], pose: 'smug', cam: cam10([1.6, 2.2, 6.6], [0.8, 1.4, 1.2], 0.4) }) },
+  { at: 9, build: igS({ w: SNW17, igloo: true, you: false, cam: cam10([0.5, 1.6, 4.4], [0, 1.0, 1.9], 0.3), lab: 'FROSTBERT', lfg: '#3b8bff' }) },
+  { at: 10, build: igS({ w: SNW17, igloo: true, at: [1.8, 2.6, -0.4], pose: 'happy', cam: cam10([2.0, 2.6, 8.4], [0.6, 1.4, 0.6], 0.5), ...dayI(2) }) },
+  { at: 11, build: igS({ w: SNW17, igloo: true, carry: true, at: [0.0, 3.0, PI], pose: 'happy', upd2: (t, d, c) => { c.P.g.position.z = 3.0 - t * 0.6; }, cam: cam10([1.8, 2.4, 7.6], [0, 1.2, 1.6], 0.4), lab: 'MOVING IN' }) },
+  { at: 12, build: igS({ w: SNW17, igloo: true, cut: true, couch: true, sit: true, at: INS, pose: 'happy', cam: cam10([0.4, 2.0, 4.4], [0, 1.0, -1.4], 0.4), lab: 'COUCH' }) },
+  { at: 13, build: igS({ w: SNW17, igloo: true, cut: true, couch: true, tv: true, sit: true, at: INS, pose: 'happy', cam: cam10([3.8, 2.8, 3.4], [0, 0.9, -0.5], 0.4), lab: 'TV' }) },
+  { at: 14, build: igS({ w: SNW17, igloo: true, cut: true, couch: true, tv: true, ron: true, sit: true, at: INS, pose: 'happy', cam: cam10([2.4, 1.3, 0.6], [1.7, 0.75, -1.4], 0.3), lab: 'RON', lfg: '#f28c28' }) },
+  { at: 15, build: igS({ w: SNW17, snowing: true, igloo: true, you: false, cam: cam10([1.2, 2.6, 8.6], [0, 1.2, -1.0], 0.5), ...dayI(3) }) },
+  { at: 16, build: igS({ w: SNW17, igloo: true, cut: true, couch: true, tv: true, ron: true, sit: true, shake: true, shiver: true, at: INS, pose: 'sad', cam: 'face', r0: 2.8, r1: 2.3, lab: 'COLD', lfg: '#3b8bff' }) },
+  { at: 17, build: igS({ w: SNW17, igloo: true, cut: true, couch: true, tv: true, ron: true, heater: true, sit: true, at: INS, pose: 'happy', cam: cam10([2.8, 2.4, 1.8], [-0.4, 1.0, -1.0], 0.4) }) },
+  { at: 18, build: igS({ w: SNW17, igloo: true, cut: true, couch: true, heater: true, you: false, cam: cam10([-0.9, 1.3, 1.2], [-1.4, 0.5, -0.4], 0.3), lab: 'HEATER', lfg: '#ff5a1a' }) },
+  { at: 19, build: igS({ igloo: true, melt: 0.1, drips: true, you: false, cam: cam10([1.2, 2.6, 8.6], [0, 1.2, -1.0], 0.5), ...dayI(4) }) },
+  { at: 20, build: igS({ igloo: true, melt: 0.1, drips: true, you: false, cam: cam10([0.6, 1.8, 5.0], [0, 1.0, 1.0], 0.4) }) },
+  { at: 21, build: igS({ igloo: true, melt: 0.15, drips: true, you: false, cam: cam10([1.4, 2.4, 5.6], [0, 1.4, -1.0], 0.4), lab: 'DRIP', lfg: '#3b8bff' }) },
+  { at: 22, build: igS({ igloo: true, cut: true, melt: 0.15, drips: true, couch: true, tv: true, ron: true, heater: true, turn: true, at: [-0.7, -0.6, -0.4], pose: 'smug', cam: cam10([0.2, 2.2, 4.4], [-0.8, 1.2, -0.6], 0.4) }) },
+  { at: 23, build: igS({ igloo: true, cut: true, couch: true, heater: true, you: false, upd2: (t, d, c, W) => { if (!c.g) { c.g = glow15(blob(0.6, 0xff8a30, 0, 0, 0, 1), 0xff8a30); c.g.material.transparent = true; c.g.material.opacity = 0.35; c.g.position.set(-1.4, 0.5, -0.2); W.scene.add(c.g); } c.g.scale.setScalar(1 + sin(t * 10) * 0.1); }, cam: cam10([-0.3, 1.7, 1.9], [-1.3, 0.6, -0.3], 0.2), lab: '11' }) },
+  { at: 24, build: igS({ igloo: true, melt: 0.6, drips: true, you: false, cam: cam10([1.2, 2.6, 8.6], [0, 1.0, -1.0], 0.5), ...dayI(5) }) },
+  { at: 25, build: igS({ igloo: true, melt: 0.85, drips: true, puddle: true, you: false, cam: cam10([1.0, 2.6, 7.0], [0, 0.6, -1.0], 0.4) }) },
+  { at: 26, build: igS({ puddle: true, couch: true, tv: true, ron: true, heater: true, you: false, cam: cam10([0.4, 5.0, 7.0], [0, 0.3, -1.0], 0.5), lab: 'PUDDLE', lfg: '#3b8bff' }) },
+  { at: 27, build: igS({ puddle: true, couch: true, you: false, cam: cam10([1.2, 1.6, 2.4], [0, 0.5, -1.7], 0.4) }) },
+  { at: 28, build: igS({ puddle: true, couch: true, you: false, upd2: (t, d, c) => { c.C.position.y = -0.15 + sin(t * 2) * 0.03; c.C.rotation.z = sin(t * 1.5) * 0.03; }, cam: cam10([1.6, 1.2, 1.6], [0, 0.4, -1.7], 0.3), lab: 'SOGGY' }) },
+  { at: 29, build: igS({ puddle: true, couch: true, ron: true, you: false, cam: cam10([2.2, 1.2, 0.0], [1.7, 0.75, -1.4], 0.3), lab: 'RON', lfg: '#f28c28' }) },
+  { at: 30, build: igS({ puddle: true, couch: true, ron: true, ronHappy: true, you: false, upd2: (t, d, c, W) => { if (!c.h) c.h = floatHearts(W, 3, 1.7, 1.1, -1.4, 0.3); c.h(t); }, cam: cam10([2.1, 1.1, -0.3], [1.7, 0.85, -1.4], 0.2), lab: 'LOVES IT' }) },
+  { at: 31, build: igS({ day6: true, couch: true, tv: true, you: false, cam: cam10([1.2, 2.6, 8.6], [0, 1.0, -1.0], 0.5), ...dayI(6) }) },
+  { at: 32, build: igS({ day6: true, w: { sky: 0x9fd8ff, sun: 3.0 }, neighbors: true, you: false, cam: cam10([0.6, 3.0, 11.0], [0, 1.4, 1.0], 0.5), lab: '70°', lfg: '#ff8f2a' }) },
+  { at: 33, build: igS({ day6: true, neighbors: true, you: false, cam: faceOf17(c => c.nb[1], { r0: 3.6, r1: 3.2, up: 0.4 }) }) },
+  { at: 34, build: igS({ day6: true, neighbors: true, you: false, cam: cam10([0.2, 1.6, 7.0], [-1.0, 0.8, 2.6], 0.4), lab: 'SHORTS' }) },
+  { at: 35, build: igS({ day6: true, couch: true, tv: true, ron: true, sit: true, at: INS, pose: 'flat', cam: cam10([1.4, 2.2, 3.4], [0, 1.0, -1.4], 0.4) }) },
+  { at: 36, build: igS({ day6: true, couch: true, tv: true, ron: true, neighbors: true, npose: 'gasp', sit: true, at: INS, pose: 'flat', cam: cam10([1.2, 6.0, 9.6], [0, 0.6, -1.0], 0.5), lab: 'DRIVEWAY' }) },
+  { at: 37, build: igS({ day6: true, couch: true, sit: true, at: INS, pose: 'sad', upd2: (t, d, c, W) => { if (!c.dr2) { c.dr2 = []; for (let i = 0; i < 10; i++) { const dd = glow15(box(0.04, 0.12, 0.04, 0x7fd0ff), 0x7fd0ff); W.scene.add(dd); c.dr2.push(dd); } } c.dr2.forEach((dd, i) => { const k = (t + i / 10) % 1; dd.position.set(-1.2 + i * 0.27, 0.3 - k * 0.3, -1.2); }); }, cam: cam10([0.8, 1.6, 2.4], [0, 0.8, -1.5], 0.3), lab: 'WET' }) },
+  { at: 38, build: igS({ day6: true, couch: true, tv: true, sit: true, at: INS, pose: 'happy', cam: cam10([0.3, 2.1, 1.4], [0, 1.5, -1.4], 0.3) }) },
+  { at: 39, build: igS({ day6: true, couch: true, tv: true, you: false, cam: cam10([0.2, 1.5, -0.6], [0, 0.9, 0.6], 0.3) }) },
+  { at: 40, build: igS({ day6: true, couch: true, tv: true, plug: true, you: false, cam: cam10([1.4, 1.4, 3.6], [0.6, 0.3, 1.4], 0.3), lab: 'UNPLUGGED' }) },
+  { at: 41, build: igS({ day6: true, couch: true, tv: true, sit: true, at: INS, pose: 'sad', cam: 'face', r0: 2.8, r1: 2.4 }) },
+  { at: 42, build: igS({ day6: true, couch: true, tv: true, sit: true, at: INS, pose: 'sad', cam: 'face', r0: 2.5, r1: 2.2 }) },
+];
