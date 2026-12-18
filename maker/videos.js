@@ -10984,3 +10984,76 @@ videos.spelling = [
   { at: 38, build: sbS({ home: true, num: true, flip: true, at: [-0.9, 0.6, 0.3], pose: 'sad', cam: 'face', r0: 3.0, r1: 2.6 }) },
   { at: 39, build: sbS({ home: true, num: true, flip: true, at: [-0.9, 0.6, 0.3], pose: 'sad', cam: 'face', r0: 2.7, r1: 2.3 }) },
 ];
+
+/* =========================== SANDCASTLE / FORT SNICKERDOODLE (batch 17, time skips) =========================== */
+const SAND17 = 0xf2d89a;
+function castle17(o = {}) { const g = new THREE.Group(); const C = o.wet ? 0xc8a86a : 0xe8c87a; g.add(box(1.2, 0.6, 1.2, C, 0, 0.3, 0)); for (const [x, z] of [[-0.6, -0.6], [0.6, -0.6], [-0.6, 0.6], [0.6, 0.6]]) { g.add(cyl(0.22, 0.25, 0.9, C, 8, x, 0.45, z)); const r = new THREE.Mesh(new THREE.ConeGeometry(0.26, 0.3, 8), mat(0xd8b86a)); r.position.set(x, 1.05, z); g.add(r); } g.add(cyl(0.3, 0.35, 1.2, C, 8, 0, 0.9, 0)); for (let i = 0; i < 6; i++) { const a = i / 6 * PI * 2; g.add(box(0.1, 0.12, 0.1, C, Math.cos(a) * 0.26, 1.55, sin(a) * 0.26)); } g.add(box(0.02, 0.5, 0.02, 0xffffff, 0, 1.8, 0)); g.add(box(0.3, 0.18, 0.01, o.flag ?? 0xd9342b, 0.15, 1.95, 0)); g.add(box(0.3, 0.4, 0.02, 0x8a6a3a, 0, 0.2, 0.61)); if (o.moat) { const m = new THREE.Mesh(new THREE.TorusGeometry(1.3, 0.18, 4, 24), new THREE.MeshLambertMaterial({ color: 0x3fa8ff })); m.rotation.x = PI / 2; m.position.y = 0.02; m.scale.z = 0.3; g.add(m); } if (o.bridge) { g.add(box(0.34, 0.03, 0.6, 0x8a5a2a, 0, 0.04, 0.9)); for (const x of [-0.16, 0.16]) g.add(box(0.01, 0.3, 0.01, 0x333333, x, 0.2, 0.62)).children; } if (o.shop) { const s = new THREE.Group(); s.position.set(0.95, 0, 0.6); g.add(s); s.add(box(0.4, 0.3, 0.3, 0xff9ab8, 0, 0.15, 0)); s.add(plane(0.36, 0.1, chunkyText('GIFT SHOP', 400, 110, '#ffffff', '#d9342b', 80), 0, 0.26, 0.152, false)); } g.scale.setScalar(o.s ?? 1); return g; }
+function excavator17() { const g = new THREE.Group(); for (const x of [-0.9, 0.9]) g.add(box(0.5, 0.5, 2.6, 0x333333, x, 0.25, 0)); g.add(box(2.0, 0.9, 2.0, 0xf2c020, 0, 0.95, -0.2)); g.add(box(1.0, 1.0, 1.0, 0xf2c020, -0.45, 1.9, 0.3)); g.add(box(0.9, 0.7, 0.05, 0x9fd8ff, -0.45, 1.95, 0.81)); const arm = new THREE.Group(); arm.position.set(0.5, 1.4, 0.6); g.add(arm); const a1 = box(0.3, 0.3, 2.2, 0xf2c020, 0, 0.6, 1.0); a1.rotation.x = -0.5; arm.add(a1); const a2g = new THREE.Group(); a2g.position.set(0, 1.1, 1.95); arm.add(a2g); a2g.add(box(0.26, 1.6, 0.26, 0xf2c020, 0, -0.7, 0.2)); const bk = box(0.7, 0.5, 0.5, 0x555555, 0, -1.5, 0.3); a2g.add(bk); g.userData = { arm, a2g }; return g; }
+function tanner17(o = {}) { const P = person({ shirt: 0x3b8bff, pants: 0xff8f2a, hair: 0xe8d070, skin: 0xf6dcc0, shoe: 0xffffff, brow: 0xc0a050, scale: 0.6 }); P.head.add(box(0.7, 0.12, 0.7, 0x6ad36a, 0, 0.64, 0)); P.head.add(box(0.5, 0.12, 0.5, 0x6ad36a, 0, 0.74, 0)); hello15(P.torso, 'TANNER', 0, 0.62, 0.22, 0.34, 0.21); if (o.pail) { const b = cyl(0.14, 0.11, 0.22, 0xd9342b, 10); holdIn(P, b, 'rArm', -0.15, 0.05); } return P; }
+function youSC17(o = {}) { const P = person({ shirt: 0xff6f91, pants: 0x2ec4b6, hair: 0x2b1a10, skin: 0xc68642, shoe: 0xf1c27d, brow: 0x1a0f08 }); P.head.add(box(0.5, 0.1, 0.03, 0x111111, 0, 0.36, 0.31)); if (o.hardhat) { P.head.add(box(0.66, 0.2, 0.66, 0xf2c020, 0, 0.66, 0)); P.head.add(box(0.76, 0.04, 0.76, 0xf2c020, 0, 0.56, 0)); } if (o.cash) { const m = new THREE.Group(); for (let i = 0; i < 6; i++) { const b = money(1); b.position.y = i * 0.035; m.add(b); } holdIn(P, m, 'rArm', -0.15, 0.15); P.rArm.rotation.x = -1.3; } if (o.bill) { const b = paper9('EXCAVATOR\n$9,000', 0.5, 0.4, '#d9342b'); holdIn(P, b, 'rArm', -0.15, 0.2); b.rotation.x = 1.3; P.rArm.rotation.x = -1.3; } return P; }
+function beachSC17(W, o = {}) {
+  W.scene.add(box(120, 0.2, 120, SAND17, 0, -0.1, 10)); const tide = o.tide ?? 0; const sea = box(120, 0.5, 60, 0x3fa8ff, 0, 0.0, -36 + tide); sea.material = new THREE.MeshLambertMaterial({ color: 0x3fa8ff, transparent: true, opacity: 0.85 }); W.scene.add(sea); W.scene.add(box(120, 0.06, 0.5, 0xffffff, 0, 0.26, -6 + tide)); W.scene.add(sunSprite(-8, 14, -40, 8));
+  const um = new THREE.Group(); um.position.set(-5, 0, 2); W.scene.add(um); um.add(box(0.05, 2.0, 0.05, 0xffffff, 0, 1.0, 0)); const cn = new THREE.Mesh(new THREE.ConeGeometry(1.2, 0.5, 8), mat(0xff6f91)); cn.position.y = 2.1; um.add(cn); W.scene.add(box(0.8, 0.04, 1.6, 0xffd21f, -4.0, 0.03, 2.4));
+  const dune = new THREE.Mesh(new THREE.SphereGeometry(4, 16, 8, 0, PI * 2, 0, PI / 2), mat(SAND17)); dune.scale.y = 0.35; dune.position.set(6.5, 0, 2.0); W.scene.add(dune);
+  const c = { sea };
+  const tc = castle17({ s: 1.1, flag: 0x3b8bff, wet: false }); tc.position.set(6.0, 1.3, 1.8); W.scene.add(tc); c.TC = tc;
+  if (o.tanner) { const T = tanner17({ pail: true }); T.g.position.set(6.9, 1.2, 2.4); T.g.rotation.y = -0.5; T.g.userData.y0 = 1.2; W.scene.add(T.g); c.T = T; }
+  if (o.fort) { const F = castle17({ s: o.fort, moat: o.moat, bridge: o.bridge, shop: o.shop, wet: o.wet }); F.position.set(0, 0, -1.0); if (o.melt) F.scale.y *= (1 - o.melt); W.scene.add(F); c.F = F; if (o.fortTag) { const t = hello15(F, 'FORT SNICKERDOODLE', 0, 0.15, 0.62, 0.42, 0.26); } }
+  if (o.exc) { const E = excavator17(); E.position.set(...o.exc); E.rotation.y = o.exc[3] ?? 0; W.scene.add(E); c.E = E; if (o.rentSign) { const s = sign9('RENT ME\n$9,000', 1.4, 0.8, '#ffffff', '#d9342b'); s.position.set(o.exc[0] - 1.8, 1.5, o.exc[2] + 1.0); W.scene.add(s); W.scene.add(box(0.08, 1.2, 0.08, 0x8a6a3a, o.exc[0] - 1.8, 0.6, o.exc[2] + 0.9)); } }
+  if (o.line) { c.ln = crowd9(W, [[0.4, 7.0], [0.1, 8.2], [0.5, 9.4], [0.0, 10.6], [0.4, 11.8], [0.0, 13.0]], true); }
+  if (o.ticket) { const s = sign9('TOURS $5', 1.4, 0.5, '#ffd21f', '#111'); s.position.set(-1.6, 1.6, 6.2); W.scene.add(s); W.scene.add(box(0.08, 1.4, 0.08, 0x8a6a3a, -1.6, 0.7, 6.15)); }
+  return c;
+}
+const scUpd = (t, d, c, W, o) => {
+  if (c.T) { pose8(c.T, o.tpose || 'happy', t); if (o.tdig) c.T.rArm.rotation.x = -0.8 + sin(t * 8) * 0.4; }
+  if (c.E) { if (o.edig) { c.E.userData.arm.rotation.x = -0.2 + sin(t * 2) * 0.25; c.E.userData.a2g.rotation.x = sin(t * 2 + 1) * 0.4; } if (o.edrive) c.E.position.z = o.exc[2] - t * o.edrive; if (o.esink) { c.E.position.y = -t * 0.6; c.E.rotation.z = t * 0.2; } }
+  if (o.tideIn) c.sea.position.z = -36 + (o.tide ?? 0) + t * o.tideIn;
+  if (c.F && o.crumble) c.F.scale.y = (o.fort) * Math.max(0.05, 1 - t * 0.5);
+  if (c.ln) c.ln.forEach((P, i) => { walkCycle(P, t + i, 6, 0.4); P.g.position.z -= 0; });
+  if (c.P) { const P = c.P; if (o.kneel) { P.lLeg.rotation.x = -1.4; P.rLeg.rotation.x = 0.4; P.g.position.y = -0.35; P.rArm.rotation.x = -0.9 + sin(t * 8) * 0.3; } if (o.inCab && c.E) { P.g.position.set(c.E.position.x - 0.45, c.E.position.y + 1.25, c.E.position.z + 0.3); P.g.rotation.y = c.E.rotation.y; P.sit(); P.lArm.rotation.x = P.rArm.rotation.x = -1.1; } if (o.swim) { P.g.position.y = -1.2 + sin(t * 4) * 0.1; P.lArm.rotation.z = -2.6 + sin(t * 10) * 0.5; P.rArm.rotation.z = 2.6 - sin(t * 10) * 0.5; } }
+  return o.upd2 && o.upd2(t, d, c, W);
+};
+const scS = G16(beachSC17, o => youSC17(o), scUpd);
+const hr = n => ({ lab: 'HOUR ' + n, lfg: '#1f6fb0' });
+const BIG17 = 7;
+videos.sandcastle = [
+  { at: 0, build: scS({ at: [0, 2.4, 0], pose: 'happy', cam: cam10([0.6, 2.6, 8.4], [0, 1.4, 0.6], 0.5), ...hr(1) }) },
+  { at: 1, build: scS({ at: [0, 2.4, 0], pose: 'happy', cam: cam10([1.2, 4.0, 12.6], [0, 1.0, -1.0], 0.6), lab: 'THE BEACH' }) },
+  { at: 2, build: scS({ fort: 0.35, kneel: true, at: [0.9, -0.4, -PI / 2 - 0.4], pose: 'happy', cam: cam10([1.6, 2.0, 3.6], [0.2, 0.5, -0.8], 0.4), lab: 'SANDCASTLE' }) },
+  { at: 3, build: scS({ fort: 0.35, you: false, cam: cam10([0.3, 0.7, 0.8], [0, 0.3, -1.0], 0.3), lab: 'SMALL' }) },
+  { at: 4, build: scS({ fort: 0.35, kneel: true, at: [0.9, -0.4, -PI / 2 - 0.4], pose: 'smug', cam: cam10([1.6, 2.0, 3.6], [0.2, 0.5, -0.8], 0.4) }) },
+  { at: 5, build: scS({ fort: 0.35, fortTag: true, you: false, cam: cam10([0.2, 0.55, 0.4], [0, 0.32, -1.0], 0.2), lab: 'FORT SNICKERDOODLE', lfg: '#c8842a' }) },
+  { at: 6, build: scS({ fort: 0.35, tanner: true, tdig: true, at: [-1.0, 1.2, 0.2], pose: 'happy', cam: cam10([1.6, 3.0, 9.6], [2.6, 1.4, 0.6], 0.5), ...hr(2) }) },
+  { at: 7, build: scS({ fort: 0.35, tanner: true, you: false, cam: cam10([5.2, 3.2, 6.0], [6.0, 2.2, 1.8], 0.4) }) },
+  { at: 8, build: scS({ fort: 0.35, tanner: true, tpose: 'smug', you: false, cam: cam10([3.2, 2.0, 5.2], [3.0, 1.0, 0.4], 0.4), lab: 'BIGGER' }) },
+  { at: 9, build: scS({ tanner: true, tpose: 'happy', you: false, cam: faceOf17(c => c.T, { facing: -0.5, r0: 2.4, r1: 2.0 }), lab: 'AGE 6' }) },
+  { at: 10, build: scS({ tanner: true, tpose: 'smug', you: false, cam: faceOf17(c => c.T, { facing: -0.5, r0: 2.2, r1: 1.8 }), lab: 'TANNER', lfg: '#3b8bff' }) },
+  { at: 11, build: push8(W => { beachSC17(W, {}); }, () => youSC17(), [0, 2.0, 0]) },
+  { at: 14, build: scS({ exc: [-2.4, 0, 2.6, 0.4], rentSign: true, hardhat: true, at: [0.6, 3.6, -0.4], pose: 'happy', cam: cam10([1.6, 3.4, 11.0], [-0.8, 1.6, 2.4], 0.5), lab: 'EXCAVATOR', lfg: '#c89a00' }) },
+  { at: 15, build: scS({ exc: [-1.2, 0, 3.4, PI], edig: true, hardhat: true, inCab: true, fort: 3, pose: 'happy', cam: cam10([4.0, 5.0, 12.0], [0, 2.4, 0.0], 0.5), ...hr(3) }) },
+  { at: 16, build: scS({ fort: BIG17, fortTag: true, exc: [-4.0, 0, 5.0, PI + 0.6], you: false, w: { fogNear: 60, fogFar: 160 }, cam: cam10([2.0, 4.0, 16.0], [0, 6.0, -1.0], 0.6) }) },
+  { at: 17, build: scS({ fort: BIG17, exc: [-4.0, 0, 5.0, PI + 0.6], you: false, w: { fogNear: 60, fogFar: 160 }, cam: cam10([1.0, 1.2, 14.0], [0, 9.0, -1.0], 0.6), lab: '40 FEET' }) },
+  { at: 18, build: scS({ fort: BIG17, moat: true, you: false, w: { fogNear: 60, fogFar: 160 }, cam: cam10([4.0, 10.0, 16.0], [0, 0.5, 2.0], 0.6), lab: 'MOAT', lfg: '#1f6fb0' }) },
+  { at: 19, build: scS({ fort: BIG17, moat: true, bridge: true, you: false, w: { fogNear: 60, fogFar: 160 }, cam: cam10([1.6, 2.6, 13.0], [0, 1.4, 4.0], 0.5), lab: 'DRAWBRIDGE' }) },
+  { at: 20, build: scS({ fort: BIG17, moat: true, bridge: true, shop: true, you: false, w: { fogNear: 60, fogFar: 160 }, cam: cam10([8.4, 2.8, 11.0], [6.6, 1.2, 3.2], 0.5), lab: 'GIFT SHOP', lfg: '#ff6f91' }) },
+  { at: 21, build: scS({ fort: BIG17, moat: true, bridge: true, shop: true, line: true, ticket: true, at: [-2.4, 6.4, 0.3], pose: 'happy', w: { fogNear: 60, fogFar: 160 }, cam: cam10([2.4, 4.0, 20.0], [0, 3.0, 4.0], 0.5), ...hr(4) }) },
+  { at: 22, build: scS({ fort: BIG17, moat: true, bridge: true, line: true, ticket: true, at: [-2.4, 6.4, 0.3], pose: 'happy', w: { fogNear: 60, fogFar: 160 }, cam: cam10([3.0, 2.6, 14.0], [0, 1.4, 8.0], 0.4) }) },
+  { at: 23, build: scS({ fort: BIG17, ticket: true, at: [-2.4, 6.4, 0.3], pose: 'happy', w: { fogNear: 60, fogFar: 160 }, cam: cam10([-1.6, 2.4, 9.0], [-1.6, 1.6, 6.2], 0.3), lab: '$5' }) },
+  { at: 24, build: scS({ fort: BIG17, cash: true, at: [-2.4, 6.4, 0.3], pose: 'happy', w: { fogNear: 60, fogFar: 160 }, cam: 'face', r0: 3.0, r1: 2.6 }) },
+  { at: 25, build: scS({ fort: BIG17, cash: true, at: [-2.4, 6.4, 0.3], pose: 'happy', upd2: (t, d, c, W) => { if (!c.cf) { c.cf = []; for (let i = 0; i < 20; i++) { const m = money(1); W.scene.add(m); c.cf.push(m); } } c.cf.forEach((m, i) => { const k = (t * 0.7 + i / 20) % 1; m.position.set(-2.4 + sin(i * 2.3) * 1.2, 4 - k * 4, 6.4 + Math.cos(i * 1.7) * 0.8); m.rotation.set(t * 3 + i, t * 2, 0); }); }, w: { fogNear: 60, fogFar: 160 }, cam: 'face', r0: 3.4, r1: 3.0, lab: '$300' }) },
+  { at: 26, build: scS({ fort: BIG17, moat: true, tide: 3, you: false, w: { fogNear: 60, fogFar: 160, sky: 0x8ab0c8 }, cam: cam10([6.0, 8.0, 22.0], [0, 3.0, -2.0], 0.6), ...hr(5) }) },
+  { at: 27, build: scS({ fort: BIG17, moat: true, tide: 5, tideIn: 3, you: false, w: { fogNear: 60, fogFar: 160, sky: 0x8ab0c8 }, cam: cam10([6.0, 8.0, 22.0], [0, 3.0, -2.0], 0.6), lab: 'TIDE' }) },
+  { at: 28, build: scS({ fort: BIG17, wet: true, tide: 34, crumble: true, you: false, w: { fogNear: 60, fogFar: 160, sky: 0x8ab0c8 }, cam: cam10([6.0, 8.0, 22.0], [0, 3.0, -2.0], 0.6) }) },
+  { at: 29, build: scS({ tide: 36, you: false, w: { fogNear: 60, fogFar: 160, sky: 0x8ab0c8 }, cam: cam10([6.0, 8.0, 22.0], [0, 1.0, -2.0], 0.6), lab: 'GONE' }) },
+  { at: 30, build: scS({ tide: 36, exc: [-2.0, 0, 2.0, 0.4], esink: true, you: false, w: { sky: 0x8ab0c8 }, cam: cam10([1.0, 3.6, 11.0], [-1.6, 1.0, 2.0], 0.4), lab: 'EXCAVATOR' }) },
+  { at: 31, build: scS({ tide: 28, bill: true, at: [0, 6.0, 0], pose: 'sad', w: { sky: 0x8ab0c8 }, cam: 'face', r0: 3.0, r1: 2.6 }) },
+  { at: 32, build: scS({ tide: 28, bill: true, at: [0, 6.0, 0], pose: 'shock', w: { sky: 0x8ab0c8 }, cam: (t, d, c, W) => { const p = new THREE.Vector3(); W.scene.updateMatrixWorld(true); c.P.rArm.userData.end.getWorldPosition(p); look(W.camera, [p.x + 0.1, p.y + 0.3, p.z + 1.4], [p.x, p.y + 0.1, p.z]); }, lab: '$9,000' }) },
+  { at: 33, build: scS({ tide: 36, tanner: true, you: false, w: { sky: 0x8ab0c8 }, cam: cam10([3.4, 3.6, 9.4], [6.0, 1.8, 1.8], 0.4) }) },
+  { at: 34, build: scS({ tide: 36, tanner: true, tpose: 'smug', you: false, w: { sky: 0x8ab0c8 }, cam: cam10([5.2, 3.2, 6.0], [6.0, 2.2, 1.8], 0.4), lab: 'FINE' }) },
+  { at: 35, build: scS({ tide: 36, tanner: true, tpose: 'smug', you: false, w: { sky: 0x8ab0c8 }, cam: cam10([0.0, 2.0, 12.0], [5.0, 1.4, 1.8], 0.4) }) },
+  { at: 36, build: scS({ tide: 36, tanner: true, tpose: 'smug', you: false, w: { sky: 0x8ab0c8 }, cam: cam10([0.4, 1.0, 10.0], [5.0, 1.8, 1.8], 0.4), lab: 'HIGHER UP' }) },
+  { at: 37, build: scS({ tide: 36, tanner: true, tpose: 'smug', you: false, w: { sky: 0x8ab0c8 }, cam: faceOf17(c => c.T, { facing: -0.5, r0: 2.4, r1: 2.0 }) }) },
+  { at: 38, build: scS({ tide: 36, tanner: true, tpose: 'smug', you: false, w: { sky: 0x8ab0c8 }, cam: faceOf17(c => c.T, { facing: -0.5, r0: 2.0, r1: 1.7 }), lab: 'SMARTER' }) },
+  { at: 39, build: scS({ tide: 28, at: [0, 6.0, 0], pose: 'sad', w: { sky: 0x8ab0c8 }, cam: 'face', r0: 3.0, r1: 2.6 }) },
+  { at: 40, build: scS({ tide: 28, at: [0, 6.0, 0], pose: 'sad', w: { sky: 0x8ab0c8 }, cam: 'face', r0: 2.7, r1: 2.3 }) },
+];
