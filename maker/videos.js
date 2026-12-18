@@ -10920,3 +10920,67 @@ videos.timecapsule = [
   { at: 40, build: tcS({ holes: 60, shovel: true, mud: true, at: [0.3, 1.6, -0.3], pose: 'sad', cam: 'face', r0: 3.0, r1: 2.6 }) },
   { at: 41, build: tcS({ holes: 60, shovel: true, mud: true, at: [0.3, 1.6, -0.3], pose: 'sad', cam: 'face', r0: 2.7, r1: 2.3 }) },
 ];
+
+/* =========================== SPELLING BEE / DALE (batch 17, normal people vs you) =========================== */
+function dict17(open) { const g = new THREE.Group(); if (open) { for (const s of [-1, 1]) { const p = box(0.5, 0.06, 0.7, 0xf6f0e0, s * 0.26, 0.05, 0); p.rotation.z = -s * 0.08; g.add(p); } for (let i = 0; i < 6; i++) for (const s of [-1, 1]) g.add(box(0.36, 0.005, 0.03, 0x555555, s * 0.26, 0.09, -0.25 + i * 0.09)); } else { g.add(box(0.6, 0.18, 0.8, 0x8a2a1a, 0, 0.09, 0)); const c = plane(0.5, 0.6, chunkyText('DICTIONARY', 500, 600, '#8a2a1a', '#ffd21f', 80), 0, 0.185, 0, false); c.rotation.x = -PI / 2; g.add(c); } return g; }
+function numCard17(n, flip) { const s = sign9(String(n), 0.44, 0.3, '#ffffff', '#111'); if (flip) s.rotation.z = PI; return s; }
+function youSB17(o = {}) { const P = person({ shirt: 0x6ad3c8, pants: 0x5a4a3a, hair: 0x3a2412, skin: 0xc68642, shoe: 0x333333, brow: 0x1a0f08 }); glasses17(P); if (o.num) { const s = numCard17(86, o.flip); s.position.set(0, 0.5, 0.24); P.torso.add(s); } return P; }
+function dale17(o = {}) { const P = person({ shirt: 0x6a5a3a, pants: 0x6a5a3a, hair: 0x9a9a9a, skin: 0xf1c27d, shoe: 0x5a3a1a, brow: 0x7a7a7a }); P.torso.add(box(0.16, 0.5, 0.02, 0xffffff, 0, 0.6, 0.215)); P.torso.add(box(0.07, 0.45, 0.02, 0x2e8b57, 0, 0.58, 0.22)); P.head.add(box(0.34, 0.06, 0.03, 0x7a7a7a, 0, 0.2, 0.31)); hello15(P.torso, 'DALE', 0.17, 0.66, 0.23, 0.22, 0.14); if (o.case) { const b = box(0.45, 0.32, 0.12, 0x3a2412); holdIn(P, b, 'lArm', -0.2, 0); } if (o.sign) { const s = sign9(o.sign, 0.9, 0.36, '#ffffff', '#111'); holdIn(P, s, 'rArm', -0.25, 0.15); P.rArm.rotation.x = -1.4; s.rotation.x = 1.4; } if (o.robe) { P.torsoMesh.material = mat(0x3b6fd6); } return P; }
+function studySB17(W, o = {}) { room(W.scene, 0xe8dcb8, 0x8a6a4a, 14, true); W.scene.add(box(2.4, 0.1, 1.2, 0x6a4020, 0, 1.0, -1.0)); for (const x of [-1.1, 1.1]) W.scene.add(box(0.1, 1.0, 1.0, 0x5a3010, x, 0.5, -1.0)); W.scene.add(box(0.06, 0.6, 0.06, 0x333333, -0.9, 1.35, -1.3)); W.scene.add(glow15(cyl(0.12, 0.25, 0.25, 0xffe08a, 8, -0.9, 1.7, -1.2), 0xffe08a)); const c = {}; const D = dict17(o.openBook); D.position.set(0, 1.05, -0.8); W.scene.add(D); if (o.normal) { const N = normalGuy(); N.sit(); N.g.position.set(0, -0.4, 0.1); N.g.rotation.y = PI; N.lArm.rotation.x = N.rArm.rotation.x = -1.2; W.scene.add(N.g); c.N = N; } if (o.timer) { const s = wordSprite('9:00', { bg: '#111', fg: '#ff3b3b', size: 0.4 }); s.position.set(1.0, 2.2, -1.2); W.scene.add(s); c.tm = s; } return c; }
+function stageSB17(W, o = {}) { room(W.scene, 0x5a2a4a, 0x8a5a3a, 16, false); W.scene.add(box(12, 0.6, 5, 0x9a6a3a, 0, 0.3, -1.0)); const bn = sign9('SPELLING BEE', 4.4, 0.8, '#ffd21f', '#111'); bn.position.set(0, 4.6, -2.85); W.scene.add(bn); for (const x of [-5, 5]) W.scene.add(box(1.6, 7, 0.3, 0xb0202b, x, 3.5, -2.7)); const mic = new THREE.Group(); mic.add(box(0.04, 1.4, 0.04, 0x333333, 0, 0.7, 0)); mic.add(box(0.08, 0.16, 0.08, 0x222222, 0, 1.45, 0)); mic.position.set(0, 0.6, 0.6); W.scene.add(mic); const c = {}; if (o.chairs !== false) { c.kids = []; for (let i = 0; i < 4; i++) { const x = [-3.4, -2.4, 2.4, 3.4][i]; const N = normalGuy(); N.sit(); N.g.position.set(x, 0.6 - 0.4, -1.8); N.lArm.rotation.x = N.rArm.rotation.x = -0.6; W.scene.add(box(0.6, 0.5, 0.6, 0x333333, x, 0.85, -1.8)); W.scene.add(N.g); const s = numCard17([12, 31, 54, 77][i]); s.position.set(0, 0.5, 0.24); N.torso.add(s); c.kids.push(N); } } const T = new THREE.Group(); T.position.set(0, 0, 4.2); W.scene.add(T); T.add(box(3.6, 0.9, 0.8, 0x2a3a6a, 0, 0.45, 0)); T.add(box(3.7, 0.06, 0.9, 0x1a2a5a, 0, 0.92, 0)); T.add(cyl(0.08, 0.1, 0.08, 0xd9b84a, 8, 0.8, 1.0, 0)); const J = judge(); J.g.position.set(0, 0, 4.9); J.g.rotation.y = PI; W.scene.add(J.g); hello15(J.torso, 'JUDGE', 0.16, 0.66, 0.23, 0.24, 0.15); c.J = J; if (o.dale) { const D = dale17({ case: o.dcase, sign: o.dsign }); D.g.position.set(...o.dale); D.g.rotation.y = o.dale[3] ?? 0; W.scene.add(D.g); c.D = D; } if (o.trophy) { const N = normalGuy(); N.g.position.set(...o.trophy); W.scene.add(N.g); const tr = trophy(0.8); holdIn(N, tr, 'rArm', -0.2, 0.15); N.rArm.rotation.x = -2.6; c.TN = N; } if (o.word) { const s = wordSprite(o.word, { bg: '#ffffff', fg: o.wfg || '#111', size: o.wsize || 0.5 }); s.position.set(...(o.wordAt || [0, 3.0, 0.4])); W.scene.add(s); c.wd = s; } if (o.catpic) { const s = sign9('MR. WHISKERS', 1.0, 0.3, '#ffffff', '#111'); const K = cat(0xf28c28); K.scale.setScalar(1.3); K.position.set(0.6, 0.95, 4.0); K.rotation.y = PI; W.scene.add(K); s.position.set(0.6, 1.95, 3.9); s.rotation.y = PI; W.scene.add(s); hello15(K, 'MR. WHISKERS', 0, 0.3, -0.42, 0.3, 0.18).rotation.y = PI; c.K = K; } return c; }
+function homeSB17(W, o = {}) { room(W.scene, 0xd8c8e8, 0xb98a5e, 14, true); const C = couch(0x8a5ad8); C.position.set(0, 0, -1.6); W.scene.add(C); const D = dale17({ robe: true }); D.sit(); D.g.position.set(0.6, -0.25, -1.5); D.lArm.rotation.x = -0.6; D.rArm.rotation.x = -1.4; const bw = cyl(0.16, 0.12, 0.12, 0xffffff, 10); bw.add(cyl(0.14, 0.14, 0.02, 0xf2d070, 10, 0, 0.06, 0)); holdIn(D, bw, 'rArm', -0.15, 0.15); W.scene.add(D.g); const c = { D }; return c; }
+function sbSet(W, o) { return o.study ? studySB17(W, o) : o.home ? homeSB17(W, o) : stageSB17(W, o); }
+const sbUpd = (t, d, c, W, o) => {
+  if (c.N && o.read) { c.N.head.rotation.x = 0.4; c.N.eyes.forEach(e => e.scale.y = 0.5); }
+  if (c.kids) c.kids.forEach((N, i) => { if (o.kpose) pose8(N, o.kpose, t + i); });
+  if (c.J) { if (o.jpose) pose8(c.J, o.jpose, t); if (o.jtalk) talkMouth(c.J, t); }
+  if (c.D) { if (o.dpose) pose8(c.D, o.dpose, t); if (o.dtalk) talkMouth(c.D, t); if (o.dwalk) { walkCycle(c.D, t, 7, 0.5); c.D.g.position.x = o.dale[0] + t * o.dwalk; } if (o.munch) c.D.rArm.rotation.x = -1.4 + Math.abs(sin(t * 6)) * 0.4; }
+  if (c.TN) pose8(c.TN, 'happy', t);
+  if (c.wd) pulse(c.wd, t, 1, 0.9);
+  if (c.tm && o.timer) c.tm.material.opacity = 1;
+  if (c.P) { const P = c.P; if (o.sitP) { P.sit(); P.g.position.y = (o.at?.[3] ?? 0) - 0.4; P.lArm.rotation.x = P.rArm.rotation.x = -1.1; } if (o.stare) { P.head.rotation.x = 0.45; P.noBlink = true; P.eyes.forEach(e => e.scale.y = 1.2); } if (o.talk) talkMouth(P, t); if (o.point) P.rArm.rotation.x = -1.6 + sin(t * 8) * 0.2; if (o.walkP) { walkCycle(P, t, 7, 0.5); P.g.position.x = (o.at?.[0] ?? 0) + t * o.walkP; } }
+  return o.upd2 && o.upd2(t, d, c, W);
+};
+const sbS = G16(sbSet, o => youSB17(o), sbUpd);
+const MIC = [0, 0.2, 0, 0.6];
+const judgeCam = (r0 = 2.8, r1 = 2.4) => faceOf17(c => c.J, { r0, r1 });
+videos.spelling = [
+  { at: 0, build: sbS({ tagN: true, study: true, normal: true, read: true, openBook: true, you: false, cam: cam10([1.8, 2.6, -2.2], [0, 1.4, 0.1], 0.4) }) },
+  { at: 1, build: sbS({ tagN: true, study: true, normal: true, read: true, openBook: true, you: false, cam: cam10([-1.6, 2.6, -2.2], [0, 1.4, 0.1], 0.4), lab: 'STUDYING' }) },
+  { at: 2, build: sbS({ tagN: true, study: true, normal: true, read: true, openBook: true, you: false, cam: cam10([0.8, 2.4, -2.2], [0, 1.1, -0.8], 0.2), lab: 'DICTIONARY' }) },
+  { at: 3, build: push8(W => { studySB17(W, {}); }, () => youSB17(), [0, 0.9, 0]) },
+  { at: 6, build: sbS({ study: true, sitP: true, stare: true, at: [0, 0.1, PI], pose: 'flat', cam: cam10([1.8, 2.6, -2.2], [0, 1.4, 0.1], 0.4), lab: 'THE COVER' }) },
+  { at: 7, build: sbS({ study: true, you: false, cam: cam10([0.1, 2.0, -0.3], [0, 1.1, -0.8], 0.2), lab: 'ONLY' }) },
+  { at: 8, build: sbS({ study: true, timer: true, sitP: true, stare: true, at: [0, 0.1, PI], pose: 'flat', cam: cam10([-1.2, 2.4, -2.2], [0.2, 1.6, 0.1], 0.3), lab: '9 MINUTES' }) },
+  { at: 9, build: sbS({ tagN: true, kpose: 'happy', you: false, cam: cam10([-2.0, 2.8, 3.6], [-2.9, 1.8, -1.8], 0.4) }) },
+  { at: 10, build: sbS({ tagN: true, kpose: 'happy', you: false, cam: cam10([-2.9, 2.2, 0.8], [-2.9, 1.7, -1.8], 0.3), lab: 'NUMBER' }) },
+  { at: 11, build: sbS({ num: true, at: MIC, pose: 'happy', cam: cam10([0.0, 2.8, 4.2], [0, 2.2, 0.2], 0.4), lab: '#86' }) },
+  { at: 12, build: sbS({ num: true, flip: true, at: MIC, pose: 'smug', cam: cam10([0.0, 2.4, 2.6], [0, 1.9, 0.2], 0.3), lab: 'UPSIDE DOWN' }) },
+  { at: 13, build: sbS({ num: true, flip: true, at: MIC, pose: 'happy', cam: cam10([0.0, 2.2, 2.0], [0, 1.75, 0.2], 0.2), lab: '#98?' }) },
+  { at: 14, build: sbS({ jtalk: true, jpose: 'flat', you: false, cam: judgeCam() }) },
+  { at: 15, build: sbS({ jtalk: true, jpose: 'flat', word: 'CAT', wordAt: [0, 3.2, 4.4], you: false, cam: judgeCam(3.6, 3.2), lab: 'CAT' }) },
+  { at: 16, build: sbS({ tagN: true, kpose: 'happy', you: false, cam: cam10([2.9, 2.4, 1.4], [2.9, 1.9, -1.8], 0.3) }) },
+  { at: 17, build: sbS({ tagN: true, kpose: 'smug', word: 'C-A-T', wordAt: [2.9, 2.4, -1.6], you: false, cam: cam10([2.9, 2.6, 1.8], [2.9, 2.0, -1.8], 0.3), lab: 'EASY' }) },
+  { at: 18, build: sbS({ num: true, flip: true, talk: true, at: MIC, pose: 'smug', cam: 'face', r0: 3.0, r1: 2.6 }) },
+  { at: 19, build: sbS({ num: true, flip: true, talk: true, point: true, at: MIC, pose: 'smug', cam: 'face', ang: -0.4, r0: 2.8, r1: 2.4, lab: 'ORIGIN?' }) },
+  { at: 20, build: sbS({ num: true, flip: true, talk: true, point: true, at: MIC, pose: 'smug', cam: 'face', ang: 0.5, r0: 2.8, r1: 2.4, lab: 'SENTENCE?' }) },
+  { at: 21, build: sbS({ num: true, flip: true, talk: true, point: true, at: MIC, pose: 'happy', cam: 'face', r0: 2.6, r1: 2.2, lab: 'CAT\'S NAME?' }) },
+  { at: 22, build: sbS({ jtalk: true, jpose: 'sad', you: false, cam: judgeCam(2.6, 2.2) }) },
+  { at: 23, build: sbS({ catpic: true, jpose: 'flat', you: false, cam: cam10([0.6, 2.2, 1.8], [0.6, 1.4, 4.0], 0.3), lab: 'MR. WHISKERS', lfg: '#f28c28' }) },
+  { at: 24, build: sbS({ num: true, flip: true, talk: true, at: MIC, pose: 'smug', cam: 'face', r0: 3.0, r1: 2.6 }) },
+  { at: 25, build: sbS({ num: true, flip: true, talk: true, word: 'M-I-S-T-E-R...', wsize: 0.4, wordAt: [0, 3.2, 0.3], at: MIC, pose: 'smug', cam: cam10([0.0, 2.4, 4.6], [0, 2.2, 0.95], 0.4) }) },
+  { at: 26, build: sbS({ num: true, flip: true, word: '✖ WRONG', wfg: '#d9342b', wordAt: [0, 3.2, 0.3], at: MIC, pose: 'shock', upd2: () => ({ flash: 0.2 }), cam: cam10([0.0, 2.4, 4.6], [0, 2.2, 0.95], 0.4), lab: 'BZZZT' }) },
+  { at: 27, build: sbS({ num: true, flip: true, talk: true, point: true, at: MIC, pose: 'angry', cam: 'face', r0: 2.8, r1: 2.4, lab: 'OBJECTION' }) },
+  { at: 28, build: sbS({ num: true, flip: true, talk: true, point: true, kpose: 'sleep', at: MIC, pose: 'angry', upd2: (t, d, c, W) => { if (!c.cl) c.cl = camLabel(W, '40 MINUTES LATER', { bg: '#111', fg: '#fff', y: -0.3, size: 0.14 }); }, cam: cam10([1.6, 3.0, 7.8], [0, 1.6, 0.4], 0.4), lab: '40 MIN' }) },
+  { at: 29, build: sbS({ dale: [-3.4, 0.6, 0.8, PI / 2], dwalk: 1.6, dcase: true, dpose: 'smug', num: true, flip: true, at: MIC, pose: 'smug', upd2: (t, d, c) => { c.D.g.position.y = 0.6; }, cam: cam10([0.4, 2.6, 6.4], [-0.8, 1.7, 0.8], 0.4), lab: 'A LAWYER' }) },
+  { at: 30, build: sbS({ dale: [0, 0.6, 0.8, 0], dcase: true, dpose: 'smug', you: false, upd2: (t, d, c) => { c.D.g.position.y = 0.6; }, cam: faceOf17(c => c.D, { r0: 2.8, r1: 2.4 }), lab: 'DALE', lfg: '#2e8b57' }) },
+  { at: 31, build: sbS({ dale: [0, 0.6, 0.8, 0], dsign: 'LAWYUR', dpose: 'happy', you: false, upd2: (t, d, c) => { c.D.g.position.y = 0.6; }, cam: cam10([0.3, 2.6, 5.0], [0, 1.9, 0.8], 0.3), lab: 'LAWYUR?' }) },
+  { at: 32, build: sbS({ dale: [0, 0.6, 0.8, 0], dsign: 'OBJEKSHUN', dpose: 'smug', dtalk: true, you: false, upd2: (t, d, c) => { c.D.g.position.y = 0.6; }, cam: cam10([0.3, 2.6, 5.0], [0, 1.9, 0.8], 0.3) }) },
+  { at: 33, build: sbS({ dale: [0, 0.6, 0.8, 0], dsign: 'DOG', dpose: 'happy', you: false, upd2: (t, d, c) => { c.D.g.position.y = 0.6; }, cam: cam10([0.3, 2.6, 5.0], [0, 1.9, 0.8], 0.3), lab: 'TERRIBLE' }) },
+  { at: 34, build: sbS({ tagN: true, trophy: [0, 0.6, 0.6], you: false, upd2: (t, d, c, W) => { c.TN.g.position.y = 0.6; if (!c.cf) c.cf = confetti(W, 50, 3, 5); c.cf(t); }, cam: cam10([0.4, 2.6, 5.4], [0, 2.0, 0.6], 0.4) }) },
+  { at: 35, build: sbS({ tagN: true, trophy: [0, 0.6, 0.6], you: false, upd2: (t, d, c, W) => { c.TN.g.position.y = 0.6; if (!c.cf) c.cf = confetti(W, 50, 3, 5); c.cf(t); }, cam: faceOf17(c => c.TN, { r0: 3.4, r1: 3.0 }), lab: 'TROPHY', lfg: '#d9a000' }) },
+  { at: 36, build: sbS({ home: true, at: [-0.9, 0.6, 0.3], pose: 'sad', cam: cam10([0.4, 2.4, 5.4], [-0.1, 1.3, -0.6], 0.4), lab: 'DALE' }) },
+  { at: 37, build: sbS({ home: true, munch: true, you: false, cam: faceOf17(c => c.D, { r0: 2.8, r1: 2.4 }), lab: 'LIVES HERE' }) },
+  { at: 38, build: sbS({ home: true, num: true, flip: true, at: [-0.9, 0.6, 0.3], pose: 'sad', cam: 'face', r0: 3.0, r1: 2.6 }) },
+  { at: 39, build: sbS({ home: true, num: true, flip: true, at: [-0.9, 0.6, 0.3], pose: 'sad', cam: 'face', r0: 2.7, r1: 2.3 }) },
+];
