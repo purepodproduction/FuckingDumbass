@@ -11776,3 +11776,225 @@ videos.dogshow = [
   { at: 38, build: dsS18({ w: DSW18, goat: [0.6, 1.4, -0.2], gribbon: true, at: [-0.4, 1.2, 0.2], pose: 'smug', cam: 'face', r0: 3.2, r1: 2.8 }) },
   { at: 39, build: dsS18({ w: DSW18, goat: [0.6, 1.4, -0.2], gribbon: true, at: [-0.4, 1.2, 0.2], pose: 'smug', cam: 'face', r0: 2.8, r1: 2.4 }) },
 ];
+
+/* =========================== SAUNA / LARS (batch 18, classic) =========================== */
+function lars18(o = {}) { const sk = 0xf6dcc0; const P = person({ shirt: sk, pants: 0xffffff, hair: 0xf2e08a, skin: sk, shoe: sk, brow: 0xd8c06a }); P.head.add(box(0.6, 0.36, 0.2, 0xf2e08a, 0, 0.08, 0.24)); P.head.add(box(0.2, 0.06, 0.04, 0x8a4a3a, 0, 0.2, 0.35)); P.torso.add(box(0.74, 0.12, 0.44, 0xffffff, 0, 0.05, 0)); for (const [x, y] of [[-0.2, 0.6], [0.2, 0.5], [0, 0.3]]) P.torso.add(box(0.04, 0.06, 0.02, 0x5ab4ff, x, y, 0.215)); const t = sign9('LARS', 0.3, 0.14, '#ffffff', '#111'); t.position.set(0, -0.05, 0.25); P.torso.add(t); return P; }
+function youSN18(o = {}) { const sk = o.pink ? 0xff8a8a : 0xe0ac69; const P = person({ shirt: sk, pants: 0xffffff, hair: 0x2b1a10, skin: sk, shoe: 0x3b6fd6, brow: 0x1a0f08 }); P.head.add(box(0.66, 0.2, 0.66, 0x2b1a10, 0, 0.6, 0)); P.torso.add(box(0.74, 0.12, 0.44, 0xffffff, 0, 0.05, 0)); if (o.bottle) { const b = new THREE.Group(); b.add(cyl(0.08, 0.08, 0.3, 0x5ab4ff, 8)); b.add(cyl(0.04, 0.04, 0.06, 0xffffff, 8, 0, 0.18, 0)); if (o.bottle === 'melt') b.scale.set(1.6, 0.35, 1.6); holdIn(P, b, 'rArm', -0.15, 0.1); P.rArm.rotation.x = -1.2; P.bottle = b; } if (o.towel) { const tw = box(0.5, 0.06, 0.3, 0xff6f91); tw.position.set(0, 0.92, -0.05); P.torso.add(tw); P.towel = tw; } if (o.knob) { const k = cyl(0.1, 0.1, 0.08, 0x333333, 10); k.rotation.x = PI / 2; holdIn(P, k, 'rArm', -0.15, 0.12); P.rArm.rotation.x = -1.4; P.knobH = k; } if (o.bill) { const b = paper9('GYM BILL\nKNOB: $400', 0.5, 0.42, '#d9342b'); holdIn(P, b, 'rArm', -0.2, 0.2); b.rotation.x = 1.3; P.rArm.rotation.x = -1.3; P.billP = b; } return P; }
+function gymSN18(W, o = {}) { room(W.scene, 0xd8e0e8, 0x555a60, 16, false); const sg = sign9('GYM', 1.4, 0.6, '#111111', '#ffd21f'); sg.position.set(-2.4, 3.6, -2.85); W.scene.add(sg); for (let i = 0; i < 3; i++) { const T = new THREE.Group(); T.position.set(-3 + i * 1.6, 0, -1.8); W.scene.add(T); T.add(box(0.8, 0.2, 1.8, 0x333333, 0, 0.1, 0)); T.add(box(0.06, 1.2, 0.06, 0x555555, -0.35, 0.7, -0.8)); T.add(box(0.06, 1.2, 0.06, 0x555555, 0.35, 0.7, -0.8)); T.add(box(0.8, 0.3, 0.1, 0x222222, 0, 1.3, -0.8)); } for (let i = 0; i < 6; i++) W.scene.add(cyl(0.12, 0.12, 0.4, 0x333333, 8, 2.0 + (i % 3) * 0.5, 0.15 + Math.floor(i / 3) * 0.4, -2.4)).children; const dr = new THREE.Group(); dr.position.set(3.6, 0, -2.85); W.scene.add(dr); dr.add(box(1.4, 2.4, 0.1, 0xb98a5e, 0, 1.2, 0)); const ds = sign9('SAUNA', 1.0, 0.3, '#ffffff', '#8a3a1a'); ds.position.set(0, 2.7, 0.06); dr.add(ds); const c = {}; if (o.desk) { W.scene.add(box(2.4, 1.1, 0.8, 0xffffff, 0, 0.55, -0.6)); const C = person9(3); C.g.position.set(0, 0, -1.3); W.scene.add(C.g); c.C = C; } if (o.gymers) c.gm = crowd9(W, [[-3, -1.6], [-1.4, -1.6], [0.2, -1.6]]); return c; }
+function saunaSN18(W, o = {}) {
+  room(W.scene, 0xc8945a, 0xa8743a, 14, false); for (let i = 0; i < 12; i++) W.scene.add(box(14, 0.03, 0.04, 0xa8743a, 0, 0.5 + i * 0.6, -2.88)); const c = {};
+  W.scene.add(box(6, 0.5, 1.0, 0xd8a86a, 0, 0.75, -2.3)); W.scene.add(box(6, 0.5, 1.0, 0xd8a86a, 0, 0.25, -1.5)); W.scene.add(box(6, 0.1, 0.7, 0xe8b87a, 0, 1.05, -2.3)); W.scene.add(box(6, 0.1, 0.7, 0xe8b87a, 0, 0.55, -1.4));
+  const H = new THREE.Group(); H.position.set(2.6, 0, -0.4); W.scene.add(H); H.add(box(0.8, 0.8, 0.8, 0x333333, 0, 0.4, 0)); for (let i = 0; i < 9; i++) H.add(blob(0.12, o.hot ? 0xff5a1a : 0x777777, -0.25 + (i % 3) * 0.25, 0.85, -0.25 + Math.floor(i / 3) * 0.25)); c.H = H;
+  const pl = new THREE.Group(); pl.position.set(-2.4, 1.6, -2.85); W.scene.add(pl); pl.add(box(0.5, 0.5, 0.06, 0xdddddd, 0, 0, 0)); if (!o.noKnob) { const k = cyl(0.1, 0.1, 0.12, 0x333333, 10, 0, 0, 0.08); k.rotation.x = PI / 2; pl.add(k); pl.add(box(0.03, 0.12, 0.03, 0xffd21f, 0, 0.06, 0.15)); c.knob = k; } else pl.add(box(0.04, 0.04, 0.1, 0x777777, 0, 0, 0.06)); c.pl = pl;
+  const sg = sign9("DON'T TOUCH\nTHE KNOB", 0.9, 0.5, '#ffffff', '#d9342b'); sg.position.set(-2.4, 2.4, -2.84); W.scene.add(sg); c.sg = sg;
+  const th = sign9((o.temp ?? 90) + '°', 0.7, 0.42, '#111111', o.temp > 100 ? '#ff3b3b' : '#ffffff'); th.position.set(1.9, 2.6, -2.84); W.scene.add(th); c.th = th;
+  const L = lars18(); L.sit(); L.g.position.set(o.lars?.[0] ?? 0.6, 0.45, o.lars?.[1] ?? -2.2); L.lArm.rotation.x = L.rArm.rotation.x = -0.4; if (o.lars !== false) W.scene.add(L.g); c.L = L;
+  if (o.steam !== false) c.stm = steam11(W, 2.6, 1.0, -0.4);
+  if (o.door) { W.scene.add(box(0.1, 2.4, 1.2, 0x8a5a2a, -4.88, 1.2, -0.6)); W.scene.add(box(0.1, 0.12, 0.3, 0xd9b84a, -4.8, 1.2, -0.2)); c.dr = true; }
+  return c;
+}
+const snUpd18 = (t, d, c, W, o) => {
+  if (c.stm) c.stm(t);
+  if (c.L) { pose8(c.L, o.lpose || 'sleep', t); if (o.lstand) { c.L.lLeg.rotation.x = c.L.rLeg.rotation.x = 0; c.L.g.position.y = 0; } if (o.finger) { c.L.rArm.rotation.x = -1.5; c.L.rArm.rotation.z = 0.2; } }
+  if (c.knob && o.turn) c.knob.rotation.y = t * 6;
+  if (o.heat) { if (!c.hw) { c.hw = []; for (let i = 0; i < 14; i++) { const b = blob(0.1, 0xffa030); b.material = new THREE.MeshBasicMaterial({ color: 0xffa030, transparent: true, opacity: 0.4 }); W.scene.add(b); c.hw.push(b); } } c.hw.forEach((b, i) => { const k = (t * 0.6 + i / 14) % 1; b.position.set(-3 + (i % 7), 0.5 + k * 3, -0.5 + Math.floor(i / 7)); }); }
+  if (c.P) { const P = c.P; if (o.sweat) { if (!c.sw) { c.sw = []; for (let i = 0; i < 6; i++) { const b = box(0.04, 0.08, 0.04, 0x5ab4ff); W.scene.add(b); c.sw.push(b); } } const h = headPos(P); c.sw.forEach((b, i) => { const k = (t * 1.5 + i / 6) % 1; b.position.set(h.x + (i % 2 ? 0.32 : -0.32), h.y - 0.1 - k * 0.5, h.z + 0.1); }); } if (o.turnArm) { P.rArm.rotation.x = -1.8; P.rArm.rotation.z = -0.2 + sin(t * 8) * 0.2; } if (o.burn) { if (!c.fr) c.fr = fire17(W, 16, 0.8); const h = headPos(P); c.fr(t, h.x, h.y - 0.9, h.z + 0.35, 1.0, 0.3); } if (o.pull) { P.g.rotation.x = -0.15 + sin(t * 10) * 0.05; P.rArm.rotation.x = P.lArm.rotation.x = -1.5; } if (o.walkout) { walkCycle(P, t); P.g.position.z = o.at[1] + t * 1.0; } if (o.sitY) { P.sit(); P.g.position.y = o.sitY; } }
+  return o.upd2 && o.upd2(t, d, c, W);
+};
+const snS18 = G16((W, o) => o.gym ? gymSN18(W, o) : saunaSN18(W, o), o => youSN18(o), snUpd18);
+const SNW18 = { hemi: 1.9, sunColor: 0xffd0a0 };
+const HOT18 = { w: { hemi: 2.0, sky: 0xff7a3a, sunColor: 0xff9a5a }, temp: 200 };
+const larsFace18 = (r0 = 3.0, r1 = 2.6) => faceOf17(c => c.L, { r0, r1 });
+const YS18 = [-1.2, -1.4, 0.2];
+videos.sauna = [
+  { at: 0, build: snS18({ gym: true, gymers: true, at: [0.4, 1.6, 0], pose: 'happy', cam: cam10([0.6, 2.8, 7.6], [0, 1.4, 0.4], 0.5), lab: 'THE GYM' }) },
+  { at: 1, build: snS18({ gym: true, at: [0.4, 1.6, 0], pose: 'happy', cam: 'body', r0: 5.0, r1: 4.4, lab: 'TUESDAY' }) },
+  { at: 2, build: snS18({ gym: true, gymers: true, at: [-1.0, 0.6, 0.3], pose: 'smug', cam: cam10([0.6, 2.6, 6.4], [-1.0, 1.4, -1.0], 0.4), lab: 'NO WORKOUT' }) },
+  { at: 3, build: snS18({ gym: true, at: [2.6, -1.4, PI + 0.4], pose: 'walk happy', cam: cam10([1.6, 2.4, 4.4], [3.2, 1.4, -2.4], 0.4) }) },
+  { at: 4, build: snS18({ gym: true, at: [3.4, -2.0, PI], pose: 'happy', cam: cam10([2.6, 2.6, 3.0], [3.6, 2.0, -2.8], 0.3), lab: 'SAUNA', lfg: '#8a3a1a' }) },
+  { at: 5, build: snS18({ w: SNW18, bottle: true, towel: true, lars: [0.6, -2.2], at: [-0.8, 0.6, 0.3], pose: 'happy', cam: cam10([0.6, 2.8, 6.4], [-0.2, 1.8, -1.6], 0.4), lab: '90°' }) },
+  { at: 6, build: snS18({ w: SNW18, you: false, cam: larsFace18(3.4, 3.0), lab: 'A MAN' }) },
+  { at: 7, build: snS18({ w: SNW18, you: false, cam: larsFace18(2.8, 2.4), lab: 'LARS', lfg: '#c89a00' }) },
+  { at: 8, build: snS18({ w: SNW18, you: false, upd2: (t, d, c, W) => { if (!c.cb) { c.cb = []; for (let i = 0; i < 6; i++) { const b = box(0.4, 0.02, 0.06, 0xdddddd); b.rotation.z = (i % 2) * 0.6; W.scene.add(b); c.cb.push(b); } } c.cb.forEach((b, i) => b.position.set(0.4 + (i % 3) * 0.2, 3.0 + Math.floor(i / 3) * 0.15, -2.7)); }, cam: cam10([0.6, 2.4, 2.0], [0.6, 1.8, -2.2], 0.3) }) },
+  { at: 9, build: snS18({ w: SNW18, you: false, upd2: (t, d, c, W) => { if (!c.cs) { c.cs = worldWord(W, 'SINCE 2019', { size: 0.3, fg: '#8a3a1a' }); } c.cs.position.set(0.6, 3.2, -2.0); }, cam: larsFace18(3.4, 3.0) }) },
+  { at: 10, build: snS18({ w: SNW18, you: false, cam: cam10([-2.0, 2.2, 0.6], [-2.4, 2.0, -2.8], 0.3) }) },
+  { at: 11, build: snS18({ w: SNW18, you: false, cam: cam10([-2.3, 2.1, -0.6], [-2.4, 2.1, -2.8], 0.3), lab: 'THE KNOB' }) },
+  { at: 12, build: push8(W => { saunaSN18(W, { lars: false, steam: false }); }, () => youSN18(), [-1.2, 0.6, 0.2]) },
+  { at: 15, build: snS18({ w: SNW18, towel: true, turn: true, turnArm: true, at: [-2.2, -1.9, PI - 0.3], pose: 'smug', cam: cam10([-0.2, 2.4, -0.8], [-2.3, 1.8, -2.5], 0.3), lab: 'TURN' }) },
+  { at: 16, build: snS18({ w: SNW18, towel: true, turn: true, turnArm: true, at: [-2.2, -1.9, PI - 0.3], pose: 'happy', cam: cam10([-0.8, 2.2, -1.2], [-2.4, 1.7, -2.7], 0.3), lab: 'ALL THE WAY' }) },
+  { at: 17, build: snS18({ w: SNW18, noKnob: true, towel: true, knob: true, at: [-1.6, -0.6, 0.3], pose: 'shock', cam: 'face', r0: 3.2, r1: 2.8, lab: 'SNAP' }) },
+  { at: 18, build: snS18({ ...HOT18, noKnob: true, hot: true, heat: true, you: false, cam: cam10([1.9, 2.6, 1.0], [1.9, 2.5, -2.8], 0.3) }) },
+  { at: 19, build: snS18({ ...HOT18, noKnob: true, hot: true, heat: true, you: false, cam: cam10([1.9, 2.6, 0.2], [1.9, 2.6, -2.8], 0.3), lab: '200°' }) },
+  { at: 20, build: snS18({ ...HOT18, noKnob: true, hot: true, heat: true, lpose: 'sleep happy', you: false, cam: larsFace18(3.0, 2.6), lab: 'CALM' }) },
+  { at: 21, build: snS18({ ...HOT18, noKnob: true, hot: true, heat: true, towel: true, bottle: true, sweat: true, at: [-1.0, 0.4, 0.2], pose: 'shock', cam: 'face', r0: 3.4, r1: 3.0 }) },
+  { at: 22, build: snS18({ ...HOT18, noKnob: true, hot: true, heat: true, towel: true, bottle: 'melt', sweat: true, at: [-1.0, 0.4, 0.2], pose: 'shock', cam: handCam18({ off: [0.2, 0.4, 1.2] }), lab: 'MELTS' }) },
+  { at: 23, build: snS18({ ...HOT18, noKnob: true, hot: true, heat: true, towel: true, sweat: true, at: [-1.0, 0.4, 0.2], pose: 'gasp', cam: 'body', r0: 4.6, r1: 4.0 }) },
+  { at: 24, build: snS18({ ...HOT18, noKnob: true, hot: true, heat: true, towel: true, burn: true, sweat: true, at: [-1.0, 0.4, 0.2], pose: 'shock armsup', cam: 'body', r0: 4.6, r1: 4.0, lab: 'FIRE' }) },
+  { at: 25, build: snS18({ ...HOT18, door: true, lars: [0.6, -2.2], noKnob: true, hot: true, sweat: true, pull: true, at: [-4.2, -0.6, -PI / 2], pose: 'angry', cam: cam10([-1.4, 2.6, 2.6], [-4.2, 1.5, -0.6], 0.4), lab: 'THE DOOR' }) },
+  { at: 26, build: snS18({ ...HOT18, door: true, noKnob: true, hot: true, sweat: true, pull: true, at: [-4.2, -0.6, -PI / 2], pose: 'shock', cam: cam10([-1.6, 2.6, 2.4], [-4.2, 1.7, -0.6], 0.3), lab: 'STUCK' }) },
+  { at: 27, build: snS18({ ...HOT18, door: true, lars: false, noKnob: true, hot: true, you: false, upd2: (t, d, c, W) => { if (!c.L2) { c.L2 = lars18(); c.L2.g.position.set(-4.2, 0, -0.2); c.L2.g.rotation.y = -PI / 2 + 0.4; W.scene.add(c.L2.g); } pose8(c.L2, 'smug', t); c.L2.rArm.rotation.x = -1.5; }, cam: cam10([-1.6, 2.6, 2.6], [-4.2, 1.6, -0.4], 0.4) }) },
+  { at: 28, build: snS18({ ...HOT18, door: true, lars: false, noKnob: true, hot: true, you: false, upd2: (t, d, c, W) => { if (!c.L2) { c.L2 = lars18(); c.L2.g.position.set(-4.2, 0, -0.2); c.L2.g.rotation.y = -PI / 2 + 0.4; W.scene.add(c.L2.g); } pose8(c.L2, 'smug', t); c.L2.rArm.rotation.x = -1.5; }, cam: cam10([-2.0, 2.6, 2.2], [-4.3, 1.7, -0.5], 0.3), lab: 'ONE FINGER' }) },
+  { at: 29, build: snS18({ ...HOT18, noKnob: true, hot: true, lpose: 'talk smug', you: false, cam: larsFace18(3.2, 2.8) }) },
+  { at: 30, build: snS18({ ...HOT18, noKnob: true, hot: true, lpose: 'talk smug', you: false, upd2: say18('ROOKIE.', { get: c => c.L, size: 0.3 }), cam: larsFace18(3.6, 3.2) }) },
+  { at: 31, build: snS18({ gym: true, gymers: true, pink: true, at: [3.4, -1.6, 0], pose: 'sad', walkout: true, cam: cam10([1.6, 2.6, 5.6], [3.0, 1.4, -0.4], 0.4) }) },
+  { at: 32, build: snS18({ gym: true, pink: true, at: [0.4, 1.6, 0], pose: 'sad', cam: 'body', r0: 5.0, r1: 4.4, lab: 'PINK', lfg: '#ff6f91' }) },
+  { at: 33, build: snS18({ gym: true, pink: true, at: [0.4, 1.6, 0], pose: 'sad', upd2: (t, d, c, W) => { if (!c.sh) { c.sh = worldWord(W, '🦐', { bg: null, size: 0.6 }); } const h = headPos(c.P); c.sh.position.set(h.x + 0.7, h.y + 0.5, h.z); }, cam: 'face', r0: 3.2, r1: 2.8, lab: 'SHRIMP', lfg: '#ff6f91' }) },
+  { at: 34, build: snS18({ gym: true, desk: true, pink: true, at: [0, 0.6, PI], pose: 'sad', upd2: (t, d, c) => pose8(c.C, 'talk smug', t), cam: cam10([2.4, 2.6, 3.0], [0, 1.8, -1.2], 0.3) }) },
+  { at: 35, build: snS18({ gym: true, desk: true, pink: true, at: [0, 0.6, PI], pose: 'sad', upd2: (t, d, c) => pose8(c.C, 'smug', t), cam: faceOf17(c => c.C, { r0: 3.0, r1: 2.6 }), lab: 'THE KNOB' }) },
+  { at: 36, build: snS18({ gym: true, pink: true, bill: true, at: [0.4, 1.6, 0], pose: 'shock', cam: objCam18(c => c.P.billP, [0.1, 0.3, 1.2]), lab: '$400' }) },
+  { at: 37, build: snS18({ gym: true, pink: true, knob: true, at: [0.4, 1.6, 0], pose: 'angry', cam: 'face', r0: 3.2, r1: 2.8 }) },
+  { at: 38, build: snS18({ gym: true, pink: true, knob: true, at: [0.4, 1.6, 0], pose: 'angry', cam: handCam18({ off: [0.1, 0.3, 1.0] }), lab: 'PLASTIC' }) },
+  { at: 39, build: snS18({ gym: true, pink: true, at: [0.4, 1.6, 0], pose: 'sad', cam: 'face', r0: 3.0, r1: 2.6 }) },
+  { at: 40, build: snS18({ gym: true, pink: true, at: [0.4, 1.6, 0], pose: 'sad', cam: 'face', r0: 2.7, r1: 2.3 }) },
+];
+
+/* =========================== CAMPING / TENT KITE + GREGORY THE BEAR (batch 18, start at the ending) =========================== */
+function tent18(o = {}) { const g = new THREE.Group(); const t = new THREE.Mesh(new THREE.ConeGeometry(1.8, 2.0, 4), new THREE.MeshLambertMaterial({ color: 0xff8f2a, flatShading: true, side: THREE.DoubleSide })); t.rotation.y = PI / 4; t.position.y = 1.0; g.add(t); g.add(box(0.8, 1.0, 0.02, 0x8a4a1a, 0, 0.5, 1.28)); if (o.flat) { g.scale.set(1.2, 0.12, 1.2); } if (o.tag !== false) { const s = sign9('6 PERSON', 0.9, 0.3, '#ffffff', '#ff8f2a'); s.position.set(0, 1.35, 0.92); s.rotation.x = -0.6; g.add(s); } return g; }
+function bear18(o = {}) { const B = 0x6a4022; const P = person({ shirt: B, pants: B, hair: null, skin: B, shoe: 0x4a2a12, brow: 0x2a1a0a }); P.torsoMesh.scale.set(1.3, 1.1, 1.3); P.torso.add(box(0.6, 0.6, 0.02, 0xa07040, 0, 0.4, 0.29)); P.head.add(box(0.3, 0.22, 0.2, 0xa07040, 0, 0.18, 0.36)); P.head.add(box(0.12, 0.08, 0.04, 0x111111, 0, 0.26, 0.46)); for (const x of [-0.26, 0.26]) P.head.add(box(0.16, 0.16, 0.1, B, x, 0.66, 0)); P.g.scale.setScalar(1.25); eyeWhites(P); if (o.tag) hello15(P.torso, 'GREGORY', 0, 0.55, 0.3, 0.36, 0.22); if (o.bag) { const b = bag18(); holdIn(P, b, 'rArm', -0.3, 0.15); P.rArm.rotation.x = -1.6; } if (o.note) { const n = note18(); holdIn(P, n, 'rArm', -0.25, 0.2); n.rotation.x = 1.3; P.rArm.rotation.x = -1.3; P.noteP = n; } return P; }
+function bag18() { const g = new THREE.Group(); g.add(box(0.36, 0.46, 0.2, 0xf2f2f2)); g.add(plane(0.32, 0.3, fitTex9('MARSH-\nMALLOWS', 300, 280, '#f2f2f2', '#3b6fd6'), 0, 0, 0.101, false)); return g; }
+function note18() { const g = new THREE.Group(); g.add(box(0.62, 0.44, 0.01, 0xe8e0c8)); g.add(plane(0.6, 0.42, textTexture((c, W, H) => { c.fillStyle = '#fff8e8'; c.fillRect(0, 0, W, H); c.fillStyle = '#1a2a6a'; c.textAlign = 'center'; c.font = `italic ${H * 0.2}px Georgia, serif`; c.fillText('Thank you', W / 2, H * 0.38); c.font = `italic ${H * 0.13}px Georgia, serif`; c.fillText('for the marshmallows.', W / 2, H * 0.58); c.fillText('— Gregory', W * 0.62, H * 0.82); }, 600, 420), 0, 0, 0.007, false)); return g; }
+function youTN18(o = {}) { const P = person({ shirt: 0xd9342b, pants: 0x5a4a3a, hair: 0xd9b84a, skin: 0xf1c27d, shoe: o.noLace ? 0x8a8a8a : 0x5a3a22, brow: 0xa08a3a }); P.head.add(box(0.68, 0.22, 0.68, 0x2e8b57, 0, 0.62, 0)); P.head.add(blob(0.1, 0xffffff, 0, 0.8, 0)); if (o.sbag) { P.lLeg.visible = P.rLeg.visible = false; const b = box(0.86, 1.6, 0.6, 0x3b6fd6, 0, 0.95, 0); P.g.add(b); P.g.add(box(0.88, 0.1, 0.62, 0xffd21f, 0, 1.5, 0)); P.lArm.rotation.x = P.rArm.rotation.x = -0.3; } if (o.pole) { const p = box(0.05, 1.6, 0.05, 0x9aa0a6); holdIn(P, p, 'rArm', -0.1, 0.1); p.rotation.x = 0.8; P.rArm.rotation.x = -1.0; const p2 = box(0.05, 1.2, 0.05, 0x9aa0a6); holdIn(P, p2, 'lArm', -0.1, 0.1); p2.rotation.z = 0.9; P.lArm.rotation.x = -1.0; } return P; }
+function campTN18(W, o = {}) {
+  W.scene.add(box(200, 0.2, 200, 0x4a8a3a, 0, -0.1, 0)); const lk = cyl(10, 10, 0.06, 0x3fa8ff, 24, -6, 0.02, -14); W.scene.add(lk); for (let i = 0; i < 22; i++) W.scene.add(pine(-20 + (i * 7.3) % 40, -6 - (i * 3.1) % 14, 1.3 + (i % 3) * 0.3)); const sg = sign9('PINECONE LAKE', 2.2, 0.6, '#5a3a22', '#ffffff'); sg.position.set(-3.2, 1.3, 1.0); sg.rotation.y = 0.4; W.scene.add(sg); W.scene.add(box(0.1, 1.2, 0.1, 0x5a3a22, -3.2, 0.6, 0.95));
+  if (o.night) moon8(W, -6, 14, -30);
+  const c = {}; const T = new THREE.Group(); T.position.set(2.6, 0, -1.6); W.scene.add(T); T.add(cyl(0.45, 0.6, 11, 0x6a4a2a, 8, 0, 5.5, 0)); const br = box(3.2, 0.3, 0.3, 0x6a4a2a, -1.6, 5.2, 0.2); br.rotation.z = 0.15; T.add(br); for (const [x, y, z, r] of [[0, 11.4, 0, 2.6], [-1.8, 10.2, -0.6, 1.8], [1.4, 10.0, -0.6, 2.0], [-3.4, 9.0, -0.6, 1.2]]) T.add(blob(r, 0x2e7a3a, x, y, z)); c.T = T;
+  const fp = new THREE.Group(); fp.position.set(-0.6, 0, 1.6); W.scene.add(fp); for (let i = 0; i < 6; i++) { const r = box(0.3, 0.2, 0.2, 0x777777, Math.cos(i) * 0.5, 0.1, sin(i) * 0.5); fp.add(r); } if (o.fire !== false) { c.fire = fire17(W, 12, 0.6); }
+  if (o.tent) { const tn = tent18({ flat: o.tent === 'flat' }); tn.position.set(...(o.tentAt || [0.2, 0, -0.6])); W.scene.add(tn); c.tn = tn; }
+  if (o.bags) { c.bags = []; for (let i = 0; i < o.bags; i++) { const b = bag18(); b.position.set(-2.0 + (i % 5) * 0.4, 0.23 + Math.floor(i / 5) * 0.47, 0.4 + (i % 2) * 0.05); W.scene.add(b); c.bags.push(b); } }
+  if (o.bear) { const B = bear18({ tag: o.btag, bag: o.bbag, note: o.bnote }); B.g.position.set(...o.bear); B.g.rotation.y = o.bear[3] ?? 0; W.scene.add(B.g); c.B = B; }
+  if (o.wind) c.wd = wind14(W, 50, 9, [0xffffff, 0xddeeff, 0x9ab89a]);
+  return c;
+}
+const BRANCH18 = [1.2, -1.4, 0.3, 5.0];
+const tnUpd18 = (t, d, c, W, o) => {
+  if (c.fire) c.fire(t, -0.6, 0.1, 1.6, 0.8, 0.25);
+  if (c.wd) c.wd(t);
+  if (c.B) { pose8(c.B, o.bpose || 'happy', t); if (o.munch) { c.B.mouth.scale.set(1.6, 1 + Math.abs(sin(t * 12)) * 2, 1); c.B.rArm.rotation.x = -1.8 + sin(t * 8) * 0.4; } if (o.bwalk) { walkCycle(c.B, t, 6, 0.4); c.B.g.position.x = o.bear[0] + t * 0.8; } }
+  if (c.tn && o.flap) { c.tn.rotation.z = sin(t * 6) * 0.15; c.tn.scale.y = 1 + sin(t * 9) * 0.06; }
+  if (c.tn && o.kite) { c.tn.position.set(o.tentAt[0] + sin(t * 1.5) * 0.6, o.tentAt[1] + t * (o.rise ?? 0.6), o.tentAt[2]); c.tn.rotation.set(sin(t * 2) * 0.3, t * 0.4, sin(t * 2.6) * 0.3); }
+  if (c.P) { const P = c.P; if (o.inTent && c.tn) { P.g.position.set(c.tn.position.x, c.tn.position.y + 0.3, c.tn.position.z + 1.1); P.g.rotation.z = c.tn.rotation.z; pose8(P, 'armsup', t); } if (o.tie) { P.rArm.rotation.x = P.lArm.rotation.x = -1.2 + sin(t * 9) * 0.2; } if (o.onBranch) { P.g.position.y = BRANCH18[3] + sin(t * 1.5) * 0.03; } if (o.shiver) P.g.rotation.z = sin(t * 30) * 0.03; if (o.fumble) { P.g.rotation.z = sin(t * 3) * 0.1; } }
+  if (o.lace) { if (!c.lc) { c.lc = box(0.03, 0.03, 1.6, 0x5a3a22); W.scene.add(c.lc); } c.lc.position.set(1.7, 1.2, -1.2); c.lc.rotation.y = 0.8; }
+  return o.upd2 && o.upd2(t, d, c, W);
+};
+const tnS18 = G16((W, o) => campTN18(W, o), o => youTN18(o), tnUpd18);
+const NIGHT18 = { sky: 0x1c2748, hemi: 1.5, sun: 0.9, sunColor: 0xb0c0ff, fogNear: 25, fogFar: 80 };
+const DUSK18 = { sky: 0xf2905a, sunColor: 0xffb070, hemi: 1.8 };
+const treeYou18 = { sbag: true, onBranch: true, at: BRANCH18 };
+const branchCam18 = (r0 = 3.2, r1 = 2.8) => ({ cam: 'face', r0, r1 });
+videos.tent = [
+  { at: 0, build: tnS18({ w: NIGHT18, night: true, ...treeYou18, shiver: true, pose: 'shock', cam: cam10([1.4, 4.6, 9.0], [1.4, 5.8, -1.2], 0.6), lab: 'IN A TREE' }) },
+  { at: 1, build: tnS18({ w: NIGHT18, night: true, ...treeYou18, shiver: true, pose: 'sad', ...branchCam18(3.6, 3.2), lab: 'SLEEPING BAG', lfg: '#3b6fd6' }) },
+  { at: 2, build: tnS18({ w: NIGHT18, night: true, bear: [0.4, 0, 1.2, 0.2], bags: 10, munch: true, you: false, cam: faceOf17(c => c.B, { r0: 3.8, r1: 3.4 }), lab: 'A BEAR' }) },
+  { at: 3, build: tnS18({ w: NIGHT18, night: true, bear: [-1.0, 0, 1.2, 0.2], bbag: true, bags: 10, munch: true, you: false, cam: cam10([0.0, 2.6, 7.6], [-1.0, 1.6, 0.8], 0.4), lab: 'MARSHMALLOWS' }) },
+  { at: 4, build: tnS18({ w: { ...NIGHT18, sky: 0x2a1a4a }, night: true, ...treeYou18, pose: 'sad', upd2: () => ({ tint: 'rgba(40,0,80,0.35)' }), cam: cam10([1.4, 5.0, 12.0], [1.6, 4.0, -1.2], 1.2), lab: "LET'S GO BACK", lfg: '#7a5aff' }) },
+  { at: 5, build: tnS18({ w: DUSK18, fire: false, at: [0, 1.6, 0], pose: 'happy', cam: 'body', r0: 5.6, r1: 5.0, lab: 'CAMPING' }) },
+  { at: 6, build: tnS18({ w: DUSK18, fire: false, at: [-1.6, 2.4, 0.3], pose: 'happy wave', cam: cam10([-1.0, 2.8, 7.6], [-2.6, 1.5, 0.6], 0.4), lab: 'PINECONE LAKE', lfg: '#1f6fb0' }) },
+  { at: 7, build: tnS18({ w: DUSK18, fire: false, tent: 'flat', at: [-1.2, 1.4, 0.3], pose: 'happy', cam: cam10([0.4, 2.8, 7.4], [-0.4, 1.0, 0.0], 0.4), lab: 'A TENT', lfg: '#ff8f2a' }) },
+  { at: 8, build: tnS18({ w: DUSK18, fire: false, tent: true, you: false, cam: cam10([0.4, 2.0, 4.6], [0.2, 1.1, -0.6], 0.3), lab: '6 PERSON' }) },
+  { at: 9, build: tnS18({ w: DUSK18, fire: false, tent: true, at: [-1.6, 1.0, 0.4], pose: 'sad', cam: cam10([0.4, 2.6, 7.0], [-0.6, 1.3, 0.0], 0.4), lab: 'JUST YOU' }) },
+  { at: 10, build: tnS18({ w: DUSK18, fire: false, tent: 'flat', pole: true, fumble: true, at: [-0.4, 1.4, 0.2], pose: 'angry', cam: 'body', r0: 5.0, r1: 4.4, lab: "CAN'T" }) },
+  { at: 11, build: tnS18({ w: DUSK18, fire: false, tent: 'flat', pole: true, fumble: true, at: [-0.4, 1.4, 0.2], pose: 'angry', cam: 'face', r0: 3.6, r1: 3.2, lab: "DON'T FIT" }) },
+  { at: 12, build: push8(W => { campTN18(W, { fire: false }); }, () => youTN18(), [0, 2.4, 0]) },
+  { at: 15, build: tnS18({ w: DUSK18, fire: false, tent: true, tentAt: [1.2, 0, 0.2], lace: true, tie: true, at: [2.0, 0.6, -2.2], pose: 'smug', cam: cam10([0.6, 2.6, 6.6], [1.6, 1.3, -0.6], 0.4), lab: 'TIE IT' }) },
+  { at: 16, build: tnS18({ w: DUSK18, fire: false, noLace: true, at: [0.4, 1.4, 0], pose: 'happy', cam: (t, d, c, W) => { const p = c.P.g.position; look(W.camera, [p.x + 0.6, 1.0, p.z + 1.8], [p.x, 0.15, p.z + 0.1]); }, lab: 'SHOELACES' }) },
+  { at: 17, build: tnS18({ w: DUSK18, fire: false, wind: true, tent: true, tentAt: [1.2, 0, 0.2], flap: true, at: [-0.6, 1.4, 0.3], pose: 'shock', cam: cam10([0.4, 2.8, 8.0], [0.4, 1.4, 0.0], 0.4), lab: 'WIND' }) },
+  { at: 18, build: tnS18({ w: DUSK18, fire: false, wind: true, tent: true, tentAt: [1.2, 0, 0.2], kite: true, rise: 0.8, you: false, cam: cam10([0.4, 3.0, 9.0], [0.6, 2.0, 0.0], 0.4) }) },
+  { at: 19, build: tnS18({ w: DUSK18, fire: false, wind: true, tent: true, tentAt: [1.0, 2.0, 0.2], kite: true, rise: 0.8, you: false, cam: cam10([0.4, 3.4, 10.0], [0.6, 3.4, 0.0], 0.4), lab: 'A KITE' }) },
+  { at: 20, build: tnS18({ w: DUSK18, fire: false, wind: true, tent: true, tentAt: [1.0, 2.6, 0.2], kite: true, rise: 0.5, inTent: true, at: [0, 0, 0], pose: 'shock', cam: (t, d, c, W) => { const p = c.tn.position; look(W.camera, [p.x + 1.0, p.y + 1.8, p.z + 7.0], [p.x, p.y + 1.4, p.z + 0.6]); }, lab: 'INSIDE' }) },
+  { at: 21, build: tnS18({ w: DUSK18, fire: false, wind: true, tent: true, tentAt: [1.6, 3.0, -0.4], kite: true, rise: 0.6, inTent: true, at: [0, 0, 0], pose: 'shock', cam: cam10([0.0, 4.0, 11.0], [1.6, 4.0, -1.0], 0.4), lab: 'UP' }) },
+  { at: 22, build: tnS18({ w: DUSK18, fire: false, tent: true, tentAt: [3.0, 6.8, -1.6], ...treeYou18, pose: 'shock', cam: cam10([1.0, 5.6, 9.4], [1.4, 5.8, -1.2], 0.4), lab: 'THE TREE' }) },
+  { at: 23, build: tnS18({ w: NIGHT18, night: true, tent: true, tentAt: [3.0, 6.8, -1.6], ...treeYou18, shiver: true, pose: 'sad', ...branchCam18(3.6, 3.2) }) },
+  { at: 24, build: tnS18({ w: NIGHT18, night: true, tent: true, tentAt: [3.0, 6.8, -1.6], ...treeYou18, shiver: true, pose: 'sad', upd2: (t, d, c, W) => { if (!c.ck) { c.ck = clockSprite18('3:00 AM'); W.scene.add(c.ck); } c.ck.position.set(-0.4, 6.4, -0.6); }, cam: cam10([1.0, 5.6, 9.4], [1.2, 5.8, -1.2], 0.4), lab: 'ALL NIGHT' }) },
+  { at: 25, build: tnS18({ w: NIGHT18, night: true, bear: [-3, 0, 1.2, PI / 2], bwalk: true, bags: 10, ...treeYou18, pose: 'shock', cam: cam10([-0.6, 4.4, 11.0], [-1.2, 2.8, 0.0], 0.4), lab: 'A BEAR' }) },
+  { at: 26, build: tnS18({ w: NIGHT18, night: true, ...treeYou18, pose: 'gasp', ...branchCam18(3.2, 2.8) }) },
+  { at: 27, build: tnS18({ w: NIGHT18, night: true, bear: [0.4, 0, 1.2, 0.2], btag: true, bpose: 'happy', you: false, cam: faceOf17(c => c.B, { r0: 3.4, r1: 3.0 }), lab: 'GREGORY', lfg: '#6a4022' }) },
+  { at: 28, build: tnS18({ w: NIGHT18, night: true, bear: [-1.0, 0, 1.2, 0.2], btag: true, bags: 10, bpose: 'happy', you: false, cam: cam10([-0.2, 2.6, 7.2], [-1.0, 1.8, 0.8], 0.4) }) },
+  { at: 29, build: tnS18({ w: NIGHT18, night: true, bear: [-1.0, 0, 1.2, 0.2], btag: true, bbag: true, bags: 10, munch: true, you: false, cam: faceOf17(c => c.B, { r0: 3.8, r1: 3.4 }), lab: 'NOM NOM' }) },
+  { at: 30, build: tnS18({ w: NIGHT18, night: true, bear: [-1.0, 0, 1.2, 0.2], btag: true, bbag: true, munch: true, you: false, upd2: (t, d, c, W) => { if (!c.eb) { c.eb = []; for (let i = 0; i < 16; i++) { const b = bag18(); b.scale.y = 0.15; b.rotation.x = -PI / 2; b.position.set(-2.4 + (i % 8) * 0.5, 0.02, 2.0 + Math.floor(i / 8) * 0.6); W.scene.add(b); c.eb.push(b); } } }, cam: cam10([-0.4, 3.0, 7.6], [-1.0, 1.0, 1.4], 0.4), lab: '40 BAGS' }) },
+  { at: 31, build: tnS18({ w: NIGHT18, night: true, bear: [-0.4, 0, 1.2, 0.2], btag: true, bnote: true, bpose: 'happy', you: false, cam: faceOf17(c => c.B, { r0: 3.8, r1: 3.4 }) }) },
+  { at: 32, build: tnS18({ w: NIGHT18, night: true, bear: [-0.4, 0, 1.2, 0.2], btag: true, bnote: true, bpose: 'happy', you: false, cam: objCam18(c => c.B.noteP, [0.1, 0.4, 1.4]), lab: 'THANK YOU' }) },
+  { at: 33, build: tnS18({ w: NIGHT18, night: true, bear: [-0.4, 0, 1.2, 0.2], btag: true, bnote: true, bpose: 'smug', you: false, cam: objCam18(c => c.B.noteP, [0.05, 0.3, 1.0]) }) },
+  { at: 34, build: tnS18({ w: NIGHT18, night: true, bear: [-0.4, 0, 1.2, 0.2], btag: true, bnote: true, bpose: 'smug', you: false, cam: objCam18(c => c.B.noteP, [0.05, 0.25, 0.8]), lab: 'BEAUTIFUL', lfg: '#1a2a6a' }) },
+  { at: 35, build: tnS18({ w: NIGHT18, night: true, ...treeYou18, pose: 'sad', ...branchCam18(3.2, 2.8) }) },
+  { at: 36, build: tnS18({ w: NIGHT18, night: true, ...treeYou18, pose: 'sad', ...branchCam18(2.8, 2.4) }) },
+];
+
+/* =========================== GARAGE BAND / SOGGY WAFFLE + OFFICER DUNKLEY (batch 18, time skips) =========================== */
+function guitar18(c = 0xd9342b) { const g = new THREE.Group(); g.add(box(0.36, 0.44, 0.08, c, 0, 0, 0)); g.add(box(0.3, 0.3, 0.08, c, 0, 0.3, 0)); g.add(box(0.07, 0.8, 0.05, 0x5a3a22, 0, 0.8, 0)); g.add(box(0.1, 0.14, 0.05, 0x333333, 0, 1.25, 0)); g.add(cyl(0.06, 0.06, 0.09, 0x111111, 8, 0, 0.02, 0.02)).children.at(-1).rotation.x = PI / 2; return g; }
+function giveGuitar18(P, c) { const G = guitar18(c); G.position.set(0.0, 0.35, 0.3); G.rotation.z = -1.0; P.torso.add(G); P.lArm.rotation.x = -1.1; P.lArm.rotation.z = 0.6; P.rArm.rotation.x = -0.8; return G; }
+function drumKit18(n = 42) { const g = new THREE.Group(); const cs = [0xd9342b, 0x3b6fd6, 0xffd21f, 0x2e8b3e, 0xffffff]; for (let i = 0; i < n; i++) { const ring = Math.floor(i / 14); const a = -PI * 0.9 + (i % 14) / 13 * PI * 1.8; const R = 1.0 + ring * 0.6; const r = 0.18 + (i % 3) * 0.05; const d = cyl(r, r, 0.26, cs[i % 5], 10, sin(a) * R, 0.55 + ring * 0.35 + (i % 2) * 0.1, Math.cos(a) * R); d.add(cyl(r + 0.01, r + 0.01, 0.02, 0xeeeeee, 10, 0, 0.14, 0)); g.add(d); } for (let i = 0; i < 4; i++) { const cy2 = cyl(0.35, 0.35, 0.02, 0xd9b84a, 12, -1.6 + i * 1.1, 1.7, -0.9); g.add(cy2); g.add(box(0.03, 1.7, 0.03, 0x555555, -1.6 + i * 1.1, 0.85, -0.9)); } const bd = cyl(0.5, 0.5, 0.4, 0xffffff, 14, 0, 0.5, 0.9); bd.rotation.x = PI / 2; g.add(bd); bd.add(plane(0.7, 0.5, fitTex9('SOGGY\nWAFFLE', 300, 220, '#ffffff', '#c8842a'), 0, 0.21, 0, false)); bd.children.at(-1).rotation.x = -PI / 2; return g; }
+function barbara18(o = {}) { const P = person({ shirt: 0xff9ab8, pants: 0xff9ab8, hair: 0xc8a070, skin: 0xf1c27d, shoe: 0xffffff, dress: true, brow: 0x8a6a40 }); for (let i = 0; i < 5; i++) P.head.add(cyl(0.07, 0.07, 0.2, [0x5ab4ff, 0xff6f91, 0xffd21f][i % 3], 8, -0.24 + i * 0.12, 0.72, 0.05)).children.at(-1).rotation.z = PI / 2; if (o.tag !== false) hello15(P.torso, o.tagText || 'BARBARA', 0, 0.55, 0.23, 0.36, 0.22); if (o.phone) { const ph = box(0.08, 0.18, 0.04, 0x111111); holdIn(P, ph, 'rArm', -0.1, 0.05); P.rArm.rotation.x = -2.6; P.rArm.rotation.z = 0.5; } return P; }
+function dunkley18(o = {}) { const P = cop9(); hello15(P.torso, 'DUNKLEY', 0.17, 0.66, 0.23, 0.28, 0.17); if (o.bass) giveGuitar18(P, 0x2a2a2a); if (o.shades) P.head.add(box(0.5, 0.1, 0.04, 0x111111, 0, 0.37, 0.31)); if (o.contract) { const c = paper9('RECORD\nDEAL', 0.4, 0.5, '#111'); holdIn(P, c, 'rArm', -0.2, 0.18); c.rotation.x = 1.2; P.rArm.rotation.x = -1.3; } if (o.gold) { const g = new THREE.Group(); g.add(cyl(0.3, 0.3, 0.03, 0xffd21f, 20)); g.add(cyl(0.08, 0.08, 0.035, 0xd9342b, 10)); g.rotation.x = PI / 2; holdIn(P, g, 'lArm', -0.25, 0.15); P.lArm.rotation.x = -2.6; } return P; }
+function youBD18(o = {}) { const P = person({ shirt: 0x111111, pants: 0x3b6fd6, hair: 0x8a2a8a, skin: 0xf6dcc0, shoe: 0xd9342b, brow: 0x5a1a5a }); P.head.add(box(0.2, 0.5, 0.5, 0x8a2a8a, 0, 0.8, 0)); P.torso.add(plane(0.5, 0.3, fitTex9('SOGGY\nWAFFLE', 300, 180, '#111111', '#c8842a'), 0, 0.5, 0.215, false)); if (o.guitar) giveGuitar18(P, 0xffd21f); if (o.sticks) { for (const A of ['lArm', 'rArm']) { const s = box(0.03, 0.03, 0.45, 0xd8b07a); holdIn(P, s, A, -0.12, 0.18); } } return P; }
+function garageBD18(W, o = {}) {
+  room(W.scene, 0xb8b8b0, 0x8a8a8a, 14, false); for (let i = 0; i < 7; i++) W.scene.add(box(6, 0.04, 0.05, 0x9a9a92, 0.6, 0.6 + i * 0.5, -2.88)); W.scene.add(box(6, 3.6, 0.04, 0xcacac2, 0.6, 1.8, -2.92)); const c = {};
+  const bn = sign9('SOGGY WAFFLE', 2.8, 0.7, '#c8842a', '#ffffff'); bn.position.set(0.6, 4.0, -2.84); W.scene.add(bn); for (let i = 0; i < 4; i++) W.scene.add(box(0.5, 0.05, 0.5, 0xb87a3a, -3.6, 0.6 + i * 0.6, -2.4)); W.scene.add(box(1.2, 0.8, 0.9, 0x333333, 3.0, 0.4, -2.0)); W.scene.add(box(0.8, 0.7, 0.05, 0x555555, 3.0, 0.45, -1.54));
+  if (o.night) { W.scene.add(box(1.2, 0.8, 0.05, 0x111830, -2.6, 3.0, -2.86)); }
+  if (o.kit) { const K = drumKit18(o.kit); K.position.set(0, 0, -0.4); W.scene.add(K); c.K = K; }
+  if (o.cop) { const D = dunkley18({ bass: o.cbass }); D.g.position.set(...o.cop); D.g.rotation.y = o.cop[3] ?? 0; W.scene.add(D.g); c.D = D; }
+  if (o.boxes) { for (let i = 0; i < 12; i++) W.scene.add(box(0.8, 0.6, 0.8, 0xc8a86a, -3 + (i % 6) * 1.2, 0.3 + Math.floor(i / 6) * 0.6, 1.6)); }
+  return c;
+}
+function streetBD18(W, o = {}) { W.scene.add(box(80, 0.2, 80, 0x2a4a2a, 0, -0.1, 0)); moon8(W, -6, 12, -30); const H = house(0xf2c6c6); H.position.set(0, 0, -3); W.scene.add(H); const c = {}; const B = barbara18({ phone: o.phone }); B.g.position.set(0.4, 0, -1.2); W.scene.add(B.g); c.Bb = B; const g2 = house(0xc6dff2); g2.position.set(-7, 0, -2); W.scene.add(g2); if (o.notes) { c.nt = []; for (let i = 0; i < 6; i++) { const n = worldWord(W, i % 2 ? '♪' : 'BOOM', { bg: null, size: 0.4, fg: '#ffd21f' }); c.nt.push(n); } } return c; }
+function alleyBD18(W, o = {}) {
+  room(W.scene, 0x2a1a4a, 0x8a6a4a, 20, false); const c = {}; for (let l = 0; l < 4; l++) { W.scene.add(box(1.6, 0.06, 14, 0xd8b07a, -5 + l * 2.0, 0.03, -2)); for (let p = 0; p < 6; p++) W.scene.add(cyl(0.06, 0.1, 0.4, 0xffffff, 8, -5 + l * 2.0 + (p % 3 - 1) * 0.25, 0.25, -8 + Math.floor(p / 3) * 0.3)); }
+  const sg = sign9('BOWL-O-RAMA', 3, 0.7, '#111111', '#ff4fa0'); sg.position.set(0, 4.6, -2.8); W.scene.add(sg);
+  W.scene.add(box(5, 0.5, 2.4, 0x3a2a2a, 3.0, 0.25, 1.4)); const K = drumKit18(42); K.scale.setScalar(0.8); K.position.set(3.4, 0.5, 1.2); W.scene.add(K);
+  if (o.crowd) { c.cr = []; for (let i = 0; i < 9; i++) { const P = i < 8 ? barbara18({ tag: false }) : person9(2); P.g.position.set(-1.0 + (i % 5) * 1.1, 0, 4.0 + Math.floor(i / 5) * 1.2); P.g.rotation.y = PI + 0.3; W.scene.add(P.g); c.cr.push(P); } if (o.famTag) { const s = worldWord(W, "BARBARA'S FAMILY", { size: 0.32 }); s.position.set(0.6, 3.4, 4.4); c.fam = s; } }
+  if (o.cop) { const D = dunkley18({ bass: true }); D.g.position.set(4.6, 0.5, 1.6); D.g.rotation.y = 0.2; W.scene.add(D.g); c.D = D; }
+  return c;
+}
+function fameBD18(W, o = {}) { W.scene.add(box(80, 0.2, 80, 0x111118, 0, -0.1, 0)); W.scene.add(box(12, 1.0, 5, 0x222222, 0, 0.5, -1.5)); W.scene.add(box(14, 8, 0.3, 0x1a1a2a, 0, 4, -4.2)); const sg = sign9('DUNKLEY', 5, 1.2, '#111111', '#ffd21f'); sg.position.set(0, 5.4, -4.0); W.scene.add(sg); const c = {}; const D = dunkley18({ bass: !o.contract, shades: true, contract: o.contract, gold: o.gold }); D.g.position.set(0, 1.0, -0.6); W.scene.add(D.g); c.D = D; const sp = glow15(cyl(1.0, 1.0, 0.02, 0xffffcc, 16, 0, 1.02, -0.6), 0xffffcc); W.scene.add(sp); if (o.crowd) c.cr = crowd9(W, [[-4, 3], [-2.4, 3.2], [-0.8, 3], [0.8, 3.2], [2.4, 3], [4, 3.2], [-3.2, 4.4], [-1.6, 4.6], [0, 4.4], [1.6, 4.6], [3.2, 4.4]], true); return c; }
+const bdUpd18 = (t, d, c, W, o) => {
+  if (c.D) { pose8(c.D, o.dpose || 'happy', t); if (o.pluck) c.D.rArm.rotation.x = -0.8 + sin(t * 10) * 0.2; }
+  if (c.Bb) { pose8(c.Bb, o.bpose || 'angry', t); if (o.phone) { c.Bb.rArm.rotation.x = -2.6; talkMouth(c.Bb, t); } if (c.nt) c.nt.forEach((n, i) => { const k = (t * 0.5 + i / 6) % 1; n.position.set(-7 + k * 6, 2 + sin(k * 6 + i) * 0.6, -0.5 + (i % 2)); }); }
+  if (c.cr) c.cr.forEach((P, i) => pose8(P, o.cpose || 'flat', t + i));
+  if (c.fam) pulse(c.fam, t, 1, 0.9);
+  if (c.P) { const P = c.P; if (o.drum) { P.sit(); P.g.position.y = -0.35; P.lArm.rotation.x = -1.4 + sin(t * 16) * 0.4; P.rArm.rotation.x = -1.4 - sin(t * 16) * 0.4; P.head.rotation.x = sin(t * 8) * 0.12; } if (o.strum) { P.rArm.rotation.x = -0.8 + sin(t * 12) * 0.3; } if (o.tired) { P.g.rotation.z = sin(t * 2) * 0.05; P.eyes.forEach(e => e.scale.y = 0.4); P.noBlink = true; } }
+  if (o.shake && c.K) c.K.children.forEach((m, i) => { m.position.y += sin(t * 30 + i) * 0.003; });
+  return o.upd2 && o.upd2(t, d, c, W);
+};
+const bdS18 = G16((W, o) => o.street ? streetBD18(W, o) : o.alley ? alleyBD18(W, o) : o.fame ? fameBD18(W, o) : garageBD18(W, o), o => youBD18(o), bdUpd18);
+const wk18 = n => ({ lab: 'WEEK ' + n, lfg: '#c8842a' });
+const NGB18 = { sky: 0x1c2748, hemi: 1.5, sun: 0.9, sunColor: 0xb0c0ff, fogNear: 25, fogFar: 80 };
+const DRUMY18 = { kit: 42, sticks: true, drum: true, at: [0, -0.4, 0] };
+const FAME18 = { sky: 0x111118, hemi: 1.4, fogNear: 30, fogFar: 80 };
+videos.band = [
+  { at: 0, build: bdS18({ guitar: true, at: [0, 0.6, 0], pose: 'happy', cam: 'body', r0: 5.6, r1: 5.0, ...wk18(1) }) },
+  { at: 1, build: bdS18({ guitar: true, strum: true, at: [0, 0.6, 0], pose: 'happy', cam: 'body', r0: 4.8, r1: 4.2, lab: 'A BAND' }) },
+  { at: 2, build: bdS18({ guitar: true, boxes: false, at: [0, 0.6, 0], pose: 'happy', cam: cam10([0.6, 3.2, 8.0], [0.2, 1.6, -0.6], 0.5), lab: 'GARAGE' }) },
+  { at: 3, build: bdS18({ guitar: true, strum: true, at: [0, 0.6, 0], pose: 'shock', upd2: (t, d, c, W) => { if (!c.no) { c.no = worldWord(W, '♪?', { size: 0.4 }); } const h = headPos(c.P); c.no.position.set(h.x + 0.6, h.y + 0.6, h.z); pulse(c.no, t, 1, 0.5); }, cam: 'face', r0: 3.4, r1: 3.0, lab: "CAN'T PLAY" }) },
+  { at: 4, build: bdS18({ guitar: true, at: [0, 0.6, 0], pose: 'smug', cam: cam10([0.6, 3.6, 3.6], [0.6, 3.6, -2.8], 0.3) }) },
+  { at: 5, build: bdS18({ guitar: true, at: [0, 0.6, 0], pose: 'smug', cam: cam10([0.6, 4.0, 2.2], [0.6, 4.0, -2.8], 0.3), lab: 'SOGGY WAFFLE', lfg: '#c8842a' }) },
+  { at: 6, build: push8(W => { garageBD18(W, {}); }, () => youBD18(), [0, 1.4, 0]) },
+  { at: 9, build: bdS18({ kit: 10, at: [-1.0, 1.8, 0.3], pose: 'happy armsup', cam: cam10([-0.4, 2.6, 7.6], [-0.4, 1.2, -0.2], 0.4), lab: 'DRUMS' }) },
+  { at: 10, build: bdS18({ ...DRUMY18, pose: 'happy', cam: cam10([0.4, 4.0, 6.4], [0, 1.0, -0.4], 0.5), lab: '42 DRUMS' }) },
+  { at: 11, build: bdS18({ ...DRUMY18, pose: 'happy', cam: cam10([0.4, 3.0, 5.6], [0, 1.3, -0.4], 0.4), ...wk18(2) }) },
+  { at: 12, build: bdS18({ ...DRUMY18, shake: true, pose: 'happy', cam: cam10([0.6, 2.8, 3.4], [0, 1.7, -0.4], 0.3), lab: 'PRACTICE' }) },
+  { at: 13, build: bdS18({ ...DRUMY18, night: true, w: { hemi: 1.6 }, shake: true, pose: 'happy', upd2: (t, d, c, W) => { if (!c.ck) { c.ck = clockSprite18('4:00 AM'); W.scene.add(c.ck); } c.ck.position.set(-1.4, 3.0, -1.0); }, cam: cam10([0.4, 3.0, 5.6], [-0.3, 1.8, -0.6], 0.4), lab: '4 AM' }) },
+  { at: 14, build: bdS18({ street: true, w: NGB18, notes: true, bpose: 'angry', you: false, cam: cam10([0.6, 2.6, 6.4], [0.2, 1.8, -1.2], 0.4), lab: 'YOUR NEIGHBOR' }) },
+  { at: 15, build: bdS18({ street: true, w: NGB18, bpose: 'angry', you: false, cam: faceOf17(c => c.Bb, { r0: 3.2, r1: 2.8 }), lab: 'BARBARA', lfg: '#ff6f91' }) },
+  { at: 16, build: bdS18({ street: true, w: NGB18, phone: true, bpose: 'angry', you: false, cam: faceOf17(c => c.Bb, { r0: 3.4, r1: 3.0 }), lab: 'COPS', lfg: '#1f4a8a' }) },
+  { at: 17, build: bdS18({ ...DRUMY18, cop: [2.0, 1.6, -0.6], dpose: 'angry', pose: 'shock', cam: cam10([0.6, 3.0, 7.4], [0.8, 1.4, 0.0], 0.4), ...wk18(3) }) },
+  { at: 18, build: bdS18({ cop: [0.4, 1.0, 0], dpose: 'angry', you: false, cam: bodyOf18(c => c.D, { r0: 5.0, r1: 4.4 }), lab: 'THE COP' }) },
+  { at: 19, build: bdS18({ cop: [0.4, 1.0, 0], dpose: 'smug', you: false, cam: faceOf17(c => c.D, { r0: 3.0, r1: 2.6 }), lab: 'OFFICER DUNKLEY', lfg: '#1f4a8a' }) },
+  { at: 20, build: bdS18({ cop: [0.4, 1.0, 0], cbass: true, pluck: true, dpose: 'happy', you: false, cam: bodyOf18(c => c.D, { r0: 4.6, r1: 4.0 }), lab: 'BASS' }) },
+  { at: 21, build: bdS18({ ...DRUMY18, cop: [1.8, 1.4, -0.4], cbass: true, pluck: true, dpose: 'happy', pose: 'happy', upd2: (t, d, c, W) => { if (!c.cf) c.cf = confetti(W, 40, 3, 4); c.cf(t); }, cam: cam10([0.8, 3.0, 7.4], [0.8, 1.4, 0.0], 0.4), lab: 'JOINS' }) },
+  { at: 22, build: bdS18({ guitar: true, at: [0, 0.6, 0], pose: 'happy', upd2: (t, d, c, W) => { if (!c.ph) { c.ph = box(0.08, 0.18, 0.04, 0x111111); holdIn(c.P, c.ph, 'lArm', -0.1, 0.05); } c.P.lArm.rotation.x = -2.6; c.P.lArm.rotation.z = -0.5; }, cam: 'body', r0: 5.0, r1: 4.4, ...wk18(5) }) },
+  { at: 23, build: bdS18({ guitar: true, at: [0, 0.6, 0], pose: 'happy talk', upd2: say18('WE GOT A GIG!', { size: 0.26 }), cam: 'face', r0: 3.4, r1: 3.0 }) },
+  { at: 24, build: bdS18({ alley: true, you: false, cam: cam10([1.4, 3.4, 9.0], [0, 1.2, -2.0], 0.5), lab: 'BOWLING ALLEY', lfg: '#ff4fa0' }) },
+  { at: 25, build: bdS18({ alley: true, cop: true, guitar: true, at: [2.2, 1.6, 0.3, 0.5], pose: 'happy', cam: cam10([1.0, 3.0, 8.0], [2.8, 1.8, 1.4], 0.4), ...wk18(6) }) },
+  { at: 26, build: bdS18({ alley: true, crowd: true, you: false, cam: cam10([1.2, 3.2, -2.4], [0.8, 1.4, 4.6], 0.4), lab: '9 PEOPLE' }) },
+  { at: 27, build: bdS18({ alley: true, crowd: true, cpose: 'angry', you: false, cam: cam10([1.0, 2.8, -0.6], [0.8, 1.8, 4.6], 0.3) }) },
+  { at: 28, build: bdS18({ alley: true, crowd: true, famTag: true, cpose: 'angry', you: false, cam: cam10([1.0, 3.0, -1.2], [0.8, 2.2, 4.6], 0.3) }) },
+  { at: 29, build: bdS18({ alley: true, cop: true, pluck: true, guitar: true, strum: true, at: [2.2, 1.6, 0.3, 0.5], pose: 'happy', cam: cam10([1.0, 3.0, 8.0], [2.8, 1.8, 1.4], 0.4), lab: 'ONE SONG' }) },
+  { at: 30, build: bdS18({ alley: true, cop: true, pluck: true, guitar: true, strum: true, tired: true, at: [2.2, 1.6, 0.3, 0.5], pose: 'sad', upd2: (t, d, c, W) => { if (!c.ck) { c.ck = clockSprite18('2:00:00'); W.scene.add(c.ck); } c.ck.position.set(1.0, 3.8, 1.4); }, cam: cam10([1.0, 3.0, 8.0], [2.8, 2.0, 1.4], 0.4), lab: '2 HOURS' }) },
+  { at: 31, build: bdS18({ fame: true, w: FAME18, dpose: 'smug', you: false, cam: faceOf17(c => c.D, { r0: 3.0, r1: 2.6 }) }) },
+  { at: 32, build: bdS18({ fame: true, w: FAME18, contract: true, gold: true, dpose: 'happy', you: false, cam: bodyOf18(c => c.D, { r0: 5.0, r1: 4.4, ty: 1.6 }), lab: 'RECORD DEAL', lfg: '#c89a00' }) },
+  { at: 33, build: bdS18({ guitar: true, at: [0, 0.6, 0], pose: 'sad', cam: 'face', r0: 3.2, r1: 2.8, lab: 'NOT THE BAND' }) },
+  { at: 34, build: bdS18({ fame: true, w: FAME18, dpose: 'smug', you: false, cam: faceOf17(c => c.D, { r0: 3.2, r1: 2.8 }), lab: 'JUST HIM' }) },
+  { at: 35, build: bdS18({ fame: true, crowd: true, w: FAME18, pluck: true, dpose: 'happy', you: false, cam: cam10([0.6, 3.6, 10.0], [0, 2.4, -0.6], 0.5) }) },
+  { at: 36, build: bdS18({ fame: true, crowd: true, w: FAME18, pluck: true, dpose: 'happy', you: false, upd2: (t, d, c, W) => { if (!c.cf) c.cf = confetti(W, 70, 5, 7); c.cf(t); c.cr.forEach((P, i) => pose8(P, 'armsup happy', t + i)); }, cam: cam10([0.4, 4.4, 7.6], [0, 2.4, -0.6], 0.4), lab: 'FAMOUS', lfg: '#c89a00' }) },
+  { at: 37, build: bdS18({ guitar: true, at: [0, 0.6, 0], pose: 'sad', cam: 'face', r0: 3.0, r1: 2.6 }) },
+  { at: 38, build: bdS18({ guitar: true, at: [0, 0.6, 0], pose: 'sad', cam: 'face', r0: 2.7, r1: 2.3 }) },
+];
