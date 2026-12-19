@@ -1,0 +1,225 @@
+{
+ "duration": 39.027,
+ "captions": [
+  {
+   "text": "YOU'RE DRIVING",
+   "start": 0.3,
+   "end": 1.087
+  },
+  {
+   "text": "TO YOUR AUNT'S HOUSE",
+   "start": 1.087,
+   "end": 2.127
+  },
+  {
+   "text": "AUNT MILDRED",
+   "start": 2.127,
+   "end": 2.901
+  },
+  {
+   "text": "SHE MAKES TERRIBLE SOUP",
+   "start": 2.941,
+   "end": 4.257
+  },
+  {
+   "text": "YOU HIT A TOLL BOOTH",
+   "start": 4.257,
+   "end": 5.479
+  },
+  {
+   "text": "THE TOLL IS",
+   "start": 5.519,
+   "end": 6.23
+  },
+  {
+   "text": "TWO DOLLARS",
+   "start": 6.23,
+   "end": 6.877
+  },
+  {
+   "text": "YOU ONLY HAVE",
+   "start": 6.877,
+   "end": 7.597
+  },
+  {
+   "text": "A HUNDRED",
+   "start": 7.597,
+   "end": 8.167
+  },
+  {
+   "text": "THE MAN",
+   "start": 8.207,
+   "end": 8.845
+  },
+  {
+   "text": "CAN'T MAKE CHANGE",
+   "start": 8.845,
+   "end": 9.858
+  },
+  {
+   "text": "HIS NAME IS GUS",
+   "start": 9.858,
+   "end": 11.074
+  },
+  {
+   "text": "SO YOU",
+   "start": 11.114,
+   "end": 11.783
+  },
+  {
+   "text": "BEING A",
+   "start": 11.783,
+   "end": 12.507
+  },
+  {
+   "text": "FUCKING DUMBASS",
+   "start": 12.507,
+   "end": 13.477
+  },
+  {
+   "text": "PAY IN PENNIES",
+   "start": 13.727,
+   "end": 14.707
+  },
+  {
+   "text": "YOU GO TO THE BANK",
+   "start": 14.707,
+   "end": 15.792
+  },
+  {
+   "text": "YOU COME BACK",
+   "start": 15.832,
+   "end": 16.698
+  },
+  {
+   "text": "WITH TEN THOUSAND PENNIES",
+   "start": 16.698,
+   "end": 17.974
+  },
+  {
+   "text": "GUS COUNTS THEM",
+   "start": 17.974,
+   "end": 18.938
+  },
+  {
+   "text": "ONE BY ONE",
+   "start": 18.978,
+   "end": 19.846
+  },
+  {
+   "text": "IT TAKES",
+   "start": 19.846,
+   "end": 20.426
+  },
+  {
+   "text": "SIX HOURS",
+   "start": 20.426,
+   "end": 21.204
+  },
+  {
+   "text": "A LINE FORMS",
+   "start": 21.244,
+   "end": 22.262
+  },
+  {
+   "text": "THREE MILES LONG",
+   "start": 22.262,
+   "end": 23.355
+  },
+  {
+   "text": "A COUPLE",
+   "start": 23.395,
+   "end": 23.949
+  },
+  {
+   "text": "GETS MARRIED",
+   "start": 23.949,
+   "end": 24.586
+  },
+  {
+   "text": "IN THE LINE",
+   "start": 24.586,
+   "end": 25.219
+  },
+  {
+   "text": "GUS",
+   "start": 25.219,
+   "end": 25.64
+  },
+  {
+   "text": "FINDS A NICKEL",
+   "start": 25.64,
+   "end": 26.458
+  },
+  {
+   "text": "FROM 1964",
+   "start": 26.498,
+   "end": 28.356
+  },
+  {
+   "text": "IT'S WORTH",
+   "start": 28.356,
+   "end": 29.039
+  },
+  {
+   "text": "A FORTUNE",
+   "start": 29.039,
+   "end": 29.811
+  },
+  {
+   "text": "HE RETIRES",
+   "start": 29.851,
+   "end": 30.852
+  },
+  {
+   "text": "HE'S",
+   "start": 30.972,
+   "end": 31.553
+  },
+  {
+   "text": "FUCKING RICH NOW",
+   "start": 31.553,
+   "end": 32.801
+  },
+  {
+   "text": "YOU DRIVE ON",
+   "start": 33.001,
+   "end": 33.781
+  },
+  {
+   "text": "THE NEXT TOLL",
+   "start": 33.781,
+   "end": 34.588
+  },
+  {
+   "text": "IS TWO DOLLARS",
+   "start": 34.588,
+   "end": 35.465
+  },
+  {
+   "text": "SO YOU'RE A",
+   "start": 35.915,
+   "end": 36.94
+  },
+  {
+   "text": "FUCKING DUMBASS",
+   "start": 36.94,
+   "end": 38.027
+  }
+ ],
+ "swears": [
+  [
+   12.328,
+   12.753
+  ],
+  [
+   31.335,
+   31.885
+  ],
+  [
+   36.745,
+   37.245
+  ]
+ ],
+ "provider": "kokoro:bm_george:1"
+}
