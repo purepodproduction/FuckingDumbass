@@ -1,0 +1,220 @@
+{
+ "duration": 38.05,
+ "captions": [
+  {
+   "text": "YOU'RE ON A PARADE FLOAT",
+   "start": 0.3,
+   "end": 1.637
+  },
+  {
+   "text": "SHAPED LIKE A TURKEY",
+   "start": 1.637,
+   "end": 2.842
+  },
+  {
+   "text": "IT'S ON FIRE",
+   "start": 2.882,
+   "end": 3.72
+  },
+  {
+   "text": "A TUBA PLAYER",
+   "start": 3.72,
+   "end": 4.661
+  },
+  {
+   "text": "IS CRYING",
+   "start": 4.661,
+   "end": 5.346
+  },
+  {
+   "text": "LET'S GO BACK",
+   "start": 5.386,
+   "end": 6.265
+  },
+  {
+   "text": "IT'S THE TOWN PARADE",
+   "start": 6.265,
+   "end": 7.573
+  },
+  {
+   "text": "IN LITTLE PICKERING",
+   "start": 7.573,
+   "end": 8.568
+  },
+  {
+   "text": "YOU WANT TO BE IN IT",
+   "start": 8.608,
+   "end": 9.673
+  },
+  {
+   "text": "THEY SAY",
+   "start": 9.673,
+   "end": 10.329
+  },
+  {
+   "text": "\"TOO LATE.\"",
+   "start": 10.329,
+   "end": 10.998
+  },
+  {
+   "text": "SO YOU",
+   "start": 11.038,
+   "end": 11.707
+  },
+  {
+   "text": "BEING A",
+   "start": 11.707,
+   "end": 12.431
+  },
+  {
+   "text": "FUCKING DUMBASS",
+   "start": 12.431,
+   "end": 13.401
+  },
+  {
+   "text": "BUILD YOUR OWN FLOAT",
+   "start": 13.651,
+   "end": 14.915
+  },
+  {
+   "text": "IN ONE NIGHT",
+   "start": 14.915,
+   "end": 15.803
+  },
+  {
+   "text": "OUT OF YOUR CAR",
+   "start": 15.843,
+   "end": 16.775
+  },
+  {
+   "text": "AND A FAKE TURKEY",
+   "start": 16.775,
+   "end": 17.866
+  },
+  {
+   "text": "TWELVE FEET TALL",
+   "start": 17.866,
+   "end": 18.905
+  },
+  {
+   "text": "YOU NAME IT",
+   "start": 18.945,
+   "end": 19.64
+  },
+  {
+   "text": "GOBBLESWORTH",
+   "start": 19.64,
+   "end": 20.414
+  },
+  {
+   "text": "YOU JOIN THE PARADE",
+   "start": 20.414,
+   "end": 21.54
+  },
+  {
+   "text": "BEHIND A LLAMA",
+   "start": 21.58,
+   "end": 22.535
+  },
+  {
+   "text": "THE LLAMA'S NAME",
+   "start": 22.535,
+   "end": 23.508
+  },
+  {
+   "text": "IS DOUG",
+   "start": 23.508,
+   "end": 24.152
+  },
+  {
+   "text": "DOUG",
+   "start": 24.192,
+   "end": 24.655
+  },
+  {
+   "text": "HATES GOBBLESWORTH",
+   "start": 24.655,
+   "end": 25.654
+  },
+  {
+   "text": "HE KICKS IT",
+   "start": 25.654,
+   "end": 26.333
+  },
+  {
+   "text": "YOUR HORN",
+   "start": 26.373,
+   "end": 26.975
+  },
+  {
+   "text": "GETS STUCK",
+   "start": 26.975,
+   "end": 27.615
+  },
+  {
+   "text": "GOBBLESWORTH",
+   "start": 27.615,
+   "end": 28.325
+  },
+  {
+   "text": "STARTS SPARKING",
+   "start": 28.325,
+   "end": 29.229
+  },
+  {
+   "text": "THE TUBA PLAYER",
+   "start": 29.269,
+   "end": 30.234
+  },
+  {
+   "text": "IS WENDELL",
+   "start": 30.234,
+   "end": 30.926
+  },
+  {
+   "text": "IT WAS",
+   "start": 30.926,
+   "end": 31.517
+  },
+  {
+   "text": "HIS FIRST PARADE",
+   "start": 31.517,
+   "end": 32.432
+  },
+  {
+   "text": "IT WAS",
+   "start": 32.552,
+   "end": 33.323
+  },
+  {
+   "text": "FUCKING MEMORABLE",
+   "start": 33.323,
+   "end": 34.488
+  },
+  {
+   "text": "SO YOU'RE A",
+   "start": 34.938,
+   "end": 35.963
+  },
+  {
+   "text": "FUCKING DUMBASS",
+   "start": 35.963,
+   "end": 37.05
+  }
+ ],
+ "swears": [
+  [
+   12.252,
+   12.677
+  ],
+  [
+   33.041,
+   33.641
+  ],
+  [
+   35.769,
+   36.269
+  ]
+ ],
+ "provider": "kokoro:bm_george:1"
+}
