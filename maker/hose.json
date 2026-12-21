@@ -1,0 +1,215 @@
+{
+ "duration": 40.345,
+ "captions": [
+  {
+   "text": "THERE'S A SNAKE",
+   "start": 0.3,
+   "end": 1.119
+  },
+  {
+   "text": "IN YOUR YARD",
+   "start": 1.119,
+   "end": 1.939
+  },
+  {
+   "text": "IT'S GREEN",
+   "start": 1.939,
+   "end": 2.65
+  },
+  {
+   "text": "IT'S FIFTY FEET LONG",
+   "start": 2.69,
+   "end": 3.849
+  },
+  {
+   "text": "IT HASN'T MOVED",
+   "start": 3.849,
+   "end": 4.8
+  },
+  {
+   "text": "IN NINE DAYS",
+   "start": 4.8,
+   "end": 5.713
+  },
+  {
+   "text": "YOUR NEIGHBOR WALTER SAYS",
+   "start": 5.753,
+   "end": 7.141
+  },
+  {
+   "text": "\"THAT'S A HOSE.\"",
+   "start": 7.141,
+   "end": 8.063
+  },
+  {
+   "text": "SO YOU",
+   "start": 8.103,
+   "end": 8.772
+  },
+  {
+   "text": "BEING A",
+   "start": 8.772,
+   "end": 9.495
+  },
+  {
+   "text": "FUCKING DUMBASS",
+   "start": 9.495,
+   "end": 10.465
+  },
+  {
+   "text": "CALL THE SNAKE GUY",
+   "start": 10.715,
+   "end": 11.9
+  },
+  {
+   "text": "HIS NAME IS ROCCO",
+   "start": 11.9,
+   "end": 13.29
+  },
+  {
+   "text": "HE CHARGES",
+   "start": 13.33,
+   "end": 14.183
+  },
+  {
+   "text": "THREE HUNDRED DOLLARS",
+   "start": 14.183,
+   "end": 15.3
+  },
+  {
+   "text": "ROCCO SAYS",
+   "start": 15.3,
+   "end": 16.095
+  },
+  {
+   "text": "\"THAT'S A HOSE.\"",
+   "start": 16.095,
+   "end": 16.929
+  },
+  {
+   "text": "YOU DON'T BELIEVE ROCCO",
+   "start": 16.969,
+   "end": 18.24
+  },
+  {
+   "text": "YOU NAME IT CASSANDRA",
+   "start": 18.24,
+   "end": 19.483
+  },
+  {
+   "text": "YOU GIVE IT A HOT DOG",
+   "start": 19.523,
+   "end": 20.832
+  },
+  {
+   "text": "AND A TINY HAT",
+   "start": 20.832,
+   "end": 21.934
+  },
+  {
+   "text": "YOU MOVE OUT",
+   "start": 21.974,
+   "end": 22.799
+  },
+  {
+   "text": "YOU SLEEP IN A CANOE",
+   "start": 22.799,
+   "end": 24.106
+  },
+  {
+   "text": "CASSANDRA GETS THE HOUSE",
+   "start": 24.146,
+   "end": 25.549
+  },
+  {
+   "text": "THEN WALTER",
+   "start": 25.549,
+   "end": 26.4
+  },
+  {
+   "text": "TURNS ON THE WATER",
+   "start": 26.4,
+   "end": 27.579
+  },
+  {
+   "text": "CASSANDRA SPITS",
+   "start": 27.619,
+   "end": 28.775
+  },
+  {
+   "text": "YOU SCREAM",
+   "start": 28.775,
+   "end": 29.619
+  },
+  {
+   "text": "YOU KICK A BUSH",
+   "start": 29.659,
+   "end": 30.51
+  },
+  {
+   "text": "A REAL SNAKE",
+   "start": 30.51,
+   "end": 31.442
+  },
+  {
+   "text": "COMES OUT",
+   "start": 31.442,
+   "end": 32.15
+  },
+  {
+   "text": "YOU THINK",
+   "start": 32.19,
+   "end": 32.69
+  },
+  {
+   "text": "IT'S A HOSE",
+   "start": 32.69,
+   "end": 33.355
+  },
+  {
+   "text": "YOU WATER YOUR PLANTS",
+   "start": 33.355,
+   "end": 34.402
+  },
+  {
+   "text": "WITH IT",
+   "start": 34.402,
+   "end": 34.865
+  },
+  {
+   "text": "IT'S",
+   "start": 34.985,
+   "end": 35.394
+  },
+  {
+   "text": "FUCKING CONFUSED",
+   "start": 35.394,
+   "end": 36.783
+  },
+  {
+   "text": "SO YOU'RE A",
+   "start": 37.233,
+   "end": 38.258
+  },
+  {
+   "text": "FUCKING DUMBASS",
+   "start": 38.258,
+   "end": 39.345
+  }
+ ],
+ "swears": [
+  [
+   9.316,
+   9.741
+  ],
+  [
+   35.276,
+   35.751
+  ],
+  [
+   38.064,
+   38.564
+  ]
+ ],
+ "provider": "kokoro:bm_george:1"
+}

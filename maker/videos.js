@@ -12785,13 +12785,13 @@ videos.lighthouse = V19(lhS19, [
   [32, { ...IS19, dsc: true, you: false, lh: [1.6, 0, -6], whale: [-0.3, 0.2, 5.4], ws: 0.75, wj: 2.2, upd2: (t, d, c, W) => word19(W, c, 'boom', 'BOOM', 0.9, 4.0, 5, t, { size: 0.8, per: 0.78 }), cam: cam10([0.2, 2.6, 15], [0, 1.9, 4], 0.4) }],
   [33, { ...IS19, dsc: true, you: false, upd2: (t, d, c) => { c.LH.rotation.z = sin(t * 14) * 0.05 * (1 + t * 2); }, cam: cam10([0.5, 3.4, 13], [0, 3.8, -4], 0.4), lab: 'UH OH' }],
   [34, { ...IS19, dsc: true, at: [-0.7, 1.4, 0.3, 0.08], pose: 'shock', upd2: (t, d, c) => { const k = clamp(t / (d * 0.7)); c.LH.rotation.z = -k * k * 1.45; }, cam: cam10([0.6, 3.4, 13.5], [0.9, 3.0, -3], 0.4), lab: 'TIMBER' }],
-  [35, { ...IS19, dsc: true, lh: [-1.6, 0.9, -4], box: true, at: [0, 1.6, 0, 0.08], pose: 'sad', upd2: (t, d, c) => { c.LH.rotation.z = -1.5; }, cam: 'body', r0: 5.6, r1: 5.0, lab: 'FIRED' }],
+  [35, { ...IS19, lh: [-1.6, 0.9, -4], box: true, at: [0, 1.6, 0, 0.08], pose: 'sad', upd2: (t, d, c) => { c.LH.rotation.z = -1.5; }, cam: 'body', r0: 5.6, r1: 5.0, lab: 'FIRED' }],
   [36, { school: true, you: false, ps: { M: 'happy' }, cam: cam10([0.3, 2.8, 7.6], [0, 2.2, -0.6], 0.5) }],
   [37, { school: true, you: false, ps: { M: 'happy' }, dance: true, cam: cam10([0.3, 2.6, 6.2], [0, 1.6, 0], 0.4), lab: 'DANCE SCHOOL', lfg: '#ff4ab8' }],
   [38, { school: true, you: false, ps: { M: 'smug' }, cam: FC19('M', 3.4, 3.0) }],
   [39, { school: true, you: false, ps: { M: 'smug' }, upd2: (t, d, c) => { const M = c.M; M.g.rotation.y = t * 7; M.lArm.rotation.z = -2.8; M.rArm.rotation.z = 2.8; M.lLeg.rotation.z = -0.9; M.g.position.y = 0.1; }, cam: cam10([0.2, 2.6, 6.4], [0, 1.6, 0.2], 0.4), lab: 'SO GRACEFUL', lfg: '#ff4ab8' }],
-  [40, { ...IS19, dsc: true, lh: [-1.6, 0.9, -4], box: true, at: [0, 1.6, 0, 0.08], pose: 'sad', upd2: (t, d, c) => { c.LH.rotation.z = -1.5; }, cam: 'body', r0: 5.4, r1: 4.8 }],
-  [41, { ...IS19, dsc: true, lh: [-1.6, 0.9, -4], box: true, at: [0, 1.6, 0, 0.08], pose: 'smug', upd2: (t, d, c) => { c.LH.rotation.z = -1.5; }, cam: 'face', r0: 3.2, r1: 2.6 }],
+  [40, { ...IS19, lh: [-1.6, 0.9, -4], box: true, at: [0, 1.6, 0, 0.08], pose: 'sad', upd2: (t, d, c) => { c.LH.rotation.z = -1.5; }, cam: 'body', r0: 5.4, r1: 4.8 }],
+  [41, { ...IS19, lh: [-1.6, 0.9, -4], box: true, at: [0, 1.6, 0, 0.08], pose: 'smug', upd2: (t, d, c) => { c.LH.rotation.z = -1.5; }, cam: 'face', r0: 3.2, r1: 2.6 }],
 ]);
 
 /* =========================== EYE EXAM / DOCTOR BLOOM + CURTIS (batch 19, normal people vs you) =========================== */
