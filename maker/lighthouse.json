@@ -1,0 +1,230 @@
+{
+ "duration": 40.392,
+ "captions": [
+  {
+   "text": "NIGHT ONE",
+   "start": 0.3,
+   "end": 0.965
+  },
+  {
+   "text": "YOU GET A JOB",
+   "start": 0.965,
+   "end": 1.816
+  },
+  {
+   "text": "AT A LIGHTHOUSE",
+   "start": 1.816,
+   "end": 2.721
+  },
+  {
+   "text": "YOUR BOSS",
+   "start": 2.761,
+   "end": 3.361
+  },
+  {
+   "text": "IS CAPTAIN MORT",
+   "start": 3.361,
+   "end": 4.287
+  },
+  {
+   "text": "HE SAYS",
+   "start": 4.287,
+   "end": 4.868
+  },
+  {
+   "text": "\"DON'T TOUCH THE LIGHT.\"",
+   "start": 4.868,
+   "end": 5.848
+  },
+  {
+   "text": "SO YOU",
+   "start": 5.888,
+   "end": 6.556
+  },
+  {
+   "text": "BEING A",
+   "start": 6.556,
+   "end": 7.28
+  },
+  {
+   "text": "FUCKING DUMBASS",
+   "start": 7.28,
+   "end": 8.25
+  },
+  {
+   "text": "SWAP IT",
+   "start": 8.5,
+   "end": 9.076
+  },
+  {
+   "text": "FOR A DISCO BALL",
+   "start": 9.076,
+   "end": 10.113
+  },
+  {
+   "text": "NIGHT TWO",
+   "start": 10.113,
+   "end": 10.795
+  },
+  {
+   "text": "SIX SHIPS SHOW UP",
+   "start": 10.835,
+   "end": 11.961
+  },
+  {
+   "text": "THEY THINK IT'S A PARTY",
+   "start": 11.961,
+   "end": 13.322
+  },
+  {
+   "text": "A WHALE SHOWS UP",
+   "start": 13.362,
+   "end": 14.387
+  },
+  {
+   "text": "HER NAME",
+   "start": 14.387,
+   "end": 15.033
+  },
+  {
+   "text": "IS BIG DENISE",
+   "start": 15.033,
+   "end": 16.022
+  },
+  {
+   "text": "NIGHT THREE",
+   "start": 16.062,
+   "end": 16.837
+  },
+  {
+   "text": "THERE'S A DJ",
+   "start": 16.837,
+   "end": 17.908
+  },
+  {
+   "text": "HE'S A LOBSTER",
+   "start": 17.948,
+   "end": 18.881
+  },
+  {
+   "text": "NOBODY ASKS WHY",
+   "start": 18.881,
+   "end": 20.212
+  },
+  {
+   "text": "NIGHT FOUR",
+   "start": 20.252,
+   "end": 20.93
+  },
+  {
+   "text": "YOU CHARGE",
+   "start": 20.93,
+   "end": 21.603
+  },
+  {
+   "text": "NINE DOLLARS",
+   "start": 21.603,
+   "end": 22.401
+  },
+  {
+   "text": "NIGHT FIVE",
+   "start": 22.441,
+   "end": 23.27
+  },
+  {
+   "text": "CAPTAIN MORT COMES BACK",
+   "start": 23.27,
+   "end": 24.654
+  },
+  {
+   "text": "HE'S ANGRY",
+   "start": 24.694,
+   "end": 25.466
+  },
+  {
+   "text": "THEN HE HEARS THE MUSIC",
+   "start": 25.466,
+   "end": 26.835
+  },
+  {
+   "text": "HE DANCES",
+   "start": 26.875,
+   "end": 27.688
+  },
+  {
+   "text": "FOR ELEVEN HOURS",
+   "start": 27.688,
+   "end": 28.699
+  },
+  {
+   "text": "NIGHT SIX",
+   "start": 28.699,
+   "end": 29.438
+  },
+  {
+   "text": "BIG DENISE JUMPS",
+   "start": 29.478,
+   "end": 30.635
+  },
+  {
+   "text": "THE LIGHTHOUSE",
+   "start": 30.635,
+   "end": 31.393
+  },
+  {
+   "text": "FALLS OVER",
+   "start": 31.393,
+   "end": 32.258
+  },
+  {
+   "text": "YOU LOSE YOUR JOB",
+   "start": 32.298,
+   "end": 33.408
+  },
+  {
+   "text": "MORT OPENS",
+   "start": 33.408,
+   "end": 34.261
+  },
+  {
+   "text": "A DANCE SCHOOL",
+   "start": 34.261,
+   "end": 35.026
+  },
+  {
+   "text": "HE'S",
+   "start": 35.146,
+   "end": 35.71
+  },
+  {
+   "text": "FUCKING GRACEFUL",
+   "start": 35.71,
+   "end": 36.83
+  },
+  {
+   "text": "SO YOU'RE A",
+   "start": 37.28,
+   "end": 38.305
+  },
+  {
+   "text": "FUCKING DUMBASS",
+   "start": 38.305,
+   "end": 39.392
+  }
+ ],
+ "swears": [
+  [
+   7.101,
+   7.526
+  ],
+  [
+   35.514,
+   35.989
+  ],
+  [
+   38.111,
+   38.611
+  ]
+ ],
+ "provider": "kokoro:bm_george:1"
+}
