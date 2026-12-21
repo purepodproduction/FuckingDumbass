@@ -1,0 +1,225 @@
+{
+ "duration": 41.871,
+ "captions": [
+  {
+   "text": "YOU'RE ON A TRAIN",
+   "start": 0.3,
+   "end": 1.373
+  },
+  {
+   "text": "SEAT NINETEEN",
+   "start": 1.373,
+   "end": 2.337
+  },
+  {
+   "text": "YOU'RE EATING GRAPES",
+   "start": 2.377,
+   "end": 3.524
+  },
+  {
+   "text": "YOU DROP ONE",
+   "start": 3.524,
+   "end": 4.38
+  },
+  {
+   "text": "IT ROLLS AWAY",
+   "start": 4.42,
+   "end": 5.406
+  },
+  {
+   "text": "HIS NAME WAS TIMOTHY",
+   "start": 5.406,
+   "end": 6.801
+  },
+  {
+   "text": "THERE'S A RED HANDLE",
+   "start": 6.841,
+   "end": 7.989
+  },
+  {
+   "text": "IT SAYS",
+   "start": 7.989,
+   "end": 8.595
+  },
+  {
+   "text": "\"EMERGENCIES ONLY.\"",
+   "start": 8.595,
+   "end": 9.836
+  },
+  {
+   "text": "SO YOU",
+   "start": 9.876,
+   "end": 10.545
+  },
+  {
+   "text": "BEING A",
+   "start": 10.545,
+   "end": 11.268
+  },
+  {
+   "text": "FUCKING DUMBASS",
+   "start": 11.268,
+   "end": 12.238
+  },
+  {
+   "text": "PULL THE HANDLE",
+   "start": 12.488,
+   "end": 13.462
+  },
+  {
+   "text": "THE TRAIN STOPS",
+   "start": 13.462,
+   "end": 14.53
+  },
+  {
+   "text": "ON A BRIDGE",
+   "start": 14.57,
+   "end": 15.278
+  },
+  {
+   "text": "EVERYONE'S SOUP",
+   "start": 15.278,
+   "end": 16.187
+  },
+  {
+   "text": "LANDS ON EVERYONE",
+   "start": 16.187,
+   "end": 17.353
+  },
+  {
+   "text": "THE CONDUCTOR",
+   "start": 17.393,
+   "end": 18.259
+  },
+  {
+   "text": "IS MISTER PLUNKETT",
+   "start": 18.259,
+   "end": 19.304
+  },
+  {
+   "text": "HIS MUSTACHE",
+   "start": 19.304,
+   "end": 20.126
+  },
+  {
+   "text": "IS SHAKING",
+   "start": 20.126,
+   "end": 20.909
+  },
+  {
+   "text": "HE ASKS",
+   "start": 20.949,
+   "end": 21.57
+  },
+  {
+   "text": "\"WHAT'S THE EMERGENCY?\"",
+   "start": 21.57,
+   "end": 22.581
+  },
+  {
+   "text": "YOU SAY",
+   "start": 22.581,
+   "end": 23.114
+  },
+  {
+   "text": "\"TIMOTHY.\"",
+   "start": 23.114,
+   "end": 23.721
+  },
+  {
+   "text": "TWO HUNDRED PEOPLE",
+   "start": 23.761,
+   "end": 24.783
+  },
+  {
+   "text": "LOOK FOR TIMOTHY",
+   "start": 24.783,
+   "end": 25.752
+  },
+  {
+   "text": "FOR FIVE HOURS",
+   "start": 25.752,
+   "end": 26.768
+  },
+  {
+   "text": "AN OLD LADY FINDS HIM",
+   "start": 26.808,
+   "end": 28.24
+  },
+  {
+   "text": "SHE EATS HIM",
+   "start": 28.24,
+   "end": 29.077
+  },
+  {
+   "text": "YOU PULL THE HANDLE AGAIN",
+   "start": 29.117,
+   "end": 30.507
+  },
+  {
+   "text": "IT COMES OFF",
+   "start": 30.507,
+   "end": 31.387
+  },
+  {
+   "text": "SO DOES YOUR TRAIN CAR",
+   "start": 31.427,
+   "end": 32.77
+  },
+  {
+   "text": "IT ROLLS BACKWARDS",
+   "start": 32.77,
+   "end": 34.02
+  },
+  {
+   "text": "ALL THE WAY HOME",
+   "start": 34.059,
+   "end": 34.973
+  },
+  {
+   "text": "YOU STILL HAVE",
+   "start": 34.973,
+   "end": 35.785
+  },
+  {
+   "text": "FORTY GRAPES",
+   "start": 35.785,
+   "end": 36.562
+  },
+  {
+   "text": "THEY'RE",
+   "start": 36.682,
+   "end": 37.347
+  },
+  {
+   "text": "FUCKING SOUR",
+   "start": 37.347,
+   "end": 38.309
+  },
+  {
+   "text": "SO YOU'RE A",
+   "start": 38.759,
+   "end": 39.784
+  },
+  {
+   "text": "FUCKING DUMBASS",
+   "start": 39.784,
+   "end": 40.871
+  }
+ ],
+ "swears": [
+  [
+   11.089,
+   11.514
+  ],
+  [
+   37.082,
+   37.557
+  ],
+  [
+   39.59,
+   40.09
+  ]
+ ],
+ "provider": "kokoro:bm_george:1"
+}
