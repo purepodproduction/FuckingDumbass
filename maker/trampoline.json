@@ -1,0 +1,220 @@
+{
+ "duration": 39.838,
+ "captions": [
+  {
+   "text": "BOUNCE ONE",
+   "start": 0.3,
+   "end": 1.049
+  },
+  {
+   "text": "YOUR NEIGHBOR",
+   "start": 1.049,
+   "end": 1.748
+  },
+  {
+   "text": "HAS A TRAMPOLINE",
+   "start": 1.748,
+   "end": 2.773
+  },
+  {
+   "text": "HER NAME IS GLADYS",
+   "start": 2.813,
+   "end": 4.03
+  },
+  {
+   "text": "SHE SAYS",
+   "start": 4.03,
+   "end": 4.612
+  },
+  {
+   "text": "\"ONE AT A TIME.\"",
+   "start": 4.612,
+   "end": 5.563
+  },
+  {
+   "text": "SO YOU",
+   "start": 5.603,
+   "end": 6.272
+  },
+  {
+   "text": "BEING A",
+   "start": 6.272,
+   "end": 6.995
+  },
+  {
+   "text": "FUCKING DUMBASS",
+   "start": 6.995,
+   "end": 7.965
+  },
+  {
+   "text": "BRING YOUR FRIDGE",
+   "start": 8.215,
+   "end": 9.277
+  },
+  {
+   "text": "BOUNCE TWO",
+   "start": 9.277,
+   "end": 10.115
+  },
+  {
+   "text": "THE FRIDGE LANDS FIRST",
+   "start": 10.155,
+   "end": 11.598
+  },
+  {
+   "text": "YOU GO UP",
+   "start": 11.598,
+   "end": 12.328
+  },
+  {
+   "text": "WAY UP",
+   "start": 12.368,
+   "end": 13.002
+  },
+  {
+   "text": "BOUNCE THREE",
+   "start": 13.002,
+   "end": 13.855
+  },
+  {
+   "text": "YOU PASS A WINDOW",
+   "start": 13.895,
+   "end": 15.071
+  },
+  {
+   "text": "A MAN IS EATING SOUP",
+   "start": 15.071,
+   "end": 16.375
+  },
+  {
+   "text": "HE WAVES",
+   "start": 16.415,
+   "end": 17.189
+  },
+  {
+   "text": "BOUNCE NINE",
+   "start": 17.189,
+   "end": 18.037
+  },
+  {
+   "text": "YOU PASS AN AIRPLANE",
+   "start": 18.077,
+   "end": 19.377
+  },
+  {
+   "text": "FLIGHT TWO TWELVE",
+   "start": 19.377,
+   "end": 20.433
+  },
+  {
+   "text": "THE PILOT",
+   "start": 20.473,
+   "end": 21.155
+  },
+  {
+   "text": "IS CAPTAIN DENNIS",
+   "start": 21.155,
+   "end": 22.157
+  },
+  {
+   "text": "HE WAVES TOO",
+   "start": 22.157,
+   "end": 23.042
+  },
+  {
+   "text": "BOUNCE TWELVE",
+   "start": 23.082,
+   "end": 23.999
+  },
+  {
+   "text": "YOU'RE IN SPACE",
+   "start": 23.999,
+   "end": 24.98
+  },
+  {
+   "text": "YOU SEE A SOCK",
+   "start": 25.02,
+   "end": 26.009
+  },
+  {
+   "text": "IT'S YOUR SOCK",
+   "start": 26.009,
+   "end": 26.91
+  },
+  {
+   "text": "BOUNCE THIRTEEN",
+   "start": 26.95,
+   "end": 28.031
+  },
+  {
+   "text": "YOU COME DOWN",
+   "start": 28.031,
+   "end": 28.973
+  },
+  {
+   "text": "YOU MISS THE TRAMPOLINE",
+   "start": 29.013,
+   "end": 30.232
+  },
+  {
+   "text": "YOU LAND",
+   "start": 30.232,
+   "end": 30.886
+  },
+  {
+   "text": "IN GLADYS'S POOL",
+   "start": 30.886,
+   "end": 32.047
+  },
+  {
+   "text": "IT'S",
+   "start": 32.167,
+   "end": 32.575
+  },
+  {
+   "text": "FUCKING EMPTY",
+   "start": 32.575,
+   "end": 33.768
+  },
+  {
+   "text": "THE FRIDGE",
+   "start": 33.968,
+   "end": 34.639
+  },
+  {
+   "text": "IS FINE",
+   "start": 34.639,
+   "end": 35.316
+  },
+  {
+   "text": "GLADYS KEEPS IT",
+   "start": 35.316,
+   "end": 36.276
+  },
+  {
+   "text": "SO YOU'RE A",
+   "start": 36.726,
+   "end": 37.751
+  },
+  {
+   "text": "FUCKING DUMBASS",
+   "start": 37.751,
+   "end": 38.838
+  }
+ ],
+ "swears": [
+  [
+   6.816,
+   7.241
+  ],
+  [
+   32.537,
+   33.037
+  ],
+  [
+   37.557,
+   38.057
+  ]
+ ],
+ "provider": "kokoro:bm_george:1"
+}
