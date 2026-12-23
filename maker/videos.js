@@ -13870,3 +13870,92 @@ videos.golf = V19(gfS21, [
   [30, { card: true, at: [0, 0.6, 0], pose: 'sad', cam: 'face', r0: 3.2, r1: 2.8 }],
   [31, { card: true, at: [0, 0.6, 0], pose: 'smug', cam: 'face', r0: 2.8, r1: 2.4 }],
 ]);
+
+/* =========================== HOUSE PAINT / CALM MORNING (batch 21, start at the ending) =========================== */
+const CALM21 = 0x9fd0f0;
+function paintHouse21(th = 0, o = {}) { const g = new THREE.Group(); const W_ = 4 + th, H = 3 + th * 0.4, D = 3 + th; g.add(box(W_, H, D, o.old ? 0xe9d8b4 : CALM21, 0, H / 2, 0)); const roof = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 3.2 + th * 0.7, 1.8 + th * 0.3, 4), mat(o.old ? 0xb0413e : 0x7ab8e0)); roof.position.y = H + 0.9 + th * 0.15; roof.rotation.y = PI / 4; roof.scale.set(1, 1, 0.8 * D / 3); g.add(roof); const ws = Math.max(0.08, 0.8 / (1 + th * 1.5)); g.add(box(0.8, 1.5, 0.06, 0x7a4f2a, 0, 0.75, D / 2 + 0.02)); for (const x of [-1.3, 1.3]) { const w = glow15(box(ws, ws * 0.9, 0.06, 0xfff3a0, x * (1 + th * 0.2), 1.8, D / 2 + 0.02), 0xfff3a0); g.add(w); } if (o.dog) { const Dg = dog(0xd8a050); Dg.scale.setScalar(0.5); Dg.position.set(1.3 * (1 + th * 0.2), 1.25, D / 2 - 0.3); g.add(Dg); g.userData.dog = Dg; } if (th > 0.5) for (let i = 0; i < 6; i++) g.add(blob(0.25, CALM21, -W_ / 2 + i * W_ / 5, 0.1, D / 2, 1)); g.userData.D = D; return g; }
+function can21(txt = 'CALM\nMORNING', s = 1) { const g = new THREE.Group(); g.add(cyl(0.35, 0.35, 0.5, 0xc0c0c8, 14, 0, 0.25, 0)); g.add(cyl(0.36, 0.36, 0.04, CALM21, 14, 0, 0.5, 0)); const l = sign9(txt, 0.5, 0.32, '#9fd0f0', '#1a3a7a'); l.position.set(0, 0.25, 0.36); g.add(l); g.scale.setScalar(s); return g; }
+function youPT21(o = {}) { const P = guy20({ shirt: 0xf2f2f2, pants: 0xf2f2f2, hair: 0x8a4a1a, skin: 0xf6dcc0, shoe: 0x5a3a22, brow: 0x6a2a10, cap: CALM21 }); for (const [x, y] of [[-0.2, 0.5], [0.15, 0.2], [0.25, 0.7]]) P.torso.add(box(0.12, 0.1, 0.02, CALM21, x, y, 0.22)); if (o.roller) { const r = grp20(box(0.04, 0.6, 0.04, 0x8a5a3a, 0, -0.3, 0), cyl(0.08, 0.08, 0.4, CALM21, 8, 0, -0.65, 0)); r.children[1].rotation.z = PI / 2; holdIn(P, r, 'rArm', -0.05, 0.05); P.rArm.rotation.x = -2.2; P.RL = r; } return P; }
+function hal21() { return guy20({ shirt: 0xd9342b, pants: 0x3a3a3a, hair: 0x2a1a0a, skin: 0x8d5524, glasses: 0x111111, beard: 0x2a1a0a, name: 'HAL' }); }
+function yardPT21(W, o = {}) { outside(W.scene, 0x74cc5a, false); W.scene.add(sunSprite(-7, 13, -30, 8)); const c = {}; const H = paintHouse21(o.th ?? 0, o); H.position.set(0, 0, -3); W.scene.add(H); c.H = H; const mb = mailbox(3.4, 0.4); W.scene.add(mb); if (o.mbShut) { const b = blob(0.5, CALM21, 3.4, 1.2, 0.4, 1); b.scale.set(0.9, 0.8, 1.3); W.scene.add(b); } if (o.cans) for (let i = 0; i < (o.cans === true ? 6 : o.cans); i++) { const k = can21(); k.scale.setScalar(0.6); k.position.set(-2.6 + (i % 6) * 0.45, Math.floor(i / 6) * 0.3, 1.2 + (i % 2) * 0.3); W.scene.add(k); } if (o.can) { const k = can21(o.can); k.position.set(0, 1.0, 1.4); W.scene.add(k); c.CN = k; } if (o.hal) put19(W, c, 'HL', hal21(), ...o.hal); return c; }
+function inPT21(W, o = {}) { const c = {}; room(W.scene, CALM21, 0x9a7a5a, 14, false); if (o.thick) { W.scene.add(box(14, 8, 1.6, 0x8ac0e0, 0, 4, -2.4)); W.scene.add(box(1.6, 8, 14, 0x8ac0e0, -4.4, 4, 0)); } const z = o.thick ? -1.58 : -2.88; const D = new THREE.Group(); D.position.set(0, 0, z); W.scene.add(D); D.add(box(1.1, 2.2, 0.08, 0x7a4f2a, 0, 1.1, 0)); D.add(blob(0.06, 0xffd21f, 0.4, 1.1, 0.06)); c.DR = D; return c; }
+function storePT21(W, o = {}) { street20(W); const c = {}; const b = bldg20('PAINT STORE', 0xf2e2c8, 6, 4.5, '#ffffff', '#1a3a7a'); b.position.set(0, 0, -4); W.scene.add(b); if (o.banner) { const s = sign9(o.banner, 3.2, 0.7, '#ffd21f', '#d9342b'); s.position.set(0, 2.9, -2.4); W.scene.add(s); } if (o.shelf) { const g = new THREE.Group(); g.position.set(0, 0, 0.2); W.scene.add(g); for (let j = 0; j < 3; j++) g.add(box(3, 0.06, 0.6, 0x8a5a3a, 0, 0.5 + j * 0.8, 0)); if (o.sold) { const s = sign9('SOLD OUT', 1.8, 0.5, '#d9342b', '#ffffff'); s.position.set(0, 1.7, 0.35); g.add(s); s.rotation.z = -0.15; } } return c; }
+const ptS21 = G20((W, o) => o.inn ? inPT21(W, o) : o.store ? storePT21(W, o) : yardPT21(W, o), o => youPT21(o));
+const pushDoor21 = (t, d, c) => { c.P.lArm.rotation.x = c.P.rArm.rotation.x = -1.5; c.P.g.position.z = c.P.g.userData.z0 ??= c.P.g.position.z; c.P.g.position.z += sin(t * 12) * 0.05; };
+videos.paint = V19(ptS21, [
+  [0, { inn: true, thick: true, at: [0, -0.6, PI], pose: 'angry', upd2: pushDoor21, cam: cam10([1.6, 2.4, 3.6], [0, 1.6, -1.2], 0.3) }],
+  [1, { inn: true, thick: true, you: false, cam: cam10([0.3, 1.6, 1.8], [0, 1.3, -1.6], 0.3), lab: 'FRONT DOOR' }],
+  [2, { inn: true, thick: true, at: [0.3, -0.6, 0.4], pose: 'shock', upd2: (t, d, c) => { c.P.rArm.rotation.x = -1.4; c.P.g.position.x = 0.3 + sin(t * 10) * 0.05; }, cam: 'face', r0: 3.2, r1: 2.8, lab: "WON'T OPEN" }],
+  [3, { th: 2.0, mbShut: true, you: false, rew: true, cam: cam10([0.0, 3.6, 13.0], [0, 2.4, -3], -0.5), lab: "LET'S GO BACK" }],
+  [4, { th: 0, old: true, roller: true, at: [-1.8, 0.6, 0.4], pose: 'happy', cam: cam10([0.0, 3.0, 9.4], [-0.4, 2.0, -2], 0.4) }],
+  [5, { th: 0, roller: true, at: [-1.8, 0.6, 0.4], pose: 'happy', cam: cam10([0.0, 3.0, 9.4], [-0.4, 2.0, -2], 0.4), lab: 'LIGHT BLUE', lfg: '#3b8ac8' }],
+  [6, { can: 'PAINT', you: false, cam: cam10([0.1, 1.7, 4.4], [0, 1.25, 1.4], 0.3) }],
+  [7, { can: 'CALM\nMORNING', you: false, upd2: (t, d, c) => { c.CN.rotation.y = sin(t * 2) * 0.2; }, cam: cam10([0.1, 1.6, 4.0], [0, 1.25, 1.4], 0.2), lab: 'CALM MORNING', lfg: '#3b8ac8' }],
+  [8, { can: 'CALM\nMORNING', you: false, upd2: (t, d, c, W) => word19(W, c, 'p', '$40', 0.0, 2.1, 1.4, t, { size: 0.35, fg: '#2e8b3e' }), cam: cam10([0.1, 1.7, 4.2], [0, 1.4, 1.4], 0.2) }],
+  [9, { can: 'CALM\nMORNING', you: false, cam: cam10([0.6, 1.7, 4.0], [0, 1.25, 1.4], 0.2) }],
+  [10, { can: 'ONE\nCOAT', you: false, cam: cam10([0.1, 1.6, 3.8], [0, 1.25, 1.4], 0.2), lab: 'ONE COAT' }],
+  [11, push8(W => yardPT21(W, { th: 0 }), () => youPT21({ roller: true }), [-0.6, 1.2, 0.2])],
+  [14, { th: 0.2, roller: true, cans: 12, at: [-1.8, 0.4, 0.4], pose: 'smug', upd2: (t, d, c, W) => { c.P.rArm.rotation.x = -2.2 + sin(t * 14) * 0.5; if (!c.cn) c.cn = dynLabel(W, '1', { y: -0.62 }); c.cn.userData.set(String(Math.min(412, 1 + Math.floor(t * 160))) + ' COATS'); }, cam: cam10([0.0, 3.0, 9.4], [-0.4, 2.0, -2], 0.4), lab: '412 COATS' }],
+  [15, { th: 1.2, cans: 24, at: [-2.6, 0.9, 0.4], pose: 'happy', upd2: (t, d, c) => { c.H.scale.setScalar(1); }, cam: cam10([0.0, 4.0, 13.0], [0, 2.4, -3], 0.5), lab: 'THICKER' }],
+  [16, { th: 2.0, cans: 24, you: false, cam: cam10([1.6, 2.4, 5.6], [1.6, 1.9, -1], 0.3), lab: 'SMALLER WINDOWS' }],
+  [17, { th: 0.2, dog: true, you: false, cam: cam10([1.4, 1.6, 2.4], [1.4, 1.4, -1.6], 0.2), lab: 'PRETZEL', lfg: '#b8862a' }],
+  [18, { th: 2.0, dog: true, you: false, upd2: (t, d, c, W) => word19(W, c, 'q', '???', 1.8, 2.6, 0.4, t, { size: 0.35 }), cam: cam10([1.8, 2.0, 4.6], [1.8, 1.8, -1], 0.3), lab: "CAN'T SEE OUT" }],
+  [19, { th: 2.0, mbShut: true, you: false, cam: cam10([3.0, 1.8, 3.6], [3.4, 1.1, 0.4], 0.3) }],
+  [20, { th: 2.0, mbShut: true, you: false, cam: cam10([3.2, 1.6, 3.0], [3.4, 1.1, 0.4], 0.2), lab: 'PAINTED SHUT' }],
+  [21, { th: 2.0, hal: [0.8, 2.2, 0], ps: { HL: 'happy' }, you: false, cam: FC19('HL', 3.4, 3.0), lab: 'HAL', lfg: '#d9342b' }],
+  [22, { th: 2.0, hal: [0.2, 0.0, PI], ps: { HL: 'flat' }, you: false, upd2: (t, d, c, W) => { c.HL.rArm.rotation.x = -1.6 + Math.abs(sin(t * 8)) * 0.4; word19(W, c, 'k', 'KNOCK', 0.2, 3.2, -0.6, t, { size: 0.35 }); }, cam: cam10([1.8, 2.6, 5.6], [0.2, 1.6, -0.4], 0.3) }],
+  [23, { th: 2.0, hal: [0.2, 0.0, PI - 0.5], ps: { HL: 'shock' }, you: false, upd2: (t, d, c) => { c.HL.rArm.rotation.x = -1.6; c.HL.g.position.x = 0.2 + sin(t * 20) * 0.04; }, cam: FC19('HL', 3.2, 2.8, { ang: 1.4 }), lab: 'STUCK' }],
+  [24, { th: 2.0, hal: [0.2, 0.0, PI - 0.5], ps: { HL: 'sad' }, you: false, upd2: (t, d, c) => { c.HL.rArm.rotation.x = -1.6; c.HL.recolor && !c.rc && (c.HL.torso.children[0].material = mat(CALM21), c.rc = 1); }, cam: cam10([2.0, 2.6, 6.4], [0.2, 1.6, -0.4], 0.3), lab: 'PART OF THE HOUSE' }],
+  [25, { store: true, you: false, cam: cam10([0.0, 3.0, 8.0], [0, 2.4, -4], 0.4), lab: 'THE PAINT STORE', lfg: '#1a3a7a' }],
+  [26, { store: true, banner: '★ YOUR DAY ★', cf: true, you: false, cam: cam10([0.0, 2.8, 6.0], [0, 2.8, -2.4], 0.4) }],
+  [27, { store: true, shelf: true, you: false, cam: cam10([0.0, 1.8, 4.0], [0, 1.4, 0.2], 0.3) }],
+  [28, { store: true, shelf: true, sold: true, you: false, cam: cam10([0.0, 1.8, 3.6], [0, 1.6, 0.2], 0.3), lab: 'SOLD OUT' }],
+  [29, { store: true, shelf: true, sold: true, you: false, cam: cam10([0.0, 1.8, 3.6], [0, 1.6, 0.2], 0.3), lab: '4 STATES' }],
+  [30, { inn: true, thick: true, at: [0, -0.6, PI], pose: 'sad', upd2: pushDoor21, cam: cam10([1.6, 2.4, 3.6], [0, 1.6, -1.2], 0.3) }],
+  [31, { inn: true, thick: true, at: [0, 0.4, 0], pose: 'sad', cam: cam10([0.4, 2.4, 4.4], [0, 1.6, 0], 0.3) }],
+  [32, { inn: true, thick: true, at: [0, 0.4, 0], pose: 'shock', cam: 'face', r0: 3.4, r1: 3.0, lab: 'THE WALLS' }],
+  [33, { inn: true, thick: true, at: [0, 0.4, 0], pose: 'sad', cam: 'face', r0: 3.2, r1: 2.9 }],
+  [34, { inn: true, thick: true, at: [0, 0.4, 0], pose: 'sad', cam: 'face', r0: 3.0, r1: 2.6 }],
+  [35, { inn: true, thick: true, at: [0, 0.4, 0], pose: 'smug', cam: 'face', r0: 2.7, r1: 2.3 }],
+]);
+
+/* =========================== SNOWBALL / GERALD (batch 21, time skips) =========================== */
+function gerald21(r = 0.12, o = {}) { const g = new THREE.Group(); const b = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 2), mat(0xf4f8ff)); b.position.y = r; g.add(b); const f = new THREE.Group(); f.position.set(0, r * 1.1, r * 0.92); g.add(f); for (const x of [-0.3, 0.3]) f.add(box(r * 0.12, r * 0.18, r * 0.05, 0x111111, x * r, r * 0.15, 0)); f.add(box(r * 0.4, r * 0.06, r * 0.05, 0x111111, 0, -r * 0.15, 0)); if (o.junk) { const mb = mailbox(0, 0); mb.scale.setScalar(r / 1.5); mb.position.set(-r * 0.9, r * 1.4, r * 0.3); mb.rotation.z = 0.8; g.add(mb); const sl = box(r * 0.5, r * 0.06, r * 0.25, 0xd9342b, r * 0.85, r * 1.5, r * 0.2); sl.rotation.z = -0.7; g.add(sl); } if (o.victor) { const V = victor21(); V.g.scale.setScalar(o.vs ?? r / 3); V.g.position.set(r * 0.45, r * 1.55, r * 0.55); V.g.rotation.z = -0.3; g.add(V.g); g.userData.V = V; } if (o.tag) tag21(g, 'GERALD', r * 2.6, r * 3, r * 0.8, '#ffffff', '#3b6fd6'); g.userData.b = b; return g; }
+function victor21() { return guy20({ shirt: 0xff8f2a, pants: 0x3a3a5a, hair: 0x6a4a2a, skin: 0xf1c27d, beard: 0x6a4a2a, cap: 0x2e8b3e, name: 'VICTOR' }); }
+function mom21() { const P = guy20({ shirt: 0xb05be0, pants: 0x3a3a5a, hair: 0x8a4a1a, skin: 0xe0ac69, long: true, glasses: 0x111111 }); P.torso.add(box(0.76, 0.5, 0.46, 0xff6fd8, 0, 0.3, 0)); return P; }
+function youSB21(o = {}) { const P = guy20({ shirt: 0xd9342b, pants: 0x2a3a5a, hair: 0x2a1a0a, skin: 0x8d5524, shoe: 0x111111, brow: 0x111111 }); P.head.add(box(0.64, 0.24, 0.64, 0x2ec4b6, 0, 0.66, 0)); P.head.add(blob(0.1, 0xffffff, 0, 0.84, 0)); P.torso.add(box(0.76, 0.12, 0.48, 0x2ec4b6, 0, 0.8, 0)); if (o.ball) { const G = gerald21(0.12, {}); holdIn(P, G, 'rArm', -0.25, 0.12); P.rArm.rotation.x = -1.2; P.GB = G; } return P; }
+function snowSet21(W, o = {}) { const c = {}; W.scene.add(box(200, 0.2, 200, 0xeef4fa, 0, -0.1, 0)); W.scene.add(sunSprite(-7, 13, -30, 8)); for (let i = 0; i < 12; i++) { const p = pine(-20 + i * 3.8, -8 - (i % 3) * 3, 1.5, 0x2a6a4a); W.scene.add(p); W.scene.add(cone19(0.6, 0.5, 0xffffff, -20 + i * 3.8, 3.7, -8 - (i % 3) * 3, 7)); } if (o.house !== false) { const H = house(0xe8d0b0); H.position.set(o.hx ?? -3.5, 0, o.hz ?? -4); W.scene.add(H); W.scene.add(box(4.6, 0.2, 3.4, 0xffffff, o.hx ?? -3.5, 4.0, o.hz ?? -4)); c.H = H; } if (o.lodge) lodge13(W, 0, -6); if (o.mom) put19(W, c, 'MO', mom21(), ...o.mom); if (o.vic) put19(W, c, 'VI', victor21(), ...o.vic); if (o.g) { const G = gerald21(o.g, o); G.position.set(...(o.gp || [0, 0, 0])); W.scene.add(G); c.G = G; } if (o.car) { const k = car(0x3b6fd6); k.position.set(...o.car); k.rotation.y = 0.4; W.scene.add(k); c.CAR = k; } if (o.weather) { c.fl = droplets(W, 120, o.g * 1.4, o.g * 3.2, 0xffffff, 2); c.cl = []; for (let i = 0; i < 4; i++) { const cl = cloud(0xdde4ee, 7, i + 3); cl.scale.setScalar(o.g * 0.25); cl.position.set((i - 1.5) * o.g * 0.7, o.g * 2.9, (o.gp || [0, 0, 0])[2]); W.scene.add(cl); c.cl.push(cl); } } return c; }
+const sbS21 = G20((W, o) => snowSet21(W, o), o => youSB21(o));
+const rollG21 = (sp, x0) => (t, d, c) => { c.G.position.x = x0 + t * sp; c.G.userData.b.rotation.z = -t * sp / (c.G.userData.b.geometry.parameters.radius); };
+videos.snowball = V19(sbS21, [
+  [0, { day: 'DAY 1', at: [0, 0.6, 0.2], pose: 'happy', cam: cam10([0.4, 2.6, 7.0], [0, 1.6, -1], 0.4) }],
+  [1, { day: 'DAY 1', ball: true, at: [0, 0.6, 0], pose: 'happy', cam: cam10([0.4, 2.2, 4.8], [0.2, 1.5, 0.6], 0.3), lab: 'A SNOWBALL' }],
+  [2, { day: 'DAY 1', ball: true, at: [0, 0.6, 0], pose: 'happy', cam: cam10([0.8, 2.0, 3.4], [0.4, 1.2, 0.6], 0.2), lab: 'AN ORANGE', lfg: '#f28c28' }],
+  [3, { day: 'DAY 1', g: 0.12, gp: [0, 0.9, 1.4], you: false, upd2: (t, d, c, W) => { if (!c.pd) { c.pd = box(0.6, 0.9, 0.6, 0xc8b8a8, 0, 0.45, 1.4); W.scene.add(c.pd); } }, cam: cam10([0.0, 1.25, 2.2], [0, 1.05, 1.4], 0.1), lab: 'GERALD', lfg: '#3b6fd6' }],
+  [4, { day: 'DAY 1', mom: [0.2, 0.4, -0.2], ps: { MO: 'talk' }, you: false, cam: FC19('MO', 3.4, 3.0), lab: 'MOM', lfg: '#b05be0' }],
+  [5, { day: 'DAY 1', mom: [0.2, 0.4, -0.2], ps: { MO: 'angry talk point' }, you: false, cam: FC19('MO', 3.0, 2.6), lab: "DON'T" }],
+  [6, push8(W => snowSet21(W), () => youSB21({ ball: true }), [0.2, 1.0, 0])],
+  [9, { day: 'DAY 1', g: 0.2, gp: [-2, 0, 0.6], at: [-2.8, 0.2, 0.6], pose: 'happy', upd2: rollG21(3, -2), cam: cam10([0.6, 2.6, 7.6], [0.4, 1.0, 0], 0.4), lab: 'DOWN THE HILL' }],
+  [10, { day: 'DAY 1 · MINUTE 2', g: 1.0, gp: [-2, 0, 0], you: false, upd2: rollG21(2, -2), cam: cam10([0.4, 2.6, 9.0], [0, 1.2, 0], 0.4) }],
+  [11, { day: 'DAY 1 · MINUTE 2', g: 1.4, gp: [-0.6, 0, -0.6], car: [2.4, 0, 0.0], you: false, cam: cam10([1.0, 2.8, 10.0], [0.6, 1.3, 0], 0.4), lab: 'SIZE OF A CAR' }],
+  [12, { day: 'DAY 1 · MINUTE 2', g: 1.6, gp: [0, 0, 0], junk: true, you: false, upd2: rollG21(1, -0.5), cam: cam10([0.4, 2.8, 9.0], [0, 1.8, 0], 0.4), lab: 'A MAILBOX' }],
+  [13, { day: 'DAY 1 · MINUTE 2', g: 1.6, gp: [0, 0, 0], junk: true, you: false, upd2: rollG21(1, 0), cam: cam10([1.6, 3.0, 8.0], [0.8, 2.4, 0], 0.4), lab: 'A SLED' }],
+  [14, { day: 'DAY 1 · MINUTE 2', g: 1.6, gp: [0, 0, 0], junk: true, victor: true, you: false, upd2: rollG21(1, 0.5), cam: cam10([1.4, 3.0, 8.0], [1.0, 2.4, 0], 0.4), lab: 'VICTOR', lfg: '#ff8f2a' }],
+  [15, { day: 'DAY 1 · MINUTE 2', g: 1.6, gp: [0, 0, 0], victor: true, you: false, upd2: (t, d, c) => pose8(c.G.userData.V, 'happy wave', t), cam: cam10([1.4, 3.6, 6.0], [0.8, 3.2, 0.9], 0.3), lab: 'FINE' }],
+  [16, { day: 'DAY 1 · MINUTE 2', g: 1.6, gp: [0, 0, 0], victor: true, you: false, upd2: (t, d, c) => pose8(c.G.userData.V, 'happy', t), cam: cam10([1.0, 3.5, 5.0], [0.8, 3.3, 0.9], 0.2), lab: 'IN THERE' }],
+  [17, { day: 'DAY 2', g: 3.0, gp: [3, 0, -1], hx: -3.5, you: false, upd2: rollG21(1, 3), cam: cam10([0.0, 4.4, 17.0], [0, 3.0, -2], 0.5) }],
+  [18, { day: 'DAY 2', g: 3.0, gp: [3, 0, -1], hx: -3.5, you: false, upd2: rollG21(0.5, 3), cam: cam10([0.0, 4.4, 17.0], [0, 3.0, -2], 0.5), lab: 'SIZE OF A HOUSE' }],
+  [19, { day: 'DAY 2', g: 3.0, gp: [-12, 0, -4], house: false, lodge: true, you: false, upd2: (t, d, c, W) => { rollG21(8, -12)(t, d, c); word19(W, c, 'cr', 'CRUNCH', 0, 6, -4, t, { size: 0.6 }); }, cam: cam10([0.0, 4.6, 16.0], [0, 3.0, -4], 0.5), lab: 'SKI LODGE' }],
+  [20, { day: 'DAY 3', g: 5, gp: [0, 0, -8], house: false, weather: true, you: false, w: { sky: 0x9aa8b8 }, upd2: (t, d, c) => c.fl(t, 0, -8), cam: cam10([0.0, 7.0, 22.0], [0, 6.0, -8], 0.6) }],
+  [21, { day: 'DAY 3', g: 5, gp: [0, 0, -8], house: false, weather: true, you: false, w: { sky: 0x9aa8b8 }, upd2: (t, d, c) => c.fl(t, 0, -8), cam: cam10([3.0, 9.0, 24.0], [0, 8.0, -8], 0.6), lab: 'HIS OWN WEATHER' }],
+  [22, { day: 'DAY 4', g: 3.0, gp: [-2, 0, -1.6], hx: 3.5, hz: -4, you: false, upd2: (t, d, c) => { const k = 1 - Math.pow(1 - clamp(t / d), 2); c.G.position.x = -6 + k * 4; }, cam: cam10([0.0, 4.4, 17.0], [0.5, 3.0, -2], 0.5) }],
+  [23, { day: 'DAY 4', g: 3.0, gp: [-2, 0, -1.6], hx: 3.5, hz: -4, you: false, cam: cam10([0.0, 4.4, 17.0], [0.5, 3.0, -2], 0.5), lab: 'STOPS' }],
+  [24, { day: 'DAY 4', g: 3.0, gp: [-2, 0, -1.6], hx: 3.5, hz: -4, mom: [2.2, 0.4, -0.4], ps: { MO: 'shock' }, you: false, cam: cam10([0.0, 3.2, 11.0], [0.6, 2.2, -1], 0.5), lab: "MOM'S FRONT DOOR" }],
+  [25, { day: 'DAY 4', g: 3.0, gp: [-2, 0, -1.6], hx: 3.5, hz: -4, vic: [0.4, 1.4, -0.3], ps: { VI: 'happy walk' }, you: false, cam: cam10([1.0, 3.0, 9.6], [0.0, 2.0, -0.6], 0.4) }],
+  [26, { day: 'DAY 4', vic: [0.2, 1.0, 0], ps: { VI: 'happy' }, you: false, cam: FC19('VI', 3.6, 3.2) }],
+  [27, { day: 'DAY 4', vic: [0.2, 1.0, 0], ps: { VI: 'happy armsup' }, cf: true, you: false, cam: FC19('VI', 4.2, 3.8), lab: 'DELIGHTED' }],
+  [28, { day: 'DAY 4', vic: [0.2, 1.0, 0], ps: { VI: 'happy talk' }, you: false, cam: FC19('VI', 3.2, 2.8) }],
+  [29, { day: 'DAY 4', vic: [0.2, 1.0, 0], ps: { VI: 'happy talk point' }, you: false, cam: FC19('VI', 2.8, 2.4), lab: 'AGAIN' }],
+  [30, { day: 'DAY 4', at: [0, 0.6, 0], pose: 'sad', cam: 'face', r0: 3.2, r1: 2.8 }],
+  [31, { day: 'DAY 4', at: [0, 0.6, 0], pose: 'smug', cam: 'face', r0: 2.8, r1: 2.4 }],
+]);
