@@ -1,0 +1,200 @@
+{
+ "duration": 42.146,
+ "captions": [
+  {
+   "text": "NORMAL PEOPLE",
+   "start": 0.3,
+   "end": 1.259
+  },
+  {
+   "text": "RENT A SCOOTER",
+   "start": 1.259,
+   "end": 2.369
+  },
+  {
+   "text": "THEY RIDE THREE BLOCKS",
+   "start": 2.409,
+   "end": 3.693
+  },
+  {
+   "text": "THEY GET COFFEE",
+   "start": 3.693,
+   "end": 4.625
+  },
+  {
+   "text": "NOT YOU",
+   "start": 4.665,
+   "end": 5.345
+  },
+  {
+   "text": "YOU RENT A SCOOTER",
+   "start": 5.345,
+   "end": 6.471
+  },
+  {
+   "text": "NAMED ZIPPY",
+   "start": 6.511,
+   "end": 7.379
+  },
+  {
+   "text": "THIRTY CENTS A MINUTE",
+   "start": 7.379,
+   "end": 8.722
+  },
+  {
+   "text": "THE APP SAYS",
+   "start": 8.762,
+   "end": 9.521
+  },
+  {
+   "text": "\"RETURN WITHIN AN HOUR.\"",
+   "start": 9.521,
+   "end": 10.956
+  },
+  {
+   "text": "SO YOU",
+   "start": 10.996,
+   "end": 11.665
+  },
+  {
+   "text": "BEING A",
+   "start": 11.665,
+   "end": 12.389
+  },
+  {
+   "text": "FUCKING DUMBASS",
+   "start": 12.389,
+   "end": 13.359
+  },
+  {
+   "text": "RIDE IT ACROSS THE COUNTRY",
+   "start": 13.609,
+   "end": 15.073
+  },
+  {
+   "text": "DAY ONE, THE DESERT",
+   "start": 15.073,
+   "end": 16.4
+  },
+  {
+   "text": "DAY FOUR, THE MOUNTAINS",
+   "start": 16.44,
+   "end": 17.871
+  },
+  {
+   "text": "ZIPPY'S BATTERY",
+   "start": 17.871,
+   "end": 18.941
+  },
+  {
+   "text": "IS AT TWO PERCENT",
+   "start": 18.981,
+   "end": 20.066
+  },
+  {
+   "text": "A GOAT NAMED CLARENCE",
+   "start": 20.066,
+   "end": 21.426
+  },
+  {
+   "text": "RIDES WITH YOU FOR A WHILE",
+   "start": 21.466,
+   "end": 23.082
+  },
+  {
+   "text": "DAY NINE, THE OCEAN",
+   "start": 23.082,
+   "end": 24.356
+  },
+  {
+   "text": "ZIPPY CAN'T SWIM",
+   "start": 24.396,
+   "end": 25.575
+  },
+  {
+   "text": "YOU PUSH HIM",
+   "start": 25.575,
+   "end": 26.402
+  },
+  {
+   "text": "ALONG THE BEACH",
+   "start": 26.442,
+   "end": 27.473
+  },
+  {
+   "text": "FOR ELEVEN HUNDRED MILES",
+   "start": 27.473,
+   "end": 29.042
+  },
+  {
+   "text": "DAY THIRTY",
+   "start": 29.082,
+   "end": 29.931
+  },
+  {
+   "text": "YOU RETURN ZIPPY",
+   "start": 29.931,
+   "end": 31.094
+  },
+  {
+   "text": "THE BILL IS",
+   "start": 31.134,
+   "end": 31.994
+  },
+  {
+   "text": "TWELVE THOUSAND",
+   "start": 31.994,
+   "end": 32.985
+  },
+  {
+   "text": "AND NINETY-SIX DOLLARS",
+   "start": 33.025,
+   "end": 34.339
+  },
+  {
+   "text": "YOU GIVE IT",
+   "start": 34.339,
+   "end": 35.081
+  },
+  {
+   "text": "FIVE STARS",
+   "start": 35.121,
+   "end": 36.03
+  },
+  {
+   "text": "ZIPPY IS",
+   "start": 36.03,
+   "end": 36.862
+  },
+  {
+   "text": "FUCKING EXHAUSTED",
+   "start": 36.982,
+   "end": 38.585
+  },
+  {
+   "text": "SO YOU'RE A",
+   "start": 39.035,
+   "end": 40.06
+  },
+  {
+   "text": "FUCKING DUMBASS",
+   "start": 40.06,
+   "end": 41.146
+  }
+ ],
+ "swears": [
+  [
+   12.21,
+   12.635
+  ],
+  [
+   37.054,
+   37.554
+  ],
+  [
+   39.865,
+   40.365
+  ]
+ ],
+ "provider": "kokoro:bm_george:1"
+}
