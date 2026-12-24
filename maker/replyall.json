@@ -1,0 +1,190 @@
+{
+ "duration": 39.561,
+ "captions": [
+  {
+   "text": "NORMAL PEOPLE",
+   "start": 0.3,
+   "end": 1.27
+  },
+  {
+   "text": "GET A WORK EMAIL",
+   "start": 1.27,
+   "end": 2.478
+  },
+  {
+   "text": "THEY REPLY",
+   "start": 2.518,
+   "end": 3.329
+  },
+  {
+   "text": "TO ONE PERSON",
+   "start": 3.329,
+   "end": 4.356
+  },
+  {
+   "text": "NOT YOU",
+   "start": 4.396,
+   "end": 5.129
+  },
+  {
+   "text": "YOU WORK AT A SPOON COMPANY",
+   "start": 5.129,
+   "end": 6.622
+  },
+  {
+   "text": "FLOOR NINE",
+   "start": 6.662,
+   "end": 7.453
+  },
+  {
+   "text": "YOUR DESK PLANT",
+   "start": 7.453,
+   "end": 8.439
+  },
+  {
+   "text": "IS NAMED STEVE",
+   "start": 8.479,
+   "end": 9.588
+  },
+  {
+   "text": "THE EMAIL SAYS",
+   "start": 9.588,
+   "end": 10.625
+  },
+  {
+   "text": "\"DO NOT REPLY ALL.\"",
+   "start": 10.665,
+   "end": 12.069
+  },
+  {
+   "text": "SO YOU",
+   "start": 12.108,
+   "end": 12.777
+  },
+  {
+   "text": "BEING A",
+   "start": 12.777,
+   "end": 13.501
+  },
+  {
+   "text": "FUCKING DUMBASS",
+   "start": 13.501,
+   "end": 14.471
+  },
+  {
+   "text": "REPLY ALL",
+   "start": 14.721,
+   "end": 15.602
+  },
+  {
+   "text": "IT SAYS",
+   "start": 15.602,
+   "end": 16.23
+  },
+  {
+   "text": "\"LOL.\"",
+   "start": 16.27,
+   "end": 16.846
+  },
+  {
+   "text": "IT GOES TO FOURTEEN THOUSAND PEOPLE",
+   "start": 16.846,
+   "end": 18.691
+  },
+  {
+   "text": "THEY ALL REPLY ALL",
+   "start": 18.731,
+   "end": 19.959
+  },
+  {
+   "text": "ASKING TO BE REMOVED",
+   "start": 19.959,
+   "end": 21.364
+  },
+  {
+   "text": "THE SERVERS CATCH FIRE",
+   "start": 21.404,
+   "end": 22.783
+  },
+  {
+   "text": "YOUR BOSS MARGARET",
+   "start": 22.783,
+   "end": 23.964
+  },
+  {
+   "text": "FALLS OFF HER CHAIR",
+   "start": 24.004,
+   "end": 25.174
+  },
+  {
+   "text": "NORMAL PEOPLE",
+   "start": 25.174,
+   "end": 26.128
+  },
+  {
+   "text": "GO HOME AT FIVE",
+   "start": 26.168,
+   "end": 27.277
+  },
+  {
+   "text": "YOU'RE STILL ANSWERING",
+   "start": 27.277,
+   "end": 28.479
+  },
+  {
+   "text": "AT THREE A.M",
+   "start": 28.519,
+   "end": 29.726
+  },
+  {
+   "text": "A MAN IN NORWAY",
+   "start": 29.726,
+   "end": 30.821
+  },
+  {
+   "text": "REPLIES ALL",
+   "start": 30.861,
+   "end": 31.976
+  },
+  {
+   "text": "THE SPOON COMPANY IS",
+   "start": 32.096,
+   "end": 33.562
+  },
+  {
+   "text": "FUCKING GONE",
+   "start": 33.562,
+   "end": 34.588
+  },
+  {
+   "text": "STEVE IS FINE",
+   "start": 34.788,
+   "end": 36.0
+  },
+  {
+   "text": "SO YOU'RE A",
+   "start": 36.45,
+   "end": 37.475
+  },
+  {
+   "text": "FUCKING DUMBASS",
+   "start": 37.475,
+   "end": 38.561
+  }
+ ],
+ "swears": [
+  [
+   13.322,
+   13.747
+  ],
+  [
+   33.633,
+   34.008
+  ],
+  [
+   37.28,
+   37.78
+  ]
+ ],
+ "provider": "kokoro:bm_george:1"
+}
