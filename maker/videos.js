@@ -15114,3 +15114,58 @@ videos.shredder = V19(shS23, [
   [30, { desk: false, shred: false, at: [0, 0.8, 0], pose: 'sad', mk: o => youSH23({ box: true }), cam: 'face', r0: 3.0, r1: 2.6 }],
   [31, { desk: false, shred: false, at: [0, 0.8, 0], pose: 'smug', mk: o => youSH23({ box: true }), cam: 'face', r0: 2.6, r1: 2.2 }],
 ]);
+
+/* =========================== WIND CHIME / MELVIN (batch 23, start at the ending) =========================== */
+function chime23(o = {}) { const g = new THREE.Group(); g.add(cyl(0.32, 0.32, 0.06, 0x8a5a2a, 12, 0, 0, 0)); g.add(box(0.02, 0.4, 0.02, 0x333333, 0, 0.22, 0)); const tubes = []; for (let i = 0; i < 5; i++) { const a = i / 5 * PI * 2; const p = new THREE.Group(); p.position.set(Math.cos(a) * 0.22, -0.05, sin(a) * 0.22); g.add(p); p.add(box(0.01, 0.15, 0.01, 0x333333, 0, -0.07, 0)); p.add(cyl(0.04, 0.04, 0.5 + i * 0.07, 0xd8dce4, 8, 0, -0.15 - (0.5 + i * 0.07) / 2, 0)); tubes.push(p); } g.add(blob(0.07, 0x8a5a2a, 0, -0.45, 0)); if (o.tag) { const t = nameTag('MELVIN', 0.36, 0.22); t.position.set(0, -0.85, 0.05); g.add(t); } if (o.crown) { const K = crown19(); K.scale.setScalar(0.6); K.position.y = 0.04; g.add(K); } g.userData.tubes = tubes; g.scale.setScalar(o.s ?? 1); return g; }
+const jingle23 = (C, t, k = 1) => C.userData.tubes.forEach((p, i) => { p.rotation.z = sin(t * 14 + i * 1.3) * 0.5 * k; p.rotation.x = Math.cos(t * 11 + i) * 0.4 * k; });
+function agnes23(o = {}) { const P = guy20({ shirt: 0x9ad8f2, pants: 0x6a4a8a, hair: 0xe8e8e8, skin: 0xf1c27d, bun: true, glasses: 0x5a3a8a, name: 'AGNES' }); const n = o.muffs ?? 0; for (let k = 0; k < n; k++) for (const x of [-1, 1]) P.head.add(blob(0.16 + k * 0.08, k ? 0x3b6fd6 : 0xff6fd8, x * (0.34 + k * 0.2), 0.32, 0, 1)); if (n) P.head.add(box(0.8 + (n - 1) * 0.4, 0.06, 0.06, 0x333333, 0, 0.66 + (n - 1) * 0.06, 0)); return P; }
+function townsP23(i) { const P = person9(i + 3); P.mouth.scale.set(1.6, 0.8, 1); P.brow(-0.4); for (const x of [-0.13, 0.13]) P.head.add(box(0.12, 0.04, 0.02, 0x5a3a6a, x, 0.28, 0.3)); return P; }
+function youWC23(o = {}) { const P = guy20({ shirt: 0xf2a0a0, pants: 0x2a3a5a, hair: 0x6a4a2a, skin: 0xf6dcc0, shoe: 0xd9342b, brow: 0x4a2a1a, beard: 0x6a4a2a, cap: 0x2a8a5a }); if (o.chime) { const C = chime23({ s: 0.8 }); holdIn(P, C, 'rArm', -0.1, 0.0); P.rArm.rotation.x = -2.0; P.CH = C; } return P; }
+function setWC23(W, o = {}) { const c = {};
+  if (o.sc === 'shop') { street20(W); const B = bldg20('GIFT SHOP', 0xf2d8e8, 6, 4.5, '#ffffff', '#c2307a'); B.position.set(0, 0, -4); W.scene.add(B); const T = tbl22(W, 0, 0.0, 2.0, 1.0, 0xffffff, 0.95); const st = grp20(box(0.06, 1.4, 0.06, 0x8a5a2a, 0, 0.7, 0), box(0.6, 0.06, 0.06, 0x8a5a2a, 0.27, 1.4, 0)); st.position.set(0.0, 0.95, 0.0); W.scene.add(st); const C = chime23({ tag: o.tag }); C.position.set(0.5, 2.3, 0.0); W.scene.add(C); c.CH = C; if (o.price) { const p = sign9('$7', 0.5, 0.35, '#ffffff', '#2e8b3e'); p.position.set(-0.5, 1.2, 0.52); W.scene.add(p); } if (o.lady) { const L = lady23(); L.g.position.set(-1.3, 0, -0.9); L.g.rotation.y = 0.3; W.scene.add(L.g); c.LA = L; (c.ch = c.ch || {}).LA = L; L.g.userData.y0 = 0; } }
+  else { outside(W.scene, o.night ? 0x3a7a3a : 0x5cc85c, false); if (o.night) moon8(W); else W.scene.add(sunSprite()); const r = rng(4); for (let i = 0; i < (o.town ?? 6); i++) { const H = house([0xc8d8f0, 0xe8d0b0, 0xd8c8f0, 0xc8e8c8][i % 4]); H.position.set(-12 + (i % 6) * 5, 0, -10 - Math.floor(i / 6) * 7); W.scene.add(H); if (o.night) H.userData.wins.forEach(w => w.material.color.set(0xfff3a0)); }
+    if (o.mill) { const M = windmill13(W); M.g.position.set(o.millX ?? 0, 0, -2.2); c.ML = M; const C = chime23({ tag: o.tag, s: 1.4, crown: o.crown }); W.scene.add(C); c.CH = C; }
+    if (o.dogs) { for (let i = 0; i < o.dogs; i++) { const D = dog([0xa86b32, 0x222222, 0xd8b888, 0xf2f2f2][i % 4]); D.position.set(-3 + i * 1.3 + (i % 2) * 0.3, 0, 1.2 + (i % 3) * 0.5); D.rotation.y = (i % 2 ? -0.4 : 0.4); D.children[1].rotation.x = -0.7; W.scene.add(D); (c.dg = c.dg || []).push(D); } }
+    if (o.cow) { const C = cow(false); C.position.set(...(o.cowAt || [1.6, 0, 0.8])); C.rotation.y = o.cowR ?? 0.7; W.scene.add(C); if (o.ctag) tagOn22(C, 'BUBBLES', 0, 1.2, 0.86, 0.4, 0.24); c.CW = C; }
+    if (o.crowd) { for (let i = 0; i < o.crowd; i++) { const P = townsP23(i); P.g.position.set(-3.2 + (i % 6) * 1.3, 0, -2.6 - Math.floor(i / 6) * 1.2); P.g.rotation.y = 0; W.scene.add(P.g); (c.cr = c.cr || []).push(P); } }
+    if (o.vote) { const s = sign9('TOWN VOTE\nMELVIN: 4,812\nYOU: 1', 2.0, 1.4, '#ffffff', '#1a3a7a'); s.position.set(-2.6, 1.6, -0.8); s.rotation.y = 0.3; W.scene.add(s); W.scene.add(box(0.08, 1.0, 0.08, 0x8a5a2a, -2.6, 0.5, -0.9)); } }
+  ppl22(W, c, o, { AG: agnes23 }); return c; }
+const wcS23 = G20((W, o) => setWC23(W, o), o => youWC23(o));
+const NT23 = { sky: 0x1c2748, hemi: 1.4, sun: 0.8, sunColor: 0xb0c0ff, fogNear: 25, fogFar: 80 };
+const mill23 = (sp = 3, k = 1) => (t, d, c, W) => { if (c.ML) { c.ML.bl.rotation.z = t * sp; W.scene.updateMatrixWorld(true); const v = new THREE.Vector3(0, 2.9, 0.1); c.ML.bl.children[1].localToWorld(v); c.CH.position.copy(v); c.CH.position.y -= 0.0; } if (c.CH) jingle23(c.CH, t, k); };
+const ding23 = (txt = 'DING!') => (t, d, c, W) => { mill23()(t, d, c, W); word19(W, c, 'dg', txt, 0, 4.4, 2.0, t, { size: 0.9, fg: '#d9342b', per: 0.35 }); };
+const howl23 = (t, d, c) => { (c.dg || []).forEach((D, i) => { D.children[1].rotation.x = -0.7 + sin(t * 3 + i) * 0.1; }); };
+videos.windchime = V19(wcS23, [
+  [0, { night: true, w: NT23, town: 12, crowd: 6, at: [0, -0.4, 0], pose: 'sad', upd2: (t, d, c) => c.cr.forEach(P => pose8(P, 'angry', t)), cam: cam10([0.4, 3.0, 7.8], [0, 1.6, -0.6], 0.4) }],
+  [1, { night: true, w: NT23, town: 12, you: false, cam: cam10([0.4, 6.0, 14.0], [0, 2.0, -10], 0.5), lab: 'THE WHOLE TOWN' }],
+  [2, { night: true, w: NT23, town: 12, crowd: 12, you: false, upd2: (t, d, c) => c.cr.forEach(P => pose8(P, 'angry', t)), cam: cam10([0.0, 2.8, 4.6], [0, 1.9, -2.6], 0.4), lab: "CAN'T SLEEP" }],
+  [3, { at: [0, 0.6, 0], pose: 'flat', w: { sky: 0xd8c8a0 }, town: 6, upd2: () => ({ tint: 'rgba(255,220,150,0.25)' }), cam: 'face', r0: 3.4, r1: 2.6, lab: "LET'S GO BACK" }],
+  [4, { sc: 'shop', at: [1.6, 1.0, -0.4], pose: 'happy', upd2: (t, d, c) => jingle23(c.CH, t, 0.3), cam: cam10([0.6, 2.6, 6.6], [0.8, 1.8, 0], 0.4), lab: 'A WIND CHIME' }],
+  [5, { sc: 'shop', price: true, you: false, upd2: (t, d, c) => jingle23(c.CH, t, 0.2), cam: cam10([0.2, 2.0, 3.4], [0.0, 1.5, 0.2], 0.3), lab: '$7', lfg: '#2e8b3e' }],
+  [6, { sc: 'shop', you: false, upd2: (t, d, c) => jingle23(c.CH, t, 0.3), cam: cam10([0.6, 2.2, 2.4], [0.5, 1.9, 0.0], 0.3), lab: '5 BELLS' }],
+  [7, { sc: 'shop', tag: true, you: false, upd2: (t, d, c) => jingle23(c.CH, t, 0.2), cam: cam10([0.6, 2.0, 2.2], [0.5, 1.7, 0.0], 0.3), lab: 'MELVIN' }],
+  [8, { sc: 'shop', lady: true, ps: { LA: 'talk' }, you: false, cam: FC19('LA', 3.4, 3.0) }],
+  [9, { sc: 'shop', lady: true, ps: { LA: 'talk' }, you: false, upd2: (t, d, c) => { c.LA.rArm.rotation.x = -1.2; }, cam: FC19('LA', 3.0, 2.6), lab: 'SOMEWHERE QUIET', lfg: '#2e8b3e' }],
+  [10, push8(W => { street20(W); }, () => youWC23(), [0, 0.6, 0])],
+  [13, { chime: true, at: [-1.1, 1.4, 0.3], mill: true, millX: 0.9, pose: 'happy', upd2: (t, d, c, W) => { mill23(0.6, 0.3)(t, d, c, W); jingle23(c.P.CH, t, 0.3); c.CH.visible = false; }, cam: cam10([-0.4, 3.0, 9.4], [-0.2, 2.4, -1], 0.4) }],
+  [14, { mill: true, tag: true, at: [-2.0, 1.4, 0.3], pose: 'smug', upd2: mill23(0.6, 0.5), cam: cam10([0.0, 3.6, 9.4], [0, 3.0, -1], 0.4), lab: 'A WINDMILL' }],
+  [15, { mill: true, you: false, upd2: (t, d, c, W) => { mill23(4, 1)(t, d, c, W); }, cam: cam10([0.4, 3.6, 9.4], [0, 3.0, -1], 0.4), lab: 'WINDY', lfg: '#3b6fd6' }],
+  [16, { mill: true, tag: true, you: false, upd2: mill23(4, 1), cam: cam10([0.4, 3.8, 10.0], [0, 3.0, -1], 0.4), lab: 'NEVER STOPS' }],
+  [17, { mill: true, you: false, upd2: ding23(), cam: cam10([0.3, 3.8, 9.4], [0, 3.4, -1], 0.3) }],
+  [18, { mill: true, you: false, upd2: ding23(), cam: cam10([-1.0, 3.4, 8.4], [0, 3.4, -1], 0.3) }],
+  [19, { mill: true, you: false, upd2: ding23(), cam: cam10([1.2, 4.0, 8.0], [0, 3.4, -1], 0.3) }],
+  [20, { AG: [0, 0.6, 0], ps: { AG: 'angry' }, you: false, cam: FC19('AG', 3.4, 3.0), lab: 'AGNES', lfg: '#3b9ad8' }],
+  [21, { AG: [0, 0.6, 0], muffs: 1, ps: { AG: 'angry' }, you: false, cam: FC19('AG', 3.4, 3.0), lab: 'EARMUFFS', lfg: '#ff6fd8' }],
+  [22, { AG: [0, 0.6, 0], muffs: 2, ps: { AG: 'angry' }, you: false, cam: FC19('AG', 3.8, 3.4), lab: 'TWO EARMUFFS', lfg: '#3b6fd6' }],
+  [23, { night: true, w: NT23, dogs: 6, you: false, upd2: howl23, cam: cam10([0.0, 2.8, 9.0], [0, 0.9, 1.4], 0.4), lab: 'AWOOOO' }],
+  [24, { night: true, w: NT23, cow: true, cowAt: [0, 0, 0.6], ctag: true, you: false, cam: cam10([1.2, 2.2, 5.6], [0.3, 1.3, 0.6], 0.3), lab: 'BUBBLES', lfg: '#ff6fd8' }],
+  [25, { night: true, w: NT23, cow: true, cowAt: [0, 0, 0.6], you: false, upd2: (t, d, c, W) => word19(W, c, 'mo', 'MOOO', 0.4, 2.4, 1.0, t, { size: 0.4, fg: '#8a3ad9' }), cam: cam10([1.2, 2.3, 5.8], [0.3, 1.4, 0.6], 0.3), lab: 'JOINS IN' }],
+  [26, { night: true, w: NT23, mill: true, dogs: 6, cow: true, cowAt: [3.0, 0, 1.2], you: false, upd2: (t, d, c, W) => { mill23(4, 1)(t, d, c, W); howl23(t, d, c); }, cam: cam10([0.4, 3.4, 10.0], [0.4, 2.0, 0], 0.4), lab: 'A BAND', lfg: '#ffd21f' }],
+  [27, { night: true, w: NT23, mill: true, dogs: 6, you: false, upd2: (t, d, c, W) => { mill23(4, 1)(t, d, c, W); howl23(t, d, c); }, cam: cam10([0.4, 3.0, 8.0], [0.0, 2.4, 0], 0.4), lab: '3:00 AM', lfg: '#1a2748' }],
+  [28, { vote: true, crowd: 12, you: false, cam: cam10([0.4, 3.0, 8.8], [-1.0, 1.6, 0], 0.4), lab: 'THE VOTE' }],
+  [29, { mill: true, crown: true, tag: true, you: false, cf: true, upd2: mill23(1.2, 0.6), cam: cam10([0.4, 3.8, 9.4], [0, 3.2, -1], 0.4), lab: 'MELVIN WINS', lfg: '#2e8b3e' }],
+  [30, { vote: true, at: [0, 0.6, 0], pose: 'sad', cam: 'face', r0: 3.2, r1: 2.8 }],
+  [31, { vote: true, at: [0, 0.6, 0], pose: 'sad', cam: cam10([0.4, 2.6, 6.4], [-0.9, 1.6, -0.2], 0.4), lab: 'YOU LOSE' }],
+  [32, { vote: true, at: [0, 0.6, 0], pose: 'sad', cam: 'face', r0: 3.0, r1: 2.6 }],
+  [33, { vote: true, at: [0, 0.6, 0], pose: 'smug', cam: 'face', r0: 2.6, r1: 2.2 }],
+]);
