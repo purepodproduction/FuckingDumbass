@@ -14905,3 +14905,56 @@ videos.stilts = V19(stS23, [
   [30, { wet: true, nest: true, at: [1.4, -5.2, 0], pose: 'sad', cam: 'face', r0: 3.2, r1: 2.8 }],
   [31, { wet: true, nest: true, at: [1.4, -5.2, 0], pose: 'smug', cam: 'face', r0: 2.8, r1: 2.4 }],
 ]);
+
+/* =========================== PILLOW / FLUFFINGTON (batch 23, start at the ending) =========================== */
+function pillow23(o = {}) { const g = new THREE.Group(); const p = box(1.0, 0.28, 0.66, 0xffffff, 0, 0.14, 0); g.add(p); g.add(box(1.02, 0.08, 0.68, 0xf0f0ff, 0, 0.14, 0)); if (o.tag !== false) { const t = sign9('DO NOT\nREMOVE', 0.24, 0.3, '#ffffff', '#d9342b'); t.position.set(0.52, 0.0, 0.25); t.rotation.y = 0.4; g.add(t); } if (o.name) tagOn22(g, 'FLUFFINGTON', 0, 0.2, 0.34, 0.5, 0.3); return g; }
+function feathers23(W, n, cx, cy, cz, R = 3, seed = 3) { const r = rng(seed); const fs = []; for (let i = 0; i < n; i++) { const f = box(0.14, 0.02, 0.06, 0xffffff); f.castShadow = false; f.userData.s = [r(), r(), r()]; W.scene.add(f); fs.push(f); } return (t, k = 1) => fs.forEach(f => { const [a, b, c] = f.userData.s; const rr = R * (0.2 + a * 0.8) * k; f.position.set(cx + Math.cos(b * 6.3 + t * 0.4) * rr, cy + (c - 0.4) * R * 1.2 * k - ((t * 0.3 + c) % 1) * 0.6, cz + sin(b * 6.3 + t * 0.4) * rr * 0.7); f.rotation.set(t * 3 * a, t * 2 + b * 6, t * c * 4); }); }
+function margot23(o = {}) { const g = chicken9(); if (o.tag) tagOn22(g, 'MARGOT', 0, 0.42, 0.26, 0.3, 0.18); g.scale.setScalar(o.s ?? 1.8); return g; }
+function pemberton23(o = {}) { const P = guy20({ shirt: 0x2a2a3a, pants: 0x2a2a3a, hair: 0x5a5a5a, skin: 0xf6dcc0, stache: 0x5a5a5a, tie: 0xd9342b, name: 'MR. PEMBERTON' }); P.head.add(cyl(0.3, 0.3, 0.3, 0x111111, 12, 0, 0.75, 0)); P.head.add(cyl(0.45, 0.45, 0.04, 0x111111, 12, 0, 0.6, 0)); if (o.pad) { const T = paper9('PILLOW\nTICKET', 0.4, 0.5, '#d9342b'); holdIn(P, T, 'lArm', -0.2, 0.18); T.rotation.x = PI / 2; P.lArm.rotation.x = -1.4; } if (o.flowers) { const B = bouquet14(); holdIn(P, B, 'rArm', -0.1, 0.15); P.rArm.rotation.x = -1.2; } return P; }
+function youPL23(o = {}) { const P = guy20({ shirt: 0xff9ad8, pants: 0x6a4aa8, hair: 0x2a1a0a, skin: 0xc68642, shoe: 0xffffff, brow: 0x1a0a00, bun: true }); P.torso.add(box(0.74, 0.4, 0.44, 0xffffff, 0, 0.2, 0)); if (o.fluffy) { const r = rng(2); for (let i = 0; i < 40; i++) { const f = box(0.16, 0.03, 0.07, 0xffffff, (r() - 0.5) * 0.7, r() * 0.85, 0.22); f.rotation.set(r(), r() * 3, r() * 3); P.torso.add(f); } for (let i = 0; i < 14; i++) { const f = box(0.16, 0.03, 0.07, 0xffffff, (r() - 0.5) * 0.6, 0.1 + r() * 0.6, 0.3); f.rotation.set(r(), r() * 3, r() * 3); P.head.add(f); } } if (o.pillow) { const L = pillow23({ tag: o.pillow !== 'notag', name: o.pname }); L.scale.setScalar(0.6); holdIn(P, L, 'rArm', -0.15, 0.2); L.rotation.x = PI / 2; P.rArm.rotation.x = -1.4; } if (o.tagHand) { const t = sign9('DO NOT\nREMOVE', 0.24, 0.3, '#ffffff', '#d9342b'); holdIn(P, t, 'lArm', -0.15, 0.15); t.rotation.x = PI / 2; P.lArm.rotation.x = -1.4; } return P; }
+function setPL23(W, o = {}) { const c = {}; const bd = bedroom8(W, o.wall ?? 0xb8d8c8); if (o.closet !== false) { const C = new THREE.Group(); C.position.set(2.8, 0, -2.6); W.scene.add(C); C.add(box(1.6, 3.0, 0.6, 0x9a6a3a, 0, 1.5, 0)); const dl = box(0.76, 2.8, 0.06, 0xb8844a, -0.4, 1.5, 0.32); const dr = box(0.76, 2.8, 0.06, 0xb8844a, 0.4, 1.5, 0.32); if (o.open) { dl.rotation.y = 1.2; dl.position.set(-1.0, 1.5, 0.7); dr.rotation.y = -1.2; dr.position.set(1.0, 1.5, 0.7); C.add(box(1.5, 2.8, 0.05, 0x111111, 0, 1.5, 0.31)); } C.add(dl, dr); }
+  W.scene.add(box(1.4, 1.1, 0.06, 0x9fd8ff, -2.2, 2.6, -2.86)); if (o.sunrise) W.scene.add(glow15(blob(0.35, 0), 0xffb21f)).children.at(-1).position.set(-2.2, 2.3, -2.9);
+  if (o.pil) { const L = pillow23({ name: o.pname, tag: o.ptag }); L.position.set(0, 0.85, -1.4); W.scene.add(L); c.PI = L; }
+  if (o.feath) c.fe = feathers23(W, o.feath, 0, 2.0, 0, o.fr ?? 3.5);
+  if (o.floorF) { const r = rng(5); for (let i = 0; i < o.floorF; i++) { const f = box(0.16, 0.03, 0.07, 0xffffff, (r() - 0.5) * 9, 0.02 + r() * 0.3, -2.6 + r() * 5.5); f.rotation.y = r() * 6; W.scene.add(f); } }
+  if (o.chick) { const C = margot23({ tag: o.ctag }); C.position.set(...o.chick); C.rotation.y = o.chickR ?? 0; W.scene.add(C); c.CK = C; }
+  if (o.eggs) { const N = nest9(); N.scale.setScalar(1.4); N.position.set(0, 0, 0.8); W.scene.add(N); for (let i = 0; i < 5; i++) { const e = blob(0.16, 0xfff6e0, -0.3 + (i % 3) * 0.3, 0.2, 0.7 + Math.floor(i / 3) * 0.3, 1); e.scale.set(1, 1.3, 1); W.scene.add(e); } }
+  if (o.alarm) { const L = glow15(cyl(0.25, 0.25, 0.2, 0, 10, 0, 3.6, -2.8), 0xff2a2a); L.rotation.x = PI / 2; W.scene.add(L); c.AL = L; }
+  ppl22(W, c, o, { PB: pemberton23 }); return c; }
+const plS23 = G20((W, o) => setPL23(W, o), o => youPL23(o));
+const flake23 = (k = 1) => (t, d, c) => { if (c.fe) c.fe(t, k); };
+const alarm23 = (t, d, c) => ({ tint: `rgba(255,0,0,${(t % 0.5) < 0.25 ? 0.22 : 0.05})` });
+videos.pillow = V19(plS23, [
+  [0, { fluffy: true, floorF: 120, feath: 60, chick: [1.2, 0, 1.0], chickR: -0.8, at: [0, 0.8, 0], pose: 'sad', upd2: flake23(), cam: cam10([0.4, 2.8, 6.4], [0.3, 1.5, 0.4], 0.4) }],
+  [1, { fluffy: true, floorF: 120, feath: 60, at: [0, 0.8, 0], pose: 'sad', upd2: flake23(), cam: 'face', r0: 3.4, r1: 2.8, lab: 'FEATHERS' }],
+  [2, { fluffy: true, floorF: 120, chick: [0.9, 0, 1.2], chickR: -0.6, ctag: true, at: [-0.3, 0.6, 0.2], pose: 'flat', cam: cam10([1.6, 1.9, 4.8], [0.8, 1.0, 1.2], 0.3), lab: 'A CHICKEN' }],
+  [3, { fluffy: true, floorF: 120, chick: [0.9, 0, 1.2], chickR: -0.6, at: [-0.3, 0.6, 0.2], pose: 'sad', upd2: (t, d, c) => { c.CK.userData.h.rotation.x = sin(t * 8) * 0.2; }, cam: cam10([1.6, 2.4, 5.2], [0.3, 1.4, 0.6], 0.3), lab: 'MOM', lfg: '#ff6f91' }],
+  [4, { at: [0, 0.8, 0], pose: 'flat', w: { sky: 0xd8c8a0 }, upd2: () => ({ tint: 'rgba(255,220,150,0.25)' }), cam: 'face', r0: 3.4, r1: 2.6, lab: "LET'S GO BACK" }],
+  [5, { pillow: true, at: [0, 0.8, 0], pose: 'happy', cam: cam10([0.4, 2.6, 5.6], [0.1, 1.6, 0.4], 0.4), lab: 'A NEW PILLOW' }],
+  [6, { pil: true, ptag: false, you: false, upd2: () => {}, cam: cam10([0.3, 1.9, 1.6], [0, 1.0, -1.4], 0.3), lab: '$30' }],
+  [7, { pil: true, pname: true, ptag: false, you: false, cam: cam10([0.2, 1.8, 1.4], [0, 1.0, -1.4], 0.3), lab: 'FLUFFINGTON' }],
+  [8, { pil: true, you: false, cam: cam10([1.5, 1.7, 0.6], [0.45, 0.9, -1.2], 0.3) }],
+  [9, { pil: true, you: false, cam: cam10([1.0, 1.3, -0.4], [0.5, 0.95, -1.15], 0.2), lab: 'DO NOT REMOVE' }],
+  [10, push8(W => { bedroom8(W, 0xb8d8c8); }, () => youPL23(), [0, 0.8, 0])],
+  [13, { pillow: 'notag', tagHand: true, at: [0, 0.8, 0], pose: 'smug', cam: cam10([0.4, 2.6, 4.8], [0.1, 1.7, 0.4], 0.4), lab: 'RIIIP' }],
+  [14, { alarm: true, pillow: 'notag', at: [0, 0.8, 0], pose: 'shock', upd2: alarm23, cam: cam10([0.4, 3.0, 6.4], [0.2, 2.0, 0], 0.4), lab: 'ALARM' }],
+  [15, { open: true, PB: [2.8, -2.2, -0.3], ps: { PB: 'flat walk' }, you: false, upd2: (t, d, c) => { alarm23(); c.PB.g.position.z = -2.4 + t * 0.6; return alarm23(t); }, cam: cam10([0.4, 2.8, 4.4], [2.6, 1.8, -1.8], 0.3), lab: 'A MAN IN A SUIT' }],
+  [16, { open: true, PB: [2.8, -1.4, -0.3], ps: { PB: 'flat walk' }, you: false, upd2: (t, d, c) => { c.PB.g.position.z = -1.6 + t * 0.6; }, cam: cam10([0.6, 3.0, 5.4], [2.4, 1.6, -1.8], 0.3), lab: 'THE CLOSET' }],
+  [17, { open: true, PB: [2.0, 0.2, -0.5], ps: { PB: 'flat' }, you: false, cam: FC19('PB', 3.4, 3.0), lab: 'MR. PEMBERTON', lfg: '#2a2a3a' }],
+  [18, { open: true, PB: [2.0, 0.2, -0.5], pad: true, ps: { PB: 'talk' }, you: false, upd2: (t, d, c) => { c.PB.rArm.rotation.x = -1.2 + sin(t * 12) * 0.15; }, cam: FC19('PB', 3.4, 3.0), lab: 'A TICKET' }],
+  [19, { pillow: 'notag', at: [-0.4, 0.8, 0.4], PB: [1.8, 0.2, -0.6], pad: true, ps: { PB: 'flat' }, pose: 'shock shake', cam: 'face', r0: 3.0, r1: 2.6, lab: 'PANIC' }],
+  [20, { pillow: 'notag', at: [-0.4, 0.8, 0.6], PB: [1.0, 0.6, -1.0], pad: true, ps: { PB: 'shock' }, pose: 'angry', upd2: (t, d, c) => { c.P.rArm.rotation.x = -2.6 + Math.abs(sin(t * 6)) * 1.6; }, cam: cam10([0.2, 2.8, 5.6], [0.3, 1.6, 0.6], 0.4), lab: 'BONK' }],
+  [21, { feath: 300, fr: 2.4, you: false, upd2: (t, d, c) => { c.fe(t, 0.2 + Math.min(1, t * 1.5)); return { flash: Math.max(0, 0.6 - t) }; }, cam: cam10([0.4, 2.6, 6.0], [0, 1.8, 0], 0.4), lab: 'POOF' }],
+  [22, { feath: 500, fr: 4, floorF: 150, you: false, upd2: flake23(), cam: cam10([0.4, 3.0, 7.0], [0, 1.8, 0], 0.4), lab: '9,000,000 FEATHERS' }],
+  [23, { feath: 500, fr: 3, floorF: 150, fluffy: true, at: [0, 0.8, 0], pose: 'shock', upd2: (t, d, c) => { flake23()(t, d, c); return { tint: 'rgba(255,255,255,0.55)' }; }, cam: 'face', r0: 3.4, r1: 3.0, lab: "CAN'T SEE" }],
+  [24, { floorF: 150, chick: [-1.8, 0, 1.4], chickR: 0.9, ctag: true, you: false, upd2: (t, d, c) => { c.CK.position.x = -1.8 + t * 0.6; c.CK.rotation.z = sin(t * 10) * 0.08; }, cam: cam10([0.0, 1.7, 4.6], [-1.3, 0.9, 1.4], 0.3), lab: 'MARGOT', lfg: '#d9342b' }],
+  [25, { floorF: 150, chick: [-0.8, 0, 1.4], chickR: 0.9, ctag: true, you: false, upd2: (t, d, c) => { c.CK.position.x = -0.8 + t * 0.5; c.CK.rotation.z = sin(t * 10) * 0.08; }, cam: cam10([0.4, 1.9, 5.0], [-0.4, 0.9, 1.4], 0.3) }],
+  [26, { fluffy: true, floorF: 150, chick: [0.9, 0, 1.2], chickR: -0.6, ctag: true, at: [-0.3, 0.6, 0.2], pose: 'gasp', cam: cam10([1.6, 2.4, 5.2], [0.3, 1.4, 0.6], 0.3), lab: 'MOM?', lfg: '#ff6f91' }],
+  [27, { fluffy: true, floorF: 80, eggs: true, at: [0, 0.8, 0, -0.2], pose: 'sad sit', chick: [1.4, 0.6, -0.8], cam: cam10([0.6, 2.4, 5.0], [0.1, 1.2, 0.6], 0.4), lab: 'EGGS', lfg: '#c8a21a' }],
+  [28, { fluffy: true, floorF: 80, eggs: true, sunrise: true, at: [0, 0.8, 0, -0.2], pose: 'sleep sit', chick: [1.4, 0.6, -0.8], cam: cam10([0.0, 2.6, 5.4], [-0.8, 1.8, -1.0], 0.4), lab: 'EVERY MORNING', lfg: '#f28c28' }],
+  [29, { fluffy: true, floorF: 80, eggs: true, at: [0, 0.8, 0, -0.2], pose: 'flat sit', PB: [1.8, 0.4, -0.6], flowers: true, ps: { PB: 'happy' }, cam: cam10([0.6, 2.8, 6.4], [0.8, 1.6, 0.4], 0.4), lab: 'HE VISITS' }],
+  [30, { fluffy: true, floorF: 80, PB: [0.4, 0.4, -0.2], flowers: true, ps: { PB: 'happy' }, you: false, cam: FC19('PB', 3.2, 2.8) }],
+  [31, { fluffy: true, floorF: 80, PB: [0.4, 0.4, -0.2], flowers: true, ps: { PB: 'happy' }, you: false, cf: true, upd2: (t, d, c) => { c.PB.lArm.rotation.x = -1.6 + sin(t * 12) * 0.3; }, cam: FC19('PB', 3.0, 2.6), lab: 'PROUD', lfg: '#2e8b3e' }],
+  [32, { fluffy: true, floorF: 80, eggs: true, at: [0, 0.8, 0, -0.2], pose: 'sad sit', cam: 'face', r0: 3.0, r1: 2.6 }],
+  [33, { fluffy: true, floorF: 80, eggs: true, at: [0, 0.8, 0, -0.2], pose: 'smug sit', cam: 'face', r0: 2.6, r1: 2.2 }],
+]);
