@@ -1,2014 +1,2014 @@
 {
- "_note": "Posting queue. 'posted' maps platform -> post id (or 'private' for TikTok drafts). Scheduled runs post the first video missing a platform.",
- "videos": [
-  {
-   "file": "videos/1-couch-keys.mp4",
-   "caption": "The keys were in his hand the whole time. 🔑 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "The keys were in his hand the whole time. 🔑 #Shorts",
-   "posted": {
-    "instagram": "18138897091736969",
-    "youtube": "scheduled via YouTube Studio 2026-12-05 17:45 ET",
-    "tiktok": "scheduled via TikTok Studio 2026-12-05 17:45 ET"
-   },
-   "flop": {
-    "instagram": "239 vs avg 661"
-   }
-  },
-  {
-   "file": "videos/2-wifi-router.mp4",
-   "caption": "Gary's still eating soup. 🍜 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "Gary's still eating soup. 🍜 #Shorts",
-   "posted": {
-    "youtube": "scheduled via YouTube Studio 2026-12-05 21:45 ET",
-    "tiktok": "scheduled via TikTok Studio 2026-12-05 21:45 ET",
-    "instagram": "17877122487649492"
-   },
-   "flop": {
-    "youtube": "4 vs avg 1320"
-   }
-  },
-  {
-   "file": "videos/3-fridge-popsicle.mp4",
-   "caption": "He's done nothing. 🧊 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He's done nothing. 🧊 #Shorts",
-   "posted": {
-    "youtube": "scheduled via YouTube Studio 2026-12-06 12:45 ET",
-    "tiktok": "scheduled via TikTok Studio 2026-12-06 12:45 ET",
-    "instagram": "18120404960021198"
-   }
-  },
-  {
-   "file": "videos/4-rotisserie-chicken.mp4",
-   "caption": "He just wanted the container. 🐔 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He just wanted the container. 🐔 #Shorts",
-   "posted": {
-    "instagram": "18440766049196489",
-    "youtube": "BDoZ46OcFVc",
-    "tiktok": "posted via TikTok Studio 2026-12-05"
-   }
-  },
-  {
-   "file": "videos/5-mailed-to-hawaii.mp4",
-   "caption": "Ronald left him for a moth. 🕷️ #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "Ronald left him for a moth. 🕷️ #Shorts",
-   "posted": {
-    "youtube": "scheduled via YouTube Studio 2026-12-06 17:45 ET",
-    "tiktok": "scheduled via TikTok Studio 2026-12-06 17:45 ET",
-    "instagram": "18455064736134320"
-   }
-  },
-  {
-   "file": "videos/6-sued-the-floor.mp4",
-   "caption": "The floor has a wife now. 🌙 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "The floor has a wife now. 🌙 #Shorts",
-   "posted": {
-    "youtube": "scheduled via YouTube Studio 2026-12-06 21:45 ET",
-    "tiktok": "scheduled via TikTok Studio 2026-12-06 21:45 ET",
-    "instagram": "17996340072116247"
-   }
-  },
-  {
-   "file": "videos/7-borrowed-ladder.mp4",
-   "caption": "Phil lives on the roof now. 🪜 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "Phil lives on the roof now. 🪜 #Shorts",
-   "posted": {
-    "instagram": "18097070009491016",
-    "tiktok": "scheduled via TikTok Studio 2026-12-07 12:45 ET",
-    "youtube": "scheduled via YouTube Studio 2026-12-07 12:45 ET"
-   }
-  },
-  {
-   "file": "videos/8-horse-car-wash.mp4",
-   "caption": "He took his horse through the deluxe car wash. 🐴 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He took his horse through the deluxe car wash 🐴 #Shorts",
-   "posted": {
-    "tiktok": "scheduled via TikTok Studio 2026-12-07 14:15 ET",
-    "youtube": "scheduled via YouTube Studio 2026-12-07 14:15 ET",
-    "instagram": "18085428728721371"
-   }
-  },
-  {
-   "file": "videos/9-bowling-ball.mp4",
-   "caption": "He showed the bowling ball how it's done. 🎳 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He showed the bowling ball how it's done 🎳 #Shorts",
-   "posted": {
-    "tiktok": "scheduled via TikTok Studio 2026-12-07 15:45 ET",
-    "youtube": "scheduled via YouTube Studio 2026-12-07 15:45 ET",
-    "instagram": "17949993432379252 (backup for videos/1-couch-keys.mp4)"
-   }
-  },
-  {
-   "file": "videos/10-tomato-susan.mp4",
-   "caption": "He planted himself to show the tomato how. 🍅 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He planted himself to show the tomato how 🍅 #Shorts",
-   "posted": {
-    "tiktok": "scheduled via TikTok Studio 2026-12-07 17:15 ET",
-    "youtube": "scheduled via YouTube Studio 2026-12-07 17:15 ET",
-    "instagram": "17946809334097097"
-   }
-  },
-  {
-   "file": "videos/11-campfire-doris.mp4",
-   "caption": "His tent left him for a canoe. ⛺ #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "His tent left him for a canoe. ⛺ #Shorts",
-   "posted": {
-    "tiktok": "scheduled via TikTok Studio 2026-12-07 18:45 ET",
-    "youtube": "scheduled via YouTube Studio 2026-12-07 13:30 ET (backup for videos/2-wifi-router.mp4)",
-    "instagram": "18212051065331584"
-   }
-  },
-  {
-   "file": "videos/12-gumball-machine.mp4",
-   "caption": "He lives in the gumball machine now. 🦷 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He lives in the gumball machine now. 🦷 #Shorts",
-   "posted": {
-    "tiktok": "scheduled via TikTok Studio 2026-12-07 20:15 ET",
-    "youtube": "scheduled via YouTube Studio 2026-12-07 18:45 ET",
-    "instagram": "18103147211479917"
-   },
-   "flop": {
-    "instagram": "281 vs avg 1127"
-   }
-  },
-  {
-   "file": "videos/13-sourdough-beverly.mp4",
-   "caption": "His sourdough starter owns the house now. 🍞 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "His sourdough starter owns the house now. 🍞 #Shorts",
-   "posted": {
-    "tiktok": "scheduled via TikTok Studio 2026-12-07 21:45 ET",
-    "youtube": "scheduled via YouTube Studio 2026-12-07 20:15 ET",
-    "instagram": "18123952760058455"
-   }
-  },
-  {
-   "file": "videos/14-laundromat-raccoon.mp4",
-   "caption": "A raccoon named Frank adopted him. 🧦 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "A raccoon named Frank adopted him. 🧦 #Shorts",
-   "posted": {
-    "tiktok": "scheduled via TikTok Studio 2026-12-07 23:15 ET",
-    "youtube": "scheduled via YouTube Studio 2026-12-07 21:45 ET",
-    "instagram": "18133825627830534"
-   }
-  },
-  {
-   "file": "videos/15-library-duck.mp4",
-   "caption": "46 years late. Now he's shelved under D. 🦆 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "46 years late. Now he's shelved under D. 🦆 #Shorts",
-   "posted": {
-    "tiktok": "scheduled via TikTok Studio 2026-12-08 09:45 ET",
-    "youtube": "scheduled via YouTube Studio 2026-12-07 23:15 ET",
-    "instagram": "18021890108953863"
-   },
-   "flop": {
-    "instagram": "506 vs avg 1023"
-   }
-  },
-  {
-   "file": "videos/16-pizza-marco.mp4",
-   "caption": "He became the pizza. His dog tipped $11. 🍕 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He became the pizza. His dog tipped $11. 🍕 #Shorts",
-   "posted": {
-    "tiktok": "scheduled via TikTok Studio 2026-12-08 11:15 ET",
-    "youtube": "scheduled via YouTube Studio 2026-12-08 09:45 ET",
-    "instagram": "18112115228263109"
-   }
-  },
-  {
-   "file": "videos/17-dumbbell-pedro.mp4",
-   "caption": "His date left with his dumbbell. 🏋️ #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "His date left with his dumbbell. 🏋️ #Shorts",
-   "posted": {
-    "tiktok": "scheduled via TikTok Studio 2026-12-08 12:45 ET",
-    "instagram": "18228819496338342",
-    "youtube": "scheduled via YouTube Studio 2026-12-08 12:45 ET"
-   }
-  },
-  {
-   "file": "videos/18-snowman-gregory.mp4",
-   "caption": "His mom likes the snowman better. ⛄ #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "His mom likes the snowman better. ⛄ #Shorts",
-   "posted": {
-    "tiktok": "scheduled via TikTok Studio 2026-12-08 14:15 ET",
-    "instagram": "18135601474818262",
-    "youtube": "scheduled via YouTube Studio 2026-12-08 14:15 ET"
-   }
-  },
-  {
-   "file": "videos/19-highlighter-hair.mp4",
-   "caption": "He's a night light now. $12 a night. 💡 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He's a night light now. $12 a night. 💡 #Shorts",
-   "posted": {
-    "tiktok": "scheduled via TikTok Studio 2026-12-08 15:45 ET",
-    "instagram": "17920804251499716",
-    "youtube": "scheduled via YouTube Studio 2026-12-08 15:45 ET"
-   }
-  },
-  {
-   "file": "videos/20-zoo-penguin.mp4",
-   "caption": "He's a penguin now. Aunt Margaret went home. 🐧 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He's a penguin now. Aunt Margaret went home. 🐧 #Shorts",
-   "posted": {
-    "tiktok": "scheduled via TikTok Studio 2026-12-08 17:15 ET",
-    "youtube": "scheduled via YouTube Studio 2026-12-08 17:15 ET",
-    "instagram": "18204745753349664"
-   },
-   "flop": {
-    "instagram": "450 vs avg 944"
-   }
-  },
-  {
-   "file": "videos/21-beach-castle.mp4",
-   "caption": "A crab is the mayor of his head. 🦀 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "A crab is the mayor of his head. 🦀 #Shorts",
-   "posted": {
-    "tiktok": "scheduled via TikTok Studio 2026-12-08 18:45 ET",
-    "youtube": "scheduled via YouTube Studio 2026-12-08 18:45 ET",
-    "instagram": "18115362713211846"
-   }
-  },
-  {
-   "file": "videos/22-gold-statue.mp4",
-   "caption": "The pigeon got famous instead. 🐦 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "The pigeon got famous instead. 🐦 #Shorts",
-   "posted": {
-    "tiktok": "scheduled via TikTok Studio 2026-12-08 20:15 ET",
-    "youtube": "scheduled via YouTube Studio 2026-12-08 20:15 ET",
-    "instagram": "18025061819944891"
-   },
-   "flop": {
-    "instagram": "271 vs avg 936"
-   }
-  },
-  {
-   "file": "videos/23-goose-hiccups.mp4",
-   "name": "hiccups",
-   "caption": "The geese think he's their leader. Still hiccuping. 😵 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "The geese think he's their leader 😵 #Shorts",
-   "posted": {
-    "youtube": "scheduled via YouTube Studio 2026-12-08 21:45 ET",
-    "instagram": "18144986302612808"
-   }
-  },
-  {
-   "file": "videos/24-hamster-mascot.mp4",
-   "name": "mascot",
-   "caption": "Uncle Ray took the hamster home instead. 🐹 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "Uncle Ray took the hamster home instead 🐹 #Shorts",
-   "posted": {
-    "youtube": "scheduled via YouTube Studio 2026-12-08 23:15 ET",
-    "instagram": "18116912722896921"
-   }
-  },
-  {
-   "file": "videos/25-goldfish-lawrence.mp4",
-   "name": "goldfish",
-   "caption": "Lawrence owns the bathroom now. 🐠 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "Lawrence owns the bathroom now 🐠 #Shorts",
-   "posted": {
-    "youtube": "scheduled via YouTube Studio 2026-12-09 09:45 ET",
-    "instagram": "18061462175660645"
-   }
-  },
-  {
-   "file": "videos/26-bouncy-whale.mp4",
-   "name": "bouncy",
-   "caption": "He lives in the bouncy castle now. It's a whale. 🐳 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He lives in the bouncy castle now 🐳 #Shorts",
-   "posted": {
-    "youtube": "scheduled via YouTube Studio 2026-12-09 11:15 ET",
-    "instagram": "18151353490599654"
-   }
-  },
-  {
-   "file": "videos/27-gps-lake.mp4",
-   "name": "gps",
-   "caption": "The GPS said turn left. Into the lake. 🚗 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "The GPS said turn left. Into the lake. 🚗 #Shorts",
-   "posted": {
-    "instagram": "18121413083602268",
-    "youtube": "WS6HSXhXcz4 scheduled via Windsor 2026-12-16 09:45 ET"
-   }
-  },
-  {
-   "file": "videos/28-left-boot.mp4",
-   "name": "boot",
-   "caption": "Mabel had the other boot the whole time. 🥾 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "Mabel had the other boot the whole time 🥾 #Shorts",
-   "posted": {
-    "instagram": "18104230199413446",
-    "youtube": "_VGzH1KMqSY scheduled via Windsor 2026-12-17 09:45 ET"
-   }
-  },
-  {
-   "file": "videos/29-bookshelf-doghouse.mp4",
-   "name": "bookshelf",
-   "caption": "He built a doghouse with a hot tub. 🐶 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He built a doghouse with a hot tub 🐶 #Shorts",
-   "posted": {
-    "instagram": "18107838476034244",
-    "youtube": "S1Vr3QVwnCw scheduled via Windsor 2026-12-18 09:45 ET"
-   }
-  },
-  {
-   "file": "videos/30-cactus-reginald.mp4",
-   "name": "cactus",
-   "caption": "His cactus got a girlfriend. She's a balloon. 🌵 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "His cactus got a girlfriend. She's a balloon 🌵 #Shorts",
-   "posted": {
-    "instagram": "18116778812217199 (backup for videos/12-gumball-machine.mp4)",
-    "youtube": "Pg0pSLBnc2s scheduled via Windsor 2026-12-19 09:45 ET"
-   }
-  },
-  {
-   "file": "videos/31-nine-nuggets.mp4",
-   "name": "nuggets",
-   "caption": "Ordered 9 nuggets. Got 344. 🍗 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "Ordered 9 nuggets. Got 344 🍗 #Shorts",
-   "posted": {
-    "instagram": "18434568547146338",
-    "youtube": "Xi0MAUR0PmY scheduled via Windsor 2026-12-20 09:45 ET"
-   }
-  },
-  {
-   "file": "videos/32-parking-dance-battle.mp4",
-   "name": "parking",
-   "caption": "Lost a dance battle. And his car. 🕺 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "Lost a dance battle. And his car 🕺 #Shorts",
-   "posted": {
-    "instagram": "18408046129204605",
-    "youtube": "F324FEo83DE scheduled via Windsor 2026-12-21 09:45 ET"
-   }
-  },
-  {
-   "file": "videos/33-parrot-kenneth.mp4",
-   "name": "parrot",
-   "caption": "The parrot retired on a boat. 🦜 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "The parrot retired on a boat 🦜 #Shorts",
-   "posted": {
-    "instagram": "18060514910607697",
-    "youtube": "UbrV_lh7lf4 scheduled via Windsor 2026-12-22 09:45 ET"
-   }
-  },
-  {
-   "file": "videos/34-popcorn-martina.mp4",
-   "name": "popcorn",
-   "caption": "The kernel was in his hair the whole time. 🍿 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "The kernel was in his hair the whole time 🍿 #Shorts",
-   "posted": {
-    "instagram": "18172508185489416",
-    "youtube": "hK7zPel8sU0 scheduled via Windsor 2026-12-23 09:45 ET"
-   },
-   "flop": {
-    "instagram": "430 vs avg 1041"
-   }
-  },
-  {
-   "file": "videos/35-rooster-carl.mp4",
-   "name": "rooster",
-   "caption": "He beat the rooster. The rooster got his bed. 🐓 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He out-crowed the rooster and lost his bed 🐓 #Shorts",
-   "posted": {
-    "instagram": "18120594362601088",
-    "youtube": "HhVzVkFiFLQ scheduled via Windsor 2026-12-24 09:45 ET"
-   },
-   "flop": {
-    "instagram": "149 vs avg 1031"
-   }
-  },
-  {
-   "file": "videos/36-traffic-cone.mp4",
-   "name": "cone",
-   "caption": "Hit one cone. Became the cone. 🚧 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He hit one cone and became the cone 🚧 #Shorts",
-   "posted": {
-    "instagram": "18163482469510618"
-   }
-  },
-  {
-   "file": "videos/37-step-counter-fan.mp4",
-   "name": "steps",
-   "caption": "Taped his phone to the ceiling fan. Lost to a banana. 🍌 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He taped his phone to the ceiling fan 🍌 #Shorts",
-   "posted": {
-    "instagram": "18106725500637338"
-   },
-   "flop": {
-    "instagram": "236 vs avg 909"
-   }
-  },
-  {
-   "file": "videos/38-bear-suit-interview.mp4",
-   "name": "bearsuit",
-   "caption": "Wore a bear suit to the interview. Got paid in salmon. 🐻 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He wore a bear suit to his job interview 🐻 #Shorts",
-   "posted": {
-    "instagram": "18118948433276025"
-   }
-  },
-  {
-   "file": "videos/39-apartment-pool.mp4",
-   "name": "pool",
-   "caption": "Filled his apartment with the garden hose. Rent went up. 🏊 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He turned his apartment into a pool 🏊 #Shorts",
-   "posted": {
-    "instagram": "18122839969962743"
-   }
-  },
-  {
-   "file": "videos/40-kite-patrick.mp4",
-   "name": "kite",
-   "caption": "Tried to rescue the kite. Firefighter only took the kite. 🪁 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He flew himself into a tree to save his kite 🪁 #Shorts",
-   "posted": {
-    "instagram": "18147197491616305"
-   },
-   "flop": {
-    "instagram": "262 vs avg 881"
-   }
-  },
-  {
-   "file": "videos/41-pet-rock-desmond.mp4",
-   "name": "rock",
-   "caption": "Taught his pet rock to fetch. The rock got the trophy. 🪨 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He taught his pet rock to play fetch 🪨 #Shorts",
-   "posted": {
-    "instagram": "18150755776571762 (backup for videos/20-zoo-penguin.mp4)"
-   }
-  },
-  {
-   "file": "videos/42-shopping-cart-wanda.mp4",
-   "name": "cart",
-   "caption": "Drove a shopping cart on the highway. Lost to a 91-year-old. 🛒 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He drove a shopping cart on the highway 🛒 #Shorts",
-   "posted": {
-    "instagram": "18116235272630947"
-   }
-  },
-  {
-   "file": "videos/43-spider-norman.mp4",
-   "name": "spider",
-   "caption": "Let the spider have the bathroom. Now he pays the spider rent. 🕷️ #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "The spider took over his apartment 🕷️ #Shorts",
-   "posted": {
-    "instagram": "18016119560770534"
-   }
-  },
-  {
-   "file": "videos/44-pigeon-king.mp4",
-   "name": "pigeon",
-   "caption": "Gave a pigeon one bagel. Became king of the pigeons. 🐦 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He fed one pigeon and became their king 🐦 #Shorts",
-   "posted": {
-    "instagram": "18124898132277307"
-   }
-  },
-  {
-   "file": "videos/45-trumpet-dolores.mp4",
-   "name": "trumpet",
-   "caption": "Practiced trumpet underwater. The whales took it on tour. 🎺 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He practiced trumpet underwater 🎺 #Shorts",
-   "posted": {
-    "instagram": "18127391429292849"
-   }
-  },
-  {
-   "file": "videos/46-candles-leaf-blower.mp4",
-   "name": "cake",
-   "caption": "88 candles. One leaf blower. 🎂 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "88 candles and one leaf blower 🎂 #Shorts",
-   "posted": {
-    "instagram": "17916598614575948"
-   }
-  },
-  {
-   "file": "videos/47-christmas-lights-judith.mp4",
-   "name": "lights",
-   "caption": "90,000 Christmas lights. The moths took his house. 🎄 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "90,000 Christmas lights. The moths took his house 🎄 #Shorts",
-   "posted": {
-    "instagram": "17955457491301931"
-   }
-  },
-  {
-   "file": "videos/48-mole-stanley.mp4",
-   "name": "mole",
-   "caption": "He dug a tunnel to yell at a mole. The mole got his house. 🕳️ #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He dug a tunnel to yell at a mole. The mole got his house 🕳️ #Shorts",
-   "posted": {
-    "instagram": "18235447261328243"
-   },
-   "flop": {
-    "instagram": "156 vs avg 1150"
-   }
-  },
-  {
-   "file": "videos/49-potato-for-mayor.mp4",
-   "name": "potato",
-   "caption": "He ran a potato for mayor. Then he got hungry at 3 AM. 🥔 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He ran a potato for mayor. Then he got hungry at 3 AM 🥔 #Shorts",
-   "posted": {
-    "instagram": "18363472879220510"
-   }
-  },
-  {
-   "file": "videos/50-roundabout-lasagna.mp4",
-   "name": "roundabout",
-   "caption": "He missed his exit. Now he lives in the roundabout. 🦙 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He missed his exit. Now he lives in the roundabout 🦙 #Shorts",
-   "posted": {
-    "instagram": "18098671253165346"
-   }
-  },
-  {
-   "file": "videos/51-toast-chef.mp4",
-   "name": "chef",
-   "caption": "He pointed at the French menu. He ordered a job. 🍞 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He pointed at the French menu. He ordered a job 🍞 #Shorts",
-   "posted": {
-    "instagram": "18111145403346481"
-   }
-  },
-  {
-   "file": "videos/52-pirate-accountant.mp4",
-   "name": "pirate",
-   "caption": "He missed the cruise. Now he does taxes for pirates. 🏴‍☠️ #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He missed the cruise. Now he does taxes for pirates 🏴‍☠️ #Shorts",
-   "posted": {
-    "instagram": "18114824402632433 (backup for videos/35-rooster-carl.mp4)"
-   }
-  },
-  {
-   "file": "videos/53-egg-theodore.mp4",
-   "name": "egg",
-   "caption": "He sat on an egg for 30 days. It was a golf ball. 🥚 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He sat on an egg for 30 days. It was a golf ball 🥚 #Shorts",
-   "posted": {
-    "instagram": "17984406783137884"
-   }
-  },
-  {
-   "file": "videos/54-vacuum-priscilla.mp4",
-   "name": "vacuum",
-   "caption": "The robot vacuum replaced its human. With a cordless one. 🤖 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "The robot vacuum replaced its human. With a cordless one 🤖 #Shorts",
-   "posted": {
-    "instagram": "17916103179658907"
-   }
-  },
-  {
-   "file": "videos/55-dog-door-waffles.mp4",
-   "name": "dogdoor",
-   "caption": "Stuck in a dog door for 12 days. He won best decorated house. 🐶 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "Stuck in a dog door for 12 days. He won best decorated house 🐶 #Shorts",
-   "posted": {
-    "instagram": "18089026283333010"
-   }
-  },
-  {
-   "file": "videos/56-named-table.mp4",
-   "name": "table",
-   "caption": "He panicked and said his name was Table. ☕ #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He panicked and said his name was Table ☕ #Shorts",
-   "posted": {
-    "instagram": "18166986217449331"
-   },
-   "flop": {
-    "instagram": "147 vs avg 1150"
-   }
-  },
-  {
-   "file": "videos/57-wet-paint-bench.mp4",
-   "name": "wetpaint",
-   "caption": "He touched the wet paint. Twice. Now he's the bench. 🎨 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He touched the wet paint. Twice. Now he's the bench 🎨 #Shorts",
-   "posted": {
-    "instagram": "18462142639193477"
-   }
-  },
-  {
-   "file": "videos/58-escalator-doug.mp4",
-   "name": "escalator",
-   "caption": "The escalator stopped. He waited 4 days to be rescued. 🥨 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "The escalator stopped. He waited 4 days to be rescued 🥨 #Shorts",
-   "posted": {
-    "instagram": "18503363719110413"
-   }
-  },
-  {
-   "file": "videos/59-pinata-raul.mp4",
-   "name": "pinata",
-   "caption": "Harper wanted a pinata. She got her uncle. 🪅 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "Harper wanted a pinata. She got her uncle 🪅 #Shorts",
-   "posted": {
-    "instagram": "18105236453543385"
-   }
-  },
-  {
-   "file": "videos/60-claw-machine-lorraine.mp4",
-   "name": "claw",
-   "caption": "He wanted the giraffe. Now he lives with her. 🦒 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He wanted the giraffe. Now he lives with her 🦒 #Shorts",
-   "posted": {
-    "instagram": "18153500311488566"
-   }
-  },
-  {
-   "file": "videos/61-treadmill-gustavo.mp4",
-   "name": "treadmill",
-   "caption": "He set it to 14 on day one. The cat runs 4 miles a day now. 🐈 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "The cat got more use out of his treadmill than he did 🐈 #Shorts",
-   "posted": {
-    "instagram": "17992388760121216"
-   },
-   "flop": {
-    "instagram": "43 vs avg 1259"
-   }
-  },
-  {
-   "file": "videos/62-self-checkout-ham.mp4",
-   "name": "checkout",
-   "caption": "Self-checkout said he was ham. He paid $900 in nickels. 🍌 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "Self-checkout said he was ham. He paid in nickels 🍌 #Shorts",
-   "posted": {
-    "instagram": "17902408044611791"
-   }
-  },
-  {
-   "file": "videos/63-ice-cream-truck-patricia.mp4",
-   "name": "icecream",
-   "caption": "He bought a $38,000 ice cream truck and forgot the ice cream. 🍦 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He bought an ice cream truck and forgot the ice cream 🍦 #Shorts",
-   "posted": {
-    "instagram": "17987789649175222 (backup for videos/48-mole-stanley.mp4)"
-   }
-  },
-  {
-   "file": "videos/64-scarecrow-duncan.mp4",
-   "name": "scarecrow",
-   "caption": "He dressed as a scarecrow to protect one corn. Employee of the month 9 times. 🌽 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He became a scarecrow to protect one corn plant 🌽 #Shorts",
-   "posted": {
-    "instagram": "17955917418052913"
-   }
-  },
-  {
-   "file": "videos/65-wedding-toast-pickles.mp4",
-   "name": "toast",
-   "caption": "Normal people give a 2 minute toast. He read 41 pages about his ferret. 🥂 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He read 41 pages at the wedding. Mostly about his ferret 🥂 #Shorts",
-   "posted": {
-    "instagram": "18122944810955777"
-   }
-  },
-  {
-   "file": "videos/66-garage-sale-ricardo.mp4",
-   "name": "yardsale",
-   "caption": "He sold his house for $42 and bought it back for $9,000. 🦩 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He sold his house for 42 dollars and bought it back for 9000 🦩 #Shorts",
-   "posted": {
-    "instagram": "18201483934386358"
-   }
-  },
-  {
-   "file": "videos/67-message-in-a-bottle.mp4",
-   "name": "bottle",
-   "caption": "Nobody wrote back for 4 minutes so he swam after it for 40 days. 🍾 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He swam after his own message in a bottle for 40 days 🍾 #Shorts",
-   "posted": {
-    "instagram": "18042549776849940"
-   }
-  },
-  {
-   "file": "videos/68-billboard-hank.mp4",
-   "name": "billboard",
-   "caption": "He painted his own billboard. Spelled mow with three Os. Got stuck up there. 🚜 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He painted his own billboard and got stuck on it 🚜 #Shorts",
-   "posted": {
-    "instagram": "18051769763828285"
-   }
-  },
-  {
-   "file": "videos/69-ant-farm-philippa.mp4",
-   "name": "antfarm",
-   "caption": "The lid said do not open. Now the ants own his house. 🐜 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "The lid said do not open. Now the ants own his house 🐜 #Shorts",
-   "posted": {
-    "instagram": "18024057242971612"
-   }
-  },
-  {
-   "file": "videos/70-hotel-buffet-grapes.mp4",
-   "name": "buffet",
-   "caption": "He tried to eat $112 of free breakfast. The grapes were plastic. $200 each. 🍇 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He ate the decorative grapes. They were plastic 🍇 #Shorts",
-   "posted": {
-    "instagram": "18195503242407320"
-   }
-  },
-  {
-   "file": "videos/71-hammock-gloria.mp4",
-   "name": "hammock",
-   "caption": "She drove to work. He was still in the hammock. 😴 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He tied his hammock to his wife's car 😴 #Shorts",
-   "posted": {
-    "instagram": "17918826081480476"
-   }
-  },
-  {
-   "file": "videos/72-airport-fourteen-jackets.mp4",
-   "name": "layers",
-   "caption": "Bag fee was $35. He wore the whole suitcase. 🧥 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He wore 14 jackets to skip the bag fee 🧥 #Shorts",
-   "posted": {
-    "instagram": "18122819932998516"
-   }
-  },
-  {
-   "file": "videos/73-beard-beverly.mp4",
-   "name": "beard",
-   "caption": "He grew a beard to look wise. A sparrow moved in. She pays no rent. 🐦 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He grew a beard and a bird moved in 🐦 #Shorts",
-   "posted": {
-    "instagram": "18513727132098323"
-   }
-  },
-  {
-   "file": "videos/74-turkey-in-the-dryer.mp4",
-   "name": "turkey",
-   "caption": "The turkey didn't fit in the oven. So he used the dryer. Lavender. 🦃 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He cooked the turkey in the clothes dryer 🦃 #Shorts",
-   "posted": {
-    "instagram": "18577328773075356 (backup for videos/56-named-table.mp4)"
-   }
-  },
-  {
-   "file": "videos/75-balloon-chair-reginald.mp4",
-   "name": "balloons",
-   "caption": "He tied 300 balloons to a lawn chair. Now he's in Canada with a penalty. 🎈 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He flew a lawn chair to Canada with 300 balloons 🎈 #Shorts",
-   "posted": {
-    "instagram": "17981383016935867"
-   }
-  },
-  {
-   "file": "videos/76-surprise-party-marco.mp4",
-   "name": "surprise",
-   "caption": "He planned a surprise party and forgot to invite the birthday guy. 🎉 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He forgot to invite the birthday guy to the surprise party 🎉 #Shorts",
-   "posted": {
-    "instagram": "18052453403828327"
-   }
-  },
-  {
-   "file": "videos/77-basement-boat-linda.mp4",
-   "name": "boat",
-   "caption": "He built a 31-foot boat in his basement. The door is 3 feet wide. ⛵ #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He built a boat in his basement. It doesn't fit through the door ⛵ #Shorts",
-   "posted": {
-    "instagram": "18101821025121788"
-   },
-   "flop": {
-    "instagram": "151 vs avg 1342"
-   }
-  },
-  {
-   "file": "videos/78-forty-seven-alarms.mp4",
-   "name": "alarms",
-   "caption": "He set 47 alarms. Then hired a marching band. Now he plays the triangle. ⏰ #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He slept through 47 alarms and a marching band ⏰ #Shorts",
-   "posted": {
-    "instagram": "17900938617416229"
-   }
-  },
-  {
-   "file": "videos/79-chili-hot-tub.mp4",
-   "name": "chili",
-   "caption": "He made 900 gallons of chili in his hot tub. The judge fell in. She won the mower. 🌶️ #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He made chili in his hot tub to win a lawn mower 🌶️ #Shorts",
-   "posted": {
-    "instagram": "18661468933051115"
-   }
-  },
-  {
-   "file": "videos/80-ice-fishing-wendell.mp4",
-   "name": "icefish",
-   "caption": "He cut a giant hole in the ice. Around himself. 🎣 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He cut the ice fishing hole around himself 🎣 #Shorts",
-   "posted": {
-    "instagram": "17891911353690060"
-   }
-  },
-  {
-   "file": "videos/81-lost-remote-antoine.mp4",
-   "name": "remote",
-   "caption": "He lost the remote and watched the cooking show for 300 days. Now he owns a restaurant. 📺 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He lost the TV remote and became a chef 📺 #Shorts",
-   "posted": {
-    "instagram": "17980492851168839"
-   }
-  },
-  {
-   "file": "videos/82-escape-room-terrence.mp4",
-   "name": "escape",
-   "caption": "Day 4 in the escape room. He gets mail there now. The sign said PUSH. 🚪 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "Day 4 in the escape room. The door said push 🚪 #Shorts",
-   "posted": {
-    "instagram": "18063692606806600"
-   }
-  },
-  {
-   "file": "videos/83-xmas-tree-bernard.mp4",
-   "name": "xmastree",
-   "caption": "He bought a 41-foot Christmas tree. The roof did not survive. 🎄 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He bought a 41-foot Christmas tree 🎄 #Shorts",
-   "posted": {
-    "instagram": "18096863195241873"
-   }
-  },
-  {
-   "file": "videos/84-santa-chimney-butter.mp4",
-   "name": "chimney",
-   "caption": "Stuck in the chimney on Christmas Eve. The kids believe in Captain Lou now. 🎅 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "Stuck in the chimney on Christmas Eve 🎅 #Shorts",
-   "posted": {
-    "instagram": "18132883480894434 (backup for videos/77-basement-boat-linda.mp4)"
-   },
-   "flop": {
-    "instagram": "449 vs avg 1192"
-   }
-  },
-  {
-   "file": "videos/85-hamster-power-muriel.mp4",
-   "name": "hamster",
-   "caption": "His hamster powered the whole street. Then she asked for a raise. 🐹 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "His hamster powered the whole street 🐹 #Shorts",
-   "posted": {
-    "instagram": "18118929263149846"
-   }
-  },
-  {
-   "file": "videos/86-secret-santa-horse.mp4",
-   "name": "secretsanta",
-   "caption": "Secret Santa limit was twenty dollars. He got her a horse. 🐴 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "Secret Santa limit was 20 bucks. He got her a horse 🐴 #Shorts",
-   "posted": {
-    "instagram": "17873767887658847"
-   },
-   "flop": {
-    "instagram": "46 vs avg 1073"
-   }
-  },
-  {
-   "file": "videos/87-karaoke-rusty-spoon.mp4",
-   "name": "karaoke",
-   "caption": "Eleven minute power ballad. Ten dogs live with him now. 🎤 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "Eleven minute karaoke. Ten dogs live with him now 🎤 #Shorts",
-   "posted": {
-    "instagram": "18394909630228113"
-   },
-   "flop": {
-    "instagram": "467 vs avg 947"
-   }
-  },
-  {
-   "file": "videos/88-gingerbread-house-morris.mp4",
-   "name": "ginger",
-   "caption": "He built a full-size gingerbread house. His six-year-old niece ate the front door. 🏠 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He built a full-size gingerbread house 🏠 #Shorts",
-   "posted": {
-    "instagram": "18086494865719924"
-   }
-  },
-  {
-   "file": "videos/89-snow-shovel-frank.mp4",
-   "name": "shovel",
-   "caption": "He shoveled his snow onto Frank's driveway. Frank is 74. Frank won. ❄️ #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He shoveled his snow onto his neighbor's driveway ❄️ #Shorts",
-   "posted": {
-    "instagram": "18061356773583041"
-   }
-  },
-  {
-   "file": "videos/90-ice-skating-ferdinand.mp4",
-   "name": "skate",
-   "caption": "He rented size 14 skates. He couldn't stop. He's on a fishing boat now. ⛸️ #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He rented size 14 skates and couldn't stop ⛸️ #Shorts",
-   "posted": {
-    "instagram": "18003376473023475"
-   }
-  },
-  {
-   "file": "videos/91-squeaky-door-lorraine.mp4",
-   "name": "door",
-   "caption": "He fixed the squeaky door with honey. Now a beekeeper lives in his closet. 🐝 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He fixed his squeaky door with honey. Then the bees came 🐝 #Shorts",
-   "posted": {
-    "instagram": "18230125486341094"
-   }
-  },
-  {
-   "file": "videos/92-lawn-chair-cheryl.mp4",
-   "name": "newyear",
-   "caption": "He taped 400 dollars of fireworks to a lawn chair named Cheryl. He's on the moon now. 🚀 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He taped fireworks to a lawn chair. He's on the moon now 🚀 #Shorts",
-   "posted": {
-    "instagram": "17980678248188847"
-   }
-  },
-  {
-   "file": "videos/93-fireman-pole-noodle.mp4",
-   "name": "pole",
-   "caption": "He hated stairs so he installed a fireman pole. He can't get back up. 🧯 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He hated stairs so he installed a fireman pole 🧯 #Shorts",
-   "posted": {
-    "instagram": "18111408191457211"
-   }
-  },
-  {
-   "file": "videos/94-family-portrait-rupert.mp4",
-   "name": "portrait",
-   "caption": "He hired a painter instead of taking a photo. Nine months. 61 grand. He's not in it. 🖼️ #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He hired a painter for the family photo. He's not in it 🖼️ #Shorts",
-   "posted": {
-    "instagram": "17912712900333616"
-   }
-  },
-  {
-   "file": "videos/95-one-trip-montgomery.mp4",
-   "name": "groceries",
-   "caption": "One trip. 23 bags. Montgomery didn't make it. 🍉 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He carried 23 bags in one trip. The watermelon didn't make it 🍉 #Shorts",
-   "posted": {
-    "instagram": "18028812728712482 (backup for videos/84-santa-chimney-butter.mp4)"
-   }
-  },
-  {
-   "file": "videos/96-lawn-mower-drive-thru-bernadette.mp4",
-   "name": "drivethru",
-   "caption": "He took the lawn mower to the drive-thru. At 4 mph. 🚜 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He took the lawn mower to the drive-thru at 2 a.m. 🚜 #Shorts",
-   "posted": {
-    "instagram": "18074327513788673"
-   }
-  },
-  {
-   "file": "videos/97-bird-feeder-war-mitchell.mp4",
-   "name": "birdfeeder",
-   "caption": "41 days at war with a squirrel. Mitchell got the sandwich. 🐿️ #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "41 days at war with a squirrel named Mitchell 🐿️ #Shorts",
-   "posted": {
-    "instagram": "17873399523662244"
-   }
-  },
-  {
-   "file": "videos/98-ferris-wheel-nigel.mp4",
-   "name": "ferris",
-   "caption": "Stayed on the Ferris wheel for 3 days. Then bought another ticket. 🎡 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He stayed on the Ferris wheel for 3 days 🎡 #Shorts",
-   "posted": {
-    "instagram": "18156255178476502"
-   }
-  },
-  {
-   "file": "videos/99-lemonade-stand-pippa.mp4",
-   "name": "lemonade",
-   "caption": "He charged $400 a cup. Now he works for an 8-year-old. 🍋 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He charged $400 for lemonade. Now he works for an 8-year-old 🍋 #Shorts",
-   "posted": {
-    "instagram": "17981502366154639"
-   },
-   "flop": {
-    "instagram": "410 vs avg 834"
-   }
-  },
-  {
-   "file": "videos/100-bedsheet-skydive-daisy.mp4",
-   "name": "skydive",
-   "caption": "Skydiving was $300. So he used a dinosaur bedsheet. 🦖 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He went skydiving with a dinosaur bedsheet 🦖 #Shorts",
-   "posted": {
-    "instagram": "18012064314128973"
-   }
-  },
-  {
-   "file": "videos/101-mini-golf-windmill-renee.mp4",
-   "name": "minigolf",
-   "caption": "He climbed inside the mini golf windmill. His date left 40 minutes ago. ⛳ #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He climbed inside the mini golf windmill. His date left ⛳ #Shorts",
-   "posted": {
-    "instagram": "18201257281401099"
-   }
-  },
-  {
-   "file": "videos/102-corn-maze-pretzel.mp4",
-   "name": "cornmaze",
-   "caption": "A kids' corn maze. 30 days. He was 6 feet from the exit. 🌽 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "30 days lost in a kids' corn maze. He was 6 feet from the exit 🌽 #Shorts",
-   "posted": {
-    "instagram": "18126570241942511"
-   }
-  },
-  {
-   "file": "videos/103-piano-stairs-benny.mp4",
-   "name": "piano",
-   "caption": "Movers were $200. Now he lives on the stairs. 🎹 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He moved the piano himself. Now he lives on the stairs 🎹 #Shorts",
-   "posted": {
-    "instagram": "17962180023289222"
-   },
-   "flop": {
-    "instagram": "199 vs avg 590 (no backup: one per run)"
-   }
-  },
-  {
-   "file": "videos/104-juggling-ziggy-petunia-frances.mp4",
-   "name": "juggle",
-   "caption": "He juggled bowling balls at the talent show. Frances was never found. 🎳 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He juggled bowling balls at the talent show 🎳 #Shorts",
-   "posted": {
-    "instagram": "18114704263908687"
-   }
-  },
-  {
-   "file": "videos/105-back-tattoo-kyle.mp4",
-   "name": "tattoo",
-   "caption": "One date. Kyle's face. Whole back. Now it's Uncle Clive. 💉 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "One date. Then a giant back tattoo of his face 💉 #Shorts",
-   "posted": {
-    "instagram": "17870635329676611"
-   }
-  },
-  {
-   "file": "videos/106-cookie-sheet-ski-jump-sven.mp4",
-   "name": "sled",
-   "caption": "No sled. Cookie sheet. Olympic ski jump. 6.2. ⛷️ #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He took a cookie sheet off the Olympic ski jump ⛷️ #Shorts",
-   "posted": {
-    "instagram": "18456878530132157"
-   }
-  },
-  {
-   "file": "videos/107-umbrella-clarence.mp4",
-   "name": "umbrella",
-   "caption": "Six-dollar umbrella. Sixty mile an hour winds. ☂️ #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He opened his umbrella in 60 mph winds ☂️ #Shorts",
-   "posted": {
-    "instagram": "17954180508353702"
-   }
-  },
-  {
-   "file": "videos/108-revolving-door-beatrice.mp4",
-   "name": "revolving",
-   "caption": "Lap nine hundred. He got the job. As the door. 🚪 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He pushed the revolving door way too hard 🚪 #Shorts",
-   "posted": {
-    "instagram": "18101892545133207"
-   },
-   "flop": {
-    "instagram": "138 vs avg 530"
-   }
-  },
-  {
-   "file": "videos/109-giant-pancake-lorenzo.mp4",
-   "name": "pancake",
-   "caption": "Fifty-one feet. On his house. Doesn't count. 🥞 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He made a 51-foot pancake and it landed on his house 🥞 #Shorts",
-   "posted": {
-    "instagram": "18117253604236285"
-   }
-  },
-  {
-   "file": "videos/110-apple-tree-hank.mp4",
-   "name": "apples",
-   "caption": "Normal people pick one bag. He picked the whole tree. 🍎 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He picked the whole apple tree. With the roots. 🍎 #Shorts",
-   "posted": {
-    "instagram": "17973206367246641"
-   }
-  },
-  {
-   "file": "videos/111-fly-ignatius.mp4",
-   "name": "fly",
-   "caption": "Twelve thousand dollars of damage. The fly is fine. 🪰 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He declared war on a fly named Ignatius 🪰 #Shorts",
-   "posted": {
-    "instagram": "18013221423006723"
-   }
-  },
-  {
-   "file": "videos/112-vending-machine-gerald.mp4",
-   "name": "vending",
-   "caption": "Reached in for the pretzels. Now he costs $1.25. 🥨 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He climbed into the vending machine for pretzels 🥨 #Shorts",
-   "posted": {
-    "instagram": "18121507301172813"
-   }
-  },
-  {
-   "file": "videos/113-llama-walk-dolly.mp4",
-   "name": "llama",
-   "caption": "Normal people walk a dog. He rented a llama. 🦙 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He rented a llama instead of a dog 🦙 #Shorts",
-   "posted": {
-    "instagram": "17906928696681073"
-   }
-  },
-  {
-   "file": "videos/114-metal-detector-bernice.mp4",
-   "name": "metaldetector",
-   "caption": "Ninety feet down. A chest of bottle caps. His own. 🪙 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He dug 90 feet for treasure and found his own bottle caps 🪙 #Shorts",
-   "posted": {
-    "instagram": "18109756289198953"
-   }
-  },
-  {
-   "file": "videos/115-smoke-alarm-tower-pickles.mp4",
-   "name": "smokealarm",
-   "caption": "Built a tower to fix the smoke alarm. Wrong one. 🚨 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He built a furniture tower to fix the smoke alarm 🚨 #Shorts",
-   "posted": {
-    "instagram": "17931443799440355"
-   }
-  },
-  {
-   "file": "videos/116-swan-boat-marjorie.mp4",
-   "name": "swanboat",
-   "caption": "Pedaled a swan boat three miles. For a rock. 🦢 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He pedaled a swan boat three miles to a rock 🦢 #Shorts",
-   "posted": {
-    "instagram": "18134332843832414 (backup for videos/99-lemonade-stand-pippa.mp4)"
-   }
-  },
-  {
-   "file": "videos/117-zucchini-sergio.mp4",
-   "name": "zucchini",
-   "caption": "She gave him 400 seeds. He planted all of them. 🥒 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He planted all 400 zucchini seeds 🥒 #Shorts",
-   "posted": {
-    "instagram": "18000539862119734"
-   }
-  },
-  {
-   "file": "videos/118-wrapping-ambrose.mp4",
-   "name": "wrapping",
-   "caption": "Forty boxes. Sixty-one rolls. Forgot the socks. 🎁 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He wrapped one pair of socks in 40 boxes 🎁 #Shorts",
-   "posted": {
-    "youtube": "HvzKW45cooI scheduled via Windsor 2026-12-29 23:15 ET",
-    "instagram": "18157335349543084"
-   },
-   "flop": {
-    "instagram": "136 vs avg 877"
-   }
-  },
-  {
-   "file": "videos/119-drone-barbara.mp4",
-   "name": "drone",
-   "caption": "She landed on his head. The battery lasted 9 days. 🚁 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "His drone landed on his head for 9 days 🚁 #Shorts",
-   "posted": {
-    "instagram": "17916232476577728"
-   }
-  },
-  {
-   "file": "videos/120-paper-plane-doug.mp4",
-   "name": "paperplane",
-   "caption": "Captain Doug the Second flew for one second. ✈️ #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He built a giant paper plane and landed in a cat party ✈️ #Shorts",
-   "posted": {
-    "instagram": "18025730909958617"
-   }
-  },
-  {
-   "file": "videos/121-raccoon-fernando.mp4",
-   "name": "raccoon",
-   "caption": "He brought eleven friends. Fernando got the house. 🦝 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "The raccoon in the attic got the whole house 🦝 #Shorts",
-   "posted": {
-    "instagram": "18145472956764773"
-   }
-  },
-  {
-   "file": "videos/122-jello-gus.mp4",
-   "name": "jello",
-   "caption": "300 boxes of lime. Promoted to jello. 🟩 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He made a bathtub of jello and got stuck inside 🟩 #Shorts",
-   "posted": {
-    "instagram": "18041978069853335"
-   }
-  },
-  {
-   "file": "videos/123-bubble-poppy.mp4",
-   "name": "bubble",
-   "caption": "A pigeon named Walter popped him onto 40 presents. 🫧 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He made a giant bubble and floated over town 🫧 #Shorts",
-   "posted": {
-    "instagram": "18178730506399199"
-   }
-  },
-  {
-   "file": "videos/124-rabbits-mortimer-susan.mp4",
-   "name": "rabbits",
-   "caption": "Ray said they were both boys. Now there are 400. 🐰 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He bought two rabbits for a magic trick and ended up with 400 🐰 #Shorts",
-   "posted": {
-    "instagram": "18194117080410764"
-   }
-  },
-  {
-   "file": "videos/125-treehouse-juniper.mp4",
-   "name": "treehouse",
-   "caption": "She wanted a ladder. He built five floors and an elevator. 🌳 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "She asked for a small treehouse and got a five floor mansion 🌳 #Shorts",
-   "posted": {
-    "instagram": "18151705390569385"
-   }
-  },
-  {
-   "file": "videos/126-puzzle-reginald.mp4",
-   "name": "puzzle",
-   "caption": "5,000 pieces. The last one was on his forehead. 🧩 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "The missing puzzle piece was on his forehead the whole time 🧩 #Shorts",
-   "posted": {
-    "instagram": "18405533317162665"
-   },
-   "flop": {
-    "instagram": "357 vs avg 925"
-   }
-  },
-  {
-   "file": "videos/127-bees-rhonda.mp4",
-   "name": "bees",
-   "caption": "Skipped the $90 suit. Paid $400 for one teaspoon of honey. 🐝 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He skipped the bee suit and paid 400 dollars for a teaspoon of honey 🐝 #Shorts",
-   "posted": {
-    "instagram": "18030231278764315 (backup for videos/108-revolving-door-beatrice.mp4)"
-   }
-  },
-  {
-   "file": "videos/128-elevator-kenneth.mp4",
-   "name": "elevator",
-   "caption": "Pressed all 40 buttons. Stuck six hours with a goat. 🐐 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He pressed every elevator button and got stuck with a goat 🐐 #Shorts",
-   "posted": {
-    "instagram": "17923027251536474"
-   },
-   "flop": {
-    "instagram": "165 vs avg 789"
-   }
-  },
-  {
-   "file": "videos/129-unicycle-gloria.mp4",
-   "name": "unicycle",
-   "caption": "No brakes. Through a hot dog cart. Into a different state. 🥒 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He rode an 8 foot unicycle to work and ended up in another state 🥒 #Shorts",
-   "posted": {
-    "instagram": "17967206643011090"
-   }
-  },
-  {
-   "file": "videos/130-sandwich-bartholomew.mp4",
-   "name": "sandwich",
-   "caption": "90 layers. A whole lasagna. Saved by the dog. 🥪 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He made a six foot sandwich and it fell on him 🥪 #Shorts",
-   "posted": {
-    "instagram": "18483845389142150"
-   }
-  },
-  {
-   "file": "videos/131-leaf-blower-thunder-steve.mp4",
-   "name": "leafblower",
-   "caption": "He flew a leaf blower into the neighbor's leaf pile. 🍂 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He strapped a jet engine to a leaf blower 🍂 #Shorts",
-   "posted": {
-    "instagram": "18093090245298318"
-   }
-  },
-  {
-   "file": "videos/132-museum-dinosaur-linda.mp4",
-   "name": "museum",
-   "caption": "Touched one dinosaur toe. Became the exhibit. 🦖 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "Touched one dinosaur toe and became the exhibit 🦖 #Shorts",
-   "posted": {
-    "instagram": "18131716963914435"
-   }
-  },
-  {
-   "file": "videos/133-marathon-greg-also-greg.mp4",
-   "name": "marathon",
-   "caption": "Trained one week. Lost to a banana. Beat his sister on a golf cart. 🍌 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He trained for a marathon for exactly one week 🍌 #Shorts",
-   "posted": {
-    "instagram": "18160021918544031"
-   }
-  },
-  {
-   "file": "videos/134-hot-tub-lyle.mp4",
-   "name": "hottub",
-   "caption": "Boiled himself in a forty dollar hot tub. Lyle brought cocktail sauce. 🦞 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He cooked himself in a forty dollar hot tub 🦞 #Shorts",
-   "posted": {
-    "instagram": "18124921847353261"
-   },
-   "flop": {
-    "instagram": "138 vs avg 876"
-   }
-  },
-  {
-   "file": "videos/135-zipline-esmeralda.mp4",
-   "name": "zipline",
-   "caption": "Let go of the zipline to wave at a goat. Rode the goat home. 🐐 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He let go of the zipline to wave at a goat 🐐 #Shorts",
-   "posted": {
-    "instagram": "18123831221081999"
-   }
-  },
-  {
-   "file": "videos/136-test-drive-sergeant-sparkles.mp4",
-   "name": "testdrive",
-   "caption": "Took a ten minute test drive for three hours. Ended up in a lake. Bought it. 🚗 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "His ten minute test drive ended in a lake 🚗 #Shorts",
-   "posted": {
-    "instagram": "17899806330616868"
-   },
-   "flop": {
-    "instagram": "146 vs avg 706"
-   }
-  },
-  {
-   "file": "videos/137-flamingo-rosemary.mp4",
-   "name": "flamingo",
-   "caption": "Bought one plastic flamingo. Ended up owning the neighbor's house. 🦩 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "One plastic flamingo turned into four hundred 🦩 #Shorts",
-   "posted": {
-    "instagram": "18124975711945362"
-   }
-  },
-  {
-   "file": "videos/138-mattress-fort-comfy.mp4",
-   "name": "mattress",
-   "caption": "Tested all 64 mattresses. Built Fort Comfy. Had to buy them all. 🛏️ #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He fell asleep in a mattress store and built a pillow fort 🛏️ #Shorts",
-   "posted": {
-    "instagram": "18146939350740469 (backup for videos/118-wrapping-ambrose.mp4)"
-   }
-  },
-  {
-   "file": "videos/139-cash-machine-margaret.mp4",
-   "name": "atm",
-   "caption": "Guessed the PIN. The cash machine ate his arm. 🏧 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "The cash machine ate his card and then his arm 🏧 #Shorts",
-   "posted": {
-    "instagram": "18043560509894153"
-   }
-  },
-  {
-   "file": "videos/140-pumpkin-sir-gourdon.mp4",
-   "name": "pumpkin",
-   "caption": "Cut the bottom off. Got his head stuck. Won a costume contest. 🎃 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He got his head stuck in a 91 pound pumpkin 🎃 #Shorts",
-   "posted": {
-    "instagram": "18113470037242110"
-   },
-   "flop": {
-    "instagram": "134 vs avg 874"
-   }
-  },
-  {
-   "file": "videos/141-tortoise-lightning.mp4",
-   "name": "tortoise",
-   "caption": "Taped a 94 year old tortoise to an RC car. He never came back. 🐢 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He taped his tortoise to a remote control car 🐢 #Shorts",
-   "posted": {
-    "instagram": "18292218640291344"
-   }
-  },
-  {
-   "file": "videos/142-coaster-screaming-possum.mp4",
-   "name": "coaster",
-   "caption": "47 rides, 3 corn dogs, 1 cape. Landed in the teacups. 🎢 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He wore a cape on a roller coaster 🎢 #Shorts",
-   "posted": {
-    "instagram": "18235393105334040"
-   }
-  },
-  {
-   "file": "videos/143-lawnmower-duchess.mp4",
-   "name": "lawnmower",
-   "caption": "She mowed 14 miles. His grass is still long. 🚜 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "His lawnmower drove 14 miles without him stopping it 🚜 #Shorts",
-   "posted": {
-    "instagram": "18107161025381001"
-   }
-  },
-  {
-   "file": "videos/144-grill-big-linda.mp4",
-   "name": "grill",
-   "caption": "Big Linda became the sun. The hot dog was perfect. 🌭 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He used 4 bottles of lighter fluid on Big Linda 🌭 #Shorts",
-   "posted": {
-    "instagram": "18105665942548907"
-   },
-   "flop": {
-    "instagram": "148 vs avg 854"
-   }
-  },
-  {
-   "file": "videos/145-yoga-waddles.mp4",
-   "name": "yoga",
-   "caption": "Waddles is better at yoga than him. 🦆 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He brought a pool float duck to yoga class 🦆 #Shorts",
-   "posted": {
-    "instagram": "18098896940502065"
-   }
-  },
-  {
-   "file": "videos/146-ski-lift-old-rusty.mp4",
-   "name": "skilift",
-   "caption": "84 rides. Never got off. Landed on Hector's car. ⛷️ #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He rode the ski lift 84 times instead of getting off ⛷️ #Shorts",
-   "posted": {
-    "instagram": "18007172552806307"
-   }
-  },
-  {
-   "file": "videos/147-aquarium-professor-wiggles.mp4",
-   "name": "aquarium",
-   "caption": "He jumped in the dolphin pool. The dolphin kept his hat. 🐬 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He jumped into the dolphin show and the dolphin kept his hat 🐬 #Shorts",
-   "posted": {
-    "instagram": "18126546784956191"
-   },
-   "flop": {
-    "instagram": "140 vs avg 1068"
-   }
-  },
-  {
-   "file": "videos/148-igloo-frostbert.mp4",
-   "name": "igloo",
-   "caption": "Day 6: sitting on a wet couch watching an unplugged TV. 🧊 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He moved into an igloo and brought a space heater 🧊 #Shorts",
-   "posted": {
-    "instagram": "18142738105734003"
-   }
-  },
-  {
-   "file": "videos/149-interview-admiral.mp4",
-   "name": "interview",
-   "caption": "The ferret got the job. He's the boss now. 💼 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "His ferret got the job instead of him 💼 #Shorts",
-   "posted": {
-    "instagram": "18104492876082810 (backup for videos/128-elevator-kenneth.mp4)"
-   }
-  },
-  {
-   "file": "videos/150-wishing-fountain-pickles.mp4",
-   "name": "fountain",
-   "caption": "Threw his wallet in a wishing fountain. Came home with a frog. 🐸 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He threw his wallet into a wishing fountain for a jet ski 🐸 #Shorts",
-   "posted": {
-    "instagram": "17900096289653864"
-   },
-   "flop": {
-    "instagram": "137 vs avg 892"
-   }
-  },
-  {
-   "file": "videos/151-haunted-house-bonesy.mp4",
-   "name": "haunted",
-   "caption": "He scared all the monsters. Now he lives in the coffin. 💀 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He scared the monsters at a haunted house 💀 #Shorts",
-   "posted": {
-    "instagram": "17971851270249109"
-   },
-   "flop": {
-    "instagram": "420 vs avg 892"
-   }
-  },
-  {
-   "file": "videos/152-time-capsule-chronos.mp4",
-   "name": "timecapsule",
-   "caption": "Dug up his time capsule every day. The dog found it first. 🦴 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He dug up his time capsule the next day 🦴 #Shorts",
-   "posted": {
-    "instagram": "18101270816246788"
-   },
-   "flop": {
-    "instagram": "299 vs avg 806"
-   }
-  },
-  {
-   "file": "videos/153-spelling-bee-dale.mp4",
-   "name": "spelling",
-   "caption": "Asked for the cat's name. Spelled the cat's name. Lost. 🐝 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He lost the spelling bee on the word cat 🐝 #Shorts",
-   "posted": {
-    "instagram": "18660133195020990"
-   }
-  },
-  {
-   "file": "videos/154-sandcastle-fort-snickerdoodle.mp4",
-   "name": "sandcastle",
-   "caption": "Rented a $9,000 excavator to beat a 6-year-old's sandcastle. 🏰 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He rented an excavator to beat a kid's sandcastle 🏰 #Shorts",
-   "posted": {
-    "instagram": "17990361101932674 (backup for videos/140-pumpkin-sir-gourdon.mp4)"
-   }
-  },
-  {
-   "file": "videos/155-ugly-sweater-gwendolyn.mp4",
-   "name": "sweater",
-   "caption": "Knitted an 11-foot sweater with a working doorbell for the office party. 🎄 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He knitted an 11-foot sweater with a doorbell 🎄 #Shorts",
-   "posted": {
-    "instagram": "18011219177793117"
-   }
-  },
-  {
-   "file": "videos/156-roller-rink-brayden.mp4",
-   "name": "rollerrink",
-   "caption": "Held onto a 6-year-old for 30 laps, then rolled 9 blocks into a car wash. 🛼 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He held onto a kid for 30 laps at the roller rink 🛼 #Shorts",
-   "posted": {
-    "instagram": "18122083253159566"
-   },
-   "flop": {
-    "instagram": "242 vs avg 626"
-   }
-  },
-  {
-   "file": "videos/157-magician-lorenzo-kevin.mp4",
-   "name": "magician",
-   "caption": "Volunteered for the saw trick. His legs walked off and bought popcorn. 🎩 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He volunteered for the saw trick and lost his legs 🎩 #Shorts",
-   "posted": {
-    "instagram": "18064708538556108"
-   },
-   "flop": {
-    "instagram": "246 vs avg 498"
-   }
-  },
-  {
-   "file": "videos/158-bonsai-sir-reginald.mp4",
-   "name": "bonsai",
-   "caption": "Trimmed a $48 bonsai with a chainsaw. Now it's 90 feet tall and he lives in the shed. 🌳 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He trimmed a bonsai with a chainsaw 🌳 #Shorts",
-   "posted": {
-    "instagram": "17987182914129534"
-   },
-   "flop": {
-    "instagram": "132 vs avg 509"
-   }
-  },
-  {
-   "file": "videos/159-jury-duty-exhibit-c.mp4",
-   "name": "jury",
-   "caption": "Brought a rotisserie chicken to jury duty and confessed to a crime he didn't commit. ⚖️ #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He brought a whole chicken to jury duty ⚖️ #Shorts",
-   "posted": {
-    "instagram": "18385615675241259"
-   }
-  },
-  {
-   "file": "videos/160-toll-booth-gus.mp4",
-   "name": "tollbooth",
-   "caption": "Paid a $2 toll with 10,000 pennies. The toll guy found a rare nickel and retired. 🪙 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He paid a toll with ten thousand pennies 🪙 #Shorts",
-   "posted": {
-    "instagram": "18234238678330853"
-   }
-  },
-  {
-   "file": "videos/161-parade-float-gobblesworth.mp4",
-   "name": "parade",
-   "caption": "Built a 12-foot turkey float overnight. The llama hated it. 🦃 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He built a turkey parade float in one night 🦃 #Shorts",
-   "posted": {
-    "instagram": "18111004646639140"
-   },
-   "flop": {
-    "instagram": "115 vs avg 507"
-   }
-  },
-  {
-   "file": "videos/162-hot-air-balloon-big-pamela.mp4",
-   "name": "hotair",
-   "caption": "Pulled the one rope the pilot said not to touch. 🎈 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He pulled the rope he was told not to touch 🎈 #Shorts",
-   "posted": {
-    "instagram": "18662162548043792"
-   }
-  },
-  {
-   "file": "videos/163-dog-show-princess-buttons.mp4",
-   "name": "dogshow",
-   "caption": "Entered his goat in a dog show. She won Best in Show. 🐐 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He entered his goat in a dog show 🐐 #Shorts",
-   "posted": {
-    "instagram": "18140584589508433"
-   }
-  },
-  {
-   "file": "videos/164-sauna-lars.mp4",
-   "name": "sauna",
-   "caption": "Turned the sauna knob all the way. Lars didn't even notice. 🧖 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He turned the sauna up to 200 degrees 🧖 #Shorts",
-   "posted": {
-    "instagram": "18097170416295604"
-   }
-  },
-  {
-   "file": "videos/165-tent-kite-gregory.mp4",
-   "name": "tent",
-   "caption": "Tied his tent to a tree with his shoelaces. Now a bear named Gregory has his marshmallows. ⛺ #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "His tent turned into a kite ⛺ #Shorts",
-   "posted": {
-    "instagram": "17951929392364322 (backup for videos/150-wishing-fountain-pickles.mp4)"
-   }
-  },
-  {
-   "file": "videos/166-garage-band-soggy-waffle.mp4",
-   "name": "band",
-   "caption": "Started a band with 42 drums. The cop who shut it down got the record deal. 🥁 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He started a band and the cop got famous 🥁 #Shorts",
-   "posted": {
-    "instagram": "18015537276035083"
-   }
-  },
-  {
-   "file": "videos/167-submarine-deborah.mp4",
-   "name": "submarine",
-   "caption": "Bought an 81 dollar submarine with a screen door. The octopus makes great coffee. 🐙 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He bought a submarine with a screen door 🐙 #Shorts",
-   "posted": {
-    "instagram": "18098366462278263"
-   }
-  },
-  {
-   "file": "videos/168-weatherman-frogs.mp4",
-   "name": "weather",
-   "caption": "He took a TV station tour, looked for the bathroom, and became the weatherman. It rained frogs. 🐸 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He got lost on a tour and became the weatherman 🐸 #Shorts",
-   "posted": {
-    "instagram": "18158644747509129"
-   }
-  },
-  {
-   "file": "videos/169-trampoline-gladys.mp4",
-   "name": "trampoline",
-   "caption": "He brought a fridge onto a trampoline and bounced into space. He found his sock. 🧦 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He put a fridge on a trampoline and went to space 🧦 #Shorts",
-   "posted": {
-    "instagram": "17918737623484332"
-   }
-  },
-  {
-   "file": "videos/170-chess-ethel.mp4",
-   "name": "chess",
-   "caption": "He ate a pawn and bet his last name on chess. His name is just Kevin now. ♟️ #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He lost his car, shoes and last name at chess ♟️ #Shorts",
-   "posted": {
-    "instagram": "18384799045213992"
-   }
-  },
-  {
-   "file": "videos/171-hose-cassandra.mp4",
-   "name": "hose",
-   "caption": "There was a snake in his yard for nine days. It was a garden hose. 🐍 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He moved out because of a garden hose 🐍 #Shorts",
-   "posted": {
-    "instagram": "17999317467095765"
-   }
-  },
-  {
-   "file": "videos/172-volcano-harold.mp4",
-   "name": "volcano",
-   "caption": "He woke up a 600 year old volcano with a tuba. Then he made a grilled cheese. 🌋 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He woke up a volcano to make a grilled cheese 🌋 #Shorts",
-   "posted": {
-    "instagram": "18065364656550753"
-   }
-  },
-  {
-   "file": "videos/173-fortune-teller-steve.mp4",
-   "name": "fortune",
-   "caption": "She said beware of Steve. He quit his job and moved to a cave. He's Steve. 🔮 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "The fortune teller said beware of Steve. He's Steve 🔮 #Shorts",
-   "posted": {
-    "instagram": "18125150683747462"
-   }
-  },
-  {
-   "file": "videos/174-medieval-fair-sir-barry.mp4",
-   "name": "medieval",
-   "caption": "Fought a knight in 11 pots and a shopping cart. He's the king now. 👑 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He fought a knight in a shopping cart and became king 👑 #Shorts",
-   "posted": {
-    "instagram": "18115342439237248"
-   }
-  },
-  {
-   "file": "videos/175-train-grape-timothy.mp4",
-   "name": "train",
-   "caption": "He stopped a train for a grape named Timothy. An old lady ate him. 🍇 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He stopped a whole train for one grape 🍇 #Shorts",
-   "posted": {
-    "instagram": "18111313114984754"
-   }
-  },
-  {
-   "file": "videos/176-opera-fiorella.mp4",
-   "name": "opera",
-   "caption": "He answered a question at the opera. Now he lives in the chandelier. 🎭 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He yelled at the opera and ended up on the chandelier 🎭 #Shorts",
-   "posted": {
-    "instagram": "18090037484568086 (backup for videos/156-roller-rink-brayden.mp4)"
-   }
-  },
-  {
-   "file": "videos/177-lighthouse-big-denise.mp4",
-   "name": "lighthouse",
-   "caption": "He swapped the lighthouse bulb for a disco ball. A whale showed up. 🪩 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He put a disco ball in a lighthouse 🪩 #Shorts",
-   "posted": {
-    "instagram": "18084161669400873"
-   }
-  },
-  {
-   "file": "videos/178-eye-exam-curtis.mp4",
-   "name": "eyeexam",
-   "caption": "Glasses? No. He picked a telescope. Then he hugged a cactus. 🔭 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He picked a telescope instead of glasses 🔭 #Shorts",
-   "posted": {
-    "instagram": "18103810919115991"
-   }
-  },
-  {
-   "file": "videos/179-talent-show-linda.mp4",
-   "name": "talentshow",
-   "caption": "He borrowed a goose for the talent show. The goose won. 🪿 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He borrowed a goose for the talent show 🪿 #Shorts",
-   "posted": {
-    "instagram": "18383129680301189"
-   }
-  },
-  {
-   "file": "videos/180-dishwasher-patricia.mp4",
-   "name": "dishwasher",
-   "caption": "He fed a canoe to his dishwasher. It came out spotless. 🫧 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He fed a canoe to his dishwasher 🫧 #Shorts",
-   "posted": {
-    "instagram": "18346815400257568"
-   }
-  },
-  {
-   "file": "videos/181-garden-gnome-lawrence.mp4",
-   "name": "gnome",
-   "caption": "Day 90: the garden gnome bought HIM. 🍄 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "The garden gnome took over his whole life 🍄 #Shorts",
-   "posted": {
-    "instagram": "18184965316452777"
-   }
-  },
-  {
-   "file": "videos/182-hotel-bell-gary.mp4",
-   "name": "hotel",
-   "caption": "He rang the hotel bell 400 times. Now he works there. 🛎️ #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He rang the hotel bell 400 times 🛎️ #Shorts",
-   "posted": {
-    "instagram": "18140594917581398"
-   }
-  },
-  {
-   "file": "videos/183-tractor-big-carol.mp4",
-   "name": "tractor",
-   "caption": "He drove the tractor to the store for one egg. 400 cars behind him. 🚜 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He drove a tractor to the store for one egg 🚜 #Shorts",
-   "posted": {
-    "instagram": "18235734985332531"
-   }
-  },
-  {
-   "file": "videos/184-bingo-marjorie.mp4",
-   "name": "bingo",
-   "caption": "He yelled bingo with no bingo. Then 80 grandmas chased him. 🍖 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He yelled bingo and 80 grandmas chased him 🍖 #Shorts",
-   "posted": {
-    "instagram": "18438243610148959"
-   }
-  },
-  {
-   "file": "videos/185-goat-mr-pickering.mp4",
-   "name": "goat",
-   "caption": "He let the goat inside. By day 12 the house was gone. 🐐 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He let the goat inside. The house is gone 🐐 #Shorts",
-   "posted": {
-    "instagram": "18014923439779565"
-   }
-  },
-  {
-   "file": "videos/186-pottery-francine.mp4",
-   "name": "pottery",
-   "caption": "He used 300 pounds of clay. A bus became a vase. 🏺 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He used 300 pounds of clay and made a bus vase 🏺 #Shorts",
-   "posted": {}
-  },
-  {
-   "file": "videos/187-window-washer-ricardo.mp4",
-   "name": "windowwasher",
-   "caption": "He clipped the bucket into the harness. The bucket got his job. 🪣 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He clipped in the bucket instead of himself 🪣 #Shorts",
-   "posted": {}
-  },
-  {
-   "file": "videos/188-wedding-hector.mp4",
-   "name": "wedding",
-   "caption": "Best man handed over the cake instead of the rings. The rings were IN the cake. 🎂 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "The best man handed the priest a cake instead of the rings 🎂 #Shorts",
-   "posted": {}
-  },
-  {
-   "file": "videos/189-dog-walker-biscuit.mp4",
-   "name": "dogwalker",
-   "caption": "He tied 31 dog leashes to his belt. Then a squirrel ran by. 🐿️ #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He tied 31 dog leashes to his belt 🐿️ #Shorts",
-   "posted": {}
-  },
-  {
-   "file": "videos/190-sunflower-gwendolyn.mp4",
-   "name": "sunflower",
-   "caption": "He watered the sunflower every hour. Now a guy named Theo charges him rent. 🌻 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He watered his sunflower every hour for a week 🌻 #Shorts",
-   "posted": {}
-  },
-  {
-   "file": "videos/191-bathtub-admiral-quackers.mp4",
-   "name": "bathtub",
-   "caption": "He filled the bath to the ceiling. Now a rubber duck runs the house. 🦆 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He filled the bath to the ceiling 🛁 #Shorts",
-   "posted": {}
-  },
-  {
-   "file": "videos/192-ceiling-fan-gordon.mp4",
-   "name": "ceilingfan",
-   "caption": "He set the ceiling fan to 11. Now his house is a helicopter. 🌀 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He set his ceiling fan to 11 🌀 #Shorts",
-   "posted": {}
-  },
-  {
-   "file": "videos/193-pogo-stick-lightning.mp4",
-   "name": "pogostick",
-   "caption": "He was told little hops. He hopped to the moon. 🌙 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He was told little hops. He hopped to the moon 🌙 #Shorts",
-   "posted": {}
-  },
-  {
-   "file": "videos/194-backpack-doreen.mp4",
-   "name": "backpack",
-   "caption": "Told to pack light. He packed a fridge named Doreen. 🎒 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He was told to pack light for a hike 🎒 #Shorts",
-   "posted": {}
-  },
-  {
-   "file": "videos/195-printer-brenda.mp4",
-   "name": "printer",
-   "caption": "The sign said press print once. He pressed it 9,000 times. 🖨️ #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "The sign said press print once 🖨️ #Shorts",
-   "posted": {}
-  },
-  {
-   "file": "videos/196-bubble-wrap-noodle.mp4",
-   "name": "bubblewrap",
-   "caption": "He wrapped the whole house in bubble wrap. And the cat. 🫧 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He wrapped his whole house in bubble wrap 🫧 #Shorts",
-   "posted": {}
-  },
-  {
-   "file": "videos/197-burrito-carlos.mp4",
-   "name": "burrito",
-   "caption": "Microwave two minutes. He put in two thousand. 🌯 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He microwaved a burrito for 2,000 minutes 🌯 #Shorts",
-   "posted": {}
-  },
-  {
-   "file": "videos/198-golf-ferguson.mp4",
-   "name": "golf",
-   "caption": "Told to swing gently. The golf ball went around the moon. ⛳ #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He was told to swing gently ⛳ #Shorts",
-   "posted": {}
-  },
-  {
-   "file": "videos/199-paint-calm-morning.mp4",
-   "name": "paint",
-   "caption": "The can said one coat. He did 412. Now he lives in the walls. 🎨 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "The paint can said one coat. He did 412 🎨 #Shorts",
-   "posted": {}
-  },
-  {
-   "file": "videos/200-scooter-zippy.mp4",
-   "name": "scooter",
-   "caption": "Return within an hour. He rode it across the country. 🛴 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "He rented a scooter and rode it across the country 🛴 #Shorts",
-   "posted": {}
-  },
-  {
-   "file": "videos/201-snowball-gerald.mp4",
-   "name": "snowball",
-   "caption": "Mom said don't roll it down the hill. Now Gerald has his own weather. ☃️ #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "Mom said don't roll the snowball down the hill ☃️ #Shorts",
-   "posted": {}
-  },
-  {
-   "file": "videos/202-tire-pump-big-ronnie.mp4",
-   "name": "tirepump",
-   "caption": "The tire said 35 PSI. He never stopped pumping. 🚗 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "The tire said 35 PSI. He never stopped pumping 🚗 #Shorts",
-   "posted": {}
-  },
-  {
-   "file": "videos/203-super-glue-mildred.mp4",
-   "name": "glue",
-   "caption": "One drop. He used the whole tube. 🧴 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "One drop. He used the whole tube. 🧴 #Shorts",
-   "posted": {}
-  },
-  {
-   "file": "videos/204-tanning-golden-hour.mp4",
-   "name": "tanning",
-   "caption": "Ten minutes max. He stayed nine hours. 🌞 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "Ten minutes max. He stayed nine hours. 🌞 #Shorts",
-   "posted": {}
-  },
-  {
-   "file": "videos/205-thermostat-raymond.mp4",
-   "name": "thermostat",
-   "caption": "She said leave it at 68. Now a camel lives there. 🐪 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "She said leave it at 68. Now a camel lives there. 🐪 #Shorts",
-   "posted": {}
-  },
-  {
-   "file": "videos/206-salt-gregory.mp4",
-   "name": "salt",
-   "caption": "A pinch of salt. He added forty pounds. 🧂 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "A pinch of salt. He added forty pounds. 🧂 #Shorts",
-   "posted": {}
-  },
-  {
-   "file": "videos/207-cuckoo-reginald.mp4",
-   "name": "cuckoo",
-   "caption": "Wind it once a week. He wound it 4,000 times. 🕰️ #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "Wind it once a week. He wound it 4,000 times. 🕰️ #Shorts",
-   "posted": {}
-  },
-  {
-   "file": "videos/208-magnet-kevin.mp4",
-   "name": "magnet",
-   "caption": "Keep away from metal. He put it in his pocket. 🧲 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "Keep away from metal. He put it in his pocket. 🧲 #Shorts",
-   "posted": {}
-  },
-  {
-   "file": "videos/209-duck-call-gus.mp4",
-   "name": "duckcall",
-   "caption": "Blow gently, it said. Now he's king of the ducks. 🦆 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "Blow gently, it said. Now he's king of the ducks. 🦆 #Shorts",
-   "posted": {}
-  },
-  {
-   "file": "videos/210-reply-all-steve.mp4",
-   "name": "replyall",
-   "caption": "Do not reply all. He replied all. 📧 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "Do not reply all. He replied all. 📧 #Shorts",
-   "posted": {}
-  },
-  {
-   "file": "videos/211-mousetrap-clive.mp4",
-   "name": "mousetrap",
-   "caption": "One piece of cheese. He used 300 pounds. 🧀 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "One piece of cheese. He used 300 pounds. 🧀 #Shorts",
-   "posted": {}
-  },
-  {
-   "file": "videos/212-seagull-king-bartholomew.mp4",
-   "name": "seagull",
-   "caption": "Don't feed the seagulls. Now he's their king. 🐦 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "Don't feed the seagulls. Now he's their king. 🐦 #Shorts",
-   "posted": {}
-  },
-  {
-   "file": "videos/213-coffee-midnight-thunder.mp4",
-   "name": "coffee",
-   "caption": "One scoop. He used forty. ☕ #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "One scoop. He used forty. ☕ #Shorts",
-   "posted": {}
-  },
-  {
-   "file": "videos/214-cats-mister-whiskers.mp4",
-   "name": "cats",
-   "caption": "Take your time, she said. He took 212 cats. 🐈 #funny #comedy #animation #3danimation #fyp #dumbass",
-   "yt_title": "Take your time, she said. He took 212 cats. 🐈 #Shorts",
-   "posted": {}
-  }
- ]
+  "_note": "Posting queue. 'posted' maps platform -> post id (or 'private' for TikTok drafts). Scheduled runs post the first video missing a platform.",
+  "videos": [
+    {
+      "file": "videos/1-couch-keys.mp4",
+      "caption": "The keys were in his hand the whole time. 🔑 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "The keys were in his hand the whole time. 🔑 #Shorts",
+      "posted": {
+        "instagram": "18138897091736969",
+        "youtube": "scheduled via YouTube Studio 2026-12-05 17:45 ET",
+        "tiktok": "scheduled via TikTok Studio 2026-12-05 17:45 ET"
+      },
+      "flop": {
+        "instagram": "239 vs avg 661"
+      }
+    },
+    {
+      "file": "videos/2-wifi-router.mp4",
+      "caption": "Gary's still eating soup. 🍜 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "Gary's still eating soup. 🍜 #Shorts",
+      "posted": {
+        "youtube": "scheduled via YouTube Studio 2026-12-05 21:45 ET",
+        "tiktok": "scheduled via TikTok Studio 2026-12-05 21:45 ET",
+        "instagram": "17877122487649492"
+      },
+      "flop": {
+        "youtube": "4 vs avg 1320"
+      }
+    },
+    {
+      "file": "videos/3-fridge-popsicle.mp4",
+      "caption": "He's done nothing. 🧊 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He's done nothing. 🧊 #Shorts",
+      "posted": {
+        "youtube": "scheduled via YouTube Studio 2026-12-06 12:45 ET",
+        "tiktok": "scheduled via TikTok Studio 2026-12-06 12:45 ET",
+        "instagram": "18120404960021198"
+      }
+    },
+    {
+      "file": "videos/4-rotisserie-chicken.mp4",
+      "caption": "He just wanted the container. 🐔 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He just wanted the container. 🐔 #Shorts",
+      "posted": {
+        "instagram": "18440766049196489",
+        "youtube": "BDoZ46OcFVc",
+        "tiktok": "posted via TikTok Studio 2026-12-05"
+      }
+    },
+    {
+      "file": "videos/5-mailed-to-hawaii.mp4",
+      "caption": "Ronald left him for a moth. 🕷️ #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "Ronald left him for a moth. 🕷️ #Shorts",
+      "posted": {
+        "youtube": "scheduled via YouTube Studio 2026-12-06 17:45 ET",
+        "tiktok": "scheduled via TikTok Studio 2026-12-06 17:45 ET",
+        "instagram": "18455064736134320"
+      }
+    },
+    {
+      "file": "videos/6-sued-the-floor.mp4",
+      "caption": "The floor has a wife now. 🌙 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "The floor has a wife now. 🌙 #Shorts",
+      "posted": {
+        "youtube": "scheduled via YouTube Studio 2026-12-06 21:45 ET",
+        "tiktok": "scheduled via TikTok Studio 2026-12-06 21:45 ET",
+        "instagram": "17996340072116247"
+      }
+    },
+    {
+      "file": "videos/7-borrowed-ladder.mp4",
+      "caption": "Phil lives on the roof now. 🪜 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "Phil lives on the roof now. 🪜 #Shorts",
+      "posted": {
+        "instagram": "18097070009491016",
+        "tiktok": "scheduled via TikTok Studio 2026-12-07 12:45 ET",
+        "youtube": "scheduled via YouTube Studio 2026-12-07 12:45 ET"
+      }
+    },
+    {
+      "file": "videos/8-horse-car-wash.mp4",
+      "caption": "He took his horse through the deluxe car wash. 🐴 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He took his horse through the deluxe car wash 🐴 #Shorts",
+      "posted": {
+        "tiktok": "scheduled via TikTok Studio 2026-12-07 14:15 ET",
+        "youtube": "scheduled via YouTube Studio 2026-12-07 14:15 ET",
+        "instagram": "18085428728721371"
+      }
+    },
+    {
+      "file": "videos/9-bowling-ball.mp4",
+      "caption": "He showed the bowling ball how it's done. 🎳 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He showed the bowling ball how it's done 🎳 #Shorts",
+      "posted": {
+        "tiktok": "scheduled via TikTok Studio 2026-12-07 15:45 ET",
+        "youtube": "scheduled via YouTube Studio 2026-12-07 15:45 ET",
+        "instagram": "17949993432379252 (backup for videos/1-couch-keys.mp4)"
+      }
+    },
+    {
+      "file": "videos/10-tomato-susan.mp4",
+      "caption": "He planted himself to show the tomato how. 🍅 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He planted himself to show the tomato how 🍅 #Shorts",
+      "posted": {
+        "tiktok": "scheduled via TikTok Studio 2026-12-07 17:15 ET",
+        "youtube": "scheduled via YouTube Studio 2026-12-07 17:15 ET",
+        "instagram": "17946809334097097"
+      }
+    },
+    {
+      "file": "videos/11-campfire-doris.mp4",
+      "caption": "His tent left him for a canoe. ⛺ #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "His tent left him for a canoe. ⛺ #Shorts",
+      "posted": {
+        "tiktok": "scheduled via TikTok Studio 2026-12-07 18:45 ET",
+        "youtube": "scheduled via YouTube Studio 2026-12-07 13:30 ET (backup for videos/2-wifi-router.mp4)",
+        "instagram": "18212051065331584"
+      }
+    },
+    {
+      "file": "videos/12-gumball-machine.mp4",
+      "caption": "He lives in the gumball machine now. 🦷 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He lives in the gumball machine now. 🦷 #Shorts",
+      "posted": {
+        "tiktok": "scheduled via TikTok Studio 2026-12-07 20:15 ET",
+        "youtube": "scheduled via YouTube Studio 2026-12-07 18:45 ET",
+        "instagram": "18103147211479917"
+      },
+      "flop": {
+        "instagram": "281 vs avg 1127"
+      }
+    },
+    {
+      "file": "videos/13-sourdough-beverly.mp4",
+      "caption": "His sourdough starter owns the house now. 🍞 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "His sourdough starter owns the house now. 🍞 #Shorts",
+      "posted": {
+        "tiktok": "scheduled via TikTok Studio 2026-12-07 21:45 ET",
+        "youtube": "scheduled via YouTube Studio 2026-12-07 20:15 ET",
+        "instagram": "18123952760058455"
+      }
+    },
+    {
+      "file": "videos/14-laundromat-raccoon.mp4",
+      "caption": "A raccoon named Frank adopted him. 🧦 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "A raccoon named Frank adopted him. 🧦 #Shorts",
+      "posted": {
+        "tiktok": "scheduled via TikTok Studio 2026-12-07 23:15 ET",
+        "youtube": "scheduled via YouTube Studio 2026-12-07 21:45 ET",
+        "instagram": "18133825627830534"
+      }
+    },
+    {
+      "file": "videos/15-library-duck.mp4",
+      "caption": "46 years late. Now he's shelved under D. 🦆 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "46 years late. Now he's shelved under D. 🦆 #Shorts",
+      "posted": {
+        "tiktok": "scheduled via TikTok Studio 2026-12-08 09:45 ET",
+        "youtube": "scheduled via YouTube Studio 2026-12-07 23:15 ET",
+        "instagram": "18021890108953863"
+      },
+      "flop": {
+        "instagram": "506 vs avg 1023"
+      }
+    },
+    {
+      "file": "videos/16-pizza-marco.mp4",
+      "caption": "He became the pizza. His dog tipped $11. 🍕 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He became the pizza. His dog tipped $11. 🍕 #Shorts",
+      "posted": {
+        "tiktok": "scheduled via TikTok Studio 2026-12-08 11:15 ET",
+        "youtube": "scheduled via YouTube Studio 2026-12-08 09:45 ET",
+        "instagram": "18112115228263109"
+      }
+    },
+    {
+      "file": "videos/17-dumbbell-pedro.mp4",
+      "caption": "His date left with his dumbbell. 🏋️ #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "His date left with his dumbbell. 🏋️ #Shorts",
+      "posted": {
+        "tiktok": "scheduled via TikTok Studio 2026-12-08 12:45 ET",
+        "instagram": "18228819496338342",
+        "youtube": "scheduled via YouTube Studio 2026-12-08 12:45 ET"
+      }
+    },
+    {
+      "file": "videos/18-snowman-gregory.mp4",
+      "caption": "His mom likes the snowman better. ⛄ #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "His mom likes the snowman better. ⛄ #Shorts",
+      "posted": {
+        "tiktok": "scheduled via TikTok Studio 2026-12-08 14:15 ET",
+        "instagram": "18135601474818262",
+        "youtube": "scheduled via YouTube Studio 2026-12-08 14:15 ET"
+      }
+    },
+    {
+      "file": "videos/19-highlighter-hair.mp4",
+      "caption": "He's a night light now. $12 a night. 💡 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He's a night light now. $12 a night. 💡 #Shorts",
+      "posted": {
+        "tiktok": "scheduled via TikTok Studio 2026-12-08 15:45 ET",
+        "instagram": "17920804251499716",
+        "youtube": "scheduled via YouTube Studio 2026-12-08 15:45 ET"
+      }
+    },
+    {
+      "file": "videos/20-zoo-penguin.mp4",
+      "caption": "He's a penguin now. Aunt Margaret went home. 🐧 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He's a penguin now. Aunt Margaret went home. 🐧 #Shorts",
+      "posted": {
+        "tiktok": "scheduled via TikTok Studio 2026-12-08 17:15 ET",
+        "youtube": "scheduled via YouTube Studio 2026-12-08 17:15 ET",
+        "instagram": "18204745753349664"
+      },
+      "flop": {
+        "instagram": "450 vs avg 944"
+      }
+    },
+    {
+      "file": "videos/21-beach-castle.mp4",
+      "caption": "A crab is the mayor of his head. 🦀 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "A crab is the mayor of his head. 🦀 #Shorts",
+      "posted": {
+        "tiktok": "scheduled via TikTok Studio 2026-12-08 18:45 ET",
+        "youtube": "scheduled via YouTube Studio 2026-12-08 18:45 ET",
+        "instagram": "18115362713211846"
+      }
+    },
+    {
+      "file": "videos/22-gold-statue.mp4",
+      "caption": "The pigeon got famous instead. 🐦 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "The pigeon got famous instead. 🐦 #Shorts",
+      "posted": {
+        "tiktok": "scheduled via TikTok Studio 2026-12-08 20:15 ET",
+        "youtube": "scheduled via YouTube Studio 2026-12-08 20:15 ET",
+        "instagram": "18025061819944891"
+      },
+      "flop": {
+        "instagram": "271 vs avg 936"
+      }
+    },
+    {
+      "file": "videos/23-goose-hiccups.mp4",
+      "name": "hiccups",
+      "caption": "The geese think he's their leader. Still hiccuping. 😵 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "The geese think he's their leader 😵 #Shorts",
+      "posted": {
+        "youtube": "scheduled via YouTube Studio 2026-12-08 21:45 ET",
+        "instagram": "18144986302612808"
+      }
+    },
+    {
+      "file": "videos/24-hamster-mascot.mp4",
+      "name": "mascot",
+      "caption": "Uncle Ray took the hamster home instead. 🐹 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "Uncle Ray took the hamster home instead 🐹 #Shorts",
+      "posted": {
+        "youtube": "scheduled via YouTube Studio 2026-12-08 23:15 ET",
+        "instagram": "18116912722896921"
+      }
+    },
+    {
+      "file": "videos/25-goldfish-lawrence.mp4",
+      "name": "goldfish",
+      "caption": "Lawrence owns the bathroom now. 🐠 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "Lawrence owns the bathroom now 🐠 #Shorts",
+      "posted": {
+        "youtube": "scheduled via YouTube Studio 2026-12-09 09:45 ET",
+        "instagram": "18061462175660645"
+      }
+    },
+    {
+      "file": "videos/26-bouncy-whale.mp4",
+      "name": "bouncy",
+      "caption": "He lives in the bouncy castle now. It's a whale. 🐳 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He lives in the bouncy castle now 🐳 #Shorts",
+      "posted": {
+        "youtube": "scheduled via YouTube Studio 2026-12-09 11:15 ET",
+        "instagram": "18151353490599654"
+      }
+    },
+    {
+      "file": "videos/27-gps-lake.mp4",
+      "name": "gps",
+      "caption": "The GPS said turn left. Into the lake. 🚗 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "The GPS said turn left. Into the lake. 🚗 #Shorts",
+      "posted": {
+        "instagram": "18121413083602268",
+        "youtube": "WS6HSXhXcz4 scheduled via Windsor 2026-12-16 09:45 ET"
+      }
+    },
+    {
+      "file": "videos/28-left-boot.mp4",
+      "name": "boot",
+      "caption": "Mabel had the other boot the whole time. 🥾 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "Mabel had the other boot the whole time 🥾 #Shorts",
+      "posted": {
+        "instagram": "18104230199413446",
+        "youtube": "_VGzH1KMqSY scheduled via Windsor 2026-12-17 09:45 ET"
+      }
+    },
+    {
+      "file": "videos/29-bookshelf-doghouse.mp4",
+      "name": "bookshelf",
+      "caption": "He built a doghouse with a hot tub. 🐶 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He built a doghouse with a hot tub 🐶 #Shorts",
+      "posted": {
+        "instagram": "18107838476034244",
+        "youtube": "S1Vr3QVwnCw scheduled via Windsor 2026-12-18 09:45 ET"
+      }
+    },
+    {
+      "file": "videos/30-cactus-reginald.mp4",
+      "name": "cactus",
+      "caption": "His cactus got a girlfriend. She's a balloon. 🌵 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "His cactus got a girlfriend. She's a balloon 🌵 #Shorts",
+      "posted": {
+        "instagram": "18116778812217199 (backup for videos/12-gumball-machine.mp4)",
+        "youtube": "Pg0pSLBnc2s scheduled via Windsor 2026-12-19 09:45 ET"
+      }
+    },
+    {
+      "file": "videos/31-nine-nuggets.mp4",
+      "name": "nuggets",
+      "caption": "Ordered 9 nuggets. Got 344. 🍗 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "Ordered 9 nuggets. Got 344 🍗 #Shorts",
+      "posted": {
+        "instagram": "18434568547146338",
+        "youtube": "Xi0MAUR0PmY scheduled via Windsor 2026-12-20 09:45 ET"
+      }
+    },
+    {
+      "file": "videos/32-parking-dance-battle.mp4",
+      "name": "parking",
+      "caption": "Lost a dance battle. And his car. 🕺 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "Lost a dance battle. And his car 🕺 #Shorts",
+      "posted": {
+        "instagram": "18408046129204605",
+        "youtube": "F324FEo83DE scheduled via Windsor 2026-12-21 09:45 ET"
+      }
+    },
+    {
+      "file": "videos/33-parrot-kenneth.mp4",
+      "name": "parrot",
+      "caption": "The parrot retired on a boat. 🦜 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "The parrot retired on a boat 🦜 #Shorts",
+      "posted": {
+        "instagram": "18060514910607697",
+        "youtube": "UbrV_lh7lf4 scheduled via Windsor 2026-12-22 09:45 ET"
+      }
+    },
+    {
+      "file": "videos/34-popcorn-martina.mp4",
+      "name": "popcorn",
+      "caption": "The kernel was in his hair the whole time. 🍿 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "The kernel was in his hair the whole time 🍿 #Shorts",
+      "posted": {
+        "instagram": "18172508185489416",
+        "youtube": "hK7zPel8sU0 scheduled via Windsor 2026-12-23 09:45 ET"
+      },
+      "flop": {
+        "instagram": "430 vs avg 1041"
+      }
+    },
+    {
+      "file": "videos/35-rooster-carl.mp4",
+      "name": "rooster",
+      "caption": "He beat the rooster. The rooster got his bed. 🐓 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He out-crowed the rooster and lost his bed 🐓 #Shorts",
+      "posted": {
+        "instagram": "18120594362601088",
+        "youtube": "HhVzVkFiFLQ scheduled via Windsor 2026-12-24 09:45 ET"
+      },
+      "flop": {
+        "instagram": "149 vs avg 1031"
+      }
+    },
+    {
+      "file": "videos/36-traffic-cone.mp4",
+      "name": "cone",
+      "caption": "Hit one cone. Became the cone. 🚧 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He hit one cone and became the cone 🚧 #Shorts",
+      "posted": {
+        "instagram": "18163482469510618"
+      }
+    },
+    {
+      "file": "videos/37-step-counter-fan.mp4",
+      "name": "steps",
+      "caption": "Taped his phone to the ceiling fan. Lost to a banana. 🍌 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He taped his phone to the ceiling fan 🍌 #Shorts",
+      "posted": {
+        "instagram": "18106725500637338"
+      },
+      "flop": {
+        "instagram": "236 vs avg 909"
+      }
+    },
+    {
+      "file": "videos/38-bear-suit-interview.mp4",
+      "name": "bearsuit",
+      "caption": "Wore a bear suit to the interview. Got paid in salmon. 🐻 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He wore a bear suit to his job interview 🐻 #Shorts",
+      "posted": {
+        "instagram": "18118948433276025"
+      }
+    },
+    {
+      "file": "videos/39-apartment-pool.mp4",
+      "name": "pool",
+      "caption": "Filled his apartment with the garden hose. Rent went up. 🏊 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He turned his apartment into a pool 🏊 #Shorts",
+      "posted": {
+        "instagram": "18122839969962743"
+      }
+    },
+    {
+      "file": "videos/40-kite-patrick.mp4",
+      "name": "kite",
+      "caption": "Tried to rescue the kite. Firefighter only took the kite. 🪁 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He flew himself into a tree to save his kite 🪁 #Shorts",
+      "posted": {
+        "instagram": "18147197491616305"
+      },
+      "flop": {
+        "instagram": "262 vs avg 881"
+      }
+    },
+    {
+      "file": "videos/41-pet-rock-desmond.mp4",
+      "name": "rock",
+      "caption": "Taught his pet rock to fetch. The rock got the trophy. 🪨 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He taught his pet rock to play fetch 🪨 #Shorts",
+      "posted": {
+        "instagram": "18150755776571762 (backup for videos/20-zoo-penguin.mp4)"
+      }
+    },
+    {
+      "file": "videos/42-shopping-cart-wanda.mp4",
+      "name": "cart",
+      "caption": "Drove a shopping cart on the highway. Lost to a 91-year-old. 🛒 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He drove a shopping cart on the highway 🛒 #Shorts",
+      "posted": {
+        "instagram": "18116235272630947"
+      }
+    },
+    {
+      "file": "videos/43-spider-norman.mp4",
+      "name": "spider",
+      "caption": "Let the spider have the bathroom. Now he pays the spider rent. 🕷️ #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "The spider took over his apartment 🕷️ #Shorts",
+      "posted": {
+        "instagram": "18016119560770534"
+      }
+    },
+    {
+      "file": "videos/44-pigeon-king.mp4",
+      "name": "pigeon",
+      "caption": "Gave a pigeon one bagel. Became king of the pigeons. 🐦 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He fed one pigeon and became their king 🐦 #Shorts",
+      "posted": {
+        "instagram": "18124898132277307"
+      }
+    },
+    {
+      "file": "videos/45-trumpet-dolores.mp4",
+      "name": "trumpet",
+      "caption": "Practiced trumpet underwater. The whales took it on tour. 🎺 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He practiced trumpet underwater 🎺 #Shorts",
+      "posted": {
+        "instagram": "18127391429292849"
+      }
+    },
+    {
+      "file": "videos/46-candles-leaf-blower.mp4",
+      "name": "cake",
+      "caption": "88 candles. One leaf blower. 🎂 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "88 candles and one leaf blower 🎂 #Shorts",
+      "posted": {
+        "instagram": "17916598614575948"
+      }
+    },
+    {
+      "file": "videos/47-christmas-lights-judith.mp4",
+      "name": "lights",
+      "caption": "90,000 Christmas lights. The moths took his house. 🎄 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "90,000 Christmas lights. The moths took his house 🎄 #Shorts",
+      "posted": {
+        "instagram": "17955457491301931"
+      }
+    },
+    {
+      "file": "videos/48-mole-stanley.mp4",
+      "name": "mole",
+      "caption": "He dug a tunnel to yell at a mole. The mole got his house. 🕳️ #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He dug a tunnel to yell at a mole. The mole got his house 🕳️ #Shorts",
+      "posted": {
+        "instagram": "18235447261328243"
+      },
+      "flop": {
+        "instagram": "156 vs avg 1150"
+      }
+    },
+    {
+      "file": "videos/49-potato-for-mayor.mp4",
+      "name": "potato",
+      "caption": "He ran a potato for mayor. Then he got hungry at 3 AM. 🥔 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He ran a potato for mayor. Then he got hungry at 3 AM 🥔 #Shorts",
+      "posted": {
+        "instagram": "18363472879220510"
+      }
+    },
+    {
+      "file": "videos/50-roundabout-lasagna.mp4",
+      "name": "roundabout",
+      "caption": "He missed his exit. Now he lives in the roundabout. 🦙 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He missed his exit. Now he lives in the roundabout 🦙 #Shorts",
+      "posted": {
+        "instagram": "18098671253165346"
+      }
+    },
+    {
+      "file": "videos/51-toast-chef.mp4",
+      "name": "chef",
+      "caption": "He pointed at the French menu. He ordered a job. 🍞 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He pointed at the French menu. He ordered a job 🍞 #Shorts",
+      "posted": {
+        "instagram": "18111145403346481"
+      }
+    },
+    {
+      "file": "videos/52-pirate-accountant.mp4",
+      "name": "pirate",
+      "caption": "He missed the cruise. Now he does taxes for pirates. 🏴‍☠️ #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He missed the cruise. Now he does taxes for pirates 🏴‍☠️ #Shorts",
+      "posted": {
+        "instagram": "18114824402632433 (backup for videos/35-rooster-carl.mp4)"
+      }
+    },
+    {
+      "file": "videos/53-egg-theodore.mp4",
+      "name": "egg",
+      "caption": "He sat on an egg for 30 days. It was a golf ball. 🥚 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He sat on an egg for 30 days. It was a golf ball 🥚 #Shorts",
+      "posted": {
+        "instagram": "17984406783137884"
+      }
+    },
+    {
+      "file": "videos/54-vacuum-priscilla.mp4",
+      "name": "vacuum",
+      "caption": "The robot vacuum replaced its human. With a cordless one. 🤖 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "The robot vacuum replaced its human. With a cordless one 🤖 #Shorts",
+      "posted": {
+        "instagram": "17916103179658907"
+      }
+    },
+    {
+      "file": "videos/55-dog-door-waffles.mp4",
+      "name": "dogdoor",
+      "caption": "Stuck in a dog door for 12 days. He won best decorated house. 🐶 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "Stuck in a dog door for 12 days. He won best decorated house 🐶 #Shorts",
+      "posted": {
+        "instagram": "18089026283333010"
+      }
+    },
+    {
+      "file": "videos/56-named-table.mp4",
+      "name": "table",
+      "caption": "He panicked and said his name was Table. ☕ #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He panicked and said his name was Table ☕ #Shorts",
+      "posted": {
+        "instagram": "18166986217449331"
+      },
+      "flop": {
+        "instagram": "147 vs avg 1150"
+      }
+    },
+    {
+      "file": "videos/57-wet-paint-bench.mp4",
+      "name": "wetpaint",
+      "caption": "He touched the wet paint. Twice. Now he's the bench. 🎨 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He touched the wet paint. Twice. Now he's the bench 🎨 #Shorts",
+      "posted": {
+        "instagram": "18462142639193477"
+      }
+    },
+    {
+      "file": "videos/58-escalator-doug.mp4",
+      "name": "escalator",
+      "caption": "The escalator stopped. He waited 4 days to be rescued. 🥨 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "The escalator stopped. He waited 4 days to be rescued 🥨 #Shorts",
+      "posted": {
+        "instagram": "18503363719110413"
+      }
+    },
+    {
+      "file": "videos/59-pinata-raul.mp4",
+      "name": "pinata",
+      "caption": "Harper wanted a pinata. She got her uncle. 🪅 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "Harper wanted a pinata. She got her uncle 🪅 #Shorts",
+      "posted": {
+        "instagram": "18105236453543385"
+      }
+    },
+    {
+      "file": "videos/60-claw-machine-lorraine.mp4",
+      "name": "claw",
+      "caption": "He wanted the giraffe. Now he lives with her. 🦒 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He wanted the giraffe. Now he lives with her 🦒 #Shorts",
+      "posted": {
+        "instagram": "18153500311488566"
+      }
+    },
+    {
+      "file": "videos/61-treadmill-gustavo.mp4",
+      "name": "treadmill",
+      "caption": "He set it to 14 on day one. The cat runs 4 miles a day now. 🐈 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "The cat got more use out of his treadmill than he did 🐈 #Shorts",
+      "posted": {
+        "instagram": "17992388760121216"
+      },
+      "flop": {
+        "instagram": "43 vs avg 1259"
+      }
+    },
+    {
+      "file": "videos/62-self-checkout-ham.mp4",
+      "name": "checkout",
+      "caption": "Self-checkout said he was ham. He paid $900 in nickels. 🍌 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "Self-checkout said he was ham. He paid in nickels 🍌 #Shorts",
+      "posted": {
+        "instagram": "17902408044611791"
+      }
+    },
+    {
+      "file": "videos/63-ice-cream-truck-patricia.mp4",
+      "name": "icecream",
+      "caption": "He bought a $38,000 ice cream truck and forgot the ice cream. 🍦 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He bought an ice cream truck and forgot the ice cream 🍦 #Shorts",
+      "posted": {
+        "instagram": "17987789649175222 (backup for videos/48-mole-stanley.mp4)"
+      }
+    },
+    {
+      "file": "videos/64-scarecrow-duncan.mp4",
+      "name": "scarecrow",
+      "caption": "He dressed as a scarecrow to protect one corn. Employee of the month 9 times. 🌽 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He became a scarecrow to protect one corn plant 🌽 #Shorts",
+      "posted": {
+        "instagram": "17955917418052913"
+      }
+    },
+    {
+      "file": "videos/65-wedding-toast-pickles.mp4",
+      "name": "toast",
+      "caption": "Normal people give a 2 minute toast. He read 41 pages about his ferret. 🥂 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He read 41 pages at the wedding. Mostly about his ferret 🥂 #Shorts",
+      "posted": {
+        "instagram": "18122944810955777"
+      }
+    },
+    {
+      "file": "videos/66-garage-sale-ricardo.mp4",
+      "name": "yardsale",
+      "caption": "He sold his house for $42 and bought it back for $9,000. 🦩 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He sold his house for 42 dollars and bought it back for 9000 🦩 #Shorts",
+      "posted": {
+        "instagram": "18201483934386358"
+      }
+    },
+    {
+      "file": "videos/67-message-in-a-bottle.mp4",
+      "name": "bottle",
+      "caption": "Nobody wrote back for 4 minutes so he swam after it for 40 days. 🍾 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He swam after his own message in a bottle for 40 days 🍾 #Shorts",
+      "posted": {
+        "instagram": "18042549776849940"
+      }
+    },
+    {
+      "file": "videos/68-billboard-hank.mp4",
+      "name": "billboard",
+      "caption": "He painted his own billboard. Spelled mow with three Os. Got stuck up there. 🚜 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He painted his own billboard and got stuck on it 🚜 #Shorts",
+      "posted": {
+        "instagram": "18051769763828285"
+      }
+    },
+    {
+      "file": "videos/69-ant-farm-philippa.mp4",
+      "name": "antfarm",
+      "caption": "The lid said do not open. Now the ants own his house. 🐜 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "The lid said do not open. Now the ants own his house 🐜 #Shorts",
+      "posted": {
+        "instagram": "18024057242971612"
+      }
+    },
+    {
+      "file": "videos/70-hotel-buffet-grapes.mp4",
+      "name": "buffet",
+      "caption": "He tried to eat $112 of free breakfast. The grapes were plastic. $200 each. 🍇 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He ate the decorative grapes. They were plastic 🍇 #Shorts",
+      "posted": {
+        "instagram": "18195503242407320"
+      }
+    },
+    {
+      "file": "videos/71-hammock-gloria.mp4",
+      "name": "hammock",
+      "caption": "She drove to work. He was still in the hammock. 😴 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He tied his hammock to his wife's car 😴 #Shorts",
+      "posted": {
+        "instagram": "17918826081480476"
+      }
+    },
+    {
+      "file": "videos/72-airport-fourteen-jackets.mp4",
+      "name": "layers",
+      "caption": "Bag fee was $35. He wore the whole suitcase. 🧥 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He wore 14 jackets to skip the bag fee 🧥 #Shorts",
+      "posted": {
+        "instagram": "18122819932998516"
+      }
+    },
+    {
+      "file": "videos/73-beard-beverly.mp4",
+      "name": "beard",
+      "caption": "He grew a beard to look wise. A sparrow moved in. She pays no rent. 🐦 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He grew a beard and a bird moved in 🐦 #Shorts",
+      "posted": {
+        "instagram": "18513727132098323"
+      }
+    },
+    {
+      "file": "videos/74-turkey-in-the-dryer.mp4",
+      "name": "turkey",
+      "caption": "The turkey didn't fit in the oven. So he used the dryer. Lavender. 🦃 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He cooked the turkey in the clothes dryer 🦃 #Shorts",
+      "posted": {
+        "instagram": "18577328773075356 (backup for videos/56-named-table.mp4)"
+      }
+    },
+    {
+      "file": "videos/75-balloon-chair-reginald.mp4",
+      "name": "balloons",
+      "caption": "He tied 300 balloons to a lawn chair. Now he's in Canada with a penalty. 🎈 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He flew a lawn chair to Canada with 300 balloons 🎈 #Shorts",
+      "posted": {
+        "instagram": "17981383016935867"
+      }
+    },
+    {
+      "file": "videos/76-surprise-party-marco.mp4",
+      "name": "surprise",
+      "caption": "He planned a surprise party and forgot to invite the birthday guy. 🎉 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He forgot to invite the birthday guy to the surprise party 🎉 #Shorts",
+      "posted": {
+        "instagram": "18052453403828327"
+      }
+    },
+    {
+      "file": "videos/77-basement-boat-linda.mp4",
+      "name": "boat",
+      "caption": "He built a 31-foot boat in his basement. The door is 3 feet wide. ⛵ #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He built a boat in his basement. It doesn't fit through the door ⛵ #Shorts",
+      "posted": {
+        "instagram": "18101821025121788"
+      },
+      "flop": {
+        "instagram": "151 vs avg 1342"
+      }
+    },
+    {
+      "file": "videos/78-forty-seven-alarms.mp4",
+      "name": "alarms",
+      "caption": "He set 47 alarms. Then hired a marching band. Now he plays the triangle. ⏰ #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He slept through 47 alarms and a marching band ⏰ #Shorts",
+      "posted": {
+        "instagram": "17900938617416229"
+      }
+    },
+    {
+      "file": "videos/79-chili-hot-tub.mp4",
+      "name": "chili",
+      "caption": "He made 900 gallons of chili in his hot tub. The judge fell in. She won the mower. 🌶️ #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He made chili in his hot tub to win a lawn mower 🌶️ #Shorts",
+      "posted": {
+        "instagram": "18661468933051115"
+      }
+    },
+    {
+      "file": "videos/80-ice-fishing-wendell.mp4",
+      "name": "icefish",
+      "caption": "He cut a giant hole in the ice. Around himself. 🎣 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He cut the ice fishing hole around himself 🎣 #Shorts",
+      "posted": {
+        "instagram": "17891911353690060"
+      }
+    },
+    {
+      "file": "videos/81-lost-remote-antoine.mp4",
+      "name": "remote",
+      "caption": "He lost the remote and watched the cooking show for 300 days. Now he owns a restaurant. 📺 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He lost the TV remote and became a chef 📺 #Shorts",
+      "posted": {
+        "instagram": "17980492851168839"
+      }
+    },
+    {
+      "file": "videos/82-escape-room-terrence.mp4",
+      "name": "escape",
+      "caption": "Day 4 in the escape room. He gets mail there now. The sign said PUSH. 🚪 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "Day 4 in the escape room. The door said push 🚪 #Shorts",
+      "posted": {
+        "instagram": "18063692606806600"
+      }
+    },
+    {
+      "file": "videos/83-xmas-tree-bernard.mp4",
+      "name": "xmastree",
+      "caption": "He bought a 41-foot Christmas tree. The roof did not survive. 🎄 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He bought a 41-foot Christmas tree 🎄 #Shorts",
+      "posted": {
+        "instagram": "18096863195241873"
+      }
+    },
+    {
+      "file": "videos/84-santa-chimney-butter.mp4",
+      "name": "chimney",
+      "caption": "Stuck in the chimney on Christmas Eve. The kids believe in Captain Lou now. 🎅 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "Stuck in the chimney on Christmas Eve 🎅 #Shorts",
+      "posted": {
+        "instagram": "18132883480894434 (backup for videos/77-basement-boat-linda.mp4)"
+      },
+      "flop": {
+        "instagram": "449 vs avg 1192"
+      }
+    },
+    {
+      "file": "videos/85-hamster-power-muriel.mp4",
+      "name": "hamster",
+      "caption": "His hamster powered the whole street. Then she asked for a raise. 🐹 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "His hamster powered the whole street 🐹 #Shorts",
+      "posted": {
+        "instagram": "18118929263149846"
+      }
+    },
+    {
+      "file": "videos/86-secret-santa-horse.mp4",
+      "name": "secretsanta",
+      "caption": "Secret Santa limit was twenty dollars. He got her a horse. 🐴 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "Secret Santa limit was 20 bucks. He got her a horse 🐴 #Shorts",
+      "posted": {
+        "instagram": "17873767887658847"
+      },
+      "flop": {
+        "instagram": "46 vs avg 1073"
+      }
+    },
+    {
+      "file": "videos/87-karaoke-rusty-spoon.mp4",
+      "name": "karaoke",
+      "caption": "Eleven minute power ballad. Ten dogs live with him now. 🎤 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "Eleven minute karaoke. Ten dogs live with him now 🎤 #Shorts",
+      "posted": {
+        "instagram": "18394909630228113"
+      },
+      "flop": {
+        "instagram": "467 vs avg 947"
+      }
+    },
+    {
+      "file": "videos/88-gingerbread-house-morris.mp4",
+      "name": "ginger",
+      "caption": "He built a full-size gingerbread house. His six-year-old niece ate the front door. 🏠 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He built a full-size gingerbread house 🏠 #Shorts",
+      "posted": {
+        "instagram": "18086494865719924"
+      }
+    },
+    {
+      "file": "videos/89-snow-shovel-frank.mp4",
+      "name": "shovel",
+      "caption": "He shoveled his snow onto Frank's driveway. Frank is 74. Frank won. ❄️ #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He shoveled his snow onto his neighbor's driveway ❄️ #Shorts",
+      "posted": {
+        "instagram": "18061356773583041"
+      }
+    },
+    {
+      "file": "videos/90-ice-skating-ferdinand.mp4",
+      "name": "skate",
+      "caption": "He rented size 14 skates. He couldn't stop. He's on a fishing boat now. ⛸️ #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He rented size 14 skates and couldn't stop ⛸️ #Shorts",
+      "posted": {
+        "instagram": "18003376473023475"
+      }
+    },
+    {
+      "file": "videos/91-squeaky-door-lorraine.mp4",
+      "name": "door",
+      "caption": "He fixed the squeaky door with honey. Now a beekeeper lives in his closet. 🐝 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He fixed his squeaky door with honey. Then the bees came 🐝 #Shorts",
+      "posted": {
+        "instagram": "18230125486341094"
+      }
+    },
+    {
+      "file": "videos/92-lawn-chair-cheryl.mp4",
+      "name": "newyear",
+      "caption": "He taped 400 dollars of fireworks to a lawn chair named Cheryl. He's on the moon now. 🚀 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He taped fireworks to a lawn chair. He's on the moon now 🚀 #Shorts",
+      "posted": {
+        "instagram": "17980678248188847"
+      }
+    },
+    {
+      "file": "videos/93-fireman-pole-noodle.mp4",
+      "name": "pole",
+      "caption": "He hated stairs so he installed a fireman pole. He can't get back up. 🧯 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He hated stairs so he installed a fireman pole 🧯 #Shorts",
+      "posted": {
+        "instagram": "18111408191457211"
+      }
+    },
+    {
+      "file": "videos/94-family-portrait-rupert.mp4",
+      "name": "portrait",
+      "caption": "He hired a painter instead of taking a photo. Nine months. 61 grand. He's not in it. 🖼️ #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He hired a painter for the family photo. He's not in it 🖼️ #Shorts",
+      "posted": {
+        "instagram": "17912712900333616"
+      }
+    },
+    {
+      "file": "videos/95-one-trip-montgomery.mp4",
+      "name": "groceries",
+      "caption": "One trip. 23 bags. Montgomery didn't make it. 🍉 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He carried 23 bags in one trip. The watermelon didn't make it 🍉 #Shorts",
+      "posted": {
+        "instagram": "18028812728712482 (backup for videos/84-santa-chimney-butter.mp4)"
+      }
+    },
+    {
+      "file": "videos/96-lawn-mower-drive-thru-bernadette.mp4",
+      "name": "drivethru",
+      "caption": "He took the lawn mower to the drive-thru. At 4 mph. 🚜 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He took the lawn mower to the drive-thru at 2 a.m. 🚜 #Shorts",
+      "posted": {
+        "instagram": "18074327513788673"
+      }
+    },
+    {
+      "file": "videos/97-bird-feeder-war-mitchell.mp4",
+      "name": "birdfeeder",
+      "caption": "41 days at war with a squirrel. Mitchell got the sandwich. 🐿️ #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "41 days at war with a squirrel named Mitchell 🐿️ #Shorts",
+      "posted": {
+        "instagram": "17873399523662244"
+      }
+    },
+    {
+      "file": "videos/98-ferris-wheel-nigel.mp4",
+      "name": "ferris",
+      "caption": "Stayed on the Ferris wheel for 3 days. Then bought another ticket. 🎡 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He stayed on the Ferris wheel for 3 days 🎡 #Shorts",
+      "posted": {
+        "instagram": "18156255178476502"
+      }
+    },
+    {
+      "file": "videos/99-lemonade-stand-pippa.mp4",
+      "name": "lemonade",
+      "caption": "He charged $400 a cup. Now he works for an 8-year-old. 🍋 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He charged $400 for lemonade. Now he works for an 8-year-old 🍋 #Shorts",
+      "posted": {
+        "instagram": "17981502366154639"
+      },
+      "flop": {
+        "instagram": "410 vs avg 834"
+      }
+    },
+    {
+      "file": "videos/100-bedsheet-skydive-daisy.mp4",
+      "name": "skydive",
+      "caption": "Skydiving was $300. So he used a dinosaur bedsheet. 🦖 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He went skydiving with a dinosaur bedsheet 🦖 #Shorts",
+      "posted": {
+        "instagram": "18012064314128973"
+      }
+    },
+    {
+      "file": "videos/101-mini-golf-windmill-renee.mp4",
+      "name": "minigolf",
+      "caption": "He climbed inside the mini golf windmill. His date left 40 minutes ago. ⛳ #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He climbed inside the mini golf windmill. His date left ⛳ #Shorts",
+      "posted": {
+        "instagram": "18201257281401099"
+      }
+    },
+    {
+      "file": "videos/102-corn-maze-pretzel.mp4",
+      "name": "cornmaze",
+      "caption": "A kids' corn maze. 30 days. He was 6 feet from the exit. 🌽 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "30 days lost in a kids' corn maze. He was 6 feet from the exit 🌽 #Shorts",
+      "posted": {
+        "instagram": "18126570241942511"
+      }
+    },
+    {
+      "file": "videos/103-piano-stairs-benny.mp4",
+      "name": "piano",
+      "caption": "Movers were $200. Now he lives on the stairs. 🎹 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He moved the piano himself. Now he lives on the stairs 🎹 #Shorts",
+      "posted": {
+        "instagram": "17962180023289222"
+      },
+      "flop": {
+        "instagram": "199 vs avg 590 (no backup: one per run)"
+      }
+    },
+    {
+      "file": "videos/104-juggling-ziggy-petunia-frances.mp4",
+      "name": "juggle",
+      "caption": "He juggled bowling balls at the talent show. Frances was never found. 🎳 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He juggled bowling balls at the talent show 🎳 #Shorts",
+      "posted": {
+        "instagram": "18114704263908687"
+      }
+    },
+    {
+      "file": "videos/105-back-tattoo-kyle.mp4",
+      "name": "tattoo",
+      "caption": "One date. Kyle's face. Whole back. Now it's Uncle Clive. 💉 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "One date. Then a giant back tattoo of his face 💉 #Shorts",
+      "posted": {
+        "instagram": "17870635329676611"
+      }
+    },
+    {
+      "file": "videos/106-cookie-sheet-ski-jump-sven.mp4",
+      "name": "sled",
+      "caption": "No sled. Cookie sheet. Olympic ski jump. 6.2. ⛷️ #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He took a cookie sheet off the Olympic ski jump ⛷️ #Shorts",
+      "posted": {
+        "instagram": "18456878530132157"
+      }
+    },
+    {
+      "file": "videos/107-umbrella-clarence.mp4",
+      "name": "umbrella",
+      "caption": "Six-dollar umbrella. Sixty mile an hour winds. ☂️ #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He opened his umbrella in 60 mph winds ☂️ #Shorts",
+      "posted": {
+        "instagram": "17954180508353702"
+      }
+    },
+    {
+      "file": "videos/108-revolving-door-beatrice.mp4",
+      "name": "revolving",
+      "caption": "Lap nine hundred. He got the job. As the door. 🚪 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He pushed the revolving door way too hard 🚪 #Shorts",
+      "posted": {
+        "instagram": "18101892545133207"
+      },
+      "flop": {
+        "instagram": "138 vs avg 530"
+      }
+    },
+    {
+      "file": "videos/109-giant-pancake-lorenzo.mp4",
+      "name": "pancake",
+      "caption": "Fifty-one feet. On his house. Doesn't count. 🥞 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He made a 51-foot pancake and it landed on his house 🥞 #Shorts",
+      "posted": {
+        "instagram": "18117253604236285"
+      }
+    },
+    {
+      "file": "videos/110-apple-tree-hank.mp4",
+      "name": "apples",
+      "caption": "Normal people pick one bag. He picked the whole tree. 🍎 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He picked the whole apple tree. With the roots. 🍎 #Shorts",
+      "posted": {
+        "instagram": "17973206367246641"
+      }
+    },
+    {
+      "file": "videos/111-fly-ignatius.mp4",
+      "name": "fly",
+      "caption": "Twelve thousand dollars of damage. The fly is fine. 🪰 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He declared war on a fly named Ignatius 🪰 #Shorts",
+      "posted": {
+        "instagram": "18013221423006723"
+      }
+    },
+    {
+      "file": "videos/112-vending-machine-gerald.mp4",
+      "name": "vending",
+      "caption": "Reached in for the pretzels. Now he costs $1.25. 🥨 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He climbed into the vending machine for pretzels 🥨 #Shorts",
+      "posted": {
+        "instagram": "18121507301172813"
+      }
+    },
+    {
+      "file": "videos/113-llama-walk-dolly.mp4",
+      "name": "llama",
+      "caption": "Normal people walk a dog. He rented a llama. 🦙 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He rented a llama instead of a dog 🦙 #Shorts",
+      "posted": {
+        "instagram": "17906928696681073"
+      }
+    },
+    {
+      "file": "videos/114-metal-detector-bernice.mp4",
+      "name": "metaldetector",
+      "caption": "Ninety feet down. A chest of bottle caps. His own. 🪙 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He dug 90 feet for treasure and found his own bottle caps 🪙 #Shorts",
+      "posted": {
+        "instagram": "18109756289198953"
+      }
+    },
+    {
+      "file": "videos/115-smoke-alarm-tower-pickles.mp4",
+      "name": "smokealarm",
+      "caption": "Built a tower to fix the smoke alarm. Wrong one. 🚨 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He built a furniture tower to fix the smoke alarm 🚨 #Shorts",
+      "posted": {
+        "instagram": "17931443799440355"
+      }
+    },
+    {
+      "file": "videos/116-swan-boat-marjorie.mp4",
+      "name": "swanboat",
+      "caption": "Pedaled a swan boat three miles. For a rock. 🦢 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He pedaled a swan boat three miles to a rock 🦢 #Shorts",
+      "posted": {
+        "instagram": "18134332843832414 (backup for videos/99-lemonade-stand-pippa.mp4)"
+      }
+    },
+    {
+      "file": "videos/117-zucchini-sergio.mp4",
+      "name": "zucchini",
+      "caption": "She gave him 400 seeds. He planted all of them. 🥒 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He planted all 400 zucchini seeds 🥒 #Shorts",
+      "posted": {
+        "instagram": "18000539862119734"
+      }
+    },
+    {
+      "file": "videos/118-wrapping-ambrose.mp4",
+      "name": "wrapping",
+      "caption": "Forty boxes. Sixty-one rolls. Forgot the socks. 🎁 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He wrapped one pair of socks in 40 boxes 🎁 #Shorts",
+      "posted": {
+        "youtube": "HvzKW45cooI scheduled via Windsor 2026-12-29 23:15 ET",
+        "instagram": "18157335349543084"
+      },
+      "flop": {
+        "instagram": "136 vs avg 877"
+      }
+    },
+    {
+      "file": "videos/119-drone-barbara.mp4",
+      "name": "drone",
+      "caption": "She landed on his head. The battery lasted 9 days. 🚁 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "His drone landed on his head for 9 days 🚁 #Shorts",
+      "posted": {
+        "instagram": "17916232476577728"
+      }
+    },
+    {
+      "file": "videos/120-paper-plane-doug.mp4",
+      "name": "paperplane",
+      "caption": "Captain Doug the Second flew for one second. ✈️ #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He built a giant paper plane and landed in a cat party ✈️ #Shorts",
+      "posted": {
+        "instagram": "18025730909958617"
+      }
+    },
+    {
+      "file": "videos/121-raccoon-fernando.mp4",
+      "name": "raccoon",
+      "caption": "He brought eleven friends. Fernando got the house. 🦝 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "The raccoon in the attic got the whole house 🦝 #Shorts",
+      "posted": {
+        "instagram": "18145472956764773"
+      }
+    },
+    {
+      "file": "videos/122-jello-gus.mp4",
+      "name": "jello",
+      "caption": "300 boxes of lime. Promoted to jello. 🟩 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He made a bathtub of jello and got stuck inside 🟩 #Shorts",
+      "posted": {
+        "instagram": "18041978069853335"
+      }
+    },
+    {
+      "file": "videos/123-bubble-poppy.mp4",
+      "name": "bubble",
+      "caption": "A pigeon named Walter popped him onto 40 presents. 🫧 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He made a giant bubble and floated over town 🫧 #Shorts",
+      "posted": {
+        "instagram": "18178730506399199"
+      }
+    },
+    {
+      "file": "videos/124-rabbits-mortimer-susan.mp4",
+      "name": "rabbits",
+      "caption": "Ray said they were both boys. Now there are 400. 🐰 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He bought two rabbits for a magic trick and ended up with 400 🐰 #Shorts",
+      "posted": {
+        "instagram": "18194117080410764"
+      }
+    },
+    {
+      "file": "videos/125-treehouse-juniper.mp4",
+      "name": "treehouse",
+      "caption": "She wanted a ladder. He built five floors and an elevator. 🌳 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "She asked for a small treehouse and got a five floor mansion 🌳 #Shorts",
+      "posted": {
+        "instagram": "18151705390569385"
+      }
+    },
+    {
+      "file": "videos/126-puzzle-reginald.mp4",
+      "name": "puzzle",
+      "caption": "5,000 pieces. The last one was on his forehead. 🧩 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "The missing puzzle piece was on his forehead the whole time 🧩 #Shorts",
+      "posted": {
+        "instagram": "18405533317162665"
+      },
+      "flop": {
+        "instagram": "357 vs avg 925"
+      }
+    },
+    {
+      "file": "videos/127-bees-rhonda.mp4",
+      "name": "bees",
+      "caption": "Skipped the $90 suit. Paid $400 for one teaspoon of honey. 🐝 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He skipped the bee suit and paid 400 dollars for a teaspoon of honey 🐝 #Shorts",
+      "posted": {
+        "instagram": "18030231278764315 (backup for videos/108-revolving-door-beatrice.mp4)"
+      }
+    },
+    {
+      "file": "videos/128-elevator-kenneth.mp4",
+      "name": "elevator",
+      "caption": "Pressed all 40 buttons. Stuck six hours with a goat. 🐐 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He pressed every elevator button and got stuck with a goat 🐐 #Shorts",
+      "posted": {
+        "instagram": "17923027251536474"
+      },
+      "flop": {
+        "instagram": "165 vs avg 789"
+      }
+    },
+    {
+      "file": "videos/129-unicycle-gloria.mp4",
+      "name": "unicycle",
+      "caption": "No brakes. Through a hot dog cart. Into a different state. 🥒 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He rode an 8 foot unicycle to work and ended up in another state 🥒 #Shorts",
+      "posted": {
+        "instagram": "17967206643011090"
+      }
+    },
+    {
+      "file": "videos/130-sandwich-bartholomew.mp4",
+      "name": "sandwich",
+      "caption": "90 layers. A whole lasagna. Saved by the dog. 🥪 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He made a six foot sandwich and it fell on him 🥪 #Shorts",
+      "posted": {
+        "instagram": "18483845389142150"
+      }
+    },
+    {
+      "file": "videos/131-leaf-blower-thunder-steve.mp4",
+      "name": "leafblower",
+      "caption": "He flew a leaf blower into the neighbor's leaf pile. 🍂 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He strapped a jet engine to a leaf blower 🍂 #Shorts",
+      "posted": {
+        "instagram": "18093090245298318"
+      }
+    },
+    {
+      "file": "videos/132-museum-dinosaur-linda.mp4",
+      "name": "museum",
+      "caption": "Touched one dinosaur toe. Became the exhibit. 🦖 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "Touched one dinosaur toe and became the exhibit 🦖 #Shorts",
+      "posted": {
+        "instagram": "18131716963914435"
+      }
+    },
+    {
+      "file": "videos/133-marathon-greg-also-greg.mp4",
+      "name": "marathon",
+      "caption": "Trained one week. Lost to a banana. Beat his sister on a golf cart. 🍌 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He trained for a marathon for exactly one week 🍌 #Shorts",
+      "posted": {
+        "instagram": "18160021918544031"
+      }
+    },
+    {
+      "file": "videos/134-hot-tub-lyle.mp4",
+      "name": "hottub",
+      "caption": "Boiled himself in a forty dollar hot tub. Lyle brought cocktail sauce. 🦞 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He cooked himself in a forty dollar hot tub 🦞 #Shorts",
+      "posted": {
+        "instagram": "18124921847353261"
+      },
+      "flop": {
+        "instagram": "138 vs avg 876"
+      }
+    },
+    {
+      "file": "videos/135-zipline-esmeralda.mp4",
+      "name": "zipline",
+      "caption": "Let go of the zipline to wave at a goat. Rode the goat home. 🐐 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He let go of the zipline to wave at a goat 🐐 #Shorts",
+      "posted": {
+        "instagram": "18123831221081999"
+      }
+    },
+    {
+      "file": "videos/136-test-drive-sergeant-sparkles.mp4",
+      "name": "testdrive",
+      "caption": "Took a ten minute test drive for three hours. Ended up in a lake. Bought it. 🚗 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "His ten minute test drive ended in a lake 🚗 #Shorts",
+      "posted": {
+        "instagram": "17899806330616868"
+      },
+      "flop": {
+        "instagram": "146 vs avg 706"
+      }
+    },
+    {
+      "file": "videos/137-flamingo-rosemary.mp4",
+      "name": "flamingo",
+      "caption": "Bought one plastic flamingo. Ended up owning the neighbor's house. 🦩 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "One plastic flamingo turned into four hundred 🦩 #Shorts",
+      "posted": {
+        "instagram": "18124975711945362"
+      }
+    },
+    {
+      "file": "videos/138-mattress-fort-comfy.mp4",
+      "name": "mattress",
+      "caption": "Tested all 64 mattresses. Built Fort Comfy. Had to buy them all. 🛏️ #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He fell asleep in a mattress store and built a pillow fort 🛏️ #Shorts",
+      "posted": {
+        "instagram": "18146939350740469 (backup for videos/118-wrapping-ambrose.mp4)"
+      }
+    },
+    {
+      "file": "videos/139-cash-machine-margaret.mp4",
+      "name": "atm",
+      "caption": "Guessed the PIN. The cash machine ate his arm. 🏧 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "The cash machine ate his card and then his arm 🏧 #Shorts",
+      "posted": {
+        "instagram": "18043560509894153"
+      }
+    },
+    {
+      "file": "videos/140-pumpkin-sir-gourdon.mp4",
+      "name": "pumpkin",
+      "caption": "Cut the bottom off. Got his head stuck. Won a costume contest. 🎃 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He got his head stuck in a 91 pound pumpkin 🎃 #Shorts",
+      "posted": {
+        "instagram": "18113470037242110"
+      },
+      "flop": {
+        "instagram": "134 vs avg 874"
+      }
+    },
+    {
+      "file": "videos/141-tortoise-lightning.mp4",
+      "name": "tortoise",
+      "caption": "Taped a 94 year old tortoise to an RC car. He never came back. 🐢 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He taped his tortoise to a remote control car 🐢 #Shorts",
+      "posted": {
+        "instagram": "18292218640291344"
+      }
+    },
+    {
+      "file": "videos/142-coaster-screaming-possum.mp4",
+      "name": "coaster",
+      "caption": "47 rides, 3 corn dogs, 1 cape. Landed in the teacups. 🎢 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He wore a cape on a roller coaster 🎢 #Shorts",
+      "posted": {
+        "instagram": "18235393105334040"
+      }
+    },
+    {
+      "file": "videos/143-lawnmower-duchess.mp4",
+      "name": "lawnmower",
+      "caption": "She mowed 14 miles. His grass is still long. 🚜 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "His lawnmower drove 14 miles without him stopping it 🚜 #Shorts",
+      "posted": {
+        "instagram": "18107161025381001"
+      }
+    },
+    {
+      "file": "videos/144-grill-big-linda.mp4",
+      "name": "grill",
+      "caption": "Big Linda became the sun. The hot dog was perfect. 🌭 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He used 4 bottles of lighter fluid on Big Linda 🌭 #Shorts",
+      "posted": {
+        "instagram": "18105665942548907"
+      },
+      "flop": {
+        "instagram": "148 vs avg 854"
+      }
+    },
+    {
+      "file": "videos/145-yoga-waddles.mp4",
+      "name": "yoga",
+      "caption": "Waddles is better at yoga than him. 🦆 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He brought a pool float duck to yoga class 🦆 #Shorts",
+      "posted": {
+        "instagram": "18098896940502065"
+      }
+    },
+    {
+      "file": "videos/146-ski-lift-old-rusty.mp4",
+      "name": "skilift",
+      "caption": "84 rides. Never got off. Landed on Hector's car. ⛷️ #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He rode the ski lift 84 times instead of getting off ⛷️ #Shorts",
+      "posted": {
+        "instagram": "18007172552806307"
+      }
+    },
+    {
+      "file": "videos/147-aquarium-professor-wiggles.mp4",
+      "name": "aquarium",
+      "caption": "He jumped in the dolphin pool. The dolphin kept his hat. 🐬 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He jumped into the dolphin show and the dolphin kept his hat 🐬 #Shorts",
+      "posted": {
+        "instagram": "18126546784956191"
+      },
+      "flop": {
+        "instagram": "140 vs avg 1068"
+      }
+    },
+    {
+      "file": "videos/148-igloo-frostbert.mp4",
+      "name": "igloo",
+      "caption": "Day 6: sitting on a wet couch watching an unplugged TV. 🧊 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He moved into an igloo and brought a space heater 🧊 #Shorts",
+      "posted": {
+        "instagram": "18142738105734003"
+      }
+    },
+    {
+      "file": "videos/149-interview-admiral.mp4",
+      "name": "interview",
+      "caption": "The ferret got the job. He's the boss now. 💼 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "His ferret got the job instead of him 💼 #Shorts",
+      "posted": {
+        "instagram": "18104492876082810 (backup for videos/128-elevator-kenneth.mp4)"
+      }
+    },
+    {
+      "file": "videos/150-wishing-fountain-pickles.mp4",
+      "name": "fountain",
+      "caption": "Threw his wallet in a wishing fountain. Came home with a frog. 🐸 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He threw his wallet into a wishing fountain for a jet ski 🐸 #Shorts",
+      "posted": {
+        "instagram": "17900096289653864"
+      },
+      "flop": {
+        "instagram": "137 vs avg 892"
+      }
+    },
+    {
+      "file": "videos/151-haunted-house-bonesy.mp4",
+      "name": "haunted",
+      "caption": "He scared all the monsters. Now he lives in the coffin. 💀 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He scared the monsters at a haunted house 💀 #Shorts",
+      "posted": {
+        "instagram": "17971851270249109"
+      },
+      "flop": {
+        "instagram": "420 vs avg 892"
+      }
+    },
+    {
+      "file": "videos/152-time-capsule-chronos.mp4",
+      "name": "timecapsule",
+      "caption": "Dug up his time capsule every day. The dog found it first. 🦴 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He dug up his time capsule the next day 🦴 #Shorts",
+      "posted": {
+        "instagram": "18101270816246788"
+      },
+      "flop": {
+        "instagram": "299 vs avg 806"
+      }
+    },
+    {
+      "file": "videos/153-spelling-bee-dale.mp4",
+      "name": "spelling",
+      "caption": "Asked for the cat's name. Spelled the cat's name. Lost. 🐝 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He lost the spelling bee on the word cat 🐝 #Shorts",
+      "posted": {
+        "instagram": "18660133195020990"
+      }
+    },
+    {
+      "file": "videos/154-sandcastle-fort-snickerdoodle.mp4",
+      "name": "sandcastle",
+      "caption": "Rented a $9,000 excavator to beat a 6-year-old's sandcastle. 🏰 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He rented an excavator to beat a kid's sandcastle 🏰 #Shorts",
+      "posted": {
+        "instagram": "17990361101932674 (backup for videos/140-pumpkin-sir-gourdon.mp4)"
+      }
+    },
+    {
+      "file": "videos/155-ugly-sweater-gwendolyn.mp4",
+      "name": "sweater",
+      "caption": "Knitted an 11-foot sweater with a working doorbell for the office party. 🎄 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He knitted an 11-foot sweater with a doorbell 🎄 #Shorts",
+      "posted": {
+        "instagram": "18011219177793117"
+      }
+    },
+    {
+      "file": "videos/156-roller-rink-brayden.mp4",
+      "name": "rollerrink",
+      "caption": "Held onto a 6-year-old for 30 laps, then rolled 9 blocks into a car wash. 🛼 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He held onto a kid for 30 laps at the roller rink 🛼 #Shorts",
+      "posted": {
+        "instagram": "18122083253159566"
+      },
+      "flop": {
+        "instagram": "242 vs avg 626"
+      }
+    },
+    {
+      "file": "videos/157-magician-lorenzo-kevin.mp4",
+      "name": "magician",
+      "caption": "Volunteered for the saw trick. His legs walked off and bought popcorn. 🎩 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He volunteered for the saw trick and lost his legs 🎩 #Shorts",
+      "posted": {
+        "instagram": "18064708538556108"
+      },
+      "flop": {
+        "instagram": "246 vs avg 498"
+      }
+    },
+    {
+      "file": "videos/158-bonsai-sir-reginald.mp4",
+      "name": "bonsai",
+      "caption": "Trimmed a $48 bonsai with a chainsaw. Now it's 90 feet tall and he lives in the shed. 🌳 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He trimmed a bonsai with a chainsaw 🌳 #Shorts",
+      "posted": {
+        "instagram": "17987182914129534"
+      },
+      "flop": {
+        "instagram": "132 vs avg 509"
+      }
+    },
+    {
+      "file": "videos/159-jury-duty-exhibit-c.mp4",
+      "name": "jury",
+      "caption": "Brought a rotisserie chicken to jury duty and confessed to a crime he didn't commit. ⚖️ #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He brought a whole chicken to jury duty ⚖️ #Shorts",
+      "posted": {
+        "instagram": "18385615675241259"
+      }
+    },
+    {
+      "file": "videos/160-toll-booth-gus.mp4",
+      "name": "tollbooth",
+      "caption": "Paid a $2 toll with 10,000 pennies. The toll guy found a rare nickel and retired. 🪙 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He paid a toll with ten thousand pennies 🪙 #Shorts",
+      "posted": {
+        "instagram": "18234238678330853"
+      }
+    },
+    {
+      "file": "videos/161-parade-float-gobblesworth.mp4",
+      "name": "parade",
+      "caption": "Built a 12-foot turkey float overnight. The llama hated it. 🦃 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He built a turkey parade float in one night 🦃 #Shorts",
+      "posted": {
+        "instagram": "18111004646639140"
+      },
+      "flop": {
+        "instagram": "115 vs avg 507"
+      }
+    },
+    {
+      "file": "videos/162-hot-air-balloon-big-pamela.mp4",
+      "name": "hotair",
+      "caption": "Pulled the one rope the pilot said not to touch. 🎈 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He pulled the rope he was told not to touch 🎈 #Shorts",
+      "posted": {
+        "instagram": "18662162548043792"
+      }
+    },
+    {
+      "file": "videos/163-dog-show-princess-buttons.mp4",
+      "name": "dogshow",
+      "caption": "Entered his goat in a dog show. She won Best in Show. 🐐 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He entered his goat in a dog show 🐐 #Shorts",
+      "posted": {
+        "instagram": "18140584589508433"
+      }
+    },
+    {
+      "file": "videos/164-sauna-lars.mp4",
+      "name": "sauna",
+      "caption": "Turned the sauna knob all the way. Lars didn't even notice. 🧖 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He turned the sauna up to 200 degrees 🧖 #Shorts",
+      "posted": {
+        "instagram": "18097170416295604"
+      }
+    },
+    {
+      "file": "videos/165-tent-kite-gregory.mp4",
+      "name": "tent",
+      "caption": "Tied his tent to a tree with his shoelaces. Now a bear named Gregory has his marshmallows. ⛺ #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "His tent turned into a kite ⛺ #Shorts",
+      "posted": {
+        "instagram": "17951929392364322 (backup for videos/150-wishing-fountain-pickles.mp4)"
+      }
+    },
+    {
+      "file": "videos/166-garage-band-soggy-waffle.mp4",
+      "name": "band",
+      "caption": "Started a band with 42 drums. The cop who shut it down got the record deal. 🥁 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He started a band and the cop got famous 🥁 #Shorts",
+      "posted": {
+        "instagram": "18015537276035083"
+      }
+    },
+    {
+      "file": "videos/167-submarine-deborah.mp4",
+      "name": "submarine",
+      "caption": "Bought an 81 dollar submarine with a screen door. The octopus makes great coffee. 🐙 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He bought a submarine with a screen door 🐙 #Shorts",
+      "posted": {
+        "instagram": "18098366462278263"
+      }
+    },
+    {
+      "file": "videos/168-weatherman-frogs.mp4",
+      "name": "weather",
+      "caption": "He took a TV station tour, looked for the bathroom, and became the weatherman. It rained frogs. 🐸 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He got lost on a tour and became the weatherman 🐸 #Shorts",
+      "posted": {
+        "instagram": "18158644747509129"
+      }
+    },
+    {
+      "file": "videos/169-trampoline-gladys.mp4",
+      "name": "trampoline",
+      "caption": "He brought a fridge onto a trampoline and bounced into space. He found his sock. 🧦 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He put a fridge on a trampoline and went to space 🧦 #Shorts",
+      "posted": {
+        "instagram": "17918737623484332"
+      }
+    },
+    {
+      "file": "videos/170-chess-ethel.mp4",
+      "name": "chess",
+      "caption": "He ate a pawn and bet his last name on chess. His name is just Kevin now. ♟️ #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He lost his car, shoes and last name at chess ♟️ #Shorts",
+      "posted": {
+        "instagram": "18384799045213992"
+      }
+    },
+    {
+      "file": "videos/171-hose-cassandra.mp4",
+      "name": "hose",
+      "caption": "There was a snake in his yard for nine days. It was a garden hose. 🐍 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He moved out because of a garden hose 🐍 #Shorts",
+      "posted": {
+        "instagram": "17999317467095765"
+      }
+    },
+    {
+      "file": "videos/172-volcano-harold.mp4",
+      "name": "volcano",
+      "caption": "He woke up a 600 year old volcano with a tuba. Then he made a grilled cheese. 🌋 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He woke up a volcano to make a grilled cheese 🌋 #Shorts",
+      "posted": {
+        "instagram": "18065364656550753"
+      }
+    },
+    {
+      "file": "videos/173-fortune-teller-steve.mp4",
+      "name": "fortune",
+      "caption": "She said beware of Steve. He quit his job and moved to a cave. He's Steve. 🔮 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "The fortune teller said beware of Steve. He's Steve 🔮 #Shorts",
+      "posted": {
+        "instagram": "18125150683747462"
+      }
+    },
+    {
+      "file": "videos/174-medieval-fair-sir-barry.mp4",
+      "name": "medieval",
+      "caption": "Fought a knight in 11 pots and a shopping cart. He's the king now. 👑 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He fought a knight in a shopping cart and became king 👑 #Shorts",
+      "posted": {
+        "instagram": "18115342439237248"
+      }
+    },
+    {
+      "file": "videos/175-train-grape-timothy.mp4",
+      "name": "train",
+      "caption": "He stopped a train for a grape named Timothy. An old lady ate him. 🍇 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He stopped a whole train for one grape 🍇 #Shorts",
+      "posted": {
+        "instagram": "18111313114984754"
+      }
+    },
+    {
+      "file": "videos/176-opera-fiorella.mp4",
+      "name": "opera",
+      "caption": "He answered a question at the opera. Now he lives in the chandelier. 🎭 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He yelled at the opera and ended up on the chandelier 🎭 #Shorts",
+      "posted": {
+        "instagram": "18090037484568086 (backup for videos/156-roller-rink-brayden.mp4)"
+      }
+    },
+    {
+      "file": "videos/177-lighthouse-big-denise.mp4",
+      "name": "lighthouse",
+      "caption": "He swapped the lighthouse bulb for a disco ball. A whale showed up. 🪩 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He put a disco ball in a lighthouse 🪩 #Shorts",
+      "posted": {
+        "instagram": "18084161669400873"
+      }
+    },
+    {
+      "file": "videos/178-eye-exam-curtis.mp4",
+      "name": "eyeexam",
+      "caption": "Glasses? No. He picked a telescope. Then he hugged a cactus. 🔭 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He picked a telescope instead of glasses 🔭 #Shorts",
+      "posted": {
+        "instagram": "18103810919115991"
+      }
+    },
+    {
+      "file": "videos/179-talent-show-linda.mp4",
+      "name": "talentshow",
+      "caption": "He borrowed a goose for the talent show. The goose won. 🪿 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He borrowed a goose for the talent show 🪿 #Shorts",
+      "posted": {
+        "instagram": "18383129680301189"
+      }
+    },
+    {
+      "file": "videos/180-dishwasher-patricia.mp4",
+      "name": "dishwasher",
+      "caption": "He fed a canoe to his dishwasher. It came out spotless. 🫧 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He fed a canoe to his dishwasher 🫧 #Shorts",
+      "posted": {
+        "instagram": "18346815400257568"
+      }
+    },
+    {
+      "file": "videos/181-garden-gnome-lawrence.mp4",
+      "name": "gnome",
+      "caption": "Day 90: the garden gnome bought HIM. 🍄 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "The garden gnome took over his whole life 🍄 #Shorts",
+      "posted": {
+        "instagram": "18184965316452777"
+      }
+    },
+    {
+      "file": "videos/182-hotel-bell-gary.mp4",
+      "name": "hotel",
+      "caption": "He rang the hotel bell 400 times. Now he works there. 🛎️ #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He rang the hotel bell 400 times 🛎️ #Shorts",
+      "posted": {
+        "instagram": "18140594917581398"
+      }
+    },
+    {
+      "file": "videos/183-tractor-big-carol.mp4",
+      "name": "tractor",
+      "caption": "He drove the tractor to the store for one egg. 400 cars behind him. 🚜 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He drove a tractor to the store for one egg 🚜 #Shorts",
+      "posted": {
+        "instagram": "18235734985332531"
+      }
+    },
+    {
+      "file": "videos/184-bingo-marjorie.mp4",
+      "name": "bingo",
+      "caption": "He yelled bingo with no bingo. Then 80 grandmas chased him. 🍖 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He yelled bingo and 80 grandmas chased him 🍖 #Shorts",
+      "posted": {
+        "instagram": "18438243610148959"
+      }
+    },
+    {
+      "file": "videos/185-goat-mr-pickering.mp4",
+      "name": "goat",
+      "caption": "He let the goat inside. By day 12 the house was gone. 🐐 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He let the goat inside. The house is gone 🐐 #Shorts",
+      "posted": {
+        "instagram": "18014923439779565"
+      }
+    },
+    {
+      "file": "videos/186-pottery-francine.mp4",
+      "name": "pottery",
+      "caption": "He used 300 pounds of clay. A bus became a vase. 🏺 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He used 300 pounds of clay and made a bus vase 🏺 #Shorts",
+      "posted": {}
+    },
+    {
+      "file": "videos/187-window-washer-ricardo.mp4",
+      "name": "windowwasher",
+      "caption": "He clipped the bucket into the harness. The bucket got his job. 🪣 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He clipped in the bucket instead of himself 🪣 #Shorts",
+      "posted": {}
+    },
+    {
+      "file": "videos/188-wedding-hector.mp4",
+      "name": "wedding",
+      "caption": "Best man handed over the cake instead of the rings. The rings were IN the cake. 🎂 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "The best man handed the priest a cake instead of the rings 🎂 #Shorts",
+      "posted": {}
+    },
+    {
+      "file": "videos/189-dog-walker-biscuit.mp4",
+      "name": "dogwalker",
+      "caption": "He tied 31 dog leashes to his belt. Then a squirrel ran by. 🐿️ #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He tied 31 dog leashes to his belt 🐿️ #Shorts",
+      "posted": {}
+    },
+    {
+      "file": "videos/190-sunflower-gwendolyn.mp4",
+      "name": "sunflower",
+      "caption": "He watered the sunflower every hour. Now a guy named Theo charges him rent. 🌻 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He watered his sunflower every hour for a week 🌻 #Shorts",
+      "posted": {}
+    },
+    {
+      "file": "videos/191-bathtub-admiral-quackers.mp4",
+      "name": "bathtub",
+      "caption": "He filled the bath to the ceiling. Now a rubber duck runs the house. 🦆 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He filled the bath to the ceiling 🛁 #Shorts",
+      "posted": {}
+    },
+    {
+      "file": "videos/192-ceiling-fan-gordon.mp4",
+      "name": "ceilingfan",
+      "caption": "He set the ceiling fan to 11. Now his house is a helicopter. 🌀 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He set his ceiling fan to 11 🌀 #Shorts",
+      "posted": {}
+    },
+    {
+      "file": "videos/193-pogo-stick-lightning.mp4",
+      "name": "pogostick",
+      "caption": "He was told little hops. He hopped to the moon. 🌙 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He was told little hops. He hopped to the moon 🌙 #Shorts",
+      "posted": {}
+    },
+    {
+      "file": "videos/194-backpack-doreen.mp4",
+      "name": "backpack",
+      "caption": "Told to pack light. He packed a fridge named Doreen. 🎒 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He was told to pack light for a hike 🎒 #Shorts",
+      "posted": {}
+    },
+    {
+      "file": "videos/195-printer-brenda.mp4",
+      "name": "printer",
+      "caption": "The sign said press print once. He pressed it 9,000 times. 🖨️ #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "The sign said press print once 🖨️ #Shorts",
+      "posted": {}
+    },
+    {
+      "file": "videos/196-bubble-wrap-noodle.mp4",
+      "name": "bubblewrap",
+      "caption": "He wrapped the whole house in bubble wrap. And the cat. 🫧 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He wrapped his whole house in bubble wrap 🫧 #Shorts",
+      "posted": {}
+    },
+    {
+      "file": "videos/197-burrito-carlos.mp4",
+      "name": "burrito",
+      "caption": "Microwave two minutes. He put in two thousand. 🌯 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He microwaved a burrito for 2,000 minutes 🌯 #Shorts",
+      "posted": {}
+    },
+    {
+      "file": "videos/198-golf-ferguson.mp4",
+      "name": "golf",
+      "caption": "Told to swing gently. The golf ball went around the moon. ⛳ #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He was told to swing gently ⛳ #Shorts",
+      "posted": {}
+    },
+    {
+      "file": "videos/199-paint-calm-morning.mp4",
+      "name": "paint",
+      "caption": "The can said one coat. He did 412. Now he lives in the walls. 🎨 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "The paint can said one coat. He did 412 🎨 #Shorts",
+      "posted": {}
+    },
+    {
+      "file": "videos/200-scooter-zippy.mp4",
+      "name": "scooter",
+      "caption": "Return within an hour. He rode it across the country. 🛴 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "He rented a scooter and rode it across the country 🛴 #Shorts",
+      "posted": {}
+    },
+    {
+      "file": "videos/201-snowball-gerald.mp4",
+      "name": "snowball",
+      "caption": "Mom said don't roll it down the hill. Now Gerald has his own weather. ☃️ #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "Mom said don't roll the snowball down the hill ☃️ #Shorts",
+      "posted": {}
+    },
+    {
+      "file": "videos/202-tire-pump-big-ronnie.mp4",
+      "name": "tirepump",
+      "caption": "The tire said 35 PSI. He never stopped pumping. 🚗 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "The tire said 35 PSI. He never stopped pumping 🚗 #Shorts",
+      "posted": {}
+    },
+    {
+      "file": "videos/203-super-glue-mildred.mp4",
+      "name": "glue",
+      "caption": "One drop. He used the whole tube. 🧴 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "One drop. He used the whole tube. 🧴 #Shorts",
+      "posted": {}
+    },
+    {
+      "file": "videos/204-tanning-golden-hour.mp4",
+      "name": "tanning",
+      "caption": "Ten minutes max. He stayed nine hours. 🌞 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "Ten minutes max. He stayed nine hours. 🌞 #Shorts",
+      "posted": {}
+    },
+    {
+      "file": "videos/205-thermostat-raymond.mp4",
+      "name": "thermostat",
+      "caption": "She said leave it at 68. Now a camel lives there. 🐪 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "She said leave it at 68. Now a camel lives there. 🐪 #Shorts",
+      "posted": {}
+    },
+    {
+      "file": "videos/206-salt-gregory.mp4",
+      "name": "salt",
+      "caption": "A pinch of salt. He added forty pounds. 🧂 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "A pinch of salt. He added forty pounds. 🧂 #Shorts",
+      "posted": {}
+    },
+    {
+      "file": "videos/207-cuckoo-reginald.mp4",
+      "name": "cuckoo",
+      "caption": "Wind it once a week. He wound it 4,000 times. 🕰️ #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "Wind it once a week. He wound it 4,000 times. 🕰️ #Shorts",
+      "posted": {}
+    },
+    {
+      "file": "videos/208-magnet-kevin.mp4",
+      "name": "magnet",
+      "caption": "Keep away from metal. He put it in his pocket. 🧲 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "Keep away from metal. He put it in his pocket. 🧲 #Shorts",
+      "posted": {}
+    },
+    {
+      "file": "videos/209-duck-call-gus.mp4",
+      "name": "duckcall",
+      "caption": "Blow gently, it said. Now he's king of the ducks. 🦆 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "Blow gently, it said. Now he's king of the ducks. 🦆 #Shorts",
+      "posted": {}
+    },
+    {
+      "file": "videos/210-reply-all-steve.mp4",
+      "name": "replyall",
+      "caption": "Do not reply all. He replied all. 📧 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "Do not reply all. He replied all. 📧 #Shorts",
+      "posted": {}
+    },
+    {
+      "file": "videos/211-mousetrap-clive.mp4",
+      "name": "mousetrap",
+      "caption": "One piece of cheese. He used 300 pounds. 🧀 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "One piece of cheese. He used 300 pounds. 🧀 #Shorts",
+      "posted": {}
+    },
+    {
+      "file": "videos/212-seagull-king-bartholomew.mp4",
+      "name": "seagull",
+      "caption": "Don't feed the seagulls. Now he's their king. 🐦 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "Don't feed the seagulls. Now he's their king. 🐦 #Shorts",
+      "posted": {}
+    },
+    {
+      "file": "videos/213-coffee-midnight-thunder.mp4",
+      "name": "coffee",
+      "caption": "One scoop. He used forty. ☕ #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "One scoop. He used forty. ☕ #Shorts",
+      "posted": {}
+    },
+    {
+      "file": "videos/214-cats-mister-whiskers.mp4",
+      "name": "cats",
+      "caption": "Take your time, she said. He took 212 cats. 🐈 #funny #comedy #animation #3danimation #fyp #dumbass",
+      "yt_title": "Take your time, she said. He took 212 cats. 🐈 #Shorts",
+      "posted": {}
+    }
+  ]
 }
