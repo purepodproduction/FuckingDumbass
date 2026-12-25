@@ -14958,3 +14958,58 @@ videos.pillow = V19(plS23, [
   [32, { fluffy: true, floorF: 80, eggs: true, at: [0, 0.8, 0, -0.2], pose: 'sad sit', cam: 'face', r0: 3.0, r1: 2.6 }],
   [33, { fluffy: true, floorF: 80, eggs: true, at: [0, 0.8, 0, -0.2], pose: 'smug sit', cam: 'face', r0: 2.6, r1: 2.2 }],
 ]);
+
+/* =========================== HEDGE / BARNABY (batch 23, time skips) =========================== */
+const HG23 = [0x2e8b3e, 0x3a9a3a, 0x267a32];
+function leafy23(w, h, d, x, y, z, seed = 1) { const g = new THREE.Group(); g.position.set(x, y, z); g.add(box(w, h, d, HG23[seed % 3], 0, 0, 0)); const r = rng(seed + 3); for (let i = 0; i < Math.min(14, Math.ceil(w * h * d * 2)); i++) g.add(box(w * 0.3, h * 0.3, d * 0.3, HG23[i % 3], (r() - 0.5) * w * 0.9, (r() - 0.5) * h * 0.9, (r() - 0.5) * d * 0.9 + (r() > 0.5 ? d * 0.4 : -d * 0.4))); return g; }
+function hedgeDino23(o = {}) { const g = new THREE.Group(); g.add(leafy23(1.4, 1.2, 2.2, 0, 2.2, 0, 1)); g.add(leafy23(0.8, 1.4, 0.8, 0, 3.2, 0.9, 2)); const h = leafy23(0.9, 0.8, 1.3, 0, 4.1, 1.4, 3); g.add(h); const jaw = leafy23(0.8, 0.25, 1.0, 0, 3.6, 1.6, 4); g.add(jaw); for (const x of [-0.25, 0.25]) { g.add(box(0.14, 0.14, 0.05, 0xffffff, x, 4.25, 2.06)); g.add(box(0.07, 0.07, 0.05, 0x111111, x, 4.25, 2.09)); } for (let i = 0; i < 5; i++) g.add(box(0.08, 0.14, 0.06, 0xffffff, -0.3 + i * 0.15, 3.8, 2.06)); const t1 = leafy23(0.9, 0.8, 1.4, 0, 2.0, -1.6, 5); t1.rotation.x = -0.3; g.add(t1); const t2 = leafy23(0.5, 0.5, 1.2, 0, 1.6, -2.8, 6); t2.rotation.x = -0.4; g.add(t2); for (const x of [-0.5, 0.5]) { g.add(leafy23(0.45, 1.6, 0.6, x, 0.8, 0.1, 7)); g.add(leafy23(0.25, 0.5, 0.25, x * 0.8, 2.6, 1.2, 8)); } g.add(box(1.6, 0.2, 2.4, 0x6a4a2a, 0, 0.1, 0)); if (o.tag) { const t = nameTag('BARNABY', 0.6, 0.38); t.position.set(0, 2.2, 1.12); g.add(t); } g.scale.setScalar(o.s ?? 1); return g; }
+function hedgeVolcano23(s = 1) { const g = new THREE.Group(); const c = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 2.0, 2.6, 8), mat(0x2e8b3e)); c.position.y = 1.3; g.add(c); g.add(cyl(0.62, 0.62, 0.15, 0xd9342b, 8, 0, 2.6, 0)); for (let i = 0; i < 6; i++) g.add(box(0.2, 0.5 + i % 2 * 0.3, 0.1, 0xd9342b, sin(i) * 0.5, 2.2, 1.0 + Math.cos(i) * 0.1)); g.scale.setScalar(s); return g; }
+function joyce23(o = {}) { return guy20({ shirt: 0xf2a03a, pants: 0x3a4a6a, hair: 0x8a5a3a, skin: 0xe0ac69, long: true, glasses: 0x8a3a5a, name: 'JOYCE' }); }
+function youHD23(o = {}) { const P = guy20({ shirt: 0x5a7a3a, pants: 0x8a6a4a, hair: 0x9a9aa0, skin: 0xf1c27d, shoe: 0x3a2a1a, brow: 0x6a6a6a, hat: 0xd8c8a0, hatH: 0.12, stache: 0x9a9aa0 }); if (o.clip) { const C = grp20(box(0.06, 0.06, 0.6, 0x888888, -0.08, 0, 0.3), box(0.06, 0.06, 0.6, 0x888888, 0.08, 0, 0.3), box(0.08, 0.3, 0.08, 0xd9342b, -0.08, 0, -0.1), box(0.08, 0.3, 0.08, 0xd9342b, 0.08, 0, -0.1)); holdIn(P, C, 'rArm', -0.1, 0.05); P.rArm.rotation.x = -1.3; } if (o.wet) for (const [x, y] of [[-0.2, 0.5], [0.2, 0.3]]) P.head.add(blob(0.05, 0x9fd8ff, x, y, 0.3)); return P; }
+function setHD23(W, o = {}) { const c = {}; outside(W.scene, 0x5cc85c, false); if (!o.rain) W.scene.add(sunSprite()); const H = house(0xf2e8c8); H.position.set(-5, 0, -8); W.scene.add(H);
+  if (o.hedge) { for (let i = 0; i < (o.hedge === 'big' ? 1 : 5); i++) { const L = o.hedge === 'big' ? leafy23(4.4, 9, 6, 0.0, 4.5, -2.0, 9) : leafy23(1.6, 1.4, 1.4, -3.2 + i * 1.6, 0.7, -2.0, i); W.scene.add(L); } }
+  if (o.dino) { const D = hedgeDino23({ tag: o.tag, s: o.ds ?? 2.2 }); D.position.set(...(o.dAt || [0, 0, -2.0])); D.rotation.y = o.dR ?? 0.3; W.scene.add(D); c.DN = D; }
+  if (o.dino2) { const D = hedgeDino23({ s: 1.6 }); D.position.set(5, 0, -3.5); D.rotation.y = -0.6; W.scene.add(D); }
+  if (o.volc) { const V = hedgeVolcano23(1.6); V.position.set(-4.6, 0, -2.5); W.scene.add(V); }
+  if (o.park) { const s = sign9('BARNABY LAND', 3.0, 0.8, '#ffd21f', '#2e8b3e'); s.position.set(0, 3.2, 3.0); W.scene.add(s); for (const x of [-1.5, 1.5]) W.scene.add(box(0.2, 3.2, 0.2, 0x8a5a3a, x, 1.6, 3.0)); for (let i = 0; i < 8; i++) { const f = box(0.04, 0.4, 0.3, [0xd9342b, 0xffd21f, 0x3b6fd6][i % 3], -4 + i * 1.1, 3.6, -6); W.scene.add(f); } }
+  if (o.booth) { const B = standLM13('TICKETS\n$8', { bg: '#ffffff', fg: '#d9342b' }); B.position.set(1.6, 0, 1.0); W.scene.add(B); }
+  if (o.lemon) { const B = standLM13('LEMONADE\n$5', { bucket: true }); B.position.set(-1.4, 0, 1.2); W.scene.add(B); }
+  if (o.tour) { const r = rng(5); for (let i = 0; i < o.tour; i++) { const T = person9(i + 1); T.g.position.set((r() - 0.5) * 9, 0, 1.5 + r() * 3.0); T.g.rotation.y = PI + (r() - 0.5); W.scene.add(T.g); const cam = box(0.3, 0.2, 0.15, 0x222222, 0, 0, 0); holdIn(T, cam, 'rArm', -0.1, 0.1); T.rArm.rotation.x = -2.0; T.lArm.rotation.x = -2.0; (c.tr = c.tr || []).push(T); } }
+  if (o.rain) c.rn = droplets(W, 220, 7, 9);
+  ppl22(W, c, o, { JY: joyce23 }); return c; }
+const hdS23 = G20((W, o) => setHD23(W, o), o => youHD23(o));
+const flashes23 = (t, d, c) => ({ flash: (t % 0.6) < 0.05 ? 0.25 : 0 });
+const RAIN23 = { sky: 0x6a7a8a, hemi: 1.4, sun: 0.8, fogNear: 15, fogFar: 50 };
+videos.hedge = V19(hdS23, [
+  [0, { day: 'DAY 1', hedge: true, at: [0.4, 1.0, 0], pose: 'flat', cam: cam10([0.4, 2.8, 6.4], [0, 1.6, -0.6], 0.4) }],
+  [1, { day: 'DAY 1', hedge: true, JY: [-1.0, 0.8, 0.4], ps: { JY: 'talk' }, at: [1.0, 0.9, -0.4], pose: 'flat', cam: FC19('JY', 3.4, 3.0), lab: 'JOYCE', lfg: '#f28c28' }],
+  [2, { day: 'DAY 1', hedge: true, JY: [-1.0, 0.8, 0.4], ps: { JY: 'talk' }, you: false, upd2: (t, d, c) => { c.JY.rArm.rotation.x = -1.5; c.JY.rArm.rotation.z = 0.5; }, cam: cam10([0.0, 2.6, 4.8], [-1.2, 1.4, -1.0], 0.3), lab: 'JUST TRIM IT' }],
+  [3, push8(W => { outside(W.scene); }, () => youHD23(), [0, 0.6, 0])],
+  [6, { day: 'DAY 1', hedge: true, clip: true, at: [1.8, 0.6, -0.6], pose: 'happy', upd2: (t, d, c) => { c.P.rArm.rotation.x = -1.3 + sin(t * 18) * 0.2; return { flash: 0 }; }, cam: cam10([1.0, 2.8, 7.4], [0.8, 1.4, -1.0], 0.4), lab: 'A DINOSAUR' }],
+  [7, { day: 'DAY 2', dino: true, at: [3.4, 1.2, -0.6], pose: 'happy armsup', cam: cam10([1.0, 6.4, 19.0], [0.8, 5.0, -2], 0.5) }],
+  [8, { day: 'DAY 2', dino: true, you: false, cam: cam10([1.4, 7.6, 9.0], [0.4, 8.2, -1.0], 0.4), lab: 'T-REX', lfg: '#2e8b3e' }],
+  [9, { day: 'DAY 2', dino: true, tag: true, you: false, cam: cam10([1.6, 5.0, 6.6], [0.6, 4.8, 0.2], 0.3), lab: 'BARNABY', lfg: '#2e8b3e' }],
+  [10, { day: 'DAY 2', dino: true, at: [2.4, 2.0, -0.4], pose: 'gasp', cam: cam10([4.0, 1.0, 9.0], [1.0, 5.0, -1.0], 0.4), lab: '30 FEET' }],
+  [11, { day: 'DAY 4', dino: true, tour: 6, you: false, upd2: flashes23, cam: cam10([0.6, 6.0, 19.0], [0, 5.0, -1], 0.4) }],
+  [12, { day: 'DAY 4', dino: true, tour: 14, you: false, upd2: flashes23, cam: cam10([3.0, 3.4, 12.0], [0, 4.2, 0], 0.4), lab: 'TOURISTS' }],
+  [13, { day: 'DAY 6', dino: true, dAt: [-2.4, 0, -2.0], clip: true, at: [2.0, 0.6, -0.4], pose: 'happy', cam: cam10([1.0, 5.8, 18.0], [0, 4.8, -1.5], 0.4) }],
+  [14, { day: 'DAY 6', dino: true, dino2: true, dAt: [-2.4, 0, -2.0], clip: true, at: [2.4, 0.8, -0.4], pose: 'happy', upd2: (t, d, c) => { c.P.rArm.rotation.x = -1.3 + sin(t * 18) * 0.2; }, cam: cam10([0.8, 5.0, 15.0], [1.0, 3.4, -2], 0.4), lab: 'ANOTHER ONE' }],
+  [15, { day: 'DAY 6', dino: true, dino2: true, volc: true, dAt: [-0.4, 0, -2.0], you: false, cam: cam10([0.0, 5.4, 15.0], [-1.0, 3.0, -2], 0.4), lab: 'A VOLCANO', lfg: '#d9342b' }],
+  [16, { day: 'DAY 10', dino: true, dino2: true, volc: true, park: true, dAt: [-0.4, 0, -2.0], tour: 12, you: false, upd2: flashes23, cam: cam10([0.0, 5.0, 16.0], [0, 3.4, -1], 0.4) }],
+  [17, { day: 'DAY 10', dino: true, dino2: true, volc: true, park: true, dAt: [-0.4, 0, -2.0], tour: 12, you: false, cf: true, upd2: flashes23, cam: cam10([0.0, 4.4, 12.0], [0, 3.2, 1], 0.4), lab: 'A THEME PARK' }],
+  [18, { day: 'DAY 10', dino: true, booth: true, at: [1.6, 2.0, PI], pose: 'flat', you: false, cam: cam10([1.4, 2.8, 6.4], [1.6, 2.4, 1.0], 0.4) }],
+  [19, { day: 'DAY 10', dino: true, booth: true, you: false, cam: cam10([1.5, 3.0, 4.8], [1.6, 2.8, 0.7], 0.3), lab: '$8', lfg: '#2e8b3e' }],
+  [20, { day: 'DAY 15', dino: true, dino2: true, park: true, lemon: true, JY: [-1.4, 0.6, 0], ps: { JY: 'happy' }, you: false, cam: cam10([-0.6, 2.8, 7.0], [-1.2, 2.0, 0.6], 0.4) }],
+  [21, { day: 'DAY 15', dino: true, lemon: true, JY: [-1.4, 0.6, 0], ps: { JY: 'happy wave' }, you: false, cam: cam10([-0.8, 2.6, 5.2], [-1.4, 2.0, 0.8], 0.3), lab: 'LEMONADE', lfg: '#c8a21a' }],
+  [22, { day: 'DAY 15', dino: true, lemon: true, JY: [-1.4, 0.6, 0], ps: { JY: 'smug' }, at: [1.4, 1.6, -0.4], pose: 'sad', upd2: (t, d, c, W) => { word19(W, c, 'm', '$$$', -1.4, 3.6, 0.6, t, { fg: '#2e8b3e', size: 0.4 }); }, cam: cam10([0.0, 2.9, 10.6], [0.0, 1.9, 0.6], 0.4), lab: 'MORE THAN YOU' }],
+  [23, { day: 'DAY 30', dino: true, rain: true, w: RAIN23, you: false, upd2: (t, d, c) => c.rn(t, 0, 0), cam: cam10([1.0, 5.0, 14.0], [0.4, 4.0, -2], 0.4) }],
+  [24, { day: 'DAY 30', dino: true, rain: true, w: RAIN23, wet: true, at: [2.6, 1.6, -0.4], pose: 'sad', upd2: (t, d, c) => c.rn(t, 2, 1), cam: 'face', r0: 3.4, r1: 3.0, lab: 'RAIN', lfg: '#3b6fd6' }],
+  [25, { day: 'DAY 30', hedge: 'big', you: false, cam: cam10([1.0, 5.0, 14.0], [0.4, 4.4, -2], 0.4), lab: 'GROWS BACK', lfg: '#2e8b3e' }],
+  [26, { day: 'DAY 30', hedge: 'big', at: [2.6, 2.0, -0.4], pose: 'sad', cam: cam10([1.0, 4.0, 14.0], [0.6, 3.8, -1.5], 0.4), lab: 'A HEDGE' }],
+  [27, { day: 'DAY 30', hedge: 'big', JY: [-1.2, 1.4, 0.4], ps: { JY: 'talk' }, you: false, cam: FC19('JY', 3.4, 3.0) }],
+  [28, { day: 'DAY 30', hedge: 'big', JY: [-1.2, 1.4, 0.4], ps: { JY: 'talk' }, you: false, upd2: (t, d, c) => { c.JY.rArm.rotation.x = -1.5; c.JY.rArm.rotation.z = 0.5; }, cam: FC19('JY', 3.0, 2.6), lab: 'JUST TRIM IT' }],
+  [29, { day: 'DAY 30', hedge: 'big', clip: true, at: [1.4, 1.6, -0.3], pose: 'smug', cam: 'face', r0: 3.4, r1: 3.0 }],
+  [30, { day: 'DAY 30', hedge: 'big', clip: true, at: [1.4, 1.6, -0.3], pose: 'happy', upd2: (t, d, c) => { c.P.rArm.rotation.x = -1.3 + sin(t * 18) * 0.2; }, cam: cam10([1.6, 2.8, 6.4], [0.8, 2.0, -0.6], 0.4), lab: 'AGAIN' }],
+  [31, { hedge: 'big', clip: true, at: [1.4, 1.6, -0.3], pose: 'sad', cam: 'face', r0: 3.0, r1: 2.6 }],
+  [32, { hedge: 'big', clip: true, at: [1.4, 1.6, -0.3], pose: 'smug', cam: 'face', r0: 2.6, r1: 2.2 }],
+]);
