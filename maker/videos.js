@@ -15215,3 +15215,54 @@ videos.mushroom = V19(mrS23, [
   [30, { sc: 'out', giant: 9, chef: true, at: [-1.4, 1.0, 0.2], pose: 'sad', cam: 'face', r0: 3.0, r1: 2.6 }],
   [31, { sc: 'out', giant: 9, chef: true, at: [-1.4, 1.0, 0.2], pose: 'smug', cam: 'face', r0: 2.6, r1: 2.2 }],
 ]);
+
+/* =========================== CROSSWALK / RODNEY (batch 23, normal people vs you) =========================== */
+function xbutton23(o = {}) { const g = new THREE.Group(); g.add(box(0.3, 0.4, 0.12, 0xffd21f, 0, 0, 0)); g.add(cyl(0.08, 0.08, 0.06, 0x333333, 12, 0, 0.02, 0.07).rotateX(PI / 2)); if (o.face) { for (const x of [-0.06, 0.06]) g.add(box(0.03, 0.04, 0.01, 0x111111, x, 0.13, 0.065)); } return g; }
+function tlight23(o = {}) { const g = new THREE.Group(); g.add(box(0.14, 3.6, 0.14, 0x555560, 0, 1.8, 0)); const hd = new THREE.Group(); hd.position.set(0, 3.4, 0.15); g.add(hd); hd.add(box(0.5, 1.3, 0.35, 0x222222, 0, 0, 0)); const cols = [0xd9342b, 0xffd21f, 0x2ecc40]; const ls = cols.map((c, i) => { const l = glow15(cyl(0.15, 0.15, 0.05, 0, 12, 0, 0.4 - i * 0.4, 0.19), 0x333333); l.rotation.x = PI / 2; hd.add(l); return l; }); if (o.on != null) { if (o.on === 'purple') { ls[1].material.color.set(0xb04aff); } else ls[o.on].material.color.set(cols[o.on]); } if (o.btn !== false) { const B = xbutton23(); B.position.set(0, 1.2, 0.13); g.add(B); g.userData.B = B; } if (o.sign) { const s = sign9('PRESS\nONCE', 0.4, 0.36, '#ffffff', '#111'); s.position.set(0, 1.7, 0.1); g.add(s); } g.userData.ls = ls; return g; }
+function rodney23(o = {}) { const H = hotdog(); H.scale.setScalar(o.s ?? 1.6); if (o.tag) tagOn22(H, 'RODNEY', 0, 0.12, 0.07, 0.22, 0.13); if (o.cold) { for (let i = 0; i < 4; i++) H.add(clear19(box(0.06, 0.06, 0.06, 0xdff4ff, -0.15 + i * 0.1, 0.11, 0.02), 0.7)); } return H; }
+function gail23() { return guy20({ shirt: 0x3b6fd6, pants: 0x2a2a3a, hair: 0x9a5a2a, skin: 0xc68642, cap: 0x3b6fd6, glasses: 0x111111, name: 'GAIL' }); }
+function youXW23(o = {}) { const P = guy20({ shirt: 0xff8f2a, pants: 0x3a6a8a, hair: 0xf2d06a, skin: 0xf6dcc0, shoe: 0x2a2a2a, brow: 0xc8a03a, long: true }); P.torso.add(box(0.74, 0.1, 0.44, 0xffffff, 0, 0.62, 0)); if (o.dog !== false) { const H = rodney23({ tag: o.tag, cold: o.cold, s: 1.2 }); holdIn(P, H, 'lArm', -0.15, 0.12); H.rotation.y = PI / 2; P.lArm.rotation.x = -1.2; } if (o.press) P.rArm.rotation.x = -1.5; if (o.btn) { const B = xbutton23({ face: true }); B.scale.setScalar(1.4); holdIn(P, B, 'rArm', -0.2, 0.15); B.rotation.x = PI / 2; P.rArm.rotation.x = -1.3; } return P; }
+function setXW23(W, o = {}) { const c = {};
+  if (o.sc === 'home') { room(W.scene, 0xf2d8c8, 0x9a7a5a, 14, false); const C = couch(0xd9342b); C.position.set(0, 0, -1.6); W.scene.add(C); const B = xbutton23({ face: true }); B.scale.setScalar(1.6); B.position.set(0.7, 0.95, -1.4); W.scene.add(B); c.BT = B; const pic = sign9('BEST\nFRIENDS', 0.9, 0.6, '#fff7e0', '#d9342b'); pic.position.set(0, 2.8, -2.86); W.scene.add(pic); }
+  else { street20(W); for (let i = 0; i < 4; i++) { const b = bldg20(['ELM ST DELI', 'SHOES', 'BANK', 'BOOKS'][i], [0xd8c8b0, 0xc8d8e8, 0xe8d0d0, 0xd0e8c8][i], 4, 4 + (i % 2) * 2, '#ffffff', ['#8a3a1a', '#3b6fd6', '#2e8b3e', '#8a3ad9'][i]); b.position.set(-9 + i * 5.2, 0, -5.4); W.scene.add(b); } for (let i = 0; i < 7; i++) W.scene.add(box(0.5, 0.05, 3.4, 0xffffff, -1.8 + i * 0.6, 0.045, 0.4)); const T = tlight23({ on: o.on, sign: o.sign, btn: o.btn }); T.position.set(1.2, 0, -1.8); W.scene.add(T); c.TL = T; const ss = sign9('ELM ST', 0.9, 0.24, '#2e8b3e', '#ffffff'); ss.position.set(1.2, 3.0, -1.7); if (o.elm) W.scene.add(ss);
+    if (o.cars) { const r = rng(3); for (let i = 0; i < o.cars; i++) { const K = car([0xd9342b, 0x3b6fd6, 0xffd21f, 0x2e8b3e, 0xf2f2f2, 0x8a3ad9][i % 6]); K.rotation.y = PI / 2; K.position.set(-4.5 - i * 4.0, 0, 0.4); W.scene.add(K); } for (let i = 0; i < o.cars; i++) { const K = car([0xf28c28, 0x222222, 0xff6f91][i % 3]); K.rotation.y = -PI / 2; K.position.set(4.5 + i * 4.0, 0, 0.4); W.scene.add(K); } }
+    if (o.bus) { const B = bus8(); B.position.set(-6.4, 0, 0.4); W.scene.add(B); const G = gail23(); G.g.position.set(-1.6, 0, 1.8); G.g.rotation.y = 0.5; G.g.userData.y0 = 0; W.scene.add(G.g); c.GA = G; (c.ch = c.ch || {}).GA = G; }
+    if (o.pigeon) { const B = pigeon8({ s: 2.4 }); B.position.set(-1.6, 0.05, 0.4); B.rotation.y = PI / 2; tagOn22(B.userData.b, 'RUTH', 0, 0.26, 0.2, 0.2, 0.13); W.scene.add(B); c.PG = B; }
+  }
+  ppl22(W, c, o, { NP: () => normalGuy() }); return c; }
+const xwS23 = G20((W, o) => setXW23(W, o), o => youXW23(o));
+const press23 = (sp = 20) => (t, d, c) => { if (c.P) c.P.rArm.rotation.x = -1.35 + Math.abs(sin(t * sp)) * 0.2; };
+const btnCam23 = cam10([2.0, 1.6, 0.6], [1.2, 1.2, -1.7], 0.2);
+videos.crosswalk = V19(xwS23, [
+  [0, { NP: [1.0, -1.2, 0], ps: { NP: 'happy' }, you: false, upd2: (t, d, c) => { c.NP.rArm.rotation.x = -1.4; }, cam: cam10([0.0, 2.6, 4.6], [0.8, 1.6, -1.4], 0.4), lab: 'NORMAL PEOPLE', lfg: '#6b6b6b' }],
+  [1, { you: false, cam: btnCam23, lab: 'THE BUTTON' }],
+  [2, { NP: [1.0, -1.2, 0], ps: { NP: 'happy' }, you: false, upd2: (t, d, c) => { c.NP.rArm.rotation.x = -1.4 + (t < 0.3 ? 0.2 : 0); }, cam: cam10([2.4, 2.2, 2.0], [1.0, 1.4, -1.4], 0.3), lab: 'ONCE', lfg: '#6b6b6b' }],
+  [3, { at: [1.0, -1.0, 0], pose: 'smug', cam: 'face', r0: 3.4, r1: 3.0, lab: 'NOT YOU' }],
+  [4, { elm: true, at: [0.6, -1.0, 0.2], pose: 'happy', cam: cam10([-0.4, 3.0, 6.8], [0.6, 2.0, -1.4], 0.4), lab: 'ELM STREET', lfg: '#2e8b3e' }],
+  [5, { at: [0.6, -1.0, 0.2], tag: false, pose: 'happy', cam: cam10([0.0, 2.6, 3.4], [0.4, 1.7, -1.0], 0.3), lab: 'A HOT DOG', lfg: '#b0413e' }],
+  [6, { at: [0.6, -1.0, 0.2], tag: true, pose: 'happy', cam: cam10([0.2, 2.1, 2.6], [0.4, 1.6, -0.7], 0.2), lab: 'RODNEY', lfg: '#b0413e' }],
+  [7, { sign: true, you: false, cam: cam10([1.6, 1.8, 0.4], [1.2, 1.5, -1.7], 0.2) }],
+  [8, { sign: true, you: false, cam: cam10([1.5, 1.8, 0.0], [1.2, 1.55, -1.7], 0.15), lab: 'PRESS ONCE' }],
+  [9, push8(W => { street20(W); }, () => youXW23(), [0, 0.6, 0])],
+  [12, { sign: true, press: true, at: [1.0, -1.2, 0], pose: 'happy', upd2: press23(), cam: cam10([2.6, 2.6, 2.6], [1.0, 1.6, -1.4], 0.3), lab: '11,000 TIMES' }],
+  [13, { on: 0, you: false, cam: cam10([1.6, 3.4, 1.4], [1.2, 3.3, -1.7], 0.2), lab: 'RED', lfg: '#d9342b' }],
+  [14, { on: 2, you: false, cam: cam10([1.6, 3.4, 1.4], [1.2, 3.3, -1.7], 0.2), lab: 'GREEN', lfg: '#2ecc40' }],
+  [15, { on: 'purple', you: false, cam: cam10([1.6, 3.4, 1.4], [1.2, 3.3, -1.7], 0.2), lab: 'PURPLE?!', lfg: '#b04aff' }],
+  [16, { on: 'purple', cars: 6, you: false, cam: cam10([0.4, 6.0, 14.0], [0, 0.8, 0], 0.4), lab: 'GRIDLOCK' }],
+  [17, { on: 'purple', bus: true, ps: { GA: 'flat' }, you: false, cam: FC19('GA', 3.6, 3.2), lab: 'GAIL', lfg: '#3b6fd6' }],
+  [18, { on: 'purple', bus: true, ps: { GA: 'sleep' }, you: false, upd2: (t, d, c, W) => { c.GA.head.rotation.z = 0.3; talk19(W, c, 'GA', 'ZZZ', t, { size: 0.3, fg: '#3b6fd6' }); }, cam: FC19('GA', 3.6, 3.2), lab: 'NAP TIME' }],
+  [19, { NP: [-1.8, 0.4, PI / 2], ps: { NP: 'happy walk' }, you: false, upd2: (t, d, c) => { c.NP.g.position.x = -1.8 + t * 1.4; }, cam: cam10([0.0, 2.8, 6.6], [0, 1.4, 0.4], 0.4), lab: 'NORMAL PEOPLE', lfg: '#6b6b6b' }],
+  [20, { NP: [-0.6, 0.4, PI / 2], ps: { NP: 'happy walk' }, you: false, upd2: (t, d, c) => { c.NP.g.position.x = -0.6 + t * 1.4; }, cam: cam10([0.0, 2.8, 6.0], [0.4, 1.4, 0.4], 0.4), lab: 'CROSSING', lfg: '#6b6b6b' }],
+  [21, { press: true, at: [1.0, -1.2, 0], pose: 'sad', upd2: press23(14), cam: 'face', r0: 3.4, r1: 3.0, lab: 'STILL PRESSING' }],
+  [22, { pigeon: true, you: false, cam: cam10([-0.8, 1.2, 3.6], [-1.4, 0.6, 0.4], 0.3), lab: 'RUTH', lfg: '#6a7a8a' }],
+  [23, { pigeon: true, you: false, upd2: (t, d, c) => { c.PG.position.x = -1.6 + t * 1.0; c.PG.position.y = 0.05 + Math.abs(sin(t * 10)) * 0.05; }, cam: cam10([0.0, 1.6, 4.4], [-0.6, 0.6, 0.4], 0.3), lab: 'CROSSES', lfg: '#6a7a8a' }],
+  [24, { NP: [2.6, -1.2, 0], ps: { NP: 'happy' }, you: false, upd2: (t, d, c, W) => { if (!c.HD) { c.HD = hotdog(); c.HD.scale.setScalar(1.2); holdIn(c.NP, c.HD, 'rArm', -0.15, 0.12); c.HD.rotation.y = PI / 2; } c.NP.rArm.rotation.x = -1.8 - Math.abs(sin(t * 4)) * 0.4; }, cam: FC19('NP', 3.6, 3.2), lab: 'NORMAL PEOPLE', lfg: '#6b6b6b' }],
+  [25, { NP: [2.6, -1.2, 0], ps: { NP: 'happy' }, you: false, upd2: (t, d, c, W) => { if (!c.HD) { c.HD = hotdog(); c.HD.scale.setScalar(1.2); holdIn(c.NP, c.HD, 'rArm', -0.15, 0.12); c.HD.rotation.y = PI / 2; } c.NP.rArm.rotation.x = -2.2; }, cam: FC19('NP', 3.2, 2.8), lab: 'NOM', lfg: '#6b6b6b' }],
+  [26, { at: [1.0, -1.0, 0], cold: true, tag: true, pose: 'sad', w: { sky: 0xb8d0e8 }, upd2: () => ({ tint: 'rgba(120,180,255,0.18)' }), cam: cam10([1.6, 2.4, 2.4], [0.8, 1.7, -0.7], 0.2), lab: 'COLD', lfg: '#3b6fd6' }],
+  [27, { btn: false, at: [1.0, -1.2, 0], mk: o => youXW23({ btn: true, dog: false }), pose: 'shock', cam: cam10([2.2, 2.6, 2.6], [1.0, 1.7, -1.2], 0.3), lab: 'OOPS' }],
+  [28, { sc: 'home', at: [-0.9, -0.6, 0.3], pose: 'happy', cam: cam10([0.4, 2.4, 5.0], [0, 1.4, -1.2], 0.4), lab: 'HOME' }],
+  [29, { sc: 'home', you: false, cam: cam10([0.9, 1.4, 0.6], [0.7, 1.05, -1.4], 0.3) }],
+  [30, { sc: 'home', you: false, upd2: (t, d, c, W) => word19(W, c, 'hr', '♥', 0.7, 1.7, -1.3, t, { size: 0.3, fg: '#ff3b6b' }), cam: cam10([0.9, 1.4, 0.4], [0.7, 1.1, -1.4], 0.3), lab: 'BEST FRIEND', lfg: '#ff3b6b' }],
+  [31, { sc: 'home', mk: o => youXW23({ btn: true, dog: false }), at: [0, 0.4, 0], pose: 'sad', cam: 'face', r0: 3.0, r1: 2.6 }],
+  [32, { sc: 'home', mk: o => youXW23({ btn: true, dog: false }), at: [0, 0.4, 0], pose: 'smug', cam: 'face', r0: 2.6, r1: 2.2 }],
+]);

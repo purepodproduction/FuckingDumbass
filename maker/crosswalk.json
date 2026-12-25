@@ -1,0 +1,185 @@
+{
+ "duration": 37.197,
+ "captions": [
+  {
+   "text": "NORMAL PEOPLE",
+   "start": 0.3,
+   "end": 1.114
+  },
+  {
+   "text": "PRESS THE CROSSWALK BUTTON",
+   "start": 1.114,
+   "end": 2.405
+  },
+  {
+   "text": "ONCE",
+   "start": 2.405,
+   "end": 2.875
+  },
+  {
+   "text": "NOT YOU",
+   "start": 2.875,
+   "end": 3.488
+  },
+  {
+   "text": "YOU'RE ON ELM STREET",
+   "start": 3.528,
+   "end": 4.685
+  },
+  {
+   "text": "HOLDING A HOT DOG",
+   "start": 4.685,
+   "end": 5.898
+  },
+  {
+   "text": "HIS NAME IS RODNEY",
+   "start": 5.938,
+   "end": 7.308
+  },
+  {
+   "text": "THE SIGN SAYS",
+   "start": 7.308,
+   "end": 8.202
+  },
+  {
+   "text": "\"PRESS ONCE.\"",
+   "start": 8.242,
+   "end": 9.156
+  },
+  {
+   "text": "SO YOU",
+   "start": 9.196,
+   "end": 9.865
+  },
+  {
+   "text": "BEING A",
+   "start": 9.865,
+   "end": 10.588
+  },
+  {
+   "text": "FUCKING DUMBASS",
+   "start": 10.588,
+   "end": 11.558
+  },
+  {
+   "text": "PRESS IT ELEVEN THOUSAND TIMES",
+   "start": 11.808,
+   "end": 13.714
+  },
+  {
+   "text": "THE LIGHT TURNS RED",
+   "start": 13.714,
+   "end": 14.961
+  },
+  {
+   "text": "THEN GREEN",
+   "start": 15.001,
+   "end": 15.831
+  },
+  {
+   "text": "THEN PURPLE",
+   "start": 15.831,
+   "end": 16.684
+  },
+  {
+   "text": "EVERY CAR IN THE CITY STOPS",
+   "start": 16.724,
+   "end": 18.372
+  },
+  {
+   "text": "A BUS DRIVER NAMED GAIL",
+   "start": 18.372,
+   "end": 19.888
+  },
+  {
+   "text": "TAKES A NAP",
+   "start": 19.888,
+   "end": 20.735
+  },
+  {
+   "text": "NORMAL PEOPLE",
+   "start": 20.775,
+   "end": 21.624
+  },
+  {
+   "text": "CROSS THE STREET",
+   "start": 21.624,
+   "end": 22.539
+  },
+  {
+   "text": "YOU'RE STILL PRESSING",
+   "start": 22.539,
+   "end": 23.516
+  },
+  {
+   "text": "A PIGEON NAMED RUTH",
+   "start": 23.556,
+   "end": 24.809
+  },
+  {
+   "text": "CROSSES INSTEAD",
+   "start": 24.809,
+   "end": 25.86
+  },
+  {
+   "text": "NORMAL PEOPLE",
+   "start": 25.86,
+   "end": 26.701
+  },
+  {
+   "text": "EAT THEIR HOT DOG",
+   "start": 26.701,
+   "end": 27.668
+  },
+  {
+   "text": "RODNEY IS COLD",
+   "start": 27.708,
+   "end": 28.942
+  },
+  {
+   "text": "THE BUTTON FALLS OFF",
+   "start": 28.942,
+   "end": 30.193
+  },
+  {
+   "text": "YOU TAKE IT HOME",
+   "start": 30.233,
+   "end": 31.446
+  },
+  {
+   "text": "IT'S YOUR",
+   "start": 31.566,
+   "end": 32.304
+  },
+  {
+   "text": "FUCKING BEST FRIEND",
+   "start": 32.304,
+   "end": 33.635
+  },
+  {
+   "text": "SO YOU'RE A",
+   "start": 34.085,
+   "end": 35.11
+  },
+  {
+   "text": "FUCKING DUMBASS",
+   "start": 35.11,
+   "end": 36.197
+  }
+ ],
+ "swears": [
+  [
+   10.409,
+   10.834
+  ],
+  [
+   32.11,
+   32.635
+  ],
+  [
+   34.916,
+   35.416
+  ]
+ ],
+ "provider": "kokoro:bm_george:1"
+}
