@@ -15013,3 +15013,50 @@ videos.hedge = V19(hdS23, [
   [31, { hedge: 'big', clip: true, at: [1.4, 1.6, -0.3], pose: 'sad', cam: 'face', r0: 3.0, r1: 2.6 }],
   [32, { hedge: 'big', clip: true, at: [1.4, 1.6, -0.3], pose: 'smug', cam: 'face', r0: 2.6, r1: 2.2 }],
 ]);
+
+/* =========================== COUPON / PICKLES (batch 23, normal people vs you) =========================== */
+function pjar23(s = 1, lab = true) { const g = new THREE.Group(); g.add(cyl(0.18, 0.18, 0.45, 0x5a9a2a, 10, 0, 0.225, 0)); g.add(cyl(0.19, 0.19, 0.08, 0xd9b84a, 10, 0, 0.49, 0)); if (lab) g.add(box(0.3, 0.16, 0.02, 0xfff7e0, 0, 0.24, 0.18)); g.scale.setScalar(s); return g; }
+function jarPile23(W, n, x0, x1, z0, z1, layers = 1, seed = 2) { const r = rng(seed); const geo = new THREE.CylinderGeometry(0.18, 0.18, 0.5, 8); const m = new THREE.InstancedMesh(geo, mat(0x5a9a2a), n); const M = new THREE.Matrix4(); for (let i = 0; i < n; i++) { const L = i % layers; M.makeTranslation(lerp(x0, x1, r()), 0.25 + L * 0.5, lerp(z0, z1, r())); m.setMatrixAt(i, M); } m.castShadow = true; W.scene.add(m); const lids = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.19, 0.19, 0.06, 8), mat(0xd9b84a), n); for (let i = 0; i < n; i++) { m.getMatrixAt(i, M); M.elements[13] += 0.27; lids.setMatrixAt(i, M); } W.scene.add(lids); }
+function tammy23() { return guy20({ shirt: 0xd9342b, pants: 0x2a2a3a, hair: 0xf2d06a, skin: 0xf6dcc0, long: true, vest: 0x2e8b3e, name: 'TAMMY' }); }
+function npCP23(o = {}) { const P = normalGuy(); if (o.coupon) { const T = paper9('$1 OFF', 0.4, 0.26, '#2e8b3e'); holdIn(P, T, 'rArm', -0.2, 0.15); T.rotation.x = PI / 2; P.rArm.rotation.x = -1.5; } if (o.sand) { const s = sandwich17(false); s.scale.setScalar(1.4); holdIn(P, s, 'rArm', -0.15, 0.15); P.rArm.rotation.x = -1.4; const j = pjar23(0.5); holdIn(P, j, 'lArm', -0.15, 0.1); P.lArm.rotation.x = -1.2; } return P; }
+function youCU23(o = {}) { const P = guy20({ shirt: 0x6ad36a, pants: 0x3a3a6a, hair: 0xd8d8d8, skin: 0xe0ac69, shoe: 0x2a2a2a, brow: 0xaaaaaa, glasses: 0x2a5a2a, bun: true }); P.torso.add(box(0.74, 0.06, 0.44, 0x2e8b3e, 0, 0.4, 0)); if (o.coupon) { const T = paper9('PICKLES\nBUY 1 GET 1', 0.5, 0.36, '#2e8b3e'); holdIn(P, T, 'rArm', -0.2, 0.18); T.rotation.x = PI / 2 - 0.2; P.rArm.rotation.x = -1.5; } if (o.jar) { const j = pjar23(0.9); holdIn(P, j, 'rArm', -0.2, 0.1); P.rArm.rotation.x = -1.3; } return P; }
+function setCU23(W, o = {}) { const c = {};
+  if (o.sc === 'store') { storeSet(W, 'PICKLES'); if (o.shelf) { for (let i = 0; i < 24; i++) { const J = pjar23(1); J.position.set(-2.0 + (i % 8) * 0.55, 0.7 + Math.floor(i / 8) * 0.7, -5.4); W.scene.add(J); } } if (o.carts) { for (let i = 0; i < o.carts; i++) { const C = cart(); C.position.set(-4 + (i % 6) * 1.4, 0, 1.4 - Math.floor(i / 6) * 1.6); C.rotation.y = PI / 2; W.scene.add(C); for (let k = 0; k < 6; k++) { const J = pjar23(0.9, false); J.position.set(-0.25 + (k % 3) * 0.25, 0.75 + Math.floor(k / 3) * 0.4, -0.2 + (k % 2) * 0.3); C.add(J); } } } if (o.till) { W.scene.add(box(3.0, 1.0, 0.8, 0x5a5a6a, 0, 0.5, -0.6)); W.scene.add(box(3.0, 0.05, 0.8, 0x222222, 0, 1.02, -0.6)); const R = grp20(box(0.5, 0.4, 0.4, 0x333333, 0, 0, 0), box(0.4, 0.25, 0.05, 0x3bff6a, 0, 0.1, 0.21)); R.position.set(0.9, 1.25, -0.7); W.scene.add(R); if (o.jarsOn) for (let i = 0; i < 10; i++) { const J = pjar23(0.8); J.position.set(-1.4 + (i % 3) * 0.3, 1.05 + Math.floor(i / 3) * 0.4, -0.5 - (i % 2) * 0.2); W.scene.add(J); } } }
+  else if (o.sc === 'kitchen') { kitchen20(W); const T = tbl22(W, 0, 0.8, 2.0, 1.2, 0x8a5a3a, 1.0); if (o.bowl) { const B = grp20(cyl(0.3, 0.2, 0.18, 0xffffff, 12, 0, 0.09, 0), cyl(0.28, 0.28, 0.01, o.bowl === 'soup' ? 0x8ab83a : 0xfff6e0, 12, 0, 0.17, 0)); B.position.set(0, 1.05, 0.9); W.scene.add(B); const r = rng(3); for (let i = 0; i < 8; i++) { const p = cyl(0.04, 0.04, 0.03, 0x4a8a2a, 8, (r() - 0.5) * 0.4, 1.25, 0.9 + (r() - 0.5) * 0.4); W.scene.add(p); } if (o.bowl === 'cereal') { const bx = grp20(box(0.5, 0.7, 0.18, 0x2e8b3e, 0, 0, 0)); const s = sign9('PICKLE\nO\'S', 0.44, 0.5, '#2e8b3e', '#ffd21f'); s.position.z = 0.1; bx.add(s); bx.position.set(-0.6, 1.4, 0.7); W.scene.add(bx); } } if (o.sand) { const s = sandwich17(false); s.scale.setScalar(1.6); s.position.set(0, 1.12, 0.9); W.scene.add(s); const J = pjar23(0.7); J.position.set(0.5, 1.05, 0.8); W.scene.add(J); } }
+  else if (o.sc === 'pantry' || o.sc === 'proom') { room(W.scene, 0xf2e8c8, 0x9a7a5a, 14, false); for (let k = 0; k < 4; k++) W.scene.add(box(4.0, 0.08, 0.8, 0xb8844a, 0, 0.8 + k * 0.8, -2.5)); if (o.sc === 'pantry') { for (const [x, k, col] of [[-1.4, 0, 0xd9342b], [-0.6, 0, 0xffd21f], [0.4, 1, 0x3b6fd6], [1.2, 2, 0xf28c28], [-1.0, 2, 0xffffff]]) W.scene.add(box(0.3, 0.4, 0.3, col, x, 1.04 + k * 0.8, -2.5)); const J = pjar23(0.9); J.position.set(0.0, 2.44, -2.5); W.scene.add(J); } else { jarPile23(W, 900, -5, 5, -2.8, 3.5, 3, 4); const s = sign9('PICKLE ROOM', 1.6, 0.4, '#2e8b3e', '#ffd21f'); s.position.set(0, 4.6, -2.85); W.scene.add(s); } }
+  else { room(W.scene, 0xd8e8c8, 0x9a7a5a, 14, false); if (o.dog) { const D = dog(0xd8b888); D.scale.setScalar(1.3); D.position.set(0.2, 0, 0.6); D.rotation.y = -0.3; W.scene.add(D); if (o.dtag) tagOn22(D, 'DUMPLING', 0, 0.55, 0.48, 0.34, 0.2); c.DG = D; if (o.stink) { const ls = []; for (let i = 0; i < 6; i++) { const l = glow15(box(0.05, 0.4, 0.05, 0), 0x8ad83a); W.scene.add(l); ls.push(l); } c.sk = t => ls.forEach((l, i) => { const k = (t * 0.7 + i / 6) % 1; l.position.set(0.2 + sin(i * 2.3) * 0.6, 1.0 + k * 1.6, 0.6 + Math.cos(i * 1.7) * 0.4); l.rotation.z = sin(t * 5 + i) * 0.4; }); } } }
+  ppl22(W, c, o, { NP: npCP23, TA: tammy23 }); return c; }
+const cuS23 = G20((W, o) => setCU23(W, o), o => youCU23(o));
+videos.coupon = V19(cuS23, [
+  [0, { sc: 'store', NP: [0, 1.2, 0], coupon: true, ps: { NP: 'happy' }, you: false, cam: FC19('NP', 4.4, 4.0), lab: 'NORMAL PEOPLE', lfg: '#6b6b6b' }],
+  [1, { sc: 'store', NP: [0, 1.2, 0], coupon: true, ps: { NP: 'happy' }, you: false, cam: cam10([0.6, 2.2, 3.6], [0.4, 1.7, 1.2], 0.3), lab: 'A COUPON', lfg: '#6b6b6b' }],
+  [2, { sc: 'store', NP: [0, 1.2, 0], coupon: true, ps: { NP: 'happy' }, you: false, cam: FC19('NP', 4.0, 3.6), lab: '$1', lfg: '#6b6b6b' }],
+  [3, { sc: 'store', at: [0, 1.2, 0], pose: 'smug', cam: 'face', r0: 3.4, r1: 3.0, lab: 'NOT YOU' }],
+  [4, { sc: 'store', coupon: true, at: [0, 1.2, 0], pose: 'gasp', cam: cam10([0.5, 2.6, 4.6], [0.2, 1.9, 1.2], 0.3) }],
+  [5, { sc: 'store', coupon: true, at: [0, 1.2, 0], pose: 'happy', cam: cam10([0.4, 2.2, 4.2], [0.3, 1.8, 1.4], 0.25), lab: 'PICKLES', lfg: '#2e8b3e' }],
+  [6, { sc: 'store', coupon: true, at: [0, 1.2, 0], pose: 'happy', cam: cam10([0.4, 2.2, 4.0], [0.3, 1.8, 1.4], 0.2), lab: 'BUY 1 GET 1 FREE', lfg: '#2e8b3e' }],
+  [7, { sc: 'store', coupon: true, at: [0, 1.2, 0], pose: 'shock', cam: 'face', r0: 3.0, r1: 2.6, lab: 'NO LIMIT' }],
+  [8, push8(W => { storeSet(W, 'PICKLES'); }, () => youCU23(), [0, 1.2, 0])],
+  [11, { sc: 'store', shelf: true, carts: 6, at: [0, 2.6, 0], pose: 'happy armsup', cam: cam10([0.4, 3.4, 9.0], [0, 1.6, 0], 0.4), lab: '4,000 JARS' }],
+  [12, { sc: 'store', till: true, TA: [0, -1.4, 0], ps: { TA: 'happy' }, you: false, cam: FC19('TA', 3.6, 3.2), lab: 'TAMMY', lfg: '#d9342b' }],
+  [13, { sc: 'store', till: true, jarsOn: true, TA: [0, -1.4, 0], ps: { TA: 'talk' }, you: false, cam: FC19('TA', 3.4, 3.0) }],
+  [14, { sc: 'store', till: true, jarsOn: true, TA: [0, -1.4, 0], ps: { TA: 'talk gasp' }, you: false, cam: FC19('TA', 3.0, 2.6), lab: 'ARE YOU SURE?' }],
+  [15, { sc: 'store', till: true, jarsOn: true, at: [0, 0.8, PI], pose: 'smug', cam: (t, d, c, W) => camFace(W, c.P, t, d, { r0: 3.2, r1: 2.8, facing: PI, ang: 0.2 }), lab: 'SURE' }],
+  [16, { sc: 'store', carts: 11, at: [3.6, 2.4, -0.6], pose: 'happy', cam: cam10([0.6, 4.4, 9.6], [0, 1.2, 0], 0.4), lab: '11 CARTS' }],
+  [17, { sc: 'kitchen', sand: true, NP: [0, 0.0, 0], ps: { NP: 'happy' }, you: false, cam: FC19('NP', 4.0, 3.6), lab: 'NORMAL PEOPLE', lfg: '#6b6b6b' }],
+  [18, { sc: 'kitchen', sand: true, you: false, cam: cam10([0.4, 2.0, 2.8], [0.1, 1.2, 0.9], 0.3), lab: 'ONE PICKLE', lfg: '#6b6b6b' }],
+  [19, { sc: 'kitchen', bowl: 'cereal', at: [0, 0.0, 0], pose: 'happy', cam: cam10([0.6, 2.6, 4.6], [0.0, 1.6, 0.6], 0.3), lab: "PICKLE O'S", lfg: '#2e8b3e' }],
+  [20, { sc: 'kitchen', bowl: 'soup', you: false, cam: cam10([0.3, 2.0, 2.6], [0, 1.15, 0.9], 0.3), lab: 'PICKLE SOUP', lfg: '#2e8b3e' }],
+  [21, { dog: true, dtag: true, you: false, cam: cam10([0.6, 1.8, 3.6], [0.2, 0.9, 0.6], 0.3), lab: 'DUMPLING', lfg: '#c8a21a' }],
+  [22, { dog: true, stink: true, you: false, upd2: (t, d, c) => c.sk(t), cam: cam10([0.6, 2.0, 4.0], [0.2, 1.2, 0.6], 0.3), lab: 'PICKLE DOG', lfg: '#2e8b3e' }],
+  [23, { sc: 'pantry', NP: [1.2, 0.4, -0.3], ps: { NP: 'happy' }, you: false, cam: cam10([0.6, 2.8, 6.6], [0.6, 1.8, -1], 0.4), lab: 'NORMAL PEOPLE', lfg: '#6b6b6b' }],
+  [24, { sc: 'pantry', you: false, cam: cam10([0.3, 2.4, 3.6], [0, 1.8, -2.5], 0.3), lab: 'A PANTRY', lfg: '#6b6b6b' }],
+  [25, { sc: 'proom', at: [0, 3.0, 0, 1.55], pose: 'happy armsup', cam: cam10([0.4, 4.4, 9.0], [0, 2.4, 0], 0.4) }],
+  [26, { sc: 'proom', at: [0, 3.0, 0, 1.55], pose: 'happy', cam: cam10([0.4, 3.8, 7.0], [0, 2.6, 0.6], 0.4), lab: 'PICKLE ROOM', lfg: '#2e8b3e' }],
+  [27, { sc: 'store', till: true, TA: [0, -1.4, 0], ps: { TA: 'happy wave' }, you: false, cam: FC19('TA', 3.6, 3.2), lab: 'TAMMY', lfg: '#d9342b' }],
+  [28, { sc: 'proom', coupon: true, at: [0, 3.0, 0, 1.55], pose: 'gasp', cam: cam10([0.4, 3.8, 6.4], [0, 3.0, 1.0], 0.4), lab: 'A NEW COUPON' }],
+  [29, { sc: 'proom', coupon: true, at: [0, 3.0, 0, 1.55], pose: 'gasp', cam: cam10([0.4, 3.8, 6.0], [0.3, 3.2, 1.6], 0.3) }],
+  [30, { sc: 'proom', coupon: true, at: [0, 3.0, 0, 1.55], pose: 'shock', cam: 'face', r0: 3.0, r1: 2.6, lab: 'PICKLES', lfg: '#2e8b3e' }],
+  [31, { sc: 'proom', at: [0, 3.0, 0, 1.55], pose: 'sad', cam: 'face', r0: 3.0, r1: 2.6 }],
+  [32, { sc: 'proom', at: [0, 3.0, 0, 1.55], pose: 'smug', cam: 'face', r0: 2.6, r1: 2.2 }],
+]);

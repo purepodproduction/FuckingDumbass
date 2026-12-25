@@ -1,0 +1,185 @@
+{
+ "duration": 34.409,
+ "captions": [
+  {
+   "text": "NORMAL PEOPLE",
+   "start": 0.3,
+   "end": 1.165
+  },
+  {
+   "text": "USE A COUPON",
+   "start": 1.165,
+   "end": 2.081
+  },
+  {
+   "text": "THEY SAVE A DOLLAR",
+   "start": 2.081,
+   "end": 3.08
+  },
+  {
+   "text": "NOT YOU",
+   "start": 3.12,
+   "end": 3.751
+  },
+  {
+   "text": "YOU FIND A COUPON",
+   "start": 3.751,
+   "end": 4.793
+  },
+  {
+   "text": "FOR PICKLES",
+   "start": 4.793,
+   "end": 5.516
+  },
+  {
+   "text": "BUY ONE, GET ONE FREE",
+   "start": 5.556,
+   "end": 6.955
+  },
+  {
+   "text": "NO LIMIT",
+   "start": 6.955,
+   "end": 7.78
+  },
+  {
+   "text": "SO YOU",
+   "start": 7.82,
+   "end": 8.489
+  },
+  {
+   "text": "BEING A",
+   "start": 8.489,
+   "end": 9.213
+  },
+  {
+   "text": "FUCKING DUMBASS",
+   "start": 9.213,
+   "end": 10.183
+  },
+  {
+   "text": "BUY FOUR THOUSAND JARS",
+   "start": 10.433,
+   "end": 11.901
+  },
+  {
+   "text": "THE CASHIER IS NAMED TAMMY",
+   "start": 11.901,
+   "end": 13.5
+  },
+  {
+   "text": "TAMMY SAYS",
+   "start": 13.54,
+   "end": 14.369
+  },
+  {
+   "text": "\"ARE YOU SURE?\"",
+   "start": 14.369,
+   "end": 15.263
+  },
+  {
+   "text": "YOU'RE SURE",
+   "start": 15.303,
+   "end": 16.03
+  },
+  {
+   "text": "IT TAKES ELEVEN CARTS",
+   "start": 16.03,
+   "end": 17.489
+  },
+  {
+   "text": "NORMAL PEOPLE",
+   "start": 17.529,
+   "end": 18.438
+  },
+  {
+   "text": "HAVE A PICKLE WITH LUNCH",
+   "start": 18.438,
+   "end": 19.786
+  },
+  {
+   "text": "YOU HAVE PICKLE CEREAL",
+   "start": 19.786,
+   "end": 20.955
+  },
+  {
+   "text": "PICKLE SOUP",
+   "start": 20.995,
+   "end": 21.748
+  },
+  {
+   "text": "YOUR DOG DUMPLING",
+   "start": 21.748,
+   "end": 22.899
+  },
+  {
+   "text": "SMELLS LIKE PICKLES",
+   "start": 22.899,
+   "end": 24.055
+  },
+  {
+   "text": "NORMAL PEOPLE",
+   "start": 24.095,
+   "end": 24.89
+  },
+  {
+   "text": "HAVE A PANTRY",
+   "start": 24.89,
+   "end": 25.672
+  },
+  {
+   "text": "YOU HAVE A",
+   "start": 25.672,
+   "end": 26.296
+  },
+  {
+   "text": "PICKLE ROOM",
+   "start": 26.296,
+   "end": 26.941
+  },
+  {
+   "text": "TAMMY SENDS YOU",
+   "start": 26.981,
+   "end": 28.049
+  },
+  {
+   "text": "ANOTHER COUPON",
+   "start": 28.049,
+   "end": 29.056
+  },
+  {
+   "text": "IT'S FOR",
+   "start": 29.176,
+   "end": 29.857
+  },
+  {
+   "text": "FUCKING PICKLES",
+   "start": 29.857,
+   "end": 30.847
+  },
+  {
+   "text": "SO YOU'RE A",
+   "start": 31.297,
+   "end": 32.322
+  },
+  {
+   "text": "FUCKING DUMBASS",
+   "start": 32.322,
+   "end": 33.409
+  }
+ ],
+ "swears": [
+  [
+   9.034,
+   9.459
+  ],
+  [
+   29.677,
+   30.102
+  ],
+  [
+   32.128,
+   32.628
+  ]
+ ],
+ "provider": "kokoro:bm_george:1"
+}
