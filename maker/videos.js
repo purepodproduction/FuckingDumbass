@@ -14750,3 +14750,57 @@ videos.sprinkler = V19(spS23, [
   [33, { sc: 'living', dog: true, hat: true, dogAt: [1.4, 1.4, 0.0], at: [-0.4, 0.4, 0.2], pose: 'sad', upd2: bob23, cam: 'face', r0: 3.0, r1: 2.6 }],
   [34, { sc: 'living', dog: true, hat: true, dogAt: [1.4, 1.4, 0.0], at: [-0.4, 0.4, 0.2], pose: 'smug', upd2: bob23, cam: 'face', r0: 2.6, r1: 2.2 }],
 ]);
+
+/* =========================== COMPOST / BERNARD (batch 23, time skips) =========================== */
+function pile23(s = 1, o = {}) { const g = new THREE.Group(); const m = blob(1, 0x6a4a2a, 0, 0, 0, 1); m.scale.set(1.3 * s, 0.6 * s, 1.1 * s); g.add(m); const r = rng(3); for (let i = 0; i < 14 * s; i++) { const a = r() * 6, rr = r() * 1.0 * s; g.add(box(0.15, 0.06, 0.1, [0x4a8a2a, 0xd9b84a, 0x8a5a3a, 0xd9342b][i % 4], Math.cos(a) * rr, 0.55 * s * Math.sqrt(Math.max(0, 1 - (rr / (1.25 * s)) ** 2)), sin(a) * rr * 0.85)); } if (o.tag) { const st = grp20(box(0.05, 1.0, 0.05, 0x8a6a4a, 0, 0.5, 0)); const t = nameTag('BERNARD', 0.5, 0.3); t.position.set(0, 0.95, 0.04); st.add(t); st.position.set(1.4 * s + 0.2, 0, 0.6); g.add(st); } return g; }
+function banana23() { const g = new THREE.Group(); for (let i = 0; i < 4; i++) { const b = box(0.1, 0.1, 0.16, 0xffd21f, 0, 0, i * 0.14); b.position.y = Math.abs(i - 1.5) * 0.06; g.add(b); } g.add(box(0.05, 0.05, 0.08, 0x5a3a1a, 0, 0.1, -0.1)); return g; }
+function lamp23() { const g = new THREE.Group(); g.add(cyl(0.2, 0.24, 0.07, 0xd9b84a, 12, 0, 0.035, 0)); g.add(cyl(0.04, 0.04, 1.0, 0xd9b84a, 8, 0, 0.55, 0)); g.add(cyl(0.2, 0.36, 0.4, 0xffe78a, 12, 0, 1.1, 0)); return g; }
+function fancy23() { const g = new THREE.Group(); g.add(box(4.6, 3.4, 3.2, 0xf2e8d8, 0, 1.7, 0)); const roof = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 3.6, 2.0, 4), mat(0x3a5a8a)); roof.position.y = 4.4; roof.rotation.y = PI / 4; roof.scale.set(1, 1, 0.8); g.add(roof); for (const x of [-1.6, -0.6, 0.6, 1.6]) g.add(cyl(0.15, 0.15, 3.0, 0xffffff, 10, x, 1.5, 1.8)); g.add(box(4.8, 0.2, 1.0, 0xffffff, 0, 3.1, 1.8)); g.add(box(1.0, 1.8, 0.06, 0x2a5a3a, 0, 0.9, 1.62)); for (const x of [-1.4, 1.4]) { const w = box(0.9, 0.9, 0.06, 0xfff3a0, x, 2.0, 1.62); w.material = basic9(0xfff3a0); g.add(w); } g.add(box(0.5, 1.2, 0.5, 0x8a5a4a, 1.4, 5.0, 0)); const s = sign9('BERNARD\nMANOR', 1.4, 0.5, '#ffffff', '#3a5a8a'); s.position.set(0, 3.1, 2.31); g.add(s); return g; }
+function walter23(o = {}) { const P = guy20({ shirt: 0xd9a03a, pants: 0x5a4a3a, hair: 0x8a8a8a, skin: 0xc68642, stache: 0x8a8a8a, hat: 0x5a7a3a, hatH: 0.14, name: 'WALTER' }); if (o.pc) { const T = paper9('GREETINGS\nFROM BERNARD', 0.5, 0.36, '#2e8b3e'); holdIn(P, T, 'rArm', -0.2, 0.15); T.rotation.x = PI / 2; P.rArm.rotation.x = -1.5; } return P; }
+function youCP23(o = {}) { const P = guy20({ shirt: 0xd9342b, pants: 0x3a5a3a, hair: 0x6a3a1a, skin: 0xf1c27d, shoe: 0x5a3a1a, brow: 0x4a2a1a, beard: 0x6a3a1a }); P.torso.add(box(0.76, 0.85, 0.06, 0x5a8a3a, 0, 0.42, 0.2)); if (o.pc) { const T = paper9('GREETINGS\nFROM BERNARD', 0.6, 0.42, '#2e8b3e'); holdIn(P, T, 'rArm', -0.2, 0.2); T.rotation.x = PI / 2 - 0.3; P.rArm.rotation.x = -1.6; } if (o.item) { const I = o.item === 'banana' ? banana23() : lamp23(); I.scale.setScalar(o.item === 'banana' ? 1.4 : 0.8); holdIn(P, I, 'rArm', -0.15, 0.12); P.rArm.rotation.x = -1.3; } return P; }
+function setCP23(W, o = {}) { const c = {}; outside(W.scene, 0x5cc85c, false); W.scene.add(sunSprite()); const H = house(0xd8c8a8); H.position.set(-2.5, 0, -9); H.scale.setScalar(o.small ? 0.8 : 1); W.scene.add(H); W.scene.add(fence(-5.5, -14, 14));
+  const ps = o.pile ?? 1; if (ps) { const Pl = pile23(ps, { tag: o.tag }); Pl.position.set(0, 0, -0.6); W.scene.add(Pl); c.PL = Pl; }
+  if (o.stuff) { const r = rng(7); for (let i = 0; i < o.stuff; i++) { const B = banana23(); B.position.set((r() - 0.5) * 2.0, 0.5 + r() * 0.15, -0.6 + (r() - 0.5) * 1.4); B.rotation.y = r() * 6; W.scene.add(B); } }
+  if (o.lamp) { const L = lamp23(); L.position.set(0.4, 0.45, -0.3); L.rotation.z = 0.5; W.scene.add(L); }
+  if (o.couch) { const C = couch(0x8a6ad8); C.position.set(-0.3, 0.45, -0.9); C.rotation.set(0.25, 0.3, 0.15); W.scene.add(C); }
+  if (o.steam) c.st = puffs17(W, 8, 0xdddddd);
+  if (o.neigh) { for (const [i, x] of [[0, -2.2], [1, -0.8], [3, 0.8]]) { const N = person9(i + 2); N.g.position.set(x, 0, -6.5); W.scene.add(N.g); N.rArm.rotation.x = -1.5; N.mouth.scale.set(1.6, 2.6, 1); (c.nb = c.nb || []).push(N); } }
+  if (o.tomato) { const T = blob(1.6, 0xe8342b, 0, 0, 0, 2); T.scale.set(1.1, 0.9, 1.1); T.position.set(o.tomato[0], 1.4 + (o.tomato[2] ?? 0), o.tomato[1]); W.scene.add(T); W.scene.add(box(0.8, 0.2, 0.8, 0x2e8b3e, o.tomato[0], 2.9 + (o.tomato[2] ?? 0), o.tomato[1])); W.scene.add(box(0.12, 0.5, 0.12, 0x2e8b3e, o.tomato[0], 3.2 + (o.tomato[2] ?? 0), o.tomato[1])); }
+  if (o.car) { const K = car(0xf2c21f); K.position.set(...o.car); K.rotation.y = PI / 2; W.scene.add(K); }
+  if (o.forest) { const r = rng(12); for (let i = 0; i < o.forest; i++) { const x = (r() - 0.5) * 18, z = -5 + r() * 9; if (Math.abs(x) < 2.4 && z > -2 && z < 4) continue; W.scene.add(tree(x, z, 1.2 + r() * 1.2)); } }
+  if (o.fancy) { const F = fancy23(); F.position.set(...(o.fancyAt || [0, 0.9, -1.4])); W.scene.add(F); c.FY = F; }
+  ppl22(W, c, o, { WA: walter23 }); return c; }
+const cpS23 = G20((W, o) => setCP23(W, o), o => youCP23(o));
+const steam23 = (t, d, c) => { if (c.st) c.st(t, 0, 1.0 * (c.PL ? c.PL.scale.y : 1), -0.6); };
+videos.compost = V19(cpS23, [
+  [0, { day: 'DAY 1', pile: 0, at: [0, 0.8, 0], pose: 'happy', cam: cam10([0.4, 3.0, 7.0], [0, 1.7, 0], 0.4) }],
+  [1, { day: 'DAY 1', pile: 0.7, at: [1.3, 0.6, -0.4], pose: 'happy', cam: cam10([0.8, 2.9, 7.2], [0.7, 1.3, -0.2], 0.4), lab: 'COMPOST', lfg: '#6a4a2a' }],
+  [2, { day: 'DAY 1', pile: 0.7, you: false, cam: cam10([0.6, 4.0, 10.0], [-0.6, 1.4, -3], 0.5), lab: 'THE BACKYARD', lfg: '#2e8b3e' }],
+  [3, { day: 'DAY 1', pile: 0.7, tag: true, you: false, cam: cam10([0.9, 1.6, 3.6], [0.9, 0.8, 0], 0.3), lab: 'BERNARD', lfg: '#6a4a2a' }],
+  [4, { day: 'DAY 1', pile: 0.7, tag: true, WA: false, at: [-1.4, 1.0, 0.4], pose: 'talk', upd2: (t, d, c) => { c.P.lArm.rotation.x = -1.2; }, cam: 'face', r0: 3.2, r1: 2.8 }],
+  [5, { day: 'DAY 1', pile: 0.7, stuff: 4, you: false, cam: cam10([0.3, 2.0, 3.4], [0, 0.5, -0.6], 0.3), lab: 'FOOD SCRAPS', lfg: '#2e8b3e' }],
+  [6, push8(W => { outside(W.scene); }, () => youCP23(), [0, 0.6, 0])],
+  [9, { pile: 0.9, stuff: 6, lamp: true, couch: true, at: [1.7, 0.8, -0.4], pose: 'happy armsup', cam: cam10([1.0, 3.2, 8.4], [0.6, 1.4, -0.4], 0.4), lab: 'EVERYTHING' }],
+  [10, { pile: 0.9, stuff: 12, item: 'banana', at: [1.3, 0.6, -0.5], pose: 'happy', cam: cam10([1.0, 2.6, 6.0], [0.7, 1.4, -0.3], 0.3), lab: 'BANANA PEELS', lfg: '#c8a21a' }],
+  [11, { pile: 0.9, stuff: 12, lamp: true, you: false, cam: cam10([0.6, 1.9, 3.6], [0.3, 0.9, -0.4], 0.3), lab: 'A LAMP', lfg: '#c8a21a' }],
+  [12, { pile: 0.9, stuff: 12, lamp: true, couch: true, you: false, cam: cam10([0.6, 2.6, 5.2], [0, 0.9, -0.6], 0.3), lab: 'YOUR OLD COUCH', lfg: '#8a6ad8' }],
+  [13, { day: 'DAY 5', pile: 1.6, steam: true, tag: true, you: false, upd2: steam23, cam: cam10([0.6, 3.4, 8.4], [0, 1.4, -0.6], 0.4) }],
+  [14, { day: 'DAY 5', pile: 1.6, steam: true, at: [2.1, 1.4, -0.5], pose: 'gasp', upd2: steam23, cam: cam10([1.2, 3.4, 9.0], [0.8, 1.6, -0.4], 0.4), lab: 'STEAMING' }],
+  [15, { day: 'DAY 5', pile: 1.6, steam: true, neigh: true, you: false, upd2: steam23, cam: cam10([0.4, 3.0, 4.0], [-0.4, 1.8, -6.5], 0.4) }],
+  [16, { day: 'DAY 5', pile: 1.6, steam: true, neigh: true, you: false, upd2: (t, d, c) => { steam23(t, d, c); return { tint: `rgba(255,80,0,${0.1 + 0.08 * sin(t * 8)})` }; }, cam: cam10([0.6, 3.6, 8.4], [0, 1.6, -1.4], 0.4), lab: 'VOLCANO' }],
+  [17, { day: 'DAY 9', pile: 1.4, at: [1.9, 1.4, -0.5], pose: 'flat', cam: cam10([1.0, 3.2, 8.6], [0.8, 1.6, -0.4], 0.4) }],
+  [18, { day: 'DAY 9', pile: 1.4, tomato: [0, -0.6, 0.5], you: false, cam: cam10([0.4, 3.2, 8.0], [0, 2.0, -0.6], 0.4), lab: 'A TOMATO', lfg: '#e8342b' }],
+  [19, { day: 'DAY 9', pile: 1.4, tomato: [-1.2, -0.6, 0.5], car: [2.6, 0, 0.4], you: false, cam: cam10([0.6, 3.4, 9.6], [0.4, 1.6, -0.2], 0.4), lab: 'CAR SIZED', lfg: '#e8342b' }],
+  [20, { day: 'DAY 12', pile: 1.4, forest: 50, at: [0, 2.6, 0], pose: 'shock', cam: cam10([0.4, 3.0, 8.0], [0, 1.6, 1.0], 0.4) }],
+  [21, { day: 'DAY 12', pile: 1.4, forest: 90, you: false, cam: cam10([0.6, 6.0, 13.0], [0, 1.6, -1], 0.5), lab: 'A FOREST', lfg: '#2e8b3e' }],
+  [22, { day: 'DAY 12', pile: 0, forest: 90, WA: [0, 1.4, 0], ps: { WA: 'gasp' }, you: false, upd2: (t, d, c) => { c.WA.head.rotation.y = sin(t * 2.5) * 0.7; }, cam: FC19('WA', 4.4, 3.8), lab: 'WALTER', lfg: '#d9a03a' }],
+  [23, { day: 'DAY 12', pile: 0, forest: 90, WA: [0, 1.4, 0], ps: { WA: 'shock walk' }, you: false, upd2: (t, d, c) => { c.WA.g.rotation.y = t * 1.5; }, cam: cam10([0.6, 4.2, 8.4], [0, 1.4, 1.0], 0.4), lab: 'LOST' }],
+  [24, { day: 'DAY 20', pile: 2.0, fancy: true, you: false, cam: cam10([0.6, 4.6, 14.0], [0, 3.0, -1.4], 0.5) }],
+  [25, { day: 'DAY 20', pile: 2.0, fancy: true, you: false, cam: cam10([0.6, 4.2, 11.0], [0, 3.0, -1.4], 0.5), lab: 'A HOUSE' }],
+  [26, { day: 'DAY 20', pile: 2.0, fancy: true, fancyAt: [3.0, 0.9, -2.0], you: false, cam: cam10([-1.0, 4.6, 12.0], [-0.4, 2.6, -5.0], 0.5), lab: 'NICER' }],
+  [27, { day: 'DAY 20', pile: 2.0, fancy: true, WA: [0, 1.0, 0, 0.9], ps: { WA: 'happy wave' }, you: false, cam: cam10([0.4, 3.6, 7.6], [0, 2.6, 0], 0.4), lab: 'WALTER', lfg: '#d9a03a' }],
+  [28, { pile: 0, small: true, pc: true, at: [0, 1.0, 0], pose: 'gasp', cam: cam10([0.4, 2.6, 4.8], [0, 1.9, 0], 0.4) }],
+  [29, { pile: 0, small: true, pc: true, at: [0, 1.0, 0], pose: 'sad', cam: cam10([0.3, 2.6, 5.0], [0, 1.9, 0.3], 0.3), lab: 'A POSTCARD', lfg: '#2e8b3e' }],
+  [30, { pile: 0, small: true, at: [0, 1.0, 0], pose: 'sad', cam: 'face', r0: 3.0, r1: 2.6 }],
+  [31, { pile: 0, small: true, at: [0, 1.0, 0], pose: 'smug', cam: 'face', r0: 2.6, r1: 2.2 }],
+]);
