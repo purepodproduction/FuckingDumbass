@@ -14804,3 +14804,55 @@ videos.compost = V19(cpS23, [
   [30, { pile: 0, small: true, at: [0, 1.0, 0], pose: 'sad', cam: 'face', r0: 3.0, r1: 2.6 }],
   [31, { pile: 0, small: true, at: [0, 1.0, 0], pose: 'smug', cam: 'face', r0: 2.6, r1: 2.2 }],
 ]);
+
+/* =========================== OFFICE CHAIR / TOBIAS (batch 23, normal people vs you) =========================== */
+function chair23(h = 0.9, o = {}) { const g = new THREE.Group(); const C = o.col ?? 0x2a2a30; for (let i = 0; i < 5; i++) { const a = i / 5 * PI * 2; const l = box(0.08, 0.06, 0.55, 0x555560, sin(a) * 0.25, 0.1, Math.cos(a) * 0.25); l.rotation.y = a; g.add(l); g.add(blob(0.06, 0x111111, sin(a) * 0.5, 0.05, Math.cos(a) * 0.5)); } g.add(cyl(0.05, 0.05, h - 0.15, 0xb8bcc4, 8, 0, 0.1 + (h - 0.15) / 2, 0)); g.add(box(0.75, 0.14, 0.7, C, 0, h, 0)); g.add(box(0.7, 0.9, 0.12, C, 0, h + 0.55, -0.34)); g.add(box(0.08, 0.04, 0.4, 0x555560, 0.42, h - 0.1, 0.1)); if (o.tag) tagOn22(g, 'TOBIAS', 0, h + 0.65, -0.27, 0.42, 0.26); if (o.adjust) { const s = sign9('ADJUST\nGENTLY', 0.4, 0.3, '#ffffff', '#d9342b'); s.position.set(0.46, h - 0.25, 0.2); s.rotation.y = 0.6; g.add(s); } g.userData.h = h; return g; }
+function seat23(c, P, ch) { const h = ch.userData.h; P.g.position.set(ch.position.x, ch.position.y + h - 0.86, ch.position.z + 0.08); P.g.rotation.y = ch.rotation.y; P.g.userData.y0 = P.g.position.y; P.sit(); }
+function diane23() { const P = guy20({ shirt: 0x8ad8c8, pants: 0x4a4a5a, hair: 0x8a3a1a, skin: 0xf1c27d, long: true, glasses: 0x333333, name: 'DIANE' }); const sp = box(0.03, 0.03, 0.3, 0xcccccc, 0, 0, 0); holdIn(P, sp, 'rArm', -0.15, 0.1); P.rArm.rotation.x = -1.7; return P; }
+function boss23() { return guy20({ shirt: 0xffffff, pants: 0x2a2a3a, hair: 0x9a9aa0, skin: 0x8d5524, tie: 0xd9342b, glasses: 0x111111, name: 'BOSS' }); }
+function npOC23(o = {}) { const P = normalGuy(); P.torso.add(box(0.1, 0.5, 0.02, 0x555555, 0, 0.5, 0.215)); if (o.brief) { const B = box(0.5, 0.36, 0.12, 0x5a3a1a, 0, 0, 0); holdIn(P, B, 'rArm', -0.25, 0); } return P; }
+function youOC23(o = {}) { const P = guy20({ shirt: 0xf2e08a, pants: 0x4a3a2a, hair: 0x3a2a1a, skin: 0xe0ac69, shoe: 0x3a2a1a, brow: 0x2a1a0a, tie: 0x3b6fd6, glasses: 0x111111 }); if (o.pigeon) { const B = pigeon8({ s: 1.6 }); B.position.set(0, 0.62, 0); P.head.add(B); tagOn22(B, 'LOUIS', 0, 0.42, 0.18, 0.22, 0.14); } if (o.badge) { const s = sign9('VP OF UP', 0.36, 0.14, '#ffd21f', '#111'); s.position.set(-0.18, 0.62, 0.23); P.torso.add(s); } return P; }
+function office23(W, o = {}) { room(W.scene, o.wall ?? 0xd8e0e8, 0x6a6a7a, 14, false); W.scene.add(box(1.6, 1.2, 0.06, 0x9fd8ff, 2.0, 2.4, -2.86)); const cl = sign9('5:00', 0.5, 0.3, '#ffffff', '#111'); cl.position.set(-1.6, 3.2, -2.86); W.scene.add(cl); if (o.ceil) { const C = box(14, 0.2, 8, 0xe8e8ec, 0, o.ceil, 0); W.scene.add(C); for (let x = -6; x <= 6; x += 1.2) W.scene.add(box(0.03, 0.02, 8, 0xb8b8c0, x, o.ceil - 0.11, 0)); } }
+function setOC23(W, o = {}) { const c = {};
+  if (o.sc === 'roof' || o.sc === 'sky') { if (o.sc === 'roof') { outside(W.scene, 0x5cc85c, false); W.scene.add(sunSprite()); const B = bldg20('SPOON & CO', 0xc8d0d8, 6, 7, '#ffffff', '#3b6fd6'); B.position.set(0, 0, -1.5); W.scene.add(B); for (let i = 0; i < 6; i++) { const b = box(3, 4 + (i % 3) * 2, 3, 0xb8c0c8, -12 + i * 5, 2 + (i % 3), -10); W.scene.add(b); } } else { sky23(W, { n: 14, cy: -2 }); for (let i = 0; i < 8; i++) { const C = cloud(0xffffff, 7, i + 9); C.position.set(-6 + i * 1.8, -1.2, -1 + (i % 3)); C.scale.setScalar(1.4); W.scene.add(C); } } const H = o.h ?? 9; const ch = chair23(H, { tag: o.tag }); ch.position.set(0, o.sc === 'roof' ? 0 : -8, 0.0); W.scene.add(ch); c.CH = ch; }
+  else if (o.sc === 'meet') { office23(W); const T = tbl22(W, 0, 0.2, 3.4, 1.4, 0x8a5a3a, 1.0); for (let i = 0; i < 4; i++) { const N = npOC23(); const x = -1.2 + i * 0.8; N.g.position.set(x, 0, -0.9); W.scene.add(N.g); (c.mt = c.mt || []).push(N); } }
+  else if (o.sc === 'up') { office23(W, { wall: 0xe8d8c8 }); const hole = new THREE.Mesh(new THREE.CircleGeometry(0.6, 12), basic9(0x222222)); hole.rotation.x = -PI / 2; hole.position.set(0, 0.02, 0.8); W.scene.add(hole); const T = tbl22(W, 2.5, -0.4, 1.0, 1.0, 0xd8c8a8, 1.0); const bowl = grp20(cyl(0.22, 0.14, 0.14, 0xffffff, 12, 0, 0.07, 0), cyl(0.2, 0.2, 0.01, 0xd98a3a, 12, 0, 0.13, 0)); bowl.position.set(2.3, 1.05, -0.3); W.scene.add(bowl); const D = diane23(); W.scene.add(D.g); c.DI = D; const ch = chair23(0.9, { col: 0x8a3a5a }); ch.position.set(1.3, 0, -0.5); ch.rotation.y = -0.3; W.scene.add(ch); seat23(c, D, ch); (c.ch = c.ch || {}).DI = D; }
+  else { office23(W, { ceil: o.ceil }); if (o.desk !== false) desk22(W, -1.6, -1.2, 'INBOX', { plant: true }); const H = o.h ?? 0.9; const ch = chair23(H, { tag: o.tag, adjust: o.adjust }); ch.position.set(o.chX ?? 0.6, 0, o.chZ ?? 0.2); ch.rotation.y = o.chR ?? 0; W.scene.add(ch); c.CH = ch; if (o.np) { const N = npOC23(); W.scene.add(N.g); seat23(c, N, ch); c.NP = N; (c.ch = c.ch || {}).NP = N; } if (o.np2) { const N = npOC23({ brief: true }); N.g.position.set(...o.np2); W.scene.add(N.g); c.N2 = N; } }
+  ppl22(W, c, o, { BS: boss23 }); return c; }
+const ocS23 = G20((W, o) => setOC23(W, o), o => youOC23(o));
+const onChair23 = (grow) => (t, d, c, W) => { if (grow) { const k = typeof grow === 'function' ? grow(t, d) : null; if (k != null) { W.scene.remove(c.CH); const ch = chair23(k, { tag: true }); ch.position.copy(c.CH.position); ch.rotation.copy(c.CH.rotation); W.scene.add(ch); c.CH = ch; } } if (c.P) { seat23(c, c.P, c.CH); c.P.lArm.rotation.x = c.P.rArm.rotation.x = -0.6; } };
+const chCam23 = (dx, dy, dz, ty = 1.6) => (t, d, c, W) => { const p = c.P.g.position; look(W.camera, [p.x + dx, p.y + dy, p.z + dz], [p.x, p.y + ty, p.z]); };
+videos.officechair = V19(ocS23, [
+  [0, { np: true, ps: { NP: 'happy sit' }, you: false, cam: cam10([0.6, 2.6, 5.6], [0.4, 1.4, 0], 0.4), lab: 'NORMAL PEOPLE', lfg: '#6b6b6b' }],
+  [1, { np: true, ps: { NP: 'happy sit' }, you: false, cam: cam10([1.2, 2.4, 4.6], [0.6, 1.4, 0.2], 0.4), lab: 'A NEW CHAIR', lfg: '#6b6b6b' }],
+  [2, { np: true, ps: { NP: 'happy sit' }, you: false, upd2: (t, d, c) => { c.NP.rArm.rotation.x = -0.3 + Math.abs(sin(t * 3)) * 0.3; }, cam: cam10([1.8, 2.0, 3.8], [0.6, 1.2, 0.2], 0.3), lab: 'ONCE', lfg: '#6b6b6b' }],
+  [3, { pose: 'smug', upd2: onChair23(), cam: chCam23(0.4, 2.0, 3.4, 1.9), lab: 'NOT YOU' }],
+  [4, { tag: true, you: false, cam: cam10([0.9, 1.9, 2.6], [0.6, 1.4, 0.2], 0.3), lab: 'TOBIAS' }],
+  [5, { tag: true, you: false, cam: cam10([1.0, 2.0, 3.2], [0.6, 1.2, 0.2], 0.3), lab: '$104' }],
+  [6, { adjust: true, you: false, cam: cam10([1.6, 1.4, 2.2], [1.0, 0.75, 0.3], 0.3) }],
+  [7, { adjust: true, you: false, cam: cam10([1.7, 1.2, 2.3], [1.05, 0.7, 0.4], 0.2), lab: 'ADJUST GENTLY' }],
+  [8, push8(W => { office23(W); }, () => youOC23(), [0, 0.6, 0])],
+  [11, { pose: 'happy', upd2: (t, d, c, W) => { onChair23((t) => 0.9 + t * 0.15)(t, d, c, W); c.P.rArm.rotation.x = -0.3 + Math.abs(sin(t * 14)) * 0.5; }, cam: chCam23(1.0, 2.2, 4.6, 1.6), lab: '900 PUMPS' }],
+  [12, { pose: 'gasp', upd2: onChair23((t) => 1.2 + t * 0.6), cam: cam10([0.8, 2.6, 7.0], [0.4, 2.2, 0], 0.3), lab: 'RISING' }],
+  [13, { pose: 'shock', upd2: onChair23((t) => 2.0 + t * 0.6), cam: cam10([0.2, 3.4, 7.6], [0.0, 2.6, -0.5], 0.3), lab: 'PAST YOUR DESK' }],
+  [14, { ceil: 4.6, pose: 'shock', upd2: onChair23((t) => 3.0 + t * 0.6), cam: cam10([0.4, 2.0, 7.4], [0.4, 3.0, 0], 0.3), lab: 'THE CEILING' }],
+  [15, { sc: 'up', at: [0, 0.8, 0, -1.6], pose: 'shock', upd2: (t, d, c) => { c.P.g.position.y = -2.2 + t * 1.2; }, cam: cam10([0.0, 2.6, 6.6], [0.6, 1.2, 0], 0.4), lab: 'UPSTAIRS' }],
+  [16, { sc: 'up', you: false, ps: { DI: 'happy sit' }, cam: cam10([0.6, 2.4, 3.6], [1.2, 1.9, -0.4], 0.3), lab: 'DIANE', lfg: '#2ec4b6' }],
+  [17, { sc: 'up', at: [0, 0.8, 0.6, -0.4], pose: 'shock', ps: { DI: 'shock sit' }, upd2: (t, d, c) => { c.DI.rArm.rotation.x = -1.7 + sin(t * 6) * 0.2; c.DI.head.rotation.y = -0.4; }, cam: cam10([0.2, 2.8, 6.0], [0.6, 1.6, 0.0], 0.4), lab: 'SOUP', lfg: '#d98a3a' }],
+  [18, { sc: 'roof', h: 5, pose: 'happy', upd2: onChair23((t) => 7 + t * 2), cam: chCam23(1.5, 1.2, 6.5, 1.6), lab: 'KEEP GOING' }],
+  [19, { sc: 'roof', h: 9, tag: true, pose: 'shock armsup', upd2: onChair23((t) => 8 + t * 1.5), cam: (t, d, c, W) => look(W.camera, [2.0, 7, 16], [0, 7, -1.5]), lab: 'THE ROOF' }],
+  [20, { sc: 'meet', you: false, upd2: (t, d, c) => c.mt.forEach((N, i) => pose8(N, i === 1 ? 'talk' : 'flat', t)), cam: cam10([0.4, 2.8, 5.0], [0, 1.6, -0.8], 0.4), lab: 'NORMAL PEOPLE', lfg: '#6b6b6b' }],
+  [21, { sc: 'meet', you: false, upd2: (t, d, c) => c.mt.forEach((N, i) => pose8(N, i === 1 ? 'talk' : 'sleep', t)), cam: cam10([1.0, 2.6, 4.4], [0, 1.8, -0.9], 0.3), lab: 'MEETINGS', lfg: '#6b6b6b' }],
+  [22, { sc: 'sky', h: 9, pose: 'happy', upd2: onChair23(), cam: chCam23(1.4, 1.6, 5.6, 1.4), lab: 'THE CLOUDS' }],
+  [23, { sc: 'sky', h: 9, pigeon: true, pose: 'gasp', upd2: onChair23(), cam: chCam23(0.6, 2.4, 3.6, 2.2), lab: 'LOUIS', lfg: '#6a7a8a' }],
+  [24, { sc: 'sky', h: 9, pigeon: true, pose: 'sad', upd2: onChair23(), cam: chCam23(0.5, 2.3, 3.2, 2.2) }],
+  [25, { np2: [0.4, 0.6, 0], desk: true, h: 0.9, you: false, upd2: (t, d, c) => { pose8(c.N2, 'happy walk', t); c.N2.g.position.x = 0.4 + t * 0.8; c.N2.g.rotation.y = PI / 2; }, cam: cam10([0.6, 2.6, 5.6], [0.6, 1.6, 0], 0.4), lab: 'NORMAL PEOPLE', lfg: '#6b6b6b' }],
+  [26, { np2: [0.4, 0.6, 0], desk: true, h: 0.9, you: false, upd2: (t, d, c) => { pose8(c.N2, 'happy walk', t); c.N2.g.position.x = 0.8 + t * 0.8; c.N2.g.rotation.y = PI / 2; }, cam: cam10([0.0, 3.0, 5.0], [-1.2, 2.6, -2.8], 0.3), lab: '5:00', lfg: '#6b6b6b' }],
+  [27, { sc: 'sky', h: 9, pigeon: true, pose: 'sad', upd2: (t, d, c) => { onChair23()(t, d, c); c.P.head.rotation.x = 0.5; }, cam: chCam23(1.4, 2.6, 3.8, 1.4), lab: "CAN'T GET DOWN" }],
+  [28, { sc: 'roof', h: 12, you: false, BS: [0.8, 3.0, 0], ps: { BS: 'talk happy' }, upd2: (t, d, c) => { c.BS.rArm.rotation.x = -2.6; c.BS.head.rotation.x = -0.4; }, cam: cam10([1.6, 2.4, 8.6], [0.8, 2.2, 3.0], 0.3), lab: 'YOUR BOSS', lfg: '#d9342b' }],
+  [29, { sc: 'roof', h: 12, you: false, BS: [0.8, 3.0, 0], ps: { BS: 'talk happy' }, upd2: (t, d, c, W) => { c.BS.rArm.rotation.x = -2.6; c.BS.head.rotation.x = -0.4; talk19(W, c, 'BS', 'GREAT JOB!', t, { size: 0.3, fg: '#2e8b3e' }); }, cam: cam10([1.4, 2.4, 8.8], [0.8, 2.4, 3.0], 0.3) }],
+  [30, { sc: 'sky', h: 9, pigeon: true, badge: true, pose: 'gasp', upd2: onChair23(), cam: chCam23(0.5, 2.2, 3.6, 2.0) }],
+  [31, { sc: 'sky', h: 9, pigeon: true, badge: true, cf: true, pose: 'happy armsup', upd2: (t, d, c, W) => { onChair23()(t, d, c); pose8(c.P, 'armsup', t); }, cam: chCam23(0.6, 2.0, 4.4, 1.7), lab: 'PROMOTED', lfg: '#2e8b3e' }],
+  [32, { sc: 'sky', h: 9, pigeon: true, badge: true, pose: 'sad', upd2: onChair23(), cam: chCam23(0.5, 2.4, 3.0, 2.2) }],
+  [33, { sc: 'sky', h: 9, pigeon: true, badge: true, pose: 'smug', upd2: onChair23(), cam: chCam23(0.4, 2.4, 2.6, 2.2) }],
+]);
