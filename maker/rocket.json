@@ -1,0 +1,185 @@
+{
+ "duration": 37.543,
+ "captions": [
+  {
+   "text": "YOU BUILD A MODEL ROCKET",
+   "start": 0.3,
+   "end": 1.75
+  },
+  {
+   "text": "FROM A KIT",
+   "start": 1.75,
+   "end": 2.531
+  },
+  {
+   "text": "TWENTY-TWO DOLLARS",
+   "start": 2.571,
+   "end": 3.722
+  },
+  {
+   "text": "YOU NAME HER PATTY",
+   "start": 3.722,
+   "end": 4.876
+  },
+  {
+   "text": "THE BOX SAYS",
+   "start": 4.916,
+   "end": 5.742
+  },
+  {
+   "text": "\"ONE ENGINE.\"",
+   "start": 5.742,
+   "end": 6.664
+  },
+  {
+   "text": "SO YOU",
+   "start": 6.704,
+   "end": 7.373
+  },
+  {
+   "text": "BEING A",
+   "start": 7.373,
+   "end": 8.096
+  },
+  {
+   "text": "FUCKING DUMBASS",
+   "start": 8.096,
+   "end": 9.066
+  },
+  {
+   "text": "USE NINETY ENGINES",
+   "start": 9.316,
+   "end": 10.618
+  },
+  {
+   "text": "YOU LIGHT THE FUSE",
+   "start": 10.618,
+   "end": 11.707
+  },
+  {
+   "text": "YOUR CAT PUDDING HIDES",
+   "start": 11.747,
+   "end": 13.072
+  },
+  {
+   "text": "PATTY TAKES OFF",
+   "start": 13.072,
+   "end": 14.124
+  },
+  {
+   "text": "WITH YOU ON HER",
+   "start": 14.164,
+   "end": 15.138
+  },
+  {
+   "text": "YOU PASS A PLANE",
+   "start": 15.138,
+   "end": 16.212
+  },
+  {
+   "text": "A MAN NAMED HOWARD",
+   "start": 16.252,
+   "end": 17.439
+  },
+  {
+   "text": "SPILLS HIS JUICE",
+   "start": 17.439,
+   "end": 18.508
+  },
+  {
+   "text": "YOU PASS THE CLOUDS",
+   "start": 18.508,
+   "end": 19.593
+  },
+  {
+   "text": "YOU PASS A SATELLITE",
+   "start": 19.633,
+   "end": 20.895
+  },
+  {
+   "text": "IT'S NAMED HERBERT",
+   "start": 20.895,
+   "end": 21.99
+  },
+  {
+   "text": "YOU LAND ON THE MOON",
+   "start": 22.03,
+   "end": 23.347
+  },
+  {
+   "text": "IT'S VERY QUIET",
+   "start": 23.347,
+   "end": 24.38
+  },
+  {
+   "text": "THERE'S A SIGN",
+   "start": 24.42,
+   "end": 25.362
+  },
+  {
+   "text": "IT SAYS",
+   "start": 25.362,
+   "end": 26.011
+  },
+  {
+   "text": "\"NO PARKING.\"",
+   "start": 26.051,
+   "end": 27.043
+  },
+  {
+   "text": "YOU GET A TICKET",
+   "start": 27.043,
+   "end": 28.04
+  },
+  {
+   "text": "FORTY DOLLARS",
+   "start": 28.08,
+   "end": 28.941
+  },
+  {
+   "text": "PATTY IS OUT OF ENGINES",
+   "start": 28.941,
+   "end": 30.397
+  },
+  {
+   "text": "YOU'RE",
+   "start": 30.517,
+   "end": 31.017
+  },
+  {
+   "text": "FUCKING STUCK HERE",
+   "start": 31.017,
+   "end": 32.225
+  },
+  {
+   "text": "PUDDING IS STILL HIDING",
+   "start": 32.425,
+   "end": 33.982
+  },
+  {
+   "text": "SO YOU'RE A",
+   "start": 34.431,
+   "end": 35.457
+  },
+  {
+   "text": "FUCKING DUMBASS",
+   "start": 35.457,
+   "end": 36.543
+  }
+ ],
+ "swears": [
+  [
+   7.917,
+   8.342
+  ],
+  [
+   30.837,
+   31.312
+  ],
+  [
+   35.262,
+   35.762
+  ]
+ ],
+ "provider": "kokoro:bm_george:1"
+}
