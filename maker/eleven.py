@@ -8,7 +8,9 @@ ytensure.py work unchanged:
 Caption and swear times come from ElevenLabs' character-level timestamps of the real audio, and
 main.js starts each shot on its caption, so captions and animation follow the actual delivery.
 
-API key: ELEVENLABS_API_KEY environment variable only (never written to the repo or logs).
+API key: preferably a network secret on the cloud environment (host api.elevenlabs.io, header xi-api-key, no prefix):
+the agent proxy adds it to each request, so the key never enters the session. ELEVENLABS_API_KEY in the
+environment still works if set. Never write the key to the repo or logs.
 API usage: one request per video (the whole script in one go, which also keeps the delivery
 consistent). Results are cached in maker/tts_cache/ by a hash of voice + model + settings + text, so
 re-running tts2.py for the same script (make.sh after the preview, ytensure.py) costs nothing.
@@ -39,17 +41,15 @@ def active():
 
 
 def _key():
-    k = os.environ.get("ELEVENLABS_API_KEY", "").strip()
-    if not k:
-        raise RuntimeError("ELEVENLABS_API_KEY is not set")
-    return k
+    """The key from ELEVENLABS_API_KEY, or None when a network secret on the environment adds it instead."""
+    return os.environ.get("ELEVENLABS_API_KEY", "").strip() or None
 
 
 def _req(method, path, body=None, tries=2):
     data = json.dumps(body).encode() if body is not None else None
     for i in range(tries):
         r = urllib.request.Request(API + path, data=data, method=method,
-                                   headers={"xi-api-key": _key(), "Content-Type": "application/json"})
+                                   headers={**({"xi-api-key": _key()} if _key() else {}), "Content-Type": "application/json"})
         try:
             with urllib.request.urlopen(r, timeout=180) as resp:
                 return json.loads(resp.read())

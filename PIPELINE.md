@@ -75,7 +75,8 @@ Matches the reference look Nick sent: realistic-proportion low-poly people, full
   (whole town from above, space with the Earth) like the references. The crowd hides extras that block the camera.
 - Every video gets a new main character (person2 with new colours), never the same outfit twice in a row.
 - Voice: ElevenLabs designed voice "Ben" (`1mInw84fjkAECEZFGxZj`, style `ben`, model eleven_v4). The production environment
-  must have `ELEVENLABS_API_KEY` set and allow api.elevenlabs.io; until Dec 26 2026 it had neither, so every video so far was
+  needs Nick's ElevenLabs key as a network secret on the Default cloud environment (host api.elevenlabs.io,
+  header `xi-api-key`, no prefix; eleven.py then sends no key itself) or `ELEVENLABS_API_KEY`; until Dec 26 2026 it had neither, so every video so far was
   narrated by Kokoro even though George was selected. voice.json fallback is now "stop" so this can't happen silently again.
 - Rendering in a container without Playwright's browser: `CHROME_PATH=<chromium binary> node render.js ...` (render.js passes it
   as executablePath). The sneeze test used `@sparticuz/chromium` from npm with `LD_LIBRARY_PATH=/tmp/al2/lib`.
