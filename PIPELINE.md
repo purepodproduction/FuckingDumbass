@@ -62,6 +62,25 @@ age-restricted Shorts get far fewer views. So YouTube only ever gets a cleaned c
 Makes 12 new videos and appends them to `queue.json` (skip if 30+ entries are still unposted anywhere).
 See "Making a video" below.
 
+## Style v2 (branch style-v2, Dec 26 2026; waiting on Nick's OK before the nightly batch uses it)
+Matches the reference look Nick sent: realistic-proportion low-poly people, full busy sets, fast cuts, word-by-word captions.
+- Code: `maker/look2.js` (person2 slim people with faceted heads, pose2, crowd, world2 warm light + haze, street2 facades,
+  ground, town-from-above, space + earth) and `maker/videos2.js` (shot builder `shot()`, `faceCam`, `move`; each video is
+  `videos2.<name> = [...shots]` with `.look = 'v2'`). main.js turns on ACES tone mapping and the v2 captions for those videos.
+  Old videos never load v2 code paths, so ytclean/ytensure re-renders of them are unchanged.
+- Captions: 2-4 words per script chunk; the word being spoken is yellow, the rest white, thick black outline + soft shadow,
+  at 62% height. No top label chips (`lab`) and no DAY badges in v2.
+- Shots: roughly one shot per caption (a cut about every second). Mix wide establishing shots of full sets with 15-30 extras,
+  tracking shots, low angles, and face close-ups (`faceCam`, mouth wide open for reactions). Escalate to big scale jumps
+  (whole town from above, space with the Earth) like the references. The crowd hides extras that block the camera.
+- Every video gets a new main character (person2 with new colours), never the same outfit twice in a row.
+- Voice: ElevenLabs designed voice "Ben" (`1mInw84fjkAECEZFGxZj`, style `ben`, model eleven_v4). The production environment
+  must have `ELEVENLABS_API_KEY` set and allow api.elevenlabs.io; until Dec 26 2026 it had neither, so every video so far was
+  narrated by Kokoro even though George was selected. voice.json fallback is now "stop" so this can't happen silently again.
+- Rendering in a container without Playwright's browser: `CHROME_PATH=<chromium binary> node render.js ...` (render.js passes it
+  as executablePath). The sneeze test used `@sparticuz/chromium` from npm with `LD_LIBRARY_PATH=/tmp/al2/lib`.
+- Test video: `sneeze` (scripts24.json), rendered with Kokoro for timing because ElevenLabs wasn't reachable.
+
 ## Making a video
 - `maker/setup.sh` once per container. `maker/make.sh <name> <scripts json> <speed> <out mp4>`.
 - Style rules (keep these):

@@ -1,11 +1,11 @@
 {
- "_note": "Narrator voice. provider 'elevenlabs' + a 'selected' style name switches tts2.py to ElevenLabs (needs ELEVENLABS_API_KEY). selected null = Kokoro bm_george as before. fallback: 'kokoro' narrates with Kokoro if ElevenLabs fails (marked in <name>.json 'provider'), 'stop' fails the video instead.",
+ "_note": "Narrator voice. provider 'elevenlabs' + a 'selected' style name switches tts2.py to ElevenLabs (needs ELEVENLABS_API_KEY). selected null = Kokoro bm_george as before. fallback: 'kokoro' narrates with Kokoro if ElevenLabs fails (marked in <name>.json 'provider'), 'stop' fails the video instead. Style v2 (Dec 26 2026): Nick picked the designed voice 'Ben' (young guy, enthusiastic but not over the top, a bit fast); 'ben' style adds no tags. fallback 'stop' so a video never silently goes out with the old Kokoro voice.",
  "provider": "elevenlabs",
- "voice_id": "JBFqnCBsd6RMkjVDRZzb",
- "voice_name": "George - Warm, Captivating Storyteller",
+ "voice_id": "1mInw84fjkAECEZFGxZj",
+ "voice_name": "Ben (Fucking Clueless Narrator, designed Dec 26 2026)",
  "model_id": "eleven_v4",
- "selected": "4-mischievous",
- "fallback": "kokoro",
+ "selected": "ben",
+ "fallback": "stop",
  "styles": {
   "1-warm": {
    "start": "[warmly]"
@@ -30,6 +30,7 @@
    "start": "[tired]",
    "beat": "[sighs]",
    "final": "[sighs]"
-  }
+  },
+  "ben": {}
  }
 }
