@@ -1,0 +1,170 @@
+{
+ "duration": 35.381,
+ "captions": [
+  {
+   "text": "HOUR ONE",
+   "start": 0.3,
+   "end": 1.023
+  },
+  {
+   "text": "YOU ENTER A STARING CONTEST",
+   "start": 1.023,
+   "end": 2.585
+  },
+  {
+   "text": "AT THE COUNTY FAIR",
+   "start": 2.625,
+   "end": 3.692
+  },
+  {
+   "text": "THE PRIZE IS A HAM",
+   "start": 3.692,
+   "end": 4.988
+  },
+  {
+   "text": "THE HAM IS NAMED WINIFRED",
+   "start": 5.028,
+   "end": 6.713
+  },
+  {
+   "text": "THE JUDGE SAYS",
+   "start": 6.713,
+   "end": 7.625
+  },
+  {
+   "text": "\"YOU CAN BLINK.\"",
+   "start": 7.665,
+   "end": 8.711
+  },
+  {
+   "text": "SO YOU",
+   "start": 8.751,
+   "end": 9.419
+  },
+  {
+   "text": "BEING A",
+   "start": 9.419,
+   "end": 10.143
+  },
+  {
+   "text": "FUCKING DUMBASS",
+   "start": 10.143,
+   "end": 11.113
+  },
+  {
+   "text": "DECIDE TO NEVER BLINK",
+   "start": 11.363,
+   "end": 12.746
+  },
+  {
+   "text": "HOUR THREE",
+   "start": 12.746,
+   "end": 13.493
+  },
+  {
+   "text": "YOUR EYES ARE DRY",
+   "start": 13.533,
+   "end": 14.723
+  },
+  {
+   "text": "HOUR NINE",
+   "start": 14.723,
+   "end": 15.446
+  },
+  {
+   "text": "YOUR OPPONENT LYLE",
+   "start": 15.486,
+   "end": 16.664
+  },
+  {
+   "text": "FALLS ASLEEP WITH HIS EYES OPEN",
+   "start": 16.664,
+   "end": 18.608
+  },
+  {
+   "text": "HOUR TWENTY",
+   "start": 18.648,
+   "end": 19.551
+  },
+  {
+   "text": "A MOTH LANDS ON YOUR EYEBALL",
+   "start": 19.551,
+   "end": 21.259
+  },
+  {
+   "text": "DAY FOUR",
+   "start": 21.299,
+   "end": 22.073
+  },
+  {
+   "text": "THE FAIR PACKS UP AROUND YOU",
+   "start": 22.073,
+   "end": 23.582
+  },
+  {
+   "text": "DAY NINE",
+   "start": 23.622,
+   "end": 24.357
+  },
+  {
+   "text": "RACCOONS MOVE INTO YOUR HAT",
+   "start": 24.357,
+   "end": 26.086
+  },
+  {
+   "text": "DAY THIRTY",
+   "start": 26.126,
+   "end": 26.957
+  },
+  {
+   "text": "LYLE WAKES UP AND BLINKS",
+   "start": 26.957,
+   "end": 28.393
+  },
+  {
+   "text": "YOU WIN",
+   "start": 28.433,
+   "end": 29.1
+  },
+  {
+   "text": "THE RACCOONS",
+   "start": 29.1,
+   "end": 30.002
+  },
+  {
+   "text": "ATE THE",
+   "start": 30.122,
+   "end": 30.872
+  },
+  {
+   "text": "FUCKING HAM",
+   "start": 30.872,
+   "end": 31.819
+  },
+  {
+   "text": "SO YOU'RE A",
+   "start": 32.269,
+   "end": 33.294
+  },
+  {
+   "text": "FUCKING DUMBASS",
+   "start": 33.294,
+   "end": 34.381
+  }
+ ],
+ "swears": [
+  [
+   9.964,
+   10.389
+  ],
+  [
+   30.782,
+   31.182
+  ],
+  [
+   33.1,
+   33.6
+  ]
+ ],
+ "provider": "kokoro:bm_george:1"
+}
