@@ -15818,3 +15818,55 @@ videos.sushi = V19(suS24, [
   [27, sux({ sc: 'house', ears: true, at: [0.4, 1.4, 0, 0], pose: 'sad', cam: 'face', r0: 3.0, r1: 2.6 })],
   [28, sux({ sc: 'house', ears: true, at: [0.4, 1.4, 0, 0], pose: 'smug', cam: 'face', r0: 2.6, r1: 2.2 })],
 ]);
+
+/* =========================== STARING CONTEST / LYLE + WINIFRED THE HAM (batch 24, time skips) =========================== */
+function coon24(s = 0.5) { const R = raccoon(); R.remove(R.children.at(-1)); R.scale.setScalar(s); return R; }
+function lyle24() { return guy20({ shirt: 0x6a8a3a, pants: 0x4a3a2a, hair: 0xd9b84a, skin: 0xf1c27d, beard: 0xd9b84a, cap: 0x3b6fd6, name: 'LYLE' }); }
+function judge24() { const P = guy20({ shirt: 0xffffff, pants: 0x222222, hair: 0x888888, skin: 0x8d5524, stache: 0x888888 }); for (let i = 0; i < 4; i++) P.torso.add(box(0.1, 0.86, 0.43, 0x111111, -0.27 + i * 0.18, 0.43, 0)); P.torso.add(box(0.06, 0.06, 0.06, 0xd8d8d8, 0.1, 0.7, 0.24)); return P; }
+function youST24(o = {}) { const P = guy20({ shirt: 0xff8f2a, pants: 0x3a5a3a, hair: 0x5a3a22, skin: 0xf6dcc0, shoe: 0x222222, brow: 0x3a2010 }); P.eyes.forEach(e => { e.scale.set(1.5, 1.3, 1); }); P.noBlink = true; if (o.dry) P.eyes.forEach(e => e.material = new THREE.MeshBasicMaterial({ color: 0xd9342b })); if (o.hat) { const H = new THREE.Group(); H.position.set(0, 0.72, 0); P.head.add(H); H.add(cyl(0.6, 0.6, 0.04, 0xd8b86a, 14, 0, 0, 0)); H.add(cyl(0.34, 0.36, 0.34, 0xd8b86a, 12, 0, 0.18, 0)); if (o.coons) { for (let i = 0; i < 2; i++) { const R = coon24(0.32); R.position.set(-0.16 + i * 0.32, 0.36, 0.05); R.rotation.y = 0.3 - i * 0.6; H.add(R); } } P.hat = H; } if (o.moth) { const M = moth9(0.35); M.position.set(0.12, 0.36, 0.33); M.rotation.x = -PI / 2; P.head.add(M); P.mth = M; } if (o.web) { for (let i = 0; i < 4; i++) { const w = box(0.5, 0.01, 0.01, 0xffffff, -0.2, 0.9 + i * 0.12, 0.25); w.rotation.z = 0.3 * i; P.torso.add(w); } } return P; }
+function setST24(W, o = {}) { const c = {};
+  outside(W.scene, 0x74cc5a, false); W.scene.add(sunSprite(-7, 13, -30, 8)); if (!o.empty) { for (let i = 0; i < 4; i++) { const tn = cone19(1.6, 2.2, [0xff6f91, 0xffffff, 0x3b9ad8, 0xffd21f][i], -9 + i * 6, 2.5, -8, 8); W.scene.add(tn); W.scene.add(cyl(1.5, 1.5, 1.4, 0xffffff, 8, -9 + i * 6, 0.7, -8)); } const bn = sign9('STARING CONTEST', 3.2, 0.6, '#d9342b', '#ffffff'); bn.position.set(0, 3.2, -2.4); W.scene.add(bn); for (const x of [-1.7, 1.7]) W.scene.add(box(0.1, 3.2, 0.1, 0x8a6a4a, x, 1.6, -2.4)); }
+  W.scene.add(box(1.6, 0.08, 1.0, 0xffffff, 0, 1.0, -0.4)); for (const x of [-0.7, 0.7]) for (const z of [-0.8, 0.0]) W.scene.add(box(0.06, 1.0, 0.06, 0x8a6a4a, x, 0.5, z)); for (const x of [-1.3, 1.3]) W.scene.add(box(0.6, 0.6, 0.6, 0x8a5a3a, x, 0.3, -0.4));
+  if (o.ham !== false) { const Hm = new THREE.Group(); Hm.position.set(0, 1.05, -0.4); W.scene.add(Hm); Hm.add(cyl(0.45, 0.45, 0.04, 0xdddddd, 14, 0, 0.02, 0)); if (o.bone) { Hm.add(cyl(0.05, 0.05, 0.5, 0xfff2e0, 6, 0, 0.1, 0).rotateZ(PI / 2)); for (const x of [-0.27, 0.27]) Hm.add(blob(0.07, 0xfff2e0, x, 0.1, 0)); } else { const h = ham20(1.0); h.position.y = 0.25; Hm.add(h); } if (o.htag) { const t = nameTag('WINIFRED', 0.36, 0.22); t.position.set(0, 0.3, 0.46); Hm.add(t); } c.HM = Hm; }
+  if (o.lyle) { const L = lyle24(); L.sit(); L.g.position.set(1.3, 0.1, -0.4); L.g.rotation.y = -PI / 2 + 0.55; L.g.userData.y0 = 0.1; W.scene.add(L.g); c.L = L; if (o.lsleep) { L.head.rotation.z = 0.25; } }
+  if (o.judge) put19(W, c, 'J', judge24(), 0.2, -1.6, 0);
+  if (o.trucks) { for (let i = 0; i < 2; i++) { const T = truck24(); T.scale.setScalar(0.8); T.position.set(-6 + i * 10, 0, -6); W.scene.add(T); } }
+  if (o.coonsG) { c.cn = []; for (let i = 0; i < 3; i++) { const R = coon24(0.6); R.position.set(-0.4 + i * 0.4, 1.05, -0.2); R.rotation.y = PI / 2 * (i - 1) * 0.4; W.scene.add(R); c.cn.push(R); } }
+  return c; }
+const stS24 = G20((W, o) => setST24(W, o), o => youST24(o));
+const SEAT = [-1.3, -0.4, PI / 2 - 0.55, 0.1];
+const stx = o => ({ ...o, upd2: (t, d, c, W) => { if (c.P && o.sit !== false) { c.P.sit(); c.P.g.position.y = 0.1; c.P.lArm.rotation.x = c.P.rArm.rotation.x = -1.2; } if (c.L) { pose8(c.L, o.lpose || 'flat', t); c.L.eyes.forEach(e => e.scale.set(1.4, o.lblink ? (sin(t * 6) > 0 ? 0.1 : 1.2) : 1.2, 1)); c.L.noBlink = true; if (o.lsleep) word19(W, c, 'zz', 'ZZZ', 1.6, 3.0, -0.4, t, { size: 0.24, fg: '#3b6fd6', per: 1.2 }); } if (c.cn) c.cn.forEach((R, i) => { R.userData.head.rotation.x = 0.3 + sin(t * 10 + i) * 0.2; }); return o.u && o.u(t, d, c, W); } });
+const sideCam24 = (z = 5.2, y = 2.4) => C24([0, y + 0.5, z + 2.4], [0, 1.7, -0.4], 0.4);
+const youFace24 = (r = 3.0) => (t, d, c, W) => { const h = headPos(c.P); look(W.camera, [h.x + r * 0.45, h.y + 0.25, h.z + r * 0.9], [h.x, h.y - 0.3, h.z]); };
+const youHat24 = (r = 3.6) => (t, d, c, W) => { const h = headPos(c.P); look(W.camera, [h.x + r * 0.45, h.y + 0.3, h.z + r * 0.9], [h.x, h.y - 0.45, h.z]); };
+const lyleFace24 = (r = 3.0) => (t, d, c, W) => { const h = headPos(c.L); look(W.camera, [h.x - r * 0.45, h.y + 0.25, h.z + r * 0.9], [h.x, h.y - 0.3, h.z]); };
+videos.staring = V19(stS24, [
+  [0, stx({ day: 'HOUR 1', lyle: true, at: SEAT, pose: 'flat', cam: sideCam24(6.4, 3.0) })],
+  [1, stx({ day: 'HOUR 1', lyle: true, at: SEAT, pose: 'flat', cam: sideCam24(5.6, 2.6), lab: 'STARING CONTEST' })],
+  [2, stx({ lyle: true, judge: true, at: SEAT, pose: 'flat', cam: C24([1.6, 4.0, 10.0], [0, 2.0, -2.0], 0.5), lab: 'COUNTY FAIR', lfg: '#2e8b3e' })],
+  [3, stx({ you: false, cam: C24([0.2, 2.1, 2.6], [0, 1.1, -0.4], 0.2), lab: 'A HAM', lfg: '#e87a7a' })],
+  [4, stx({ htag: true, you: false, cam: C24([0.15, 1.9, 2.0], [0, 1.1, -0.4], 0.15), lab: 'WINIFRED', lfg: '#e87a7a' })],
+  [5, stx({ lyle: true, judge: true, ps: { J: 'flat' }, at: SEAT, pose: 'flat', you: false, cam: C24([0.6, 2.9, 2.8], [0.2, 2.3, -1.6], 0.3), lab: 'THE JUDGE' })],
+  [6, stx({ lyle: true, judge: true, ps: { J: 'talk point' }, at: SEAT, you: false, u: (t, d, c, W) => talk19(W, c, 'J', 'YOU CAN BLINK', t, { size: 0.2, dy: 0.35 }), cam: C24([0.6, 2.9, 2.8], [0.2, 2.3, -1.6], 0.3) })],
+  [7, push8(W => { setST24(W, {}); }, () => youST24(), [0, 0.8, 0])],
+  [10, stx({ day: 'HOUR 1', lyle: true, at: SEAT, pose: 'smug', cam: youFace24(3.2), lab: 'NEVER BLINK' })],
+  [11, stx({ day: 'HOUR 3', lyle: true, at: SEAT, pose: 'flat', cam: sideCam24(5.4, 2.6) })],
+  [12, stx({ day: 'HOUR 3', dry: true, lyle: true, at: SEAT, pose: 'sad', mk: o => youST24({ dry: true }), cam: youFace24(2.6), lab: 'DRY', lfg: '#d9342b' })],
+  [13, stx({ day: 'HOUR 9', w: { sky: 0x1c2748, hemi: 1.4, sun: 0.8 }, lyle: true, at: SEAT, pose: 'flat', mk: o => youST24({ dry: true }), cam: sideCam24(5.4, 2.6) })],
+  [14, stx({ day: 'HOUR 9', w: { sky: 0x1c2748, hemi: 1.4, sun: 0.8 }, lyle: true, at: SEAT, mk: o => youST24({ dry: true }), you: false, cam: lyleFace24(3.0), lab: 'LYLE', lfg: '#3b6fd6' })],
+  [15, stx({ day: 'HOUR 9', w: { sky: 0x1c2748, hemi: 1.4, sun: 0.8 }, lyle: true, lsleep: true, you: false, cam: lyleFace24(3.4), lab: 'ASLEEP' })],
+  [16, stx({ day: 'HOUR 20', lyle: true, lsleep: true, at: SEAT, pose: 'flat', mk: o => youST24({ dry: true }), cam: sideCam24(5.4, 2.6) })],
+  [17, stx({ day: 'HOUR 20', lyle: true, at: SEAT, pose: 'flat', mk: o => youST24({ dry: true, moth: true }), u: (t, d, c) => { c.P.mth.children.forEach((w, i) => { if (i) w.rotation.z = sin(t * 20) * 0.4; }); }, cam: youFace24(2.2), lab: 'A MOTH' })],
+  [18, stx({ day: 'DAY 4', empty: true, trucks: true, lyle: true, lsleep: true, at: SEAT, pose: 'flat', mk: o => youST24({ dry: true }), cam: C24([1.0, 3.6, 9.0], [0, 1.6, -1.6], 0.5) })],
+  [19, stx({ day: 'DAY 4', empty: true, trucks: true, lyle: true, lsleep: true, at: SEAT, pose: 'flat', mk: o => youST24({ dry: true }), cam: C24([0.0, 5.0, 12.0], [0, 1.4, -2.0], 0.6), lab: 'PACKED UP' })],
+  [20, stx({ day: 'DAY 9', empty: true, lyle: true, lsleep: true, at: SEAT, pose: 'flat', mk: o => youST24({ dry: true, web: true }), cam: sideCam24(5.4, 2.6) })],
+  [21, stx({ day: 'DAY 9', empty: true, lyle: true, at: SEAT, pose: 'flat', mk: o => youST24({ dry: true, web: true, hat: true, coons: true }), cam: youHat24(4.6) })],
+  [22, stx({ day: 'DAY 30', empty: true, lyle: true, at: SEAT, pose: 'flat', mk: o => youST24({ dry: true, web: true, hat: true, coons: true }), cam: sideCam24(5.6, 2.8) })],
+  [23, stx({ day: 'DAY 30', empty: true, lyle: true, lblink: true, lpose: 'gasp', you: false, cam: lyleFace24(3.0), lab: 'BLINK' })],
+  [24, stx({ day: 'DAY 30', empty: true, lyle: true, lpose: 'sad', at: SEAT, pose: 'happy', mk: o => youST24({ dry: true, web: true, hat: true, coons: true }), cf: true, u: (t, d, c) => { c.P.lArm.rotation.z = -2.6; c.P.rArm.rotation.z = 2.6; }, cam: sideCam24(5.4, 2.8), lab: 'YOU WIN', lfg: '#2e8b3e' })],
+  [25, stx({ empty: true, coonsG: true, ham: true, you: false, cam: C24([0.2, 2.5, 3.8], [0, 1.3, -0.3], 0.3), lab: 'THE RACCOONS' })],
+  [26, stx({ empty: true, coonsG: true, bone: true, you: false, cam: C24([0.2, 2.4, 3.4], [0, 1.25, -0.3], 0.2) })],
+  [27, stx({ empty: true, coonsG: true, bone: true, you: false, cam: C24([0.2, 2.3, 3.0], [0, 1.2, -0.4], 0.2), lab: 'NO HAM', lfg: '#e87a7a' })],
+  [28, stx({ empty: true, bone: true, at: SEAT, pose: 'sad', mk: o => youST24({ dry: true, web: true, hat: true, coons: true }), cam: youHat24(4.6) })],
+  [29, stx({ empty: true, bone: true, at: SEAT, pose: 'smug', mk: o => youST24({ dry: true, web: true, hat: true, coons: true }), cam: youHat24(4.2) })],
+]);
