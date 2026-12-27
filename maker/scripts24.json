@@ -1,0 +1,1430 @@
+{
+ "blender": [
+  [
+   "You buy a blender.",
+   1
+  ],
+  [
+   "Eighty-nine dollars.",
+   1
+  ],
+  [
+   "You name it Brutus.",
+   1
+  ],
+  [
+   "You want a smoothie.",
+   1
+  ],
+  [
+   "One banana.",
+   1
+  ],
+  [
+   "The manual says,",
+   1
+  ],
+  [
+   "\"close the lid.\"",
+   1
+  ],
+  [
+   "So you,",
+   2
+  ],
+  [
+   "being a",
+   0
+  ],
+  [
+   "fucking dumbass,",
+   3
+  ],
+  [
+   "leave the lid off.",
+   1
+  ],
+  [
+   "You press turbo.",
+   1
+  ],
+  [
+   "Banana on the ceiling.",
+   1
+  ],
+  [
+   "Banana on the dog.",
+   1
+  ],
+  [
+   "The dog's name is Captain.",
+   1
+  ],
+  [
+   "Captain is furious.",
+   1
+  ],
+  [
+   "Brutus starts walking.",
+   1
+  ],
+  [
+   "Brutus blends the toaster.",
+   1
+  ],
+  [
+   "Then the curtains.",
+   1
+  ],
+  [
+   "Your neighbor Phyllis",
+   1
+  ],
+  [
+   "calls the fire department.",
+   1
+  ],
+  [
+   "Eleven firefighters show up.",
+   1
+  ],
+  [
+   "Brutus blends their hose.",
+   1
+  ],
+  [
+   "They try the smoothie.",
+   1
+  ],
+  [
+   "Best smoothie in the",
+   0
+  ],
+  [
+   "fucking county.",
+   1
+  ],
+  [
+   "Phyllis opens a juice bar.",
+   1
+  ],
+  [
+   "Brutus is the manager.",
+   1
+  ],
+  [
+   "You wash the cups.",
+   1
+  ],
+  [
+   "You still haven't had a smoothie.",
+   1
+  ],
+  [
+   "So you're a",
+   0
+  ],
+  [
+   "fucking dumbass.",
+   1
+  ]
+ ],
+ "carousel": [
+  [
+   "You're riding a carousel horse",
+   1
+  ],
+  [
+   "down the highway.",
+   1
+  ],
+  [
+   "At sixty miles an hour.",
+   1
+  ],
+  [
+   "Let's go back.",
+   2
+  ],
+  [
+   "You're at the county fair.",
+   1
+  ],
+  [
+   "Two tickets left.",
+   1
+  ],
+  [
+   "You pick a horse named Doris.",
+   1
+  ],
+  [
+   "The operator says,",
+   1
+  ],
+  [
+   "\"don't touch the lever.\"",
+   1
+  ],
+  [
+   "So you,",
+   2
+  ],
+  [
+   "being a",
+   0
+  ],
+  [
+   "fucking dumbass,",
+   3
+  ],
+  [
+   "pull the lever.",
+   1
+  ],
+  [
+   "The carousel spins faster.",
+   1
+  ],
+  [
+   "A man named Herb",
+   1
+  ],
+  [
+   "loses his corn dog.",
+   1
+  ],
+  [
+   "Doris snaps off her pole.",
+   1
+  ],
+  [
+   "You fly out of the fair.",
+   1
+  ],
+  [
+   "Over the pie tent.",
+   1
+  ],
+  [
+   "Onto the highway.",
+   1
+  ],
+  [
+   "Doris keeps galloping.",
+   1
+  ],
+  [
+   "A trucker named Walt waves.",
+   1
+  ],
+  [
+   "You pass a police car.",
+   1
+  ],
+  [
+   "Doris gets a speeding ticket.",
+   1
+  ],
+  [
+   "Three hundred forty dollars.",
+   1
+  ],
+  [
+   "Doris doesn't have money.",
+   1
+  ],
+  [
+   "You pay it.",
+   1
+  ],
+  [
+   "Now Doris lives in your garage.",
+   1
+  ],
+  [
+   "She's a",
+   0
+  ],
+  [
+   "fucking great listener.",
+   1
+  ],
+  [
+   "So you're a",
+   0
+  ],
+  [
+   "fucking dumbass.",
+   1
+  ]
+ ],
+ "snowglobe": [
+  [
+   "Day one.",
+   1
+  ],
+  [
+   "You buy a snow globe.",
+   1
+  ],
+  [
+   "Four dollars.",
+   1
+  ],
+  [
+   "Inside is a tiny town called Pinewick.",
+   1
+  ],
+  [
+   "The sticker says,",
+   1
+  ],
+  [
+   "\"do not shake.\"",
+   1
+  ],
+  [
+   "So you,",
+   2
+  ],
+  [
+   "being a",
+   0
+  ],
+  [
+   "fucking dumbass,",
+   3
+  ],
+  [
+   "shake it as hard as you can.",
+   1
+  ],
+  [
+   "Day two.",
+   1
+  ],
+  [
+   "It's snowing in your living room.",
+   1
+  ],
+  [
+   "Day four.",
+   1
+  ],
+  [
+   "Snow up to the windows.",
+   1
+  ],
+  [
+   "Your parrot Lorenzo wears a scarf.",
+   1
+  ],
+  [
+   "Day six.",
+   1
+  ],
+  [
+   "Someone knocks on the door.",
+   1
+  ],
+  [
+   "It's the mayor of Pinewick.",
+   1
+  ],
+  [
+   "His name is Gus.",
+   1
+  ],
+  [
+   "He's two inches tall.",
+   1
+  ],
+  [
+   "He wants his snow back.",
+   1
+  ],
+  [
+   "Day nine.",
+   1
+  ],
+  [
+   "Gus moves into your sock drawer.",
+   1
+  ],
+  [
+   "With forty neighbors.",
+   1
+  ],
+  [
+   "Day twelve.",
+   1
+  ],
+  [
+   "They build an ice rink on your couch.",
+   1
+  ],
+  [
+   "You need a ticket",
+   1
+  ],
+  [
+   "to sit on your own",
+   0
+  ],
+  [
+   "fucking couch.",
+   1
+  ],
+  [
+   "So you're a",
+   0
+  ],
+  [
+   "fucking dumbass.",
+   1
+  ]
+ ],
+ "seesaw": [
+  [
+   "Normal people ride a seesaw",
+   1
+  ],
+  [
+   "with a friend.",
+   1
+  ],
+  [
+   "Not you.",
+   1
+  ],
+  [
+   "You ride with a watermelon.",
+   1
+  ],
+  [
+   "His name is Clive.",
+   1
+  ],
+  [
+   "Clive weighs twelve pounds.",
+   1
+  ],
+  [
+   "You weigh one-eighty.",
+   1
+  ],
+  [
+   "The sign says,",
+   1
+  ],
+  [
+   "\"riders of equal weight.\"",
+   1
+  ],
+  [
+   "So you,",
+   2
+  ],
+  [
+   "being a",
+   0
+  ],
+  [
+   "fucking dumbass,",
+   3
+  ],
+  [
+   "jump on as hard as you can.",
+   1
+  ],
+  [
+   "Clive launches into the sky.",
+   1
+  ],
+  [
+   "Normal people go home for dinner.",
+   1
+  ],
+  [
+   "You wait for Clive.",
+   1
+  ],
+  [
+   "Three hours.",
+   1
+  ],
+  [
+   "Clive lands on a news van.",
+   1
+  ],
+  [
+   "The reporter, Deborah,",
+   1
+  ],
+  [
+   "is covered in watermelon.",
+   1
+  ],
+  [
+   "She does the weather anyway.",
+   1
+  ],
+  [
+   "Normal people watch the news.",
+   1
+  ],
+  [
+   "Clive is on it.",
+   1
+  ],
+  [
+   "Clive is famous now.",
+   1
+  ],
+  [
+   "He has an agent.",
+   1
+  ],
+  [
+   "He won't return your",
+   1
+  ],
+  [
+   "fucking calls.",
+   1
+  ],
+  [
+   "So you're a",
+   0
+  ],
+  [
+   "fucking dumbass.",
+   1
+  ]
+ ],
+ "handdryer": [
+  [
+   "You're in a mall bathroom.",
+   1
+  ],
+  [
+   "Stall number six.",
+   1
+  ],
+  [
+   "You wash your hands.",
+   1
+  ],
+  [
+   "The hand dryer is called",
+   1
+  ],
+  [
+   "the Cyclone Nine Thousand.",
+   1
+  ],
+  [
+   "The sticker says,",
+   1
+  ],
+  [
+   "\"hands only.\"",
+   1
+  ],
+  [
+   "So you,",
+   2
+  ],
+  [
+   "being a",
+   0
+  ],
+  [
+   "fucking dumbass,",
+   3
+  ],
+  [
+   "stick your whole head in.",
+   1
+  ],
+  [
+   "Your hair goes straight up.",
+   1
+  ],
+  [
+   "Your eyebrows leave.",
+   1
+  ],
+  [
+   "Your shirt inflates.",
+   1
+  ],
+  [
+   "You float to the ceiling.",
+   1
+  ],
+  [
+   "A janitor named Ferdinand walks in.",
+   1
+  ],
+  [
+   "He's seen worse.",
+   1
+  ],
+  [
+   "He gets a broom.",
+   1
+  ],
+  [
+   "He swats you out the door.",
+   1
+  ],
+  [
+   "You float over the food court.",
+   1
+  ],
+  [
+   "Into the pretzel stand.",
+   1
+  ],
+  [
+   "You come out three hours later.",
+   1
+  ],
+  [
+   "Your hair is still up.",
+   1
+  ],
+  [
+   "It stays up for fourteen years.",
+   1
+  ],
+  [
+   "The pretzel stand hires you.",
+   1
+  ],
+  [
+   "You're the",
+   0
+  ],
+  [
+   "fucking mascot.",
+   1
+  ],
+  [
+   "So you're a",
+   0
+  ],
+  [
+   "fucking dumbass.",
+   1
+  ]
+ ],
+ "lavalamp": [
+  [
+   "Your apartment is full of purple goo.",
+   1
+  ],
+  [
+   "Your landlord is surfing on it.",
+   1
+  ],
+  [
+   "Let's go back.",
+   2
+  ],
+  [
+   "It's Tuesday.",
+   1
+  ],
+  [
+   "You buy a lava lamp.",
+   1
+  ],
+  [
+   "Nineteen dollars.",
+   1
+  ],
+  [
+   "You name her Gloria.",
+   1
+  ],
+  [
+   "The box says,",
+   1
+  ],
+  [
+   "\"do not heat on stove.\"",
+   1
+  ],
+  [
+   "So you,",
+   2
+  ],
+  [
+   "being a",
+   0
+  ],
+  [
+   "fucking dumbass,",
+   3
+  ],
+  [
+   "put Gloria on the stove.",
+   1
+  ],
+  [
+   "On high.",
+   1
+  ],
+  [
+   "Gloria bubbles.",
+   1
+  ],
+  [
+   "Gloria grows.",
+   1
+  ],
+  [
+   "The goo fills the kitchen.",
+   1
+  ],
+  [
+   "Then the hallway.",
+   1
+  ],
+  [
+   "Your landlord, Mr. Pemberton, knocks.",
+   1
+  ],
+  [
+   "He slips.",
+   1
+  ],
+  [
+   "He surfs down the hall.",
+   1
+  ],
+  [
+   "He loves it.",
+   1
+  ],
+  [
+   "He charges twelve dollars a ride.",
+   1
+  ],
+  [
+   "Three hundred people a day.",
+   1
+  ],
+  [
+   "You live in the",
+   1
+  ],
+  [
+   "fucking closet.",
+   1
+  ],
+  [
+   "So you're a",
+   0
+  ],
+  [
+   "fucking dumbass.",
+   1
+  ]
+ ],
+ "cottoncandy": [
+  [
+   "Day one.",
+   1
+  ],
+  [
+   "You buy a cotton candy machine.",
+   1
+  ],
+  [
+   "Sixty dollars.",
+   1
+  ],
+  [
+   "You name her Bernadette.",
+   1
+  ],
+  [
+   "The instructions say,",
+   1
+  ],
+  [
+   "\"one spoon of sugar.\"",
+   1
+  ],
+  [
+   "So you,",
+   2
+  ],
+  [
+   "being a",
+   0
+  ],
+  [
+   "fucking dumbass,",
+   3
+  ],
+  [
+   "pour in forty pounds.",
+   1
+  ],
+  [
+   "Day two.",
+   1
+  ],
+  [
+   "The cotton candy reaches the roof.",
+   1
+  ],
+  [
+   "Day three.",
+   1
+  ],
+  [
+   "A crow named Leonard moves in.",
+   1
+  ],
+  [
+   "Day five.",
+   1
+  ],
+  [
+   "It rains.",
+   1
+  ],
+  [
+   "The whole street is sticky.",
+   1
+  ],
+  [
+   "Your mailman Terrence",
+   1
+  ],
+  [
+   "is stuck to the mailbox.",
+   1
+  ],
+  [
+   "Day seven.",
+   1
+  ],
+  [
+   "Nine million ants arrive.",
+   1
+  ],
+  [
+   "Day ten.",
+   1
+  ],
+  [
+   "The ants throw you a parade.",
+   1
+  ],
+  [
+   "They carry you down the street.",
+   1
+  ],
+  [
+   "You're their",
+   0
+  ],
+  [
+   "fucking king.",
+   1
+  ],
+  [
+   "So you're a",
+   0
+  ],
+  [
+   "fucking dumbass.",
+   1
+  ]
+ ],
+ "piggybank": [
+  [
+   "Normal people put coins",
+   1
+  ],
+  [
+   "in a piggy bank.",
+   1
+  ],
+  [
+   "Not you.",
+   1
+  ],
+  [
+   "Your piggy bank is Penelope.",
+   1
+  ],
+  [
+   "She cost seven dollars.",
+   1
+  ],
+  [
+   "The slot says,",
+   1
+  ],
+  [
+   "\"coins only.\"",
+   1
+  ],
+  [
+   "So you,",
+   2
+  ],
+  [
+   "being a",
+   0
+  ],
+  [
+   "fucking dumbass,",
+   3
+  ],
+  [
+   "put in your car keys.",
+   1
+  ],
+  [
+   "Then your phone.",
+   1
+  ],
+  [
+   "Then a sandwich.",
+   1
+  ],
+  [
+   "Penelope weighs ninety pounds.",
+   1
+  ],
+  [
+   "Normal people use a hammer.",
+   1
+  ],
+  [
+   "You use a hammer.",
+   1
+  ],
+  [
+   "The hammer breaks.",
+   1
+  ],
+  [
+   "Penelope is fine.",
+   1
+  ],
+  [
+   "Your cousin Rudy brings a bulldozer.",
+   1
+  ],
+  [
+   "The bulldozer breaks.",
+   1
+  ],
+  [
+   "Penelope is still fine.",
+   1
+  ],
+  [
+   "Now she sits in your driveway.",
+   1
+  ],
+  [
+   "People pay to take photos.",
+   1
+  ],
+  [
+   "Three dollars each.",
+   1
+  ],
+  [
+   "Penelope is",
+   0
+  ],
+  [
+   "fucking rich.",
+   1
+  ],
+  [
+   "So you're a",
+   0
+  ],
+  [
+   "fucking dumbass.",
+   1
+  ]
+ ],
+ "kazoo": [
+  [
+   "You buy a kazoo.",
+   1
+  ],
+  [
+   "Fifty cents.",
+   1
+  ],
+  [
+   "You name it Thaddeus.",
+   1
+  ],
+  [
+   "You hum into it.",
+   1
+  ],
+  [
+   "It sounds like a duck.",
+   1
+  ],
+  [
+   "The packet says,",
+   1
+  ],
+  [
+   "\"hum gently.\"",
+   1
+  ],
+  [
+   "So you,",
+   2
+  ],
+  [
+   "being a",
+   0
+  ],
+  [
+   "fucking dumbass,",
+   3
+  ],
+  [
+   "blow as hard as you can.",
+   1
+  ],
+  [
+   "Windows shatter.",
+   1
+  ],
+  [
+   "Car alarms go off.",
+   1
+  ],
+  [
+   "Every dog on the block howls.",
+   1
+  ],
+  [
+   "Including your dog, Noodle.",
+   1
+  ],
+  [
+   "Your neighbor Marjorie",
+   1
+  ],
+  [
+   "falls into her pool.",
+   1
+  ],
+  [
+   "The news calls it an earthquake.",
+   1
+  ],
+  [
+   "Scientists measure a six point two.",
+   1
+  ],
+  [
+   "You do it again to prove it.",
+   1
+  ],
+  [
+   "The sound reaches the moon.",
+   1
+  ],
+  [
+   "Astronauts cover their ears.",
+   1
+  ],
+  [
+   "Now you have a record deal.",
+   1
+  ],
+  [
+   "For one",
+   0
+  ],
+  [
+   "fucking note.",
+   1
+  ],
+  [
+   "So you're a",
+   0
+  ],
+  [
+   "fucking dumbass.",
+   1
+  ]
+ ],
+ "tandem": [
+  [
+   "You're on a bicycle built for two.",
+   1
+  ],
+  [
+   "Alone.",
+   1
+  ],
+  [
+   "In the middle of the ocean.",
+   1
+  ],
+  [
+   "Let's go back.",
+   2
+  ],
+  [
+   "It's Saturday.",
+   1
+  ],
+  [
+   "You rent a tandem bike.",
+   1
+  ],
+  [
+   "Thirty-five dollars an hour.",
+   1
+  ],
+  [
+   "The back seat is for your friend Darnell.",
+   1
+  ],
+  [
+   "Darnell cancels.",
+   1
+  ],
+  [
+   "The rental guy says,",
+   1
+  ],
+  [
+   "\"stay on the boardwalk.\"",
+   1
+  ],
+  [
+   "So you,",
+   2
+  ],
+  [
+   "being a",
+   0
+  ],
+  [
+   "fucking dumbass,",
+   3
+  ],
+  [
+   "put a mannequin on the back.",
+   1
+  ],
+  [
+   "You name him Darnell Two.",
+   1
+  ],
+  [
+   "You pedal off the pier.",
+   1
+  ],
+  [
+   "The bike floats.",
+   1
+  ],
+  [
+   "You pass a cruise ship.",
+   1
+  ],
+  [
+   "You pass a whale named Beatrice.",
+   1
+  ],
+  [
+   "Darnell Two waves.",
+   1
+  ],
+  [
+   "The bike is sixty-one hours late.",
+   1
+  ],
+  [
+   "You owe two thousand dollars.",
+   1
+  ],
+  [
+   "Darnell Two won't pay.",
+   1
+  ],
+  [
+   "He's a",
+   1
+  ],
+  [
+   "fucking mannequin.",
+   1
+  ],
+  [
+   "So you're a",
+   0
+  ],
+  [
+   "fucking dumbass.",
+   1
+  ]
+ ],
+ "sushi": [
+  [
+   "Normal people take one plate",
+   1
+  ],
+  [
+   "off the sushi belt.",
+   1
+  ],
+  [
+   "Not you.",
+   1
+  ],
+  [
+   "You're at table nine.",
+   1
+  ],
+  [
+   "Your water glass is named Felix.",
+   1
+  ],
+  [
+   "The sign says,",
+   1
+  ],
+  [
+   "\"stay seated.\"",
+   1
+  ],
+  [
+   "So you,",
+   2
+  ],
+  [
+   "being a",
+   0
+  ],
+  [
+   "fucking dumbass,",
+   3
+  ],
+  [
+   "sit on the conveyor belt.",
+   1
+  ],
+  [
+   "You ride past table one.",
+   1
+  ],
+  [
+   "Then the kitchen.",
+   1
+  ],
+  [
+   "The chef, Bartholomew,",
+   1
+  ],
+  [
+   "puts wasabi on you.",
+   1
+  ],
+  [
+   "You go around four hundred times.",
+   1
+  ],
+  [
+   "Normal people pay the check.",
+   1
+  ],
+  [
+   "You're still going.",
+   1
+  ],
+  [
+   "Normal people go home.",
+   1
+  ],
+  [
+   "The restaurant closes.",
+   1
+  ],
+  [
+   "You're still going.",
+   1
+  ],
+  [
+   "In the morning, a lady orders you.",
+   1
+  ],
+  [
+   "Six fifty.",
+   1
+  ],
+  [
+   "Her name is Agnes.",
+   1
+  ],
+  [
+   "She has eleven cats.",
+   1
+  ],
+  [
+   "You're the",
+   0
+  ],
+  [
+   "fucking twelfth cat.",
+   1
+  ],
+  [
+   "So you're a",
+   0
+  ],
+  [
+   "fucking dumbass.",
+   1
+  ]
+ ],
+ "staring": [
+  [
+   "Hour one.",
+   1
+  ],
+  [
+   "You enter a staring contest",
+   1
+  ],
+  [
+   "at the county fair.",
+   1
+  ],
+  [
+   "The prize is a ham.",
+   1
+  ],
+  [
+   "The ham is named Winifred.",
+   1
+  ],
+  [
+   "The judge says,",
+   1
+  ],
+  [
+   "\"you can blink.\"",
+   1
+  ],
+  [
+   "So you,",
+   2
+  ],
+  [
+   "being a",
+   0
+  ],
+  [
+   "fucking dumbass,",
+   3
+  ],
+  [
+   "decide to never blink.",
+   1
+  ],
+  [
+   "Hour three.",
+   1
+  ],
+  [
+   "Your eyes are dry.",
+   1
+  ],
+  [
+   "Hour nine.",
+   1
+  ],
+  [
+   "Your opponent Lyle",
+   1
+  ],
+  [
+   "falls asleep with his eyes open.",
+   1
+  ],
+  [
+   "Hour twenty.",
+   1
+  ],
+  [
+   "A moth lands on your eyeball.",
+   1
+  ],
+  [
+   "Day four.",
+   1
+  ],
+  [
+   "The fair packs up around you.",
+   1
+  ],
+  [
+   "Day nine.",
+   1
+  ],
+  [
+   "Raccoons move into your hat.",
+   1
+  ],
+  [
+   "Day thirty.",
+   1
+  ],
+  [
+   "Lyle wakes up and blinks.",
+   1
+  ],
+  [
+   "You win.",
+   1
+  ],
+  [
+   "The raccoons",
+   1
+  ],
+  [
+   "ate the",
+   0
+  ],
+  [
+   "fucking ham.",
+   1
+  ],
+  [
+   "So you're a",
+   0
+  ],
+  [
+   "fucking dumbass.",
+   1
+  ]
+ ]
+}

@@ -1,0 +1,180 @@
+{
+ "duration": 41.881,
+ "captions": [
+  {
+   "text": "YOU BUY A BLENDER",
+   "start": 0.3,
+   "end": 1.361
+  },
+  {
+   "text": "EIGHTY-NINE DOLLARS",
+   "start": 1.361,
+   "end": 2.537
+  },
+  {
+   "text": "YOU NAME IT BRUTUS",
+   "start": 2.577,
+   "end": 3.714
+  },
+  {
+   "text": "YOU WANT A SMOOTHIE",
+   "start": 3.714,
+   "end": 4.829
+  },
+  {
+   "text": "ONE BANANA",
+   "start": 4.869,
+   "end": 5.86
+  },
+  {
+   "text": "THE MANUAL SAYS",
+   "start": 5.86,
+   "end": 6.829
+  },
+  {
+   "text": "\"CLOSE THE LID.\"",
+   "start": 6.869,
+   "end": 7.943
+  },
+  {
+   "text": "SO YOU",
+   "start": 7.983,
+   "end": 8.652
+  },
+  {
+   "text": "BEING A",
+   "start": 8.652,
+   "end": 9.375
+  },
+  {
+   "text": "FUCKING DUMBASS",
+   "start": 9.375,
+   "end": 10.345
+  },
+  {
+   "text": "LEAVE THE LID OFF",
+   "start": 10.595,
+   "end": 11.597
+  },
+  {
+   "text": "YOU PRESS TURBO",
+   "start": 11.597,
+   "end": 12.636
+  },
+  {
+   "text": "BANANA ON THE CEILING",
+   "start": 12.676,
+   "end": 13.997
+  },
+  {
+   "text": "BANANA ON THE DOG",
+   "start": 13.997,
+   "end": 15.238
+  },
+  {
+   "text": "THE DOG'S NAME IS CAPTAIN",
+   "start": 15.278,
+   "end": 16.854
+  },
+  {
+   "text": "CAPTAIN IS FURIOUS",
+   "start": 16.854,
+   "end": 18.157
+  },
+  {
+   "text": "BRUTUS STARTS WALKING",
+   "start": 18.197,
+   "end": 19.576
+  },
+  {
+   "text": "BRUTUS BLENDS THE TOASTER",
+   "start": 19.576,
+   "end": 21.144
+  },
+  {
+   "text": "THEN THE CURTAINS",
+   "start": 21.184,
+   "end": 22.247
+  },
+  {
+   "text": "YOUR NEIGHBOR PHYLLIS",
+   "start": 22.247,
+   "end": 23.366
+  },
+  {
+   "text": "CALLS THE FIRE DEPARTMENT",
+   "start": 23.406,
+   "end": 25.005
+  },
+  {
+   "text": "ELEVEN FIREFIGHTERS SHOW UP",
+   "start": 25.005,
+   "end": 26.742
+  },
+  {
+   "text": "BRUTUS BLENDS THEIR HOSE",
+   "start": 26.782,
+   "end": 28.356
+  },
+  {
+   "text": "THEY TRY THE SMOOTHIE",
+   "start": 28.356,
+   "end": 29.577
+  },
+  {
+   "text": "BEST SMOOTHIE IN THE",
+   "start": 29.697,
+   "end": 30.991
+  },
+  {
+   "text": "FUCKING COUNTY",
+   "start": 30.991,
+   "end": 32.133
+  },
+  {
+   "text": "PHYLLIS OPENS A JUICE BAR",
+   "start": 32.333,
+   "end": 34.135
+  },
+  {
+   "text": "BRUTUS IS THE MANAGER",
+   "start": 34.135,
+   "end": 35.656
+  },
+  {
+   "text": "YOU WASH THE CUPS",
+   "start": 35.696,
+   "end": 36.679
+  },
+  {
+   "text": "YOU STILL HAVEN'T HAD A SMOOTHIE",
+   "start": 36.679,
+   "end": 38.32
+  },
+  {
+   "text": "SO YOU'RE A",
+   "start": 38.77,
+   "end": 39.795
+  },
+  {
+   "text": "FUCKING DUMBASS",
+   "start": 39.795,
+   "end": 40.881
+  }
+ ],
+ "swears": [
+  [
+   9.196,
+   9.621
+  ],
+  [
+   31.052,
+   31.402
+  ],
+  [
+   39.6,
+   40.1
+  ]
+ ],
+ "provider": "kokoro:bm_george:1"
+}
