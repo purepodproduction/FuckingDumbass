@@ -15581,3 +15581,53 @@ videos.lavalamp = V19(llS24, [
   [26, llx({ sc: 'closet', at: [0.1, -0.1, 0], pose: 'sad', cam: 'face', r0: 3.0, r1: 2.6 })],
   [27, llx({ sc: 'closet', at: [0.1, -0.1, 0], pose: 'smug', cam: 'face', r0: 2.6, r1: 2.2 })],
 ]);
+
+/* =========================== COTTON CANDY / BERNADETTE + LEONARD + TERRENCE (batch 24, time skips) =========================== */
+function bern24(o = {}) { const g = new THREE.Group(); g.add(box(1.0, 0.8, 0.8, 0xff6fb5, 0, 0.4, 0)); for (const x of [-0.4, 0.4]) for (const z of [-0.3, 0.3]) g.add(cyl(0.08, 0.08, 0.06, 0x222222, 8, x, 0.04, z).rotateZ(PI / 2)); g.add(cyl(0.55, 0.4, 0.35, 0xdddddd, 16, 0, 0.98, 0)); g.add(cyl(0.05, 0.05, 0.3, 0x888888, 6, 0, 1.1, 0)); eyes24(g, 0.18, 0.55, 0.41, 0.05); g.add(box(0.2, 0.05, 0.02, 0x6a1a3a, 0, 0.4, 0.41)); const s = sign9('BERNADETTE', 0.8, 0.16, '#ffffff', '#ff3b9a'); s.position.set(0, 0.18, 0.41); g.add(s); if (o.puff) { const c = cloud(0xffb8e0, 5, 2); c.scale.setScalar(o.puff); c.position.y = 1.2 + o.puff * 0.5; g.add(c); g.userData.cl = c; } g.scale.setScalar(o.s ?? 1); return g; }
+function sugar24() { const g = new THREE.Group(); g.add(box(0.6, 0.9, 0.35, 0xf2f2f2, 0, 0.45, 0)); const s = sign9('SUGAR\n40 LB', 0.5, 0.4, '#ffffff', '#3b6fd6'); s.position.set(0, 0.5, 0.18); g.add(s); return g; }
+function leonard24() { const B = bird(0x1a1a22); B.scale.setScalar(2.2); const t = nameTag('LEONARD', 0.16, 0.1); t.position.set(0.09, 0.08, 0.175); B.add(t); return B; }
+function terrence24() { const P = guy20({ shirt: 0x6a8ac8, pants: 0x2a3a5a, hair: 0x2b1a10, skin: 0x8d5524, cap: 0x2a3a5a, name: 'TERRENCE' }); const bag = box(0.4, 0.4, 0.15, 0x8a5a2a, 0.45, 0.3, 0); P.torso.add(bag); for (let i = 0; i < 6; i++) P.torso.add(blob(0.07, 0xffb8e0, -0.3 + i * 0.12, 0.1 + (i % 3) * 0.25, 0.22)); return P; }
+function ants24(W, n, x0, x1, z0, z1, seed = 4) { const r = rng(seed); const as = []; const m = mat(0x111111); const geo = new THREE.BoxGeometry(0.08, 0.05, 0.14); for (let i = 0; i < n; i++) { const a = new THREE.Mesh(geo, m); a.position.set(lerp(x0, x1, r()), 0.03, lerp(z0, z1, r())); a.rotation.y = r() * 6; a.userData.p = r() * 6; W.scene.add(a); as.push(a); } return as; }
+function crown24() { const g = new THREE.Group(); g.add(cyl(0.3, 0.3, 0.18, 0xffd21f, 10, 0, 0, 0)); for (let i = 0; i < 5; i++) { const a = i / 5 * PI * 2; g.add(cone19(0.07, 0.18, 0xffd21f, sin(a) * 0.27, 0.17, Math.cos(a) * 0.27, 4)); } g.add(blob(0.05, 0xd9342b, 0, 0.02, 0.3, 0)); return g; }
+function youCC24(o = {}) { const P = guy20({ shirt: 0xffd21f, pants: 0x6a3a8a, hair: 0x2b1a10, skin: 0xc68642, shoe: 0xff6fb5, brow: 0x1a0f08, long: true }); if (o.crown) { const C = crown24(); C.position.set(0, 0.85, 0); P.head.add(C); } if (o.sticky) for (let i = 0; i < 6; i++) P.torso.add(blob(0.08, 0xffb8e0, -0.3 + i * 0.12, 0.2 + (i % 2) * 0.4, 0.22)); return P; }
+function setCC24(W, o = {}) { const c = {};
+  outside(W.scene, 0x74cc5a, false); if (!o.rain) W.scene.add(sunSprite(-7, 13, -30, 8)); const h = house(0xc6dff2); h.position.set(0, 0, -6); W.scene.add(h); c.H = h; W.scene.add(box(80, 0.04, 3.2, 0x55555c, 0, 0.02, 4.0)); const mb = mailbox(2.6, 1.8); W.scene.add(mb); c.MB = mb; for (let i = 0; i < 4; i++) { const hh = house([0xf2c6c6, 0xe9d8b4, 0xd8f2c6, 0xf2e2b4][i]); hh.position.set(-16 + i * 9 + (i > 1 ? 9 : 0), 0, -7); W.scene.add(hh); }
+  if (o.bern !== false) { const B = bern24({ puff: o.puff }); B.position.set(...(o.bat || [1.4, 0, -1.2])); B.rotation.y = -0.2; W.scene.add(B); c.B = B; }
+  if (o.mega) { const cl = cloud(0xffb8e0, 9, 5); cl.scale.setScalar(o.mega); cl.position.set(1.0, o.mega * 1.2, -3.0); W.scene.add(cl); c.MG = cl; }
+  if (o.crow) { const L = leonard24(); L.position.set(...o.crow); L.rotation.y = 0.3; W.scene.add(L); c.L = L; }
+  if (o.rain) { c.rn = []; const r = rng(8); for (let i = 0; i < 160; i++) { const d = box(0.02, 0.3, 0.02, 0x9fc8ff); d.userData.s = [r(), r(), r()]; W.scene.add(d); c.rn.push(d); } }
+  if (o.sticky) { const r = rng(11); for (let i = 0; i < 18; i++) { const s = splat24(0.4 + r() * 0.4, 0xff8fca); s.position.set((r() - 0.5) * 14, 0.05, 2.6 + r() * 3); W.scene.add(s); } }
+  if (o.ants) c.AN = ants24(W, o.ants, -6, 6, -1, 6);
+  ppl22(W, c, o, { TR: () => terrence24() });
+  return c; }
+const ccS24 = G20((W, o) => setCC24(W, o), o => youCC24(o));
+const ccx = o => ({ ...o, upd2: (t, d, c, W) => { if (c.B && c.B.userData.cl) c.B.userData.cl.rotation.y = t * 0.5; if (c.rn) c.rn.forEach(dp => { const [a, b, e] = dp.userData.s; dp.position.set((a - 0.5) * 14, 8 - ((t * 9 + b * 8) % 8), (e - 0.5) * 10 + 1); }); if (c.AN) c.AN.forEach(a => { a.position.x += sin(t * 3 + a.userData.p) * 0.004; a.rotation.y += 0.02; }); if (c.L) c.L.rotation.z = sin(t * 4) * 0.05; return o.u && o.u(t, d, c, W); } });
+const RAIN24 = { sky: 0x8a9aa8, hemi: 1.6, sun: 1.0 };
+videos.cottoncandy = V19(ccS24, [
+  [0, ccx({ day: 'DAY 1', at: [-0.4, 0.2, 0.3], pose: 'happy', cam: C24([0.4, 2.8, 6.6], [0.4, 1.4, -0.6], 0.4) })],
+  [1, ccx({ day: 'DAY 1', you: false, cam: C24([1.2, 1.8, 2.4], [1.4, 0.9, -1.2], 0.3), lab: 'COTTON CANDY MACHINE', lfg: '#ff3b9a' })],
+  [2, ccx({ day: 'DAY 1', you: false, u: (t, d, c, W) => word19(W, c, 'pr', '$60', 1.4, 1.75, -1.0, t, { size: 0.3, fg: '#2e8b3e' }), cam: C24([1.3, 1.9, 2.8], [1.4, 1.1, -1.2], 0.2) })],
+  [3, ccx({ day: 'DAY 1', you: false, cam: C24([1.3, 1.1, 1.9], [1.4, 0.3, -1.2], 0.2), lab: 'BERNADETTE', lfg: '#ff3b9a' })],
+  [4, ccx({ day: 'DAY 1', you: false, u: (t, d, c, W) => { if (!c.pp) { c.pp = paper9('INSTRUCTIONS', 0.6, 0.8); c.pp.position.set(0.4, 1.3, 0.2); c.pp.rotation.x = -0.3; W.scene.add(c.pp); } }, cam: C24([0.45, 1.7, 2.4], [0.4, 0.95, 0.2], 0.15) })],
+  [5, ccx({ day: 'DAY 1', you: false, u: (t, d, c, W) => { if (!c.pp) { c.pp = paper9('ONE SPOON\nOF SUGAR', 0.6, 0.8); c.pp.position.set(0.4, 1.3, 0.2); c.pp.rotation.x = -0.3; W.scene.add(c.pp); } }, cam: C24([0.45, 1.65, 2.2], [0.4, 0.95, 0.2], 0.1), lab: 'ONE SPOON' })],
+  [6, push8(W => { setCC24(W, {}); }, () => youCC24(), [-0.4, 0.4, 0.3])],
+  [9, ccx({ day: 'DAY 1', at: [0.4, -1.0, 0.6], pose: 'smug', u: (t, d, c, W) => { if (!c.sg) { c.sg = sugar24(); holdIn(c.P, c.sg, 'rArm', -0.3, 0.2); c.sg.rotation.x = -2.4; } c.P.rArm.rotation.x = -2.2; c.P.lArm.rotation.x = -2.0; if (!c.st) { c.st = []; for (let i = 0; i < 20; i++) { const b = box(0.04, 0.04, 0.04, 0xffffff); W.scene.add(b); c.st.push(b); } } c.st.forEach((b, i) => { const k = (t * 1.5 + i / 20) % 1; b.position.set(1.2 + sin(i) * 0.05, 1.9 - k * 0.8, -1.1 + Math.cos(i) * 0.05); }); }, cam: C24([1.6, 2.6, 3.4], [0.9, 1.6, -1.0], 0.3), lab: '40 POUNDS' })],
+  [10, ccx({ day: 'DAY 2', puff: 1.2, at: [-0.6, 0.6, 0.3], pose: 'gasp', cam: C24([0.2, 3.0, 7.0], [0.6, 2.0, -1.0], 0.4) })],
+  [11, ccx({ day: 'DAY 2', mega: 3.5, bern: false, at: [-0.6, 1.4, 0.3], pose: 'shock', cam: C24([-1.0, 3.4, 14.0], [0.6, 4.4, -3.0], 0.5), lab: 'THE ROOF', lfg: '#ff3b9a' })],
+  [12, ccx({ day: 'DAY 3', mega: 3.5, bern: false, you: false, cam: C24([-1.6, 3.0, 9.0], [0.6, 5.0, -3.0], 0.5) })],
+  [13, ccx({ day: 'DAY 3', mega: 3.5, bern: false, crow: [1.2, 4.6, -0.4], you: false, cam: C24([1.5, 5.2, 2.6], [1.2, 4.8, -0.4], 0.3), lab: 'LEONARD', lfg: '#111111' })],
+  [14, ccx({ day: 'DAY 5', w: RAIN24, rain: true, mega: 3.5, bern: false, you: false, cam: C24([0.0, 3.0, 10.0], [0.6, 3.2, -3.0], 0.5) })],
+  [15, ccx({ day: 'DAY 5', w: RAIN24, rain: true, mega: 3.0, bern: false, at: [-0.6, 1.4, 0.3], pose: 'sad', cam: 'face', r0: 3.6, r1: 3.2, lab: 'RAIN', lfg: '#3b6fd6' })],
+  [16, ccx({ day: 'DAY 5', w: RAIN24, sticky: true, bern: false, you: false, cam: C24([0.4, 4.0, 10.0], [0, 0.4, 2.0], 0.5), lab: 'STICKY', lfg: '#ff3b9a' })],
+  [17, ccx({ day: 'DAY 5', w: RAIN24, sticky: true, bern: false, TR: [2.2, 2.2, 0.3], ps: { TR: 'shock' }, you: false, cam: FC19('TR', 3.6, 3.2, { drop: 0.1 }), lab: 'TERRENCE', lfg: '#2a3a5a' })],
+  [18, ccx({ day: 'DAY 5', w: RAIN24, sticky: true, bern: false, TR: [2.2, 2.2, -0.4], ps: { TR: 'shock' }, you: false, u: (t, d, c) => { c.TR.g.rotation.z = 0.15 + sin(t * 6) * 0.04; c.TR.lArm.rotation.z = -1.4 + sin(t * 10) * 0.2; c.TR.rArm.rotation.x = -1.4; }, cam: C24([3.2, 2.6, 6.6], [2.3, 1.5, 2.0], 0.3), lab: 'STUCK' })],
+  [19, ccx({ day: 'DAY 7', bern: false, ants: 120, at: [-0.4, 0.6, 0.3], pose: 'gasp', cam: C24([0.4, 3.0, 7.0], [0.0, 0.8, 1.0], 0.4) })],
+  [20, ccx({ day: 'DAY 7', bern: false, ants: 700, you: false, cam: C24([0.0, 1.6, 6.0], [0, 0.0, 2.0], 0.4), lab: '9,000,000 ANTS' })],
+  [21, ccx({ day: 'DAY 10', bern: false, ants: 400, at: [0, 2.6, 0.2, 0.25], pose: 'happy', u: (t, d, c) => { c.P.g.rotation.x = -PI / 2; c.P.g.position.y = 0.3; }, cam: C24([2.6, 2.4, 6.0], [0, 0.6, 2.4], 0.4) })],
+  [22, ccx({ day: 'DAY 10', bern: false, ants: 400, cf: true, at: [0, 2.6, 0.2, 0.25], pose: 'happy armsup', u: (t, d, c) => { c.P.g.rotation.x = -PI / 2; c.P.g.position.y = 0.3 + Math.abs(sin(t * 8)) * 0.04; }, cam: C24([2.6, 2.4, 6.0], [0, 0.6, 2.4], 0.4), lab: 'A PARADE', lfg: '#ff3b9a' })],
+  [23, ccx({ day: 'DAY 10', bern: false, ants: 400, cf: true, at: [0, 4.0, PI / 2, 0.25], pose: 'happy wave', u: (t, d, c) => { c.P.g.rotation.set(-PI / 2, 0, -PI / 2); c.P.g.position.set(-3 + t * 1.2, 0.3 + Math.abs(sin(t * 8)) * 0.04, 4.0); }, cam: (t, d, c, W) => look(W.camera, [-2.4 + t * 1.2, 2.6, 8.4], [-3 + t * 1.2, 0.5, 4.0]), lab: 'DOWN THE STREET' })],
+  [24, ccx({ day: 'DAY 10', bern: false, ants: 400, crown: true, at: [0, 2.6, 0, 0.25], pose: 'happy', u: (t, d, c) => { c.P.g.rotation.x = -PI / 2; c.P.g.position.y = 0.3; }, cam: (t, d, c, W) => { const h = headPos(c.P); look(W.camera, [h.x + 0.8, h.y + 2.6, h.z + 3.0], [h.x, h.y - 0.3, h.z + 0.6]); } })],
+  [25, ccx({ day: 'DAY 10', bern: false, ants: 400, cf: true, crown: true, at: [0, 2.6, 0, 0.25], pose: 'happy armsup', u: (t, d, c) => { c.P.g.rotation.x = -PI / 2; c.P.g.position.y = 0.3; }, cam: (t, d, c, W) => { const h = headPos(c.P); look(W.camera, [h.x + 0.8, h.y + 2.6, h.z + 3.0], [h.x, h.y - 0.3, h.z + 0.6]); }, lab: 'KING', lfg: '#c89a00' })],
+  [26, ccx({ bern: false, ants: 200, crown: true, at: [0, 2.0, 0.2], pose: 'sad', cam: 'face', r0: 3.2, r1: 2.8 })],
+  [27, ccx({ bern: false, ants: 200, crown: true, at: [0, 2.0, 0.2], pose: 'smug', cam: 'face', r0: 2.8, r1: 2.4 })],
+]);
