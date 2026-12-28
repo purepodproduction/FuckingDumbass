@@ -1,0 +1,146 @@
+{
+ "duration": 36.674,
+ "captions": [
+  {
+   "text": "YOU WALK INTO AN ARCADE",
+   "start": 0.3,
+   "end": 1.787
+  },
+  {
+   "text": "THERE'S A PINBALL MACHINE",
+   "start": 1.787,
+   "end": 3.069
+  },
+  {
+   "text": "CALLED THUNDER GRANDMA",
+   "start": 3.109,
+   "end": 4.565
+  },
+  {
+   "text": "HIGH SCORE: NINE MILLION",
+   "start": 4.565,
+   "end": 6.112
+  },
+  {
+   "text": "THE OWNER, DOLORES, SAYS",
+   "start": 6.152,
+   "end": 7.639
+  },
+  {
+   "text": "\"DON'T TILT THE MACHINE.\"",
+   "start": 7.639,
+   "end": 8.939
+  },
+  {
+   "text": "SO YOU",
+   "start": 8.979,
+   "end": 9.648
+  },
+  {
+   "text": "BEING A",
+   "start": 9.648,
+   "end": 10.371
+  },
+  {
+   "text": "FUCKING DUMBASS",
+   "start": 10.371,
+   "end": 11.341
+  },
+  {
+   "text": "FLIP IT UPSIDE DOWN",
+   "start": 11.591,
+   "end": 12.897
+  },
+  {
+   "text": "THE BALL FALLS OUT",
+   "start": 12.897,
+   "end": 14.113
+  },
+  {
+   "text": "IT ROLLS OUT THE DOOR",
+   "start": 14.153,
+   "end": 15.439
+  },
+  {
+   "text": "IT ROLLS DOWN MAPLE STREET",
+   "start": 15.439,
+   "end": 17.208
+  },
+  {
+   "text": "ELEVEN BLOCKS",
+   "start": 17.248,
+   "end": 18.2
+  },
+  {
+   "text": "IT KNOCKS OVER A MAN NAMED RON",
+   "start": 18.2,
+   "end": 19.982
+  },
+  {
+   "text": "IT HITS A FIRE HYDRANT",
+   "start": 20.022,
+   "end": 21.406
+  },
+  {
+   "text": "THE HYDRANT EXPLODES",
+   "start": 21.406,
+   "end": 22.768
+  },
+  {
+   "text": "A CAT NAMED BISCUIT",
+   "start": 22.808,
+   "end": 24.08
+  },
+  {
+   "text": "LANDS ON A SCOREBOARD",
+   "start": 24.08,
+   "end": 25.405
+  },
+  {
+   "text": "THE SCOREBOARD SAYS NINE MILLION",
+   "start": 25.445,
+   "end": 27.172
+  },
+  {
+   "text": "THE TIGERS WIN THE GAME",
+   "start": 27.172,
+   "end": 28.71
+  },
+  {
+   "text": "DOLORES BANS YOU FOR LIFE",
+   "start": 28.75,
+   "end": 30.372
+  },
+  {
+   "text": "THE TIGERS GIVE YOU A TROPHY",
+   "start": 30.372,
+   "end": 31.995
+  },
+  {
+   "text": "IT'S A PINBALL",
+   "start": 32.035,
+   "end": 33.112
+  },
+  {
+   "text": "SO YOU'RE A",
+   "start": 33.562,
+   "end": 34.587
+  },
+  {
+   "text": "FUCKING DUMBASS",
+   "start": 34.587,
+   "end": 35.674
+  }
+ ],
+ "swears": [
+  [
+   10.192,
+   10.617
+  ],
+  [
+   34.393,
+   34.893
+  ]
+ ],
+ "provider": "kokoro:bm_george:1"
+}
