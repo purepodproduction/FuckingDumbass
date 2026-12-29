@@ -84,8 +84,10 @@ Matches the reference look Nick sent: realistic-proportion low-poly people, full
 
 ## Making a video
 - `maker/setup.sh` once per container. `maker/make.sh <name> <scripts json> <speed> <out mp4>`.
+- Look: since style v2 is live, EVERY new video is a v2 video (see "Style v2" above): scenes in `maker/videos2.js` with the
+  look2.js helpers, `.look = 'v2'`, no `lab` chips. Old videos.js helpers stay only for re-renders of old videos.
 - Style rules (keep these):
-  - 35–50 s, vertical 720x1280, low-poly blocky 3D, yellow Montserrat-900 captions.
+  - 35–50 s, vertical 720x1280, low-poly 3D in the v2 look, word-by-word Montserrat-900 captions.
   - Narrator line structure always includes the beat `["So you,", 2], ["being a", 0], ["fucking dumbass,", 3]`
     and ends with `["So you're a", 0], ["fucking dumbass.", 1]`.
   - Rotate story structures: classic (problem → dumbass beat → escalating nonsense),
@@ -124,8 +126,9 @@ Matches the reference look Nick sent: realistic-proportion low-poly people, full
     to -14 LUFS / -1.5 dBTP, with a 40 ms fade-in and 0.5 s fade-out. Optional background music:
     `maker/music/<name>.mp3` or `MUSIC=<file>` — looped, levelled to -34 LUFS (~20 LU under the voice) and ducked
     further under speech. No music file = voice only, as before.
-- Add the script to a new `maker/scriptsN.json`, add the scenes + shot list to `maker/videos.js`
-  (add a key to the exported `videos` object — `videos.<name> = [...]`), then
+- Add the script to a new `maker/scriptsN.json`, add the shot list to `maker/videos2.js`
+  (`videos2.<name> = [...]` built with `shot()`, then `videos2.<name>.look = 'v2'`; one shot per caption or two,
+  see the `sneeze` video as the model), then
   `node render.js <name> preview` and look at the stills: fix any shot where a face is cut off,
   the subject is off-screen, or the camera is inside an object, before the full render.
 - Put finished files in `videos/` as `<n>-<slug>.mp4`, make the YouTube copy with
