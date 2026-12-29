@@ -126,6 +126,17 @@ export function pose2(P, pose, t) {
     case 'give': P.rArm.rotation.x = -1.4; break;
     case 'lookup': P.head.rotation.x = -0.35; break;
     case 'shake': P.g.rotation.z = sin(t * 40) * 0.03; break;
+    case 'elbows': P.lArm.rotation.z = -0.75; P.rArm.rotation.z = 0.75; P.lArm.rotation.x = P.rArm.rotation.x = -0.5; break;
+    case 'write': P.lArm.rotation.x = -1.1; P.rArm.rotation.x = -1.2 + sin(t * 14) * 0.15; P.rArm.rotation.z = -0.3; P.head.rotation.x = 0.3; break;
+    case 'sit': P.lLeg.rotation.x = P.rLeg.rotation.x = -1.45; break;
+    case 'sleep': P.eyes.forEach(e => e.scale.y = 0.12); P.head.rotation.z = 0.25; P.mouth.scale.set(0.8, 2, 1); break;
+    case 'push': P.lArm.rotation.x = -1.2; P.lArm.rotation.z = 0.55 + sin(t * 9) * 0.12; P.brow(-0.4); P.mouth.scale.set(1.4, 0.8, 1); P.g.rotation.z = sin(t * 9) * 0.02; break;
+    case 'pushR': P.rArm.rotation.x = -1.2; P.rArm.rotation.z = -0.55 - sin(t * 9) * 0.12; P.brow(-0.4); P.mouth.scale.set(1.4, 0.8, 1); P.g.rotation.z = -sin(t * 9) * 0.02; break;
+    case 'eat': P.rArm.rotation.x = -2.3 + Math.abs(sin(t * 8)) * 0.5; P.rArm.rotation.z = 0.35; P.mouth.scale.set(1.3, 1 + Math.abs(sin(t * 16)) * 3, 1); break;
+    case 'cry': P.mouth.scale.set(1.6, 3, 1); P.brow(0.4); P.lArm.rotation.x = P.rArm.rotation.x = -2.5; P.lArm.rotation.z = 0.4; P.rArm.rotation.z = -0.4; P.g.rotation.z = sin(t * 20) * 0.015; break;
+    case 'cheer': P.lArm.rotation.z = -2.7 + sin(t * 12) * 0.3; P.rArm.rotation.z = 2.7 - sin(t * 12) * 0.3; P.mouth.scale.set(1.6, 5, 1); P.g.position.y = (P.g.userData.y0 || 0) + Math.abs(sin(t * 8)) * 0.12; break;
+    case 'drive': P.lLeg.rotation.x = P.rLeg.rotation.x = -1.45; P.lArm.rotation.x = P.rArm.rotation.x = -1.25; P.lArm.rotation.z = 0.15 + sin(t * 3) * 0.2; P.rArm.rotation.z = -0.15 + sin(t * 3) * 0.2; break;
+    case 'drink': P.rArm.rotation.x = -2.6; P.rArm.rotation.z = 0.45; P.head.rotation.x = -0.5; break;
   }
 }
 

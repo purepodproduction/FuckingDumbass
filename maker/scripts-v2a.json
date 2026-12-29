@@ -1,0 +1,708 @@
+{
+"armrest": [
+[
+"You're on a plane.",
+1
+],
+[
+"Seat 34B.",
+1
+],
+[
+"The middle seat.",
+1
+],
+[
+"A man named Gary",
+0
+],
+[
+"takes both armrests.",
+1
+],
+[
+"Normal people",
+0
+],
+[
+"let it go.",
+1
+],
+[
+"Not you.",
+1
+],
+[
+"So you,",
+2
+],
+[
+"being a",
+0
+],
+[
+"fucking dumbass,",
+3
+],
+[
+"push his elbow.",
+1
+],
+[
+"Gary pushes back.",
+1
+],
+[
+"You push harder.",
+1
+],
+[
+"Fourteen hours.",
+1
+],
+[
+"Nobody sleeps.",
+1
+],
+[
+"A baby named Kevin",
+0
+],
+[
+"takes notes.",
+1
+],
+[
+"The pilot",
+0
+],
+[
+"picks a side.",
+1
+],
+[
+"The whole",
+0
+],
+[
+"fucking cabin",
+0
+],
+[
+"picks a side.",
+1
+],
+[
+"The plane lands.",
+1
+],
+[
+"Everyone gets off.",
+1
+],
+[
+"You're still pushing.",
+1
+],
+[
+"Gary goes home.",
+1
+],
+[
+"You rip",
+0
+],
+[
+"the armrest off.",
+1
+],
+[
+"You take it home.",
+1
+],
+[
+"It's on your wall.",
+1
+],
+[
+"Next to your",
+0
+],
+[
+"fucking diploma.",
+1
+],
+[
+"So you're a",
+0
+],
+[
+"fucking dumbass.",
+1
+]
+],
+"freesample": [
+[
+"Normal people",
+0
+],
+[
+"take one sample.",
+1
+],
+[
+"Not you.",
+1
+],
+[
+"Saturday.",
+0
+],
+[
+"The grocery store.",
+1
+],
+[
+"A lady named Pam",
+0
+],
+[
+"is giving out cheese.",
+1
+],
+[
+"Free.",
+1
+],
+[
+"The sign says,",
+0
+],
+[
+"\"one per customer.\"",
+1
+],
+[
+"So you,",
+2
+],
+[
+"being a",
+0
+],
+[
+"fucking dumbass,",
+3
+],
+[
+"take one.",
+1
+],
+[
+"Then two.",
+1
+],
+[
+"Then four hundred.",
+1
+],
+[
+"Pam calls",
+0
+],
+[
+"for backup.",
+1
+],
+[
+"The manager",
+0
+],
+[
+"brings a second tray.",
+1
+],
+[
+"You eat the tray.",
+1
+],
+[
+"And the toothpicks.",
+1
+],
+[
+"Pam cries.",
+1
+],
+[
+"The manager cries.",
+1
+],
+[
+"The store",
+0
+],
+[
+"runs out of cheese.",
+1
+],
+[
+"The whole",
+0
+],
+[
+"fucking town",
+0
+],
+[
+"runs out of cheese.",
+1
+],
+[
+"Cows go",
+0
+],
+[
+"on strike.",
+1
+],
+[
+"A goat named Brenda",
+0
+],
+[
+"leads the march.",
+1
+],
+[
+"You go home.",
+1
+],
+[
+"You buy nothing.",
+1
+],
+[
+"So you're a",
+0
+],
+[
+"fucking dumbass.",
+1
+]
+],
+"parallelpark": [
+[
+"You find a parking spot.",
+1
+],
+[
+"Right in front.",
+1
+],
+[
+"On Maple Street.",
+1
+],
+[
+"Normal people",
+0
+],
+[
+"park in ten seconds.",
+1
+],
+[
+"Not you.",
+1
+],
+[
+"So you,",
+2
+],
+[
+"being a",
+0
+],
+[
+"fucking dumbass,",
+3
+],
+[
+"try to parallel park.",
+1
+],
+[
+"Forward.",
+0
+],
+[
+"Back.",
+0
+],
+[
+"Forward.",
+1
+],
+[
+"Back.",
+1
+],
+[
+"One hour.",
+1
+],
+[
+"A crowd shows up.",
+1
+],
+[
+"Someone sells hot dogs.",
+1
+],
+[
+"Three hours.",
+1
+],
+[
+"A news helicopter",
+0
+],
+[
+"named Linda",
+0
+],
+[
+"shows up.",
+1
+],
+[
+"Six hours.",
+1
+],
+[
+"The sun goes down.",
+1
+],
+[
+"Astronauts",
+0
+],
+[
+"are watching.",
+1
+],
+[
+"Linda runs out of gas.",
+1
+],
+[
+"Then you nail it.",
+1
+],
+[
+"Perfect.",
+1
+],
+[
+"Ten inches from the curb.",
+1
+],
+[
+"Everyone cheers.",
+1
+],
+[
+"You get out.",
+1
+],
+[
+"Wrong",
+0
+],
+[
+"fucking car.",
+1
+],
+[
+"So you're a",
+0
+],
+[
+"fucking dumbass.",
+1
+]
+],
+"hotsauce": [
+[
+"You're at a diner.",
+1
+],
+[
+"Tuesday.",
+1
+],
+[
+"Booth number six.",
+1
+],
+[
+"The menu has a sauce",
+0
+],
+[
+"called Volcano Larry.",
+1
+],
+[
+"One drop.",
+1
+],
+[
+"The waitress says,",
+0
+],
+[
+"\"one drop.\"",
+1
+],
+[
+"So you,",
+2
+],
+[
+"being a",
+0
+],
+[
+"fucking dumbass,",
+3
+],
+[
+"drink the whole bottle.",
+1
+],
+[
+"Your face",
+0
+],
+[
+"turns red.",
+1
+],
+[
+"Then glow-in-the-dark.",
+1
+],
+[
+"Your ears",
+0
+],
+[
+"start whistling.",
+1
+],
+[
+"Smoke",
+0
+],
+[
+"comes out of your nose.",
+1
+],
+[
+"The fire alarm goes off.",
+1
+],
+[
+"Then you",
+0
+],
+[
+"fucking launch.",
+1
+],
+[
+"Through the roof.",
+1
+],
+[
+"Past the clouds.",
+1
+],
+[
+"You land in the ocean.",
+1
+],
+[
+"A whale",
+0
+],
+[
+"named Doug",
+0
+],
+[
+"spits you out.",
+1
+],
+[
+"Right through the window.",
+1
+],
+[
+"Back in your booth.",
+1
+],
+[
+"You ask for",
+0
+],
+[
+"more Larry.",
+1
+],
+[
+"So you're a",
+0
+],
+[
+"fucking dumbass.",
+1
+]
+],
+"luggage": [
+[
+"You land in Denver.",
+1
+],
+[
+"Two a.m.",
+1
+],
+[
+"Your bag",
+0
+],
+[
+"doesn't come out.",
+1
+],
+[
+"Normal people",
+0
+],
+[
+"file a claim.",
+1
+],
+[
+"Not you.",
+1
+],
+[
+"So you,",
+2
+],
+[
+"being a",
+0
+],
+[
+"fucking dumbass,",
+3
+],
+[
+"climb on",
+0
+],
+[
+"the baggage belt.",
+1
+],
+[
+"You go around.",
+1
+],
+[
+"And around.",
+1
+],
+[
+"Day one.",
+1
+],
+[
+"You miss your connecting flight.",
+1
+],
+[
+"A suitcase",
+0
+],
+[
+"named Carl",
+0
+],
+[
+"becomes your friend.",
+1
+],
+[
+"You share a granola bar.",
+1
+],
+[
+"Day three.",
+1
+],
+[
+"You go through",
+0
+],
+[
+"the little flaps.",
+1
+],
+[
+"You get loaded",
+0
+],
+[
+"onto a plane.",
+1
+],
+[
+"You land in Iceland.",
+1
+],
+[
+"Your bag",
+0
+],
+[
+"is already there.",
+1
+],
+[
+"On a beach chair.",
+1
+],
+[
+"It has a",
+0
+],
+[
+"fucking tan.",
+1
+],
+[
+"So you're a",
+0
+],
+[
+"fucking dumbass.",
+1
+]
+]
+}
