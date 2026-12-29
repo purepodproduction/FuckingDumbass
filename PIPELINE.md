@@ -80,7 +80,7 @@ Matches the reference look Nick sent: realistic-proportion low-poly people, full
   narrated by Kokoro even though George was selected. voice.json fallback is now "stop" so this can't happen silently again.
 - Rendering in a container without Playwright's browser: `CHROME_PATH=<chromium binary> node render.js ...` (render.js passes it
   as executablePath). The sneeze test used `@sparticuz/chromium` from npm with `LD_LIBRARY_PATH=/tmp/al2/lib`.
-- Test video: `sneeze` (scripts24.json), rendered with Kokoro for timing because ElevenLabs wasn't reachable.
+- Test video: `sneeze` (scripts-v2test.json), rendered with Kokoro for timing because ElevenLabs wasn't reachable.
 
 ## Making a video
 - `maker/setup.sh` once per container. `maker/make.sh <name> <scripts json> <speed> <out mp4>`.
