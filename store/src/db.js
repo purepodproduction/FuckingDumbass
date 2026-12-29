@@ -108,6 +108,7 @@ CREATE TABLE IF NOT EXISTS orders (
   created_at TEXT NOT NULL,
   ship_by TEXT,
   legacy_id TEXT,
+  paid_at TEXT,
   refunded REAL NOT NULL DEFAULT 0,
   state TEXT NOT NULL DEFAULT 'open'   -- open | cancelled
 );
@@ -174,6 +175,7 @@ export function openStore(file) {
   const db = new DatabaseSync(file);
   db.exec('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;');
   db.exec(SCHEMA);
+  if (!db.prepare('PRAGMA table_info(orders)').all().some((c) => c.name === 'paid_at')) db.exec('ALTER TABLE orders ADD COLUMN paid_at TEXT');
 
   const cache = new Map();
   const prep = (sql) => cache.get(sql) ?? cache.set(sql, db.prepare(sql)).get(sql);

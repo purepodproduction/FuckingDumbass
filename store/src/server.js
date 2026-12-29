@@ -8,6 +8,7 @@ import { openStore, now } from './db.js';
 import { createEbay } from './ebay/live.js';
 import { createDemoEbay, createDemoSupplier } from './demo.js';
 import { createAliExpress } from './suppliers/aliexpress.js';
+import { createAlibaba } from './suppliers/alibaba.js';
 import { createFeed } from './suppliers/feed.js';
 import { createEngine, JOBS } from './engine.js';
 import { targetPrice, profit, round2 } from './pricing.js';
@@ -25,7 +26,7 @@ export function createApp(cfg, store = openStore(path.join(cfg.dataDir, `${cfg.m
   const feed = createFeed({ store });
   const suppliers = demo
     ? { aliexpress: createDemoSupplier({ store, id: 'aliexpress', name: 'AliExpress (demo)' }), alibaba: createDemoSupplier({ store, id: 'alibaba', name: 'Alibaba (demo)', offset: 1 }), feed }
-    : { aliexpress: createAliExpress({ cfg, store }), feed };
+    : { aliexpress: createAliExpress({ cfg, store }), alibaba: createAlibaba({ cfg, store }), feed };
   const photos = createPhotos({ dir: path.join(cfg.dataDir, `${cfg.mode}-photos`) });
   const photoUrl = (f) => {
     // eBay collects the pictures from here when a listing goes live
@@ -208,8 +209,8 @@ export function createApp(cfg, store = openStore(path.join(cfg.dataDir, `${cfg.m
       }
       const raw = await readBody(req, 1e5);
       if (!(await ebay.verifyNotice(raw, String(req.headers['x-ebay-signature'] ?? '')))) throw new Bad('Signature check failed', 412);
-      const name = JSON.parse(raw)?.notification?.data?.username;
-      if (name) engine.forgetBuyer(name);
+      const who = JSON.parse(raw)?.notification?.data ?? {};
+      for (const name of new Set([who.username, who.userId])) if (name) engine.forgetBuyer(name); // eBay may have used either on the order
       return json(res, 200, {});
     }
     const connect = /^\/connect\/(\w+)$/.exec(p);

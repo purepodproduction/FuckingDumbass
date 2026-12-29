@@ -18,6 +18,10 @@ async function load(url, fetchFn) {
   return buf;
 }
 
+/** Pixels stay uncompressed between steps; re-encoding at each one was most of the run time. */
+const pixels = async (img) => { const { data, info } = await img.raw().toBuffer({ resolveWithObject: true }); return { data, width: info.width, height: info.height, channels: info.channels }; };
+const from = ({ data, ...raw }) => sharp(data, { raw });
+
 /** How much of the outer frame is one light, neutral colour. 1 = studio shot, low = clutter, borders or a collage. */
 async function backdrop(img) {
   const N = 100;
@@ -51,35 +55,38 @@ export function distance(a, b) {
 export function createPhotos({ dir, fetchFn = fetch }) {
   return {
     dir,
-    /** Returns {files, print}. Throws when no picture is good enough to lead a listing. */
-    async prepare(sku, urls) {
+    /** Returns {files, print}. Throws when no picture is good enough to lead a listing. `refuse(print)` can stop it before the slow part. */
+    async prepare(sku, urls, refuse = () => {}) {
       const good = [];
       for (const [order, url] of urls.slice(0, MAX_LOOK).entries()) {
         if (good.length >= MAX_KEEP) break;
         try {
-          const img = sharp(await load(url, fetchFn), { limitInputPixels: 60e6 }).rotate().flatten({ background: '#fff' });
-          const meta = await img.metadata();
+          const file = sharp(await load(url, fetchFn), { limitInputPixels: 60e6 });
+          const meta = await file.metadata();
           if (Math.min(meta.width, meta.height) < MIN_SIDE && meta.format !== 'svg') continue;
+          const img = from(await pixels(file.rotate().flatten({ background: '#fff' }).toColourspace('srgb').resize(2 * SIDE, 2 * SIDE, { fit: 'inside', withoutEnlargement: true })));
           const { clean, level } = await backdrop(img);
           if (clean < 0.9) continue; // busy background, printed border or text at the edges
           // Lift the off-white backdrop to pure white; products keep their own colours apart from that small lift.
           const lifted = level < 254 ? img.linear(255 / level, 0) : img;
-          const flat = await lifted.png().toBuffer();
-          const cut = await sharp(flat).trim({ background: '#fff', threshold: 12 }).toBuffer({ resolveWithObject: true });
-          if (cut.info.width < 60 || cut.info.height < 60) continue; // an empty picture
-          const print = await fingerprint(sharp(cut.data));
+          const cut = await pixels(from(await pixels(lifted)).trim({ background: '#fff', threshold: 12 }));
+          if (cut.width < 60 || cut.height < 60) continue; // an empty picture
+          const print = await fingerprint(from(cut));
           if (good.some((g) => distance(g.print, print) <= 3)) continue; // same picture twice
-          good.push({ order, clean, print, data: cut.data });
+          good.push({ order, clean, print, cut });
         } catch { /* unreadable picture: try the next one */ }
       }
       if (!good.length) throw new Error('no clean product photo');
       // The supplier's own first choice leads unless a later one is clearly cleaner.
       good.sort((a, b) => b.clean - b.order * 0.01 - (a.clean - a.order * 0.01));
+      refuse(good[0].print);
       await fs.mkdir(dir, { recursive: true });
       const files = [];
       for (const g of good) {
-        const fitted = await sharp(g.data).resize(INNER, INNER, { fit: 'inside', withoutEnlargement: false }).toBuffer();
-        const jpg = await sharp({ create: { width: SIDE, height: SIDE, channels: 3, background: '#fff' } }).composite([{ input: fitted, gravity: 'centre' }]).sharpen({ sigma: 0.6 }).jpeg({ quality: 90, mozjpeg: true }).toBuffer();
+        // Sharpen the product alone, then add the white border: far quicker than sharpening the whole canvas.
+        const p = await pixels(from(g.cut).resize(INNER, INNER, { fit: 'inside', withoutEnlargement: false }).sharpen({ sigma: 0.6 }));
+        const top = Math.floor((SIDE - p.height) / 2), left = Math.floor((SIDE - p.width) / 2);
+        const jpg = await from(p).extend({ top, left, bottom: SIDE - p.height - top, right: SIDE - p.width - left, background: '#fff' }).jpeg({ quality: 90 }).toBuffer();
         const name = `${sku}-${crypto.createHash('sha256').update(jpg).digest('hex').slice(0, 12)}.jpg`;
         await fs.writeFile(path.join(dir, name), jpg);
         files.push(name);

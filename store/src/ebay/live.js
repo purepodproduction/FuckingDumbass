@@ -235,8 +235,12 @@ export function createEbay({ cfg, store, fetchFn = fetch }) {
     },
 
     async returns() {
-      const r = await call('GET', '/post-order/v2/return/search?role=SELLER&limit=100&states=RETURN_REQUESTED,ITEM_DELIVERED');
-      return (r?.members ?? []).map((m) => ({
+      // eBay takes one state per search. Both the ones that need the seller are asked for.
+      const found = new Map();
+      for (const state of ['RETURN_REQUESTED', 'ITEM_DELIVERED']) {
+        for (const m of (await call('GET', `/post-order/v2/return/search?limit=100&states=${state}`))?.members ?? []) found.set(m.returnId, m);
+      }
+      return [...found.values()].map((m) => ({
         ref: String(m.returnId), orderId: m.orderId ?? null, buyer: m.buyerLoginName ?? '', state: m.state,
         reason: m.creationInfo?.reason ?? 'UNKNOWN', text: m.creationInfo?.comments?.content ?? '', at: m.creationInfo?.creationDate?.value ?? null,
         amount: Number(m.sellerTotalRefund?.estimatedRefundAmount?.value) || null,
@@ -257,7 +261,7 @@ export function createEbay({ cfg, store, fetchFn = fetch }) {
     },
     async missing() {
       const r = await call('GET', '/post-order/v2/inquiry/search?inquiry_status=WAITING_SELLER_RESPONSE&limit=100');
-      return (r?.members ?? []).map((m) => ({ ref: String(m.inquiryId), listingId: String(m.itemId ?? ''), buyer: m.buyer ?? '', at: m.creationDate?.value ?? null, amount: Number(m.claimAmount?.value) || null, text: 'Item not received' }));
+      return (r?.members ?? []).map((m) => ({ ref: String(m.inquiryId), listingId: String(m.itemId ?? ''), saleId: String(m.transactionId ?? ''), buyer: m.buyer ?? '', at: m.creationDate?.value ?? null, amount: Number(m.claimAmount?.value) || null, text: 'Item not received' }));
     },
     sendProof: (id, p) => call('POST', `/post-order/v2/inquiry/${enc(id)}/provide_shipment_info`, {
       shippedWithTracking: true, shippingCarrierName: p.carrier, trackingNumber: p.tracking, shippingDate: { value: p.shipped_at }, sellerComments: text('Your parcel is on its way with tracking.'),
@@ -265,14 +269,14 @@ export function createEbay({ cfg, store, fetchFn = fetch }) {
     refundMissing: (id) => call('POST', `/post-order/v2/inquiry/${enc(id)}/issue_refund`, { comments: text('We are sorry your parcel did not arrive. Here is your refund.') }),
 
     async cancellations() {
-      const r = await call('GET', '/post-order/v2/cancellation/search?role=SELLER&limit=100');
+      const r = await call('GET', '/post-order/v2/cancellation/search?role=BUYER&limit=100'); // role = who asked
       return (r?.cancellations ?? []).filter((c) => c.cancelState !== 'CLOSED' && c.requestorType === 'BUYER')
         .map((c) => ({ ref: String(c.cancelId), legacyId: c.legacyOrderId, buyer: '', at: c.cancelRequestDate?.value ?? null, text: String(c.cancelReason ?? '').replaceAll('_', ' ').toLowerCase() }));
     },
     approveCancel: (id) => call('POST', `/post-order/v2/cancellation/${enc(id)}/approve`),
     rejectCancel: (id, p) => call('POST', `/post-order/v2/cancellation/${enc(id)}/reject`, { shipmentDate: { value: p.shipped_at }, trackingNumber: p.tracking }),
     /** Seller-side cancellation; eBay refunds the buyer in full. */
-    cancelOrder: (legacyOrderId, cancelReason) => call('POST', '/post-order/v2/cancellation', { legacyOrderId, cancelReason, buyerPaid: true }),
+    cancelOrder: (legacyOrderId, cancelReason, paidAt) => call('POST', '/post-order/v2/cancellation', { legacyOrderId, cancelReason, buyerPaid: true, ...(paidAt && { buyerPaidDate: { value: paidAt } }) }),
 
     /** Checks that an account-deletion notice really came from eBay. */
     async verifyNotice(rawBody, header) {
@@ -296,7 +300,7 @@ export function mapOrder(o) {
   return {
     id: o.orderId, legacyId: o.legacyOrderId ?? o.orderId, buyer: o.buyer?.username ?? '', createdAt: o.creationDate,
     shipBy: o.lineItems?.map((l) => l.lineItemFulfillmentInstructions?.shipByDate).filter(Boolean).sort()[0] ?? null,
-    paid: o.orderPaymentStatus === 'PAID',
+    paid: o.orderPaymentStatus === 'PAID', paidAt: o.paymentSummary?.payments?.map((x) => x.paymentDate).filter(Boolean).sort().at(-1) ?? o.creationDate,
     cancel: o.cancelStatus?.cancelState === 'CANCELED' ? 'done' : (o.cancelStatus?.cancelState ?? 'NONE_REQUESTED') === 'NONE_REQUESTED' ? null : 'requested',
     shipTo: {
       name: to.fullName ?? '', line1: a.addressLine1 ?? '', line2: a.addressLine2 ?? '', city: a.city ?? '',

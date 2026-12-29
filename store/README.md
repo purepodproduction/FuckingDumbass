@@ -35,13 +35,15 @@ You need an always-on server with an https address. eBay collects the photos fro
 1. `cp .env.example .env`, then set `MODE=live`, `PUBLIC_URL`, `ADMIN_PASSWORD` and `HOST=0.0.0.0` (behind an https proxy such as Caddy). **Never commit `.env`; this repository is public.**
 2. **eBay:** make an app at https://developer.ebay.com/my/keys. Set the accept address of its RuName to `PUBLIC_URL/connect/ebay` and the privacy policy to `PUBLIC_URL/policies/privacy`. Register `PUBLIC_URL/ebay/account-deletion` with your `EBAY_VERIFICATION_TOKEN` under Alerts and Notifications.
 3. **AliExpress:** apply for a dropshipping app at https://openservice.aliexpress.com with callback `PUBLIC_URL/connect/aliexpress`, and save a payment method on the buying account.
-4. Start it: `docker build -t store . && docker run -d --restart unless-stopped --env-file .env -p 127.0.0.1:8080:8080 -v store-data:/data store`
-5. Open Settings, enter your ship-from ZIP code, and connect the accounts. The eBay policies are created for you. eBay can take up to 24 hours to switch business policies on.
-6. For the first day, set "Most spent per day" low and list a handful of products.
+4. **Alibaba:** make a buyer app at https://openapi.alibaba.com with callback `PUBLIC_URL/connect/alibaba`. Alibaba wants your first dropshipping order paid by hand on its site; after that the store pays by itself with `ALIBABA_PAYMENT`. Only products with a minimum order of one are used. If Alibaba asks for more than it quoted (duties, for example), the order is left unpaid and shown to you.
+5. Start it: `docker build -t store . && docker run -d --restart unless-stopped --env-file .env -p 127.0.0.1:8080:8080 -v store-data:/data store`
+6. Open Settings, enter your ship-from ZIP code, and connect the accounts. The eBay policies are created for you. eBay can take up to 24 hours to switch business policies on.
+7. For the first day, set "Most spent per day" low and list a handful of products.
 
 ## Know before you go live
 
-- **eBay's dropshipping rule.** Buying from another retailer or marketplace after a sale and shipping it to the buyer is not allowed, and that covers AliExpress. Dropshipping from a wholesale supplier you have an agreement with is allowed. https://www.ebay.com/help/selling/posting-items/setting-postage-options/drop-shipping?id=4176
+- **eBay's dropshipping rule.** Buying from another retailer or marketplace after a sale and shipping it to the buyer is not allowed, and that covers AliExpress. Dropshipping from a wholesale supplier you have an agreement with is allowed, so Alibaba is only safe with suppliers you have agreed terms with. https://www.ebay.com/help/selling/posting-items/setting-postage-options/drop-shipping?id=4176
+- **Not yet tried with real accounts.** The eBay, AliExpress and Alibaba connections follow their official documents and are tested against simulated replies. Start with one cheap order.
 - **New accounts have low selling limits.** When eBay says the limit is reached, the rest stay queued.
 - **Import duty** on overseas items is not included in supplier prices the app can see. Set it under Pricing.
 - The policy pages are plain-language templates, not legal advice.

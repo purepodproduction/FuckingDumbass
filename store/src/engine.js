@@ -78,7 +78,7 @@ export function createEngine({ store, ebay, suppliers, photos = null, photoUrl =
     if (ref?.price && price > ref.price * (1 + s.maxOverMarketPct / 100)) throw new Error(`would cost $${price}, others sell it at $${ref.price}`);
     const sku = `${supplierId}-${hit.pid}`.replace(/[^\w-]/g, '').slice(0, 50);
     if (duplicateOf({ title })) throw new Error('duplicate of a product you already have');
-    const shots = photos ? await photos.prepare(sku, d.images) : { files: [], print: null };
+    const shots = photos ? await photos.prepare(sku, d.images, (print) => { if (duplicateOf({ title, print })) throw new Error('duplicate of a product you already have'); }) : { files: [], print: null };
     // Checked again right before saving, because other products were being added meanwhile.
     if (known(supplierId, hit.pid) || duplicateOf({ title, print: shots.print })) { await photos?.remove(shots.files); throw new Error('duplicate of a product you already have'); }
     store.run(
@@ -93,23 +93,29 @@ export function createEngine({ store, ebay, suppliers, photos = null, photoUrl =
   async function gather(phrase, want, s, { ids = Object.keys(suppliers), pages = 1, ref = null, foundBy = phrase, minMatch = 0, onAdd = () => {} } = {}) {
     let added = 0, looked = 0;
     const skipped = {};
-    for (const id of ids) {
-      if (!suppliers[id]?.ready()) continue;
-      for (let page = 1; page <= pages && added < want; page++) {
+    const take = (id, hits, limit) => pool(hits, 4, async (hit) => {
+      if (added >= limit) return;
+      hit.tried = true;
+      added++; // reserve a place before the await so four workers cannot overshoot
+      try { await addProduct(id, hit, s, { approve: !s.requireApproval, ref, foundBy }); onAdd(); }
+      catch (e) { added--; const why = e.message.replace(/[\d.$"]+/g, '#'); skipped[why] = (skipped[why] || 0) + 1; }
+    });
+    let open = ids.filter((id) => suppliers[id]?.ready());
+    for (let page = 1; page <= pages && open.length && added < want; page++) {
+      const found = [];
+      for (const id of [...open]) {
+        const done = () => { open = open.filter((x) => x !== id); };
         let hits;
-        try { hits = await suppliers[id].search(phrase, s, { page, size: 50 }); } catch (e) { store.log('error', 'source', `${suppliers[id].name}, "${phrase}": ${e.message}`); break; }
-        if (!hits.length) break;
+        try { hits = await suppliers[id].search(phrase, s, { page, size: 50 }); } catch (e) { store.log('error', 'source', `${suppliers[id].name}, "${phrase}": ${e.message}`); done(); continue; }
+        if (!hits.length) { done(); continue; }
         looked += hits.length;
         const good = hits.filter((h) => !known(id, h.pid) && !(h.cost < s.minCost || h.cost > s.maxCost) && !blockedWord(h.title, s.blockedWords) && (!ref || similarity(ref.title, h.title) >= minMatch))
           .sort((a, b) => (b.sold || 0) - (a.sold || 0));
-        await pool(good, 4, async (hit) => {
-          if (added >= want) return;
-          added++; // reserve a place before the await so four workers cannot overshoot
-          try { await addProduct(id, hit, s, { approve: !s.requireApproval, ref, foundBy }); onAdd(); }
-          catch (e) { added--; const why = e.message.replace(/[\d.$"]+/g, '#'); skipped[why] = (skipped[why] || 0) + 1; }
-        });
+        found.push({ id, good });
       }
-      if (added >= want) break;
+      // Every supplier gets a fair share first, then whoever has more fills what is left.
+      for (const [i, f] of found.entries()) await take(f.id, f.good, added + Math.ceil((want - added) / (found.length - i)));
+      for (const f of found) await take(f.id, f.good.filter((h) => !h.tried), want);
     }
     const why = Object.entries(skipped).sort((a, b) => b[1] - a[1])[0]?.[0];
     return { added, looked, skipped: Object.values(skipped).reduce((a, b) => a + b, 0), why };
@@ -169,7 +175,7 @@ export function createEngine({ store, ebay, suppliers, photos = null, photoUrl =
     if (!stopped) return false;
     const o = store.get('SELECT * FROM orders WHERE id=?', orderId);
     try {
-      if (viaRequest) await ebay.approveCancel(viaRequest); else await ebay.cancelOrder(o.legacy_id, reason);
+      if (viaRequest) await ebay.approveCancel(viaRequest); else await ebay.cancelOrder(o.legacy_id, reason, o.paid_at);
     } catch (e) {
       store.run("UPDATE purchases SET status='review', note=? WHERE order_id=?", `Could not cancel on eBay: ${e.message}`, orderId);
       throw e;
@@ -217,6 +223,7 @@ export function createEngine({ store, ebay, suppliers, photos = null, photoUrl =
       return hold(id, e.message);
     }
     const cost = round2(quote.total + (line.shipFrom === 'US' ? 0 : quote.total * s.importCostPct / 100));
+    if (!(cost > 0)) return hold(id, `${supplier.name} gave no usable price.`); // a missing price would slip past every limit below
     const net = profit(line.revenue, cost, s);
     if (!p.approved) {
       if (net < s.minOrderProfit) return hold(id, `Profit would be $${net.toFixed(2)} (costs $${cost.toFixed(2)} now).`);
@@ -228,8 +235,9 @@ export function createEngine({ store, ebay, suppliers, photos = null, photoUrl =
     const claimed = store.run("UPDATE purchases SET status='placing', cost=?, fees=?, placed_at=?, note='' WHERE id=? AND status='pending'", cost, fees(line.revenue, s), now(), id).changes;
     if (!claimed) return 'wait';
     try {
-      const { id: supplierOrder } = await supplier.order(`${p.order_id}-${id}`, line, to, quote);
-      store.run("UPDATE purchases SET status='placed', supplier_order_id=? WHERE id=?", supplierOrder, id);
+      const { id: supplierOrder, warning = '' } = await supplier.order(`${p.order_id}-${id}`, line, to, quote);
+      store.run("UPDATE purchases SET status='placed', supplier_order_id=?, note=? WHERE id=?", supplierOrder, warning, id);
+      if (warning) { store.log('warn', 'buy', `Order ${p.order_id}: ${warning}`); return 'placed'; }
       store.log('info', 'buy', `Bought order ${p.order_id} from ${supplier.name} for $${cost.toFixed(2)} (profit $${net.toFixed(2)})`);
       return 'placed';
     } catch (e) {
@@ -310,8 +318,12 @@ export function createEngine({ store, ebay, suppliers, photos = null, photoUrl =
   }
 
   async function handleMissing(q, s) {
-    const order = orderBy.buyerListing(q.buyer, q.listingId);
-    if (!order) return;
+    // eBay may name the buyer differently here than on the order, so the sale number decides first.
+    const order = store.get('SELECT o.* FROM orders o JOIN order_lines l ON l.order_id=o.id WHERE l.line_id=? OR o.legacy_id=?', q.saleId ?? '', `${q.listingId}-${q.saleId}`) ?? orderBy.buyerListing(q.buyer, q.listingId);
+    if (!order) {
+      if (store.get('SELECT 1 FROM products WHERE listing_id=?', q.listingId) && openCase(`missing:${q.ref}:unknown`, 'missing', q)) ask(`missing:${q.ref}:unknown`, `${q.buyer || 'A buyer'} says a parcel is missing, but no order here matches. Answer it on eBay`);
+      return;
+    }
     const p = purchaseOf(order, q.listingId);
     const age = (Date.now() - Date.parse(p.shipped_at ?? order.created_at)) / 864e5;
     const lost = Boolean(p.tracking) && age >= s.refundLostAfterDays;
@@ -452,7 +464,7 @@ export function createEngine({ store, ebay, suppliers, photos = null, photoUrl =
         const mine = o.lines.filter((l) => !l.fulfilled && store.get('SELECT 1 FROM products WHERE sku=?', l.sku));
         if (!mine.length) continue; // something you sell outside this app
         store.tx(() => {
-          store.run('INSERT INTO orders (id, legacy_id, buyer, ship_to, created_at, ship_by) VALUES (?,?,?,?,?,?)', o.id, o.legacyId, o.buyer, JSON.stringify(o.shipTo), o.createdAt, o.shipBy);
+          store.run('INSERT INTO orders (id, legacy_id, paid_at, buyer, ship_to, created_at, ship_by) VALUES (?,?,?,?,?,?,?)', o.id, o.legacyId, o.paidAt ?? null, o.buyer, JSON.stringify(o.shipTo), o.createdAt, o.shipBy);
           for (const l of mine) {
             const { supplier } = store.get('SELECT supplier FROM products WHERE sku=?', l.sku);
             const { lastInsertRowid } = store.run('INSERT INTO purchases (order_id, supplier) VALUES (?,?)', o.id, supplier);
@@ -489,7 +501,7 @@ export function createEngine({ store, ebay, suppliers, photos = null, photoUrl =
               if (s.autoCancelUnfillable) await cancelOrder(p.order_id, 'OUT_OF_STOCK_OR_CANNOT_FULFILL', 'Supplier cancelled');
               continue;
             }
-            const note = t.unpaid ? 'Waiting for payment on the supplier site. Pay it there.' : '';
+            const note = t.unpaid ? p.note || 'Waiting for payment on the supplier site. Pay it there.' : '';
             if (note !== p.note) { store.run('UPDATE purchases SET note=? WHERE id=?', note, p.id); if (note) store.log('warn', 'tracking', `Order ${p.order_id}: ${note}`); }
             if (!t.tracking) continue;
             tracking = t.tracking; carrier = carrierCode(t.carrier);

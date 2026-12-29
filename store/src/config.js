@@ -24,7 +24,7 @@ export function loadConfig(env = process.env) {
       verificationToken: env.EBAY_VERIFICATION_TOKEN || '',
     },
     aliexpress: { appKey: env.ALIEXPRESS_APP_KEY || '', appSecret: env.ALIEXPRESS_APP_SECRET || '' },
-    alibaba: { appKey: env.ALIBABA_APP_KEY || '', appSecret: env.ALIBABA_APP_SECRET || '' },
+    alibaba: { appKey: env.ALIBABA_APP_KEY || '', appSecret: env.ALIBABA_APP_SECRET || '', payment: env.ALIBABA_PAYMENT || 'CREDIT_CARD' },
   };
   const exposed = !['127.0.0.1', 'localhost', '::1'].includes(cfg.host);
   if ((mode === 'live' || exposed) && cfg.adminPassword.length < 12) {

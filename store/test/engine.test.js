@@ -6,7 +6,9 @@ import { createEngine, carrierCode } from '../src/engine.js';
 import { targetPrice, profit } from '../src/pricing.js';
 import { makeTitle, makeDescription, blockedWord } from '../src/content.js';
 import { parseCsv, createFeed } from '../src/suppliers/feed.js';
-import { createAliExpress, sign } from '../src/suppliers/aliexpress.js';
+import { createAliExpress } from '../src/suppliers/aliexpress.js';
+import { createAlibaba } from '../src/suppliers/alibaba.js';
+import { sign } from '../src/suppliers/iop.js';
 import { OutOfStock } from '../src/http.js';
 import { intentOf } from '../src/customers.js';
 import { ebayPolicies, policyPage, PAGE_NAMES } from '../src/policies.js';
@@ -207,8 +209,8 @@ test('products dearer than the market are skipped', async () => {
 
 test('out of stock after the sale cancels and refunds, once', async () => {
   const r = rig({ supplier: { quote: async () => { throw new OutOfStock('gone'); } } });
-  await r.sold(); await r.engine.run('buy'); await r.engine.run('buy');
-  assert.deepEqual(r.calls.cancel, [['L1', 'OUT_OF_STOCK_OR_CANNOT_FULFILL']]);
+  await r.stock(); r.sell('1', { paidAt: '2026-01-02T00:00:00.000Z' }); await r.engine.run('orders'); await r.engine.run('buy'); await r.engine.run('buy');
+  assert.deepEqual(r.calls.cancel, [['L1', 'OUT_OF_STOCK_OR_CANNOT_FULFILL', '2026-01-02T00:00:00.000Z']]);
   assert.equal(r.purchase().status, 'cancelled');
 });
 
@@ -345,9 +347,9 @@ test('AliExpress: signs, keeps buyer data out of the URL, prefers US stock, orde
   assert.equal(d.shipFrom, 'US'); assert.equal(d.cost, 6.5); assert.equal(d.shipping, 1.99); assert.equal(d.shippingMethod, 'STD');
   assert.deepEqual(d.aspects, { Material: 'Steel', Color: 'Black' });
   const line = { pid: '99', vid: d.vid, qty: 2, title: 'Lamp' };
-  assert.deepEqual(await ae.quote(line), { total: 14.99, method: 'STD' });
-  await assert.rejects(ae.quote({ ...line, qty: 500 }), OutOfStock);
   const to = { name: 'Jo Secret', line1: '1 St', line2: '', city: 'c', state: 's', zip: 'z', country: 'US', phone: '+1 555 123 4567' };
+  assert.deepEqual(await ae.quote(line, to), { total: 14.99, method: 'STD' });
+  await assert.rejects(ae.quote({ ...line, qty: 500 }, to), OutOfStock);
   assert.deepEqual(await ae.order('r', line, to, { method: 'STD' }), { id: '812345' });
   const o = sent.find((x) => x.m === 'aliexpress.ds.order.create');
   assert.doesNotMatch(decodeURIComponent(o.url), /Secret/);
@@ -493,4 +495,122 @@ test('eBay: reads listings made outside the app', async () => {
   const store = openStore(':memory:'); store.secret('ebayRefreshToken', 'R');
   const ebay = createEbay({ cfg: liveCfg, store, fetchFn: async (u) => (u.includes('token') ? reply({ access_token: 'A', expires_in: 7200 }) : new Response('<R><Ack>Success</Ack><ActiveList><ItemArray><Item><ItemID>12</ItemID><Title>Cup &amp; Lid</Title></Item></ItemArray><PaginationResult><TotalNumberOfPages>1</TotalNumberOfPages></PaginationResult></ActiveList></R>')) });
   assert.deepEqual(await ebay.activeListings(), [{ id: '12', title: 'Cup & Lid' }]);
+});
+
+test('supplier signing matches the worked example in the official guide', () => {
+  assert.equal(sign('helloworld', { app_key: '12345678', code: '3_500102_JxZ05Ux3cnnSSUm6dCxYg6Q26', sign_method: 'sha256', simplify: 'true', timestamp: '1517820392000' }, '/auth/token/create'),
+    '0B409A354C6FB222EE2C8095002ACDB2D30566151D1A2361AEE7D2627B9BCBEA');
+});
+
+function alibabaRig(over = {}) {
+  const store = openStore(':memory:'); store.secret('alibabaToken', { access: 'T', refresh: 'R', until: Date.now() + 9e8 });
+  const sent = [];
+  const sku = (id, price, own) => ({ sku_id: id, status: 'NORMAL', image: `https://x/${id}.jpg_100x100.jpg`, ladder_price: [{ min_quantity: '1', max_quantity: '9', price, currency: 'USD' }, { min_quantity: '10', max_quantity: '-1', price: '1.00', currency: 'USD' }], cost_price_currency: 'USD', cost_discount_price: own, sku_attr_list: [{ attr_name_desc: 'Color', attr_value_desc: `C${id}` }] });
+  const data = {
+    '/eco/buyer/product/search': { result: { code: '200', data: { products: [{ product_id: '16', price: '5', title: 'Mug', image: { main_image: 'https://x/m.jpg' } }] } } },
+    '/eco/buyer/product/description': { result: { result_code: '200', result_data: { status: 'PRODUCT_ONLINE', title: 'Mug', min_order_quantity: '1', eCompanyId: 'E1', images: ['https://x/a.jpg'], main_image: 'https://x/m.jpg', is_country_risk: 'false', is_inquiry: 'false', skus: [sku('11', '3.00', '4.50'), sku('12', '3.00', '3.00')], ...over.product } } },
+    '/eco/buyer/product/inventory': { result: { result_code: '200', result_data: [{ shipping_from: 'CN', inventory_list: [{ sku_id: '12', inventory_count: '900' }] }, { shipping_from: 'US', inventory_list: [{ sku_id: '11', inventory_count: '40' }] }] } },
+    '/shipping/freight/calculate': { value: [{ vendor_code: 'LABEL', fee: { amount: '0', currency: 'USD' }, solution_biz_type: 'distributionWaybill' }, { vendor_code: 'EST', fee: { amount: '2.50', currency: 'USD' }, delivery_time: '3-9', solution_biz_type: 'common' }] },
+    '/order/freight/calculate': { value: [{ vendor_code: 'EXACT', fee: { amount: '3.00', currency: 'USD' }, delivery_time: '3-9' }] },
+    '/buynow/order/create': { value: { trade_id: '234193410001028893' } },
+    '/alibaba/order/get': { value: { trade_status: 'delivering', total_amount: { amount: '7.50', currency: 'USD' } } },
+    '/alibaba/dropshipping/order/pay': { value: { status: 'PAY_SUCCESS' } },
+    '/order/logistics/tracking/get': { tracking_list: [{ carrier: 'FEDEX', tracking_number: '776705370628' }] },
+    ...over.data,
+  };
+  const fetchFn = async (url, o) => {
+    const u = new URL(url), path = u.pathname.replace('/rest', ''), body = Object.fromEntries(new URLSearchParams(o.body ?? ''));
+    const all = { ...Object.fromEntries(u.searchParams), ...body }, given = all.sign; delete all.sign;
+    assert.equal(given, sign('s', all, path));
+    sent.push({ path, url, method: o.method, all });
+    return reply({ code: '0', ...data[path] });
+  };
+  const ali = createAlibaba({ cfg: { alibaba: { appKey: 'k', appSecret: 's', payment: 'CREDIT_CARD' }, publicUrl: 'https://me' }, store, fetchFn, gap: 0 });
+  return { ali, sent, data };
+}
+const TO = { name: 'Bob Buyer', line1: '1 Oak St', line2: '', city: 'Austin', state: 'TX', zip: '78701', country: 'US', phone: '+1 512 555 0100' };
+const LINE = { pid: '16', vid: '11|US', qty: 1, title: 'Mug' };
+
+test('Alibaba: US stock first, true cost, pays only what was quoted, keeps buyer data out of URLs', async () => {
+  const { ali, sent } = alibabaRig();
+  const go = new URL(ali.consentUrl('st'));
+  assert.deepEqual([go.origin + go.pathname, go.searchParams.get('redirect_uri'), go.searchParams.get('state')], ['https://openapi-auth.alibaba.com/oauth/authorize', 'https://me/connect/alibaba', 'st']);
+  assert.equal((await ali.search('mug', DEFAULTS))[0].pid, '16');
+  const d = await ali.details('16', { ...DEFAULTS, allowOverseas: true });
+  assert.deepEqual([d.vid, d.cost, d.shipping, d.shippingMethod, d.stock, d.shipFrom, d.images[0]], ['11|US', 4.5, 2.5, 'EST', 40, 'US', 'https://x/11.jpg']);
+  const q = await ali.quote(LINE, TO);
+  assert.deepEqual(q, { total: 7.5, method: 'EXACT' });
+  assert.deepEqual(await ali.order('O-1', LINE, TO, q), { id: '234193410001028893' });
+  const made = sent.find((x) => x.path === '/buynow/order/create');
+  const ship = JSON.parse(made.all.logistics_detail);
+  assert.deepEqual([ship.carrier_code, ship.dispatch_location, ship.shipment_address.province, ship.shipment_address.telephone.number], ['EXACT', 'US', 'Texas', '5125550100']);
+  for (const x of sent) assert.ok(!/Oak|Bob|78701|512555/.test(x.url));
+  assert.deepEqual(await ali.track('234193410001028893'), { tracking: '776705370628', carrier: 'FEDEX', cancelled: false });
+});
+
+test('Alibaba: a dearer total or refused payment leaves a known, unpaid order', async () => {
+  const dear = alibabaRig({ data: { '/alibaba/order/get': { value: { trade_status: 'unpay', total_amount: { amount: '19.00', currency: 'USD' } } } } });
+  const r = await dear.ali.order('O-1', LINE, TO, { total: 7.5, method: 'EXACT' });
+  assert.equal(r.id, '234193410001028893'); assert.match(r.warning, /19\.00/);
+  assert.ok(!dear.sent.some((x) => x.path === '/alibaba/dropshipping/order/pay'));
+  assert.equal((await dear.ali.track('1')).unpaid, true);
+  const no = alibabaRig({ data: { '/alibaba/dropshipping/order/pay': { value: { status: 'PAY_FAILED', reason_message: 'First order must be paid on the site' } } } });
+  assert.match((await no.ali.order('O-1', LINE, TO, { total: 7.5, method: 'EXACT' })).warning, /First order/);
+});
+
+test('Alibaba: bulk-only products are refused and offline ones read as out of stock', async () => {
+  await assert.rejects(alibabaRig({ product: { min_order_quantity: '50' } }).ali.details('16', DEFAULTS), /bulk only/);
+  const off = alibabaRig({ product: { status: 'PRODUCT_OFFLINE' } }).ali;
+  assert.deepEqual(await off.refresh({ supplier_pid: '16', supplier_vid: '11|US', cost: 4 }), { cost: 4, stock: 0 });
+  await assert.rejects(off.quote(LINE, TO), OutOfStock);
+});
+
+test('an order without a readable price is never bought', async () => {
+  const r = rig({ supplier: { quote: async () => ({ total: NaN, method: 'X' }) } });
+  await r.sold(); await r.engine.run('buy');
+  assert.equal(r.calls.order.length, 0); assert.equal(r.purchase().status, 'review');
+});
+
+test('an unpaid supplier order is kept, explained to the owner and not bought again', async () => {
+  const r = rig({ supplier: { order: async () => ({ id: 'S9', warning: 'Pay it there' }), track: async () => ({ tracking: null, cancelled: false, unpaid: true }) } });
+  await r.sold(); await r.engine.run('buy'); await r.engine.run('buy'); await r.engine.run('tracking');
+  const p = r.purchase();
+  assert.deepEqual([p.status, p.supplier_order_id, p.note], ['placed', 'S9', 'Pay it there']);
+});
+
+test('bulk pull shares places between suppliers and fills the gap when one runs short', async () => {
+  const store = openStore(':memory:');
+  const make = (id, a, n) => ({ name: id, canOrder: true, ready: () => true, search: async (q, s, { page }) => (page > 1 ? [] : Array.from({ length: n }, (_, i) => ({ pid: `${i}`, title: uniq(a, i), cost: 10, sold: 0 }))), details: async (pid) => ({ ...DETAIL, title: uniq(a, Number(pid)) }) });
+  const engine = createEngine({ store, ebay: { connected: () => true, activeListings: async () => [] }, suppliers: { one: make('one', 0, 40), two: make('two', 9, 5) } });
+  await engine.run('pull', { phrase: 'lamp', count: 20 });
+  const n = (x) => store.get('SELECT COUNT(*) n FROM products WHERE supplier=?', x).n;
+  assert.deepEqual([n('one'), n('two')], [15, 5]);
+});
+
+test('eBay: searches ask for buyer requests one state at a time, and cancelling sends the paid date', async () => {
+  const store = openStore(':memory:'); store.secret('ebayRefreshToken', 'R');
+  const sent = [];
+  const ebay = createEbay({ cfg: liveCfg, store, fetchFn: async (url, o) => {
+    sent.push({ url: String(url), body: o.body && String(o.body) });
+    if (/oauth2\/token/.test(url)) return reply({ access_token: 'T', expires_in: 7200, refresh_token: 'R' });
+    if (/return\/search/.test(url)) return reply({ members: [{ returnId: 5, state: 'RETURN_REQUESTED' }] });
+    if (/cancellation\/search/.test(url)) return reply({ cancellations: [{ cancelId: 7, requestorType: 'BUYER', legacyOrderId: 'L1' }] });
+    return reply({});
+  } });
+  assert.equal((await ebay.returns()).length, 1);
+  assert.deepEqual(sent.filter((x) => /return\/search/.test(x.url)).map((x) => new URL(x.url).searchParams.get('states')), ['RETURN_REQUESTED', 'ITEM_DELIVERED']);
+  assert.equal((await ebay.cancellations())[0].legacyId, 'L1');
+  assert.match(sent.at(-1).url, /role=BUYER/);
+  await ebay.cancelOrder('L1', 'BUYER_ASKED_CANCEL', '2026-01-02T00:00:00.000Z');
+  assert.deepEqual(JSON.parse(sent.at(-1).body).buyerPaidDate, { value: '2026-01-02T00:00:00.000Z' });
+});
+
+test('missing parcels are matched by sale number when eBay hides the username, else shown to the owner', async () => {
+  const r = rig(); await r.shipped();
+  r.inbox.missing.push({ ref: '1', buyer: 'immutable-id', listingId: 'L1', saleId: 'l1', amount: 5 });
+  await r.engine.run('customers');
+  assert.deepEqual(r.calls.proof, ['1']);
+  r.inbox.missing.splice(0, 1, { ref: '2', buyer: 'immutable-id', listingId: 'L1', saleId: '999', amount: 5 });
+  await r.engine.run('customers');
+  assert.equal(r.cases().at(-1).status, 'review'); assert.equal(r.calls.refund.length, 0);
 });
